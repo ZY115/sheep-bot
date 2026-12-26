@@ -17,6 +17,8 @@ Windows 批跑用 **16 路并发，每局 1 个求解线程**。同时做交互�
 
 ## 下一次 Windows 会话从这里开始
 
+**独立实战核验。** 同步后在 Windows 运行 `python -B verification/blind/holdout/live-174/verify.py`，按[实战样本说明](verification/blind/holdout/live-174/README.md)核对两次恢复与末段的一次布局冲突。此局单独报告，样本及衍生数据不进入训练、调参、选模或总体胜率统计。核验与原有合成基准互相独立。
+
 1. 在 Windows 项目根目录看 `git status -sb`，同步最新 main。保留 `local/benchmark-jobs.txt` 的本机设置。下列命令显式覆盖默认并发，不改配置。已有三档速度记录，无需重复刷分。
 2. 用随仓库提供的 Windows 程序记录 v1 在 1,280 局上的完整表现。第一条只验证程序能启动，第二条才是完整样本。先保存当前版本结果，再改源码。
 3. 在独立分支完成下文 P0。新旧版用同一个 Windows 工具链重新构建。仓库里的预编译程序不会随源文件编辑自动更新。构建命令见 [benchmark 说明](benchmark/README.md)。
