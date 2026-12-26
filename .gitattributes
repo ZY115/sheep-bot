@@ -1,0 +1,14 @@
+# This repository includes byte-for-byte checksummed historical data and patches.
+* -text
+*.cmd text eol=crlf
+*.command text eol=lf
+run-adaptive text eol=lf
+*.exe binary
+*.bin binary
+*.dat binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.gz binary
+*.dylib binary
+**/build/decide binary
