@@ -1,0 +1,70 @@
+--- core.hpp
++++ core.hpp
+@@ -347,18 +347,10 @@
+ 
+   void close(int i) { int k = d.where[i]; d.open[k] = d.open[--d.nopen]; d.where[d.open[k]] = int16_t(k); d.where[i] = -1; d.fr[int(d.type[i])]--; }
+ 
+-  template<bool ordered> bool takeBoard(int i) {  // false：槽满，失败
++  bool take(int i) {  // false：槽满，失败
+     if (d.held >= 0) release();
+     int t = d.type[i];
+-    close(i); d.left--;
+-    if constexpr (ordered) d.last = drop(t) ? -1 : i;
+-    else {
+-      // 无道具推演不会移出、撤回，也不读槽位顺序，只维护每种图案数量与槽长。
+-      const int count=d.cnt[t]+1;
+-      d.slot += count==3 ? -2 : 1;
+-      d.cnt[t]=count==3 ? 0 : int8_t(count);
+-      d.last=-1;
+-    }
++    close(i); d.left--; d.last = drop(t) ? -1 : i;
+     const int16_t* flat = b.under.flat.data(); const int* from = b.under.start.data();
+     int lo = from[i], hi = from[i + 1];
+     for (int e = lo; e < hi; e++) if (int u = flat[e]; --d.blk[u] == 0) {
+@@ -370,9 +362,6 @@
+     return d.slot < CAP;
+   }
+ 
+-  bool take(int i) { return takeBoard<true>(i); }
+-  // 仅供一次性模拟。调用后不得执行依赖 bar 顺序的操作。
+-  bool dryStep(int i) { return takeBoard<false>(i); }
+   bool drop(int t) { bool hit = insertBar(d.bar, d.slot, t); d.cnt[t] = hit ? 0 : int8_t(d.cnt[t] + 1); return hit; }
+ 
+   bool takeOut(int t) { if (d.held >= 0) release(); d.out[t]--; d.fr[t]--; d.nout--; drop(t); d.last = -1; return d.slot < CAP; }
+@@ -442,16 +431,7 @@
+ 
+   // 照快速策略挑分数最高的一张；false = 走不下去。能消的分数高出 1000，有的话只比它们
+   bool best(int& pick) const {
+-    // 常见种类数先在同一段内统计。cnt、fr 都由 load 对全部 MAXT 种清零。
+-    // 唯一能消的一张直接返回，避免给其余开放位置计算高度和分数。
+-    static_assert(MAXT>=16);
+-    int hits=0;
+-    for(int t=0;t<16;t++)hits+=d.cnt[t]==2?d.fr[t]:0;
+-    for(int t=16;t<kinds;t++)hits+=d.cnt[t]==2?d.fr[t]:0;
+-    bool any=hits!=0;
+-    if(hits==1 && !d.nout && d.held<0){
+-      for(int k=0;k<d.nopen;k++)if(d.cnt[int(d.type[d.open[k]])]==2){pick=d.open[k];return true;}
+-    }
++    bool any = false; for (int t = 0; t < kinds; t++) any |= (d.cnt[t] == 2) & (d.fr[t] > 0);
+     if (!any && d.slot >= CAP - 1) return false;
+     float top = -1e30f; pick = 0;
+     if (any) {
+@@ -476,18 +456,6 @@
+   bool step(int i) { return i >= 0 ? take(i) : takeOut(-1 - i); }
+ 
+   bool done() const { return !d.left && !d.nout; }
+-
+-  // 只在无道具的模拟中用。牌都能点且总数恰好成组时，先消对子，
+-  // 再给槽里的单张补两张，最后按整组拿。六格全是单张则迈不出第一步。
+-  bool openFinish() const {
+-    if(d.left!=d.nopen || d.nout || d.held>=0 || d.slot>=CAP) return false;
+-    bool room=d.slot<CAP-1;
+-    for(int t=0;t<kinds;t++){
+-      if((d.cnt[t]+d.fr[t])%3)return false;
+-      room|=d.cnt[t]==2;
+-    }
+-    return room;
+-  }
+ 
+   // 走投无路时用道具：先移出，再洗牌，最后撤回（推演里这个顺序最好）；都没有了就当作多移出一次，并记一笔“差一个道具”
+   void rescue(int& lack) {

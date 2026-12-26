@@ -1,0 +1,11 @@
+--- a/solver/tree.hpp
++++ b/solver/tree.hpp
+@@ -147,7 +147,7 @@
+     // 纯胜负在难局前期常为全零。走死时胜率仍为零，价值里另记走了多远。
+     auto blocked = [&] {
+       sure = 0;
+-      rest = (eye ? .12 : .60) * double(before - sim.d.left) / std::max(1, before);
++      rest = (eye ? .12 : (dry && bud.blindMode && before<=90 ? .18 : .60)) * double(before - sim.d.left) / std::max(1, before);
+     };
+     auto finish = [&](int i) {   // 到此为止，估计点完第 i 张以后还值多少
+       if (eye) { float y[Net::OUT]; eye->look(sim); eye->value(sim, i, y); guess(y); return; }

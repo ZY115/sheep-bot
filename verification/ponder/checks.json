@@ -1,0 +1,15 @@
+{
+  "pytest": {
+    "suite": "675 passed in 596.59s (0:09:56)",
+    "media": "6 passed, 274 deselected in 59.81s",
+    "release": "86 passed in 34.26s"
+  },
+  "recording": {
+    "source": "offline",
+    "accepted": 24,
+    "frames": 172,
+    "lost": 0,
+    "items": 0
+  },
+  "evidence": "分阶段测试，release 为终版关键路径复核，数量不叠加"
+}

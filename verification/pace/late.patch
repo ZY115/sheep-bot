@@ -1,0 +1,25 @@
+--- a/solver/tree.hpp
++++ b/solver/tree.hpp
+@@ -245,6 +245,10 @@
+   // clear：什么都看得见了。这时只要有一次推演走通了，就证明这么走一定能过，不用再比，照着走就行（穷举没找到、推演却碰上了，很少见）
+   const bool clear = std::all_of(gs.begin(), gs.end(), [](const Guess& g) { return std::none_of(g.s.type.begin(), g.s.type.end(), [](int t) { return t == UNKNOWN; }); });
+   std::map<int, float> prior; std::vector<Candidate> c; const size_t many = gs.size(); if (net && (clear || bud.neat > bud.ruled || !suits(gs, types))) net = nullptr;
++  // 盲打后期只余少量牌时，可在很短时间内模拟到清空或卡死。
++  // 不把网络对局部局面的预测当作走完的结果，仍然对每个隐藏牌样本分别推演。
++  if (net && bud.blindMode && (bud.adapt & RISK) && !rate &&
++      std::all_of(gs.begin(),gs.end(),[](const Guess& g){return g.b.n <= 54;})) net = nullptr;
+   for (auto& g : gs) for (auto& x : candidates(g, types, p, bud)) prior[x.tile] += x.prior / float(many);
+   for (auto& [tile, v] : prior) c.push_back({tile, v});
+   if (c.empty() || bud.rollouts <= 0) return c;
+@@ -448,6 +452,11 @@
+   const State& now = gs[0].s; const int held = now.held;
+   bool fresh = false;
+   std::vector<int> line{first}, gone; const uint64_t seed = bud.seed; bud.rollouts = int(bud.rollouts * bud.again); bud.millis = int(bud.millis * bud.again);   // gone：这一串里凑齐了哪些图案
++  // 一串的首步沿用完整预算。追加动作都是可取消的推测，不让每一张再耗十倍时间。
++  if (bud.blindMode && bud.millis > 0 && !road.lost && road.path.empty()) {
++    bud.millis = std::min(bud.millis, 12);
++    bud.hard = std::min(bud.hard, 2);
++  }
+   auto has = [](const std::vector<int>& v, int t) { return std::find(v.begin(), v.end(), t) != v.end(); };
+   const int hard = bud.hard; if (road.lost) bud.ending = 0;
+   for (std::vector<int> bar = initial; int(line.size()) < bud.most;) {

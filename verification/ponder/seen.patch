@@ -1,0 +1,81 @@
+--- verification/tools/arena.cpp
++++ seen.cpp
+@@ -21,5 +21,5 @@
+ struct Client {
+   std::vector<Tower> memory; Law law;
+-  Plan decide(const View& v,const Models* models,Budget budget,int kinds){
++  Plan decide(const View& v,const Models* models,Budget budget,int kinds,int round=0){
+     // 与决定器的跨帧传值对齐。同一副无撤回的牌内，已经看见的锚点一直有效。
+     std::map<std::array<int,12>,int> same;
+@@ -34,5 +34,5 @@
+     }
+     law=next;
+-    budget.seed=uint64_t(v.past.size()+1);
++    budget.seed=uint64_t(v.past.size()+1)+uint64_t(round)*104729;
+     if(v.hidden!=-1||v.moves||v.shuffles||v.undos)std::abort();
+ #if defined(SHEEP_ADAPTIVE) && SHEEP_ADAPTIVE >= 2
+@@ -40,5 +40,5 @@
+ #endif
+     Muse muse(v,budget.seed,budget.threads,&memory,law);
+-    const int guesses=setting("GUESSES",32);
++    const int guesses=round ? 64 : 32;
+ #if defined(SHEEP_ADAPTIVE) && SHEEP_ADAPTIVE >= 3
+     const auto* net=models->pick(budget);
+@@ -50,7 +50,7 @@
+ };
+ struct Score {
+-  int n=0,steps=0,won=0,looks=0,blocked=0,bad=0,vis=0; uint64_t path=0,sims=0;double elapsed=0,mae=0,neat=0,real=0,blind=0;
++  int n=0,steps=0,won=0,looks=0,blocked=0,bad=0,vis=0,review=0,change=0; uint64_t path=0,sims=0;double elapsed=0,mae=0,neat=0,real=0,blind=0;
+   std::string line(int id) const{
+-    std::ostringstream out;out<<id<<','<<n<<','<<won<<','<<steps<<','<<looks<<','<<blocked<<','<<bad<<','<<path<<','<<sims<<','<<std::fixed<<std::setprecision(4)<<elapsed<<','<<mae/looks<<','<<neat/looks<<','<<real/looks<<','<<vis<<','<<blind/looks<<'\n';return out.str();
++    std::ostringstream out;out<<id<<','<<n<<','<<won<<','<<steps<<','<<looks<<','<<blocked<<','<<bad<<','<<path<<','<<sims<<','<<std::fixed<<std::setprecision(4)<<elapsed<<','<<mae/looks<<','<<neat/looks<<','<<real/looks<<','<<vis<<','<<blind/looks<<','<<review<<','<<change<<'\n';return out.str();
+   }
+ };
+@@ -65,4 +65,6 @@
+   bool trace=getenv("TRACE");
+   // s 中的图案用画面第一次见到的编号。未揭晓的图案保持 UNKNOWN。
++  bool triple=false;
++  const int mode=setting("REVIEW",1);
+   while(a.steps<a.n){
+     for(int i=0;i<a.n;i++)if(s.type[i]==UNKNOWN && L.b.visible(i,s.gone)>=SEEN){
+@@ -86,5 +88,27 @@
+     if(used!=a.steps||v.hidden!=-1||s.bar.size()>=CAP)std::abort();
+     auto t0=Clock::now();
++    const Client before=cli;
+     Plan answer=cli.decide(v,net,budget,std::max(distinct,15));
++    if(mode && distinct>=14 && ((triple && v.bar.size()>=3) || v.bar.size()==6) &&
++       answer.c.size()>=2 && answer.line.size()==1 && answer.c[0].tile==answer.line[0] &&
++       answer.c[0].runs>0 && answer.c[0].value<.98 && answer.c[0].routeMoves<0 &&
++       answer.c[1].runs*12>=answer.c[0].runs) {
++      Budget extra=budget;extra.most=1; ++a.review;
++      const int top=answer.line[0];
++      extra.rollouts *= setting("MULTIPLIER",4);
++      Client copy=before;
++      auto check=copy.decide(v,net,extra,std::max(distinct,15),mode==2?0:1);
++      if(!check.c.empty() && check.line.size()==1 && check.c[0].routeMoves<0 && check.c[0].runs && check.line[0]!=top){
++        const int i=check.line[0];
++        if(i<0 || size_t(i)>=v.lit.size() || !v.lit[size_t(i)]) std::abort();
++        auto it=std::find_if(answer.c.begin(),answer.c.end(),[&](auto& c){return c.tile==i;});
++        const auto old=std::find_if(check.c.begin(),check.c.end(),[&](auto& c){return c.tile==top;});
++        if(it!=answer.c.end() && it->runs>0 && old!=check.c.end() && old->runs>0 &&
++           check.c[0].value>=old->value+.005 && check.c[0].runs+it->runs>=1.25*(old->runs+answer.c[0].runs)){
++          answer.line={i};++a.change;
++        }
++      }
++    }
++    triple=false;
+     a.elapsed+=std::chrono::duration<double,std::milli>(Clock::now()-t0).count();
+     for(auto& c:answer.c)if(c.tile<0||needsItem(c))std::abort();
+@@ -112,4 +136,5 @@
+       int n=int(s.bar.size());s.bar.push_back(0);
+       bool hit=insertBar(s.bar.data(),n,s.type[i]);s.bar.resize(n);
++      triple |= hit;
+       s.last=hit?-1:i;
+       if(n>=CAP){a.bad++;end=true;break;}
+@@ -127,5 +152,5 @@
+   if(ids.empty())return 2;
+   std::mutex mu;std::ofstream out(argv[5]);if(!out)return 4;
+-  out<<"case,n,win,steps,looks,blocked,invalid,path,rollouts,ms,mae,neat,real,seen,blind\n";
++  out<<"case,n,win,steps,looks,blocked,invalid,path,rollouts,ms,mae,neat,real,seen,blind,review,change\n";
+   share(setting("JOBS",4),int(ids.size()),[&](int k){const int which=ids[k];Score a=one(argv[2],which,net.get(),b);
+     std::lock_guard<std::mutex> lock(mu);out<<a.line(which);out.flush();

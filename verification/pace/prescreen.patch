@@ -1,0 +1,20 @@
+--- a/solver/tree.hpp
++++ b/solver/tree.hpp
+@@ -461,6 +461,17 @@
+     if (blind && fresh && bud.neat <= 0.5 && bud.hard > 1 && choice.runs && choice.value < bud.safe) break;
+     const State& s = gs[0].s; auto pair = [&](int t) { return std::count(bar.begin(), bar.end(), t) == 2; };
+     auto open = [&](int i) { if (blind && i >= 0 && (size_t(i) >= lit.size() || !lit[size_t(i)])) return false; return std::all_of(gs.begin(), gs.end(), [&](const Guess& g) { return bare(g, i); }); };   // 不管哪种牌位，都已经亮了
++    // 只在额外搜索不可能给出可执行动作时提前返回。盲打的连点必须来自本屏亮牌。
++    // 槽内已有六张时必须凑三张。若原屏没有这样的牌，等亮出新牌再选。
++    if (blind && bud.blindMode && road.path.empty()) {
++      bool canContinue=false;
++      for (size_t i=0; i<lit.size(); ++i) {
++        const int t=s.type[i];
++        if (lit[i] && !s.gone[i] && t!=UNKNOWN && !has(gone,t) &&
++            (n<CAP-1 || pair(t)) && open(int(i))) { canContinue=true; break; }
++      }
++      if (!canContinue) break;
++    }
+     const bool full = fresh && n >= bud.brim;
+     if (full) {
+       bool any = false; for (int t = 0; t < types; t++) any = any || (s.out[size_t(t)] && pair(t));

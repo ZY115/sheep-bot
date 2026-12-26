@@ -1,0 +1,61 @@
+--- a/solver/adaptive.hpp
++++ b/solver/adaptive.hpp
+@@ -21,7 +21,7 @@
+ 
+ struct Trial {
+   std::array<float, 32> outcome{};
+-  int n = 0;
++  int n = 0, exits = 0;
+   double positive = 0, sum = 0, average = 0;
+   // 给定一种揭牌结果，尝试利用它相对继续原路线的局部收益。
+   void see(double edge) { positive += std::max(0., edge); sum += edge; }
+@@ -64,10 +64,32 @@
+   return .04f + .96f * Threat::estimate(sim);
+ }
+ 
++// 下一次三消之前还有没有活路。已占六格时必须立即消，五格时最多还能先拿一张。
++// 此时能带来出口的只有明面上可配成对的牌，或能直接解开一个目标的那张牌。
++// 在每个模拟样本上分别检查。看不到的真牌绝不传进来，也不把抽样结果当成证明。
++inline bool escape(const Sim& sim) {
++  const auto& d = sim.d;
++  if (d.slot < CAP - 2) return true;
++  for (int k = 0; k < sim.kinds; ++k) {
++    if (d.cnt[k] == 2 && d.fr[k] > 0) return true;
++    if (d.slot == CAP - 2 && d.cnt[k] == 1 && d.fr[k] >= 2) return true;
++  }
++  if (d.slot == CAP - 1) return false;
++  for (int j = 0; j < d.nopen; ++j) {
++    const int move=d.open[j];
++    for (int u : sim.b.under[move]) if (d.blk[u] == 1) {
++      const int k=d.type[u];
++      if (d.cnt[k] + (k == d.type[move]) == 2) return true;
++    }
++  }
++  return false;
++}
++
+ inline void probe(std::vector<Candidate>& c, const std::vector<Dealer>& table, const Policy& p, const Budget& bud) {
+   if (c.size() < 2 || table.empty() || bud.rollouts < 8) return;
+   std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; });
+-  const size_t k = std::min(c.size(), size_t(bud.width + 4));
++  const bool tight = bud.blindMode && (bud.adapt & RISK) && table.front().g.s.bar.size() >= CAP-3;
++  const size_t k = tight ? c.size() : std::min(c.size(), size_t(bud.width + 4));
+   const int samples = std::clamp(bud.rollouts / 15, 8, 24);
+   std::vector<Trial> stats(k);
+   Rng rng(bud.seed + 901787);
+@@ -82,6 +104,7 @@
+       sim.d = start;
+       auto& stat = stats[i];
+       sim.dryStep(action);
++      if (tight && escape(sim)) ++stat.exits;
+       if (bud.adapt & INFO) stat.see(reveal(start, sim, start.type[action]));
+       if (bud.adapt & RISK) {
+         float score=survive(sim,24);
+@@ -105,6 +128,7 @@
+       double bias = 0;
+       if (bud.adapt & RISK) bias += 3.8 * (low[i] - floor);
+       if (bud.adapt & INFO) bias += 1.8 * s.information();
++      if (tight) bias += 2.2 * (double(s.exits)/s.n - 1.);
+       c[i].prior *= float(std::exp(bias));
+     }
+     total += c[i].prior;

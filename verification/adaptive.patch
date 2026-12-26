@@ -1,0 +1,1655 @@
+--- a/play.py
++++ b/play.py
+@@ -19,6 +19,7 @@
+ import os
+ import subprocess
+ import sys
++import tempfile
+ import time
+ import traceback
+ from datetime import datetime
+@@ -276,10 +277,20 @@
+ 
+ 
+ def run(args, phone, read, say, session=None) -> None:
+-    """一直玩到两关都打完。say：写到终端和小窗上。"""
++    """盲打时只允许在这次运行中保存恢复点，结束后丢弃。"""
++    if getattr(args, "blind", False):
++        with tempfile.TemporaryDirectory(prefix="sheep-game-") as folder:
++            return _run(args, phone, read, say, session, Path(folder))
++    return _run(args, phone, read, say, session, DATA)
++
++
++def _run(args, phone, read, say, session, home) -> None:
++    """一直玩到两关都打完。say 用来写到终端和小窗上。"""
+     say(f"截图方式：{'快速' if phone.fast else 'screencapture'}。动一下鼠标就会停止。建议打开专注模式、把镜像窗口放在屏幕左边，免得通知盖住画面。")
+     subprocess.Popen(["caffeinate", "-di", "-w", str(os.getpid())])  # 打完之前别让屏幕睡着，不然镜像会断开
+-    guide, games, idle, since, broken = Guide(phone, read, home=DATA, say=say), 1, 0, None, 0  # idle：连着几次一张都没点成；since：这一局从什么时候开始；broken：程序自己出过几次错
++    guide, games, idle, since, broken = Guide(phone, read, home=home, say=say), 1, 0, None, 0
++    blind = getattr(args, "blind", False)
++    itemless = blind or getattr(args, "no_items", False)
+ 
+     def lead(*a, **k) -> bool:
+         """带路。自己出了错就再看一遍，别因为一次认字失败就整个退出。"""
+@@ -296,7 +307,10 @@
+ 
+     while True:
+         log = OUT / "runs" / f"{datetime.now():%Y%m%d-%H%M%S}"
+-        player = Player(phone, Shelf(DATA), args.move_out, args.shuffle, args.undo, args.think, total=args.total, on_stuck=Helper(phone, read, say, log, DATA), log=log, home=DATA, say=say)
++        help_items = None if itemless else Helper(phone, read, say, log, home)
++        stock = (0, 0, 0) if itemless else (args.move_out, args.shuffle, args.undo)
++        player = Player(phone, None if blind else Shelf(home), *stock, args.think, total=None if blind else args.total,
++                        on_stuck=help_items, log=log, home=home, say=say)
+         player.session = session
+         level, result, end, guide.eye = stage(phone.capture()), "stopped", None, None
+         say.show(level=f"第{'一二三四五'[level[0] - 1]}关" if level else "", game=games)
+@@ -312,7 +326,7 @@
+                     result = "lost"
+                 elif isinstance(e, Blocked) and guide.over(player):
+                     player.slots.distrust()
+-                    result = "revived" if player.on_stuck.revive(player) else "lost"
++                    result = "revived" if player.on_stuck and player.on_stuck.revive(player) else "lost"
+                 elif isinstance(e, (Blocked, NoBoard)):  # 被弹窗盖住了，或者还没进关卡
+                     result = "blocked"
+         except Stop:
+@@ -381,15 +395,27 @@
+     scan.set_defaults(func=cmd_scan)
+     go = sub.add_parser("go", help="自动玩")
+     go.add_argument("--steps", type=int, help="最多走几步")
++    go.add_argument("--blind", action="store_true", help="盲打，不载入旧布局和存档，不给总牌数，禁用全部道具，默认只打一次")
++    go.add_argument("--no-items", action="store_true", help="禁用移出、复活、洗牌、撤回，卡住即结束本局")
+     go.add_argument("--move-out", type=int, help="还能用几次移出（含复活）；默认看按钮是亮是暗")
+     go.add_argument("--shuffle", type=int, help="还能用几次洗牌；默认看按钮是亮是暗")
+     go.add_argument("--undo", type=int, help="还能用几次撤回；默认看按钮是亮是暗")
+     go.add_argument("--think", type=think_seconds, default=0.02, help="每张牌的基础搜索秒数，默认 0.02，难局最多用十倍，另计识别和准备时间")
+     go.add_argument("--total", type=int, help="这一关的总牌数；不知道就不用填，程序会自己推算")
+-    go.add_argument("--tries", type=int, default=5, help="没过就重新开始，最多打几局，默认 5")
++    go.add_argument("--tries", type=int, help="最多打几局，通常为 5，盲打为 1")
+     go.add_argument("--no-panel", action="store_true", help="不要浮在镜像旁边的小窗")
+     go.set_defaults(func=cmd_go)
+     args = ap.parse_args()
++    if hasattr(args, "tries") and args.tries is None:
++        args.tries = 1 if args.blind else 5
++    if getattr(args, "blind", False):
++        if args.total is not None:
++            go.error("盲打时无法同时指定总牌数")
++        args.no_items = True
++    if getattr(args, "no_items", False):
++        if any(n not in (None, 0) for n in (args.move_out, args.shuffle, args.undo)):
++            go.error("--no-items 与非零道具次数不能同时使用")
++        args.move_out = args.shuffle = args.undo = 0
+     try:
+         args.func(args)
+     except Stop as e:
+--- /dev/null
++++ b/run-adaptive
+@@ -0,0 +1,28 @@
++#!/bin/bash
++# 可在任意目录运行。不传参数只显示帮助。
++set -eu
++cd "$(dirname "$0")"
++if [ "$#" -eq 0 ]; then
++  set -- --help
++elif [ "$1" = "--results" ]; then
++  if [ -x .venv/bin/python ]; then
++    exec .venv/bin/python -B verification/summary.py
++  fi
++  exec python3 -B verification/summary.py
++elif [ "$1" = "--check" ]; then
++  set -- scan --image tests/data/level1.png
++elif [ "$1" = go ]; then
++  shift
++  set -- go --blind "$@"
++fi
++if [ -x .venv/bin/python ]; then
++  exec .venv/bin/python -B play.py "$@"
++elif [ -x ../sheep-bot-fast/.venv/bin/python ]; then
++  exec ../sheep-bot-fast/.venv/bin/python -B play.py "$@"
++elif [ -x ../sheep-bot/.venv/bin/python ]; then
++  exec ../sheep-bot/.venv/bin/python -B play.py "$@"
++elif command -v uv >/dev/null 2>&1; then
++  exec uv run --frozen python -B play.py "$@"
++fi
++echo "需要项目虚拟环境或 uv。请参阅 README.md。" >&2
++exit 1
+--- a/solver/__init__.py
++++ b/solver/__init__.py
+@@ -13,7 +13,11 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ BINARY = HERE / "build" / "decide"
+-SOURCES = [HERE / f for f in ("decide.cpp", "tree.hpp", "ending.hpp", "net.hpp", "guess.hpp", "core.hpp", "deal.hpp")]
++SOURCES = [
++    HERE / "decide.cpp",
++    *sorted(HERE.glob("*.hpp")),
++    *sorted(HERE.glob("*.inc")),
++]
+ NET = HERE / "net.bin"  # 网络的权重，由 train.cpp 练出来
+ 
+ 
+--- /dev/null
++++ b/solver/adaptive.hpp
+@@ -0,0 +1,115 @@
++// 从现在的截图出发，所有候选在同一批猜测上比较。只用于没有道具的大关。
++#pragma once
++#include "core.hpp"
++#include "threat.hpp"
++#define SHEEP_ADAPTIVE 3
++namespace sheep {
++enum { BELIEF = 1, RISK = 2, INFO = 4, ADAPT_ALL = BELIEF | RISK | INFO };
++
++// 以本次画面的真实库存为准。在 think 临时把道具数量置零前判断。
++// 开关可由离线验证程序逐个关闭。实际决策没有输入发牌方式或种子的接口。
++template <class Frame>
++inline void enableAdaptive(const Frame& v, int types, Budget& bud, Law& law, int mask = ADAPT_ALL) {
++  const bool eligible = v.hidden < 0 && types >= 12 && !v.mixed && !v.moves && !v.shuffles && !v.undos &&
++      std::none_of(v.out.begin(), v.out.end(), [](int n){ return n != 0; });
++  bud.adapt = eligible ? (mask & ADAPT_ALL) : 0;
++  if(eligible)law={};
++  bud.blindMode=law.blindMode=eligible;
++  law.flexible = bud.adapt & BELIEF;
++  law.nominal = types;
++}
++
++struct Trial {
++  std::array<float, 32> outcome{};
++  int n = 0;
++  double positive = 0, sum = 0, average = 0;
++  // 给定一种揭牌结果，尝试利用它相对继续原路线的局部收益。
++  void see(double edge) { positive += std::max(0., edge); sum += edge; }
++  // 看完再决定，和看之前就必须决定用不用的差，作为下一次观察的价值。
++  double information() const { return n ? (positive - std::max(0., sum)) / n : 0; }
++  // 最差四分之一的平均。分位点刚好切到一个样本时，只取相应的权重。
++  double tail() {
++    if (!n) return 0;
++    std::sort(outcome.begin(), outcome.begin() + n);
++    double low = 0;
++    for (int i = 0; 4*i < n; i++) low += std::min(4, n - 4*i) * outcome[size_t(i)];
++    return low / n;
++  }
++};
++
++// 第一步已走。仅把原来不知道、这次确实能认出的牌算作新消息。
++// 可直接点的牌，看能否凭它破局。虽可辨认却还受压的牌，只影响后面的计划。
++inline double reveal(const Sim::Data& before, const Sim& sim, int first) {
++  const auto& d = sim.d;
++  double best = -1;
++  for (int t = 0; t < sim.kinds; t++) {
++    const int shown = before.uns[t] - d.uns[t];
++    if (shown <= 0) continue;
++    const int ready = d.fr[t] - before.fr[t] + (first == t);
++    const int near = d.cnt[t] + d.fr[t];
++    const double edge = d.cnt[t] == 2 ? 1. : near >= 3 ? .63 : near >= 2 ? -.1 : -.65;
++    best = std::max(best, ready ? edge : .35 * edge);
++  }
++  return best == -1 ? 0. : best;
++}
++
++inline float survive(Sim& sim, int horizon) {
++  for (int step = 1; step < horizon; step++) {
++    if (sim.done()) return sim.d.slot == 0 ? 1.f : 0.f;
++    int k;
++    if (!sim.best(k)) return .04f * float(step - 1) / float(horizon - 1);
++    sim.dryStep(k);
++  }
++  if (sim.done()) return sim.d.slot == 0 ? 1.f : 0.f;
++  return .04f + .96f * Threat::estimate(sim);
++}
++
++inline void probe(std::vector<Candidate>& c, const std::vector<Dealer>& table, const Policy& p, const Budget& bud) {
++  if (c.size() < 2 || table.empty() || bud.rollouts < 8) return;
++  std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; });
++  const size_t k = std::min(c.size(), size_t(bud.width + 4));
++  const int samples = std::clamp(bud.rollouts / 15, 8, 24);
++  std::vector<Trial> stats(k);
++  Rng rng(bud.seed + 901787);
++  const int offset = rng.below(int(table.size()));
++  for (int j = 0; j < samples; ++j) {
++    const Dealer& d = table[(size_t(offset)+size_t(j)) % table.size()];
++    Sim sim(d.g.b, p); d.deal(sim, rng);
++    const auto start = sim.d;
++    for (size_t i = 0; i < k; ++i) {
++      const int action = c[i].tile;
++      if (action < 0 || action >= d.g.b.n || start.where[action] < 0 || start.where[action] >= start.nopen) continue;
++      sim.d = start;
++      auto& stat = stats[i];
++      sim.dryStep(action);
++      if (bud.adapt & INFO) stat.see(reveal(start, sim, start.type[action]));
++      if (bud.adapt & RISK) {
++        float score=survive(sim,24);
++        stat.average+=score;
++        stat.outcome[size_t(stat.n)] = score;
++      }
++      ++stat.n;
++    }
++  }
++  double total = 0, floor = 1.;
++  std::vector<double> low(k);
++  if (bud.adapt & RISK) for (size_t i = 0; i < k; ++i)
++    if (stats[i].n >= samples / 2) {
++      auto& s=stats[i];
++      low[i]=.52*s.tail()+.48*s.average/s.n;
++      floor=std::min(floor,low[i]);
++    }
++  for (size_t i = 0; i < c.size(); i++) {
++    if (i < k && stats[i].n >= samples / 2) {
++      auto& s = stats[i];
++      double bias = 0;
++      if (bud.adapt & RISK) bias += 3.8 * (low[i] - floor);
++      if (bud.adapt & INFO) bias += 1.8 * s.information();
++      c[i].prior *= float(std::exp(bias));
++    }
++    total += c[i].prior;
++  }
++  if (total > 0) for (auto& x : c) x.prior /= float(total);
++}
++
++}  // namespace sheep
+--- /dev/null
++++ b/solver/coord.hpp
+@@ -0,0 +1,115 @@
++// 相差一层究竟有多远，按这几层的牌数估计。宽度不确定，同时考虑四种宽度。
++#pragma once
++namespace sheep {
++// 比较所有同面牌对在投影轴上的间距和随机排列的期望。
++// 共享牌的样本并不独立，用温度系数降低过度自信的风险。
++// 权重是复合似然近似。随机模型也参加竞争，不强求存在聚集。
++struct Spacing {
++  static constexpr int B = 251;
++  static constexpr int K = 4;
++  static constexpr double sigma[K]={5.5,10.,18.,31.};
++  struct Map {
++    int all[B]{}, seen[B]{}, same[B][MAXT]{}, count[MAXT]{};
++    int at[B]{}, active=0, m=0;
++    int mid[B]{};
++    Map(const Guess& g, Dealer::Axis a, bool describe){
++      auto put=[&](int h, int t) {
++        ++all[h];
++        if (describe && t>=0 && t<MAXT) {
++          ++count[t];++same[h][t];++seen[h];++m;
++        }
++      };
++      auto col=[&](const Pos& p,int z){
++        return std::clamp(z+32+int(std::round(double(a.x*(p.x-28)+a.y*(p.y-36))/16)),1,250);
++      };
++      for(size_t i=0; i<g.s.type.size(); ++i)
++        put(col(g.b.pos[i],g.b.height[i]),g.s.type[i]);
++      for(size_t i=0; i<g.past.size() && i<g.pastAt.size(); ++i)
++        put(col(g.pastAt[i],g.past[i][1]),g.past[i][0]);
++      int n=0;
++      for(int h=1;h<B;h++){
++        mid[h]=n+all[h]/2;
++        n+=all[h];
++        if(seen[h])at[active++]=h;
++      }
++    }
++    std::array<double,K> fit(double scale=1.) const {
++      std::array<double,K> ans{};
++      if(m<24)return ans;
++      constexpr int MAXD=192;
++      int total[MAXD+1]{}, match[MAXD+1]{}, possible=0;
++      for (int c:count) possible+=c*(c-1)/2;
++      const double pairs=m*(m-1)*.5;
++      const double p=std::clamp(possible/pairs,.01,.8);
++      for(int i=0;i<active;i++){
++        const int h=at[i];
++        total[0]+=seen[h]*(seen[h]-1)/2;
++        for(int c:same[h])match[0]+=c*(c-1)/2;
++        for(int j=0;j<i;j++){
++          const int z=at[j],d=std::min(MAXD,mid[h]-mid[z]);
++          total[d]+=seen[h]*seen[z];
++          int together=0;
++          for(int t=0;t<MAXT;t++)together+=same[h][t]*same[z][t];
++          match[d]+=together;
++        }
++      }
++      static const auto amplitude=[](){
++        std::array<std::array<double,MAXD+1>,K> tab{};
++        for(int k=0;k<K;k++) for(int d=0;d<=MAXD;d++)
++          tab[k][d]=std::exp(-d*d/(4*sigma[k]*sigma[k]))/(1.772453851*sigma[k]);
++        return tab;
++      }();
++      for(int k=0;k<K;k++){
++        double avg=0;
++        for(int d=0;d<=MAXD;d++) avg+=total[d]*amplitude[k][d];
++        avg/=pairs;
++        for(int d=0;d<=MAXD;d++)if(total[d]){
++          const double q=std::clamp(p+scale*(1-p)*(amplitude[k][d]-avg),p*.15,.98);
++          ans[k]+=match[d]*std::log(q/p)+(total[d]-match[d])*std::log((1-q)/(1-p));
++        }
++      }
++      return ans;
++    }
++  };
++  struct Hypothesis{Dealer::Axis axis;double weight,width;};
++  std::vector<Hypothesis> model;
++  double mass=0;
++  Spacing(const std::vector<Guess>& gs,const Budget& bud) {
++    if (gs.empty() || !(bud.adapt & BELIEF) || bud.real || bud.neat>.66) return;
++    model.push_back({{0,0},0.,0.});
++    const int n=std::min(int(gs.size()),3);
++    double top=0;
++    for(int x=-2;x<=2;x++)for(int y=-2;y<=2;y++){
++      Dealer::Axis axis{x,y};
++      std::array<double,K> ll{};
++      for(int j=0;j<n;j++){
++        const auto scores=Map(gs[j*gs.size()/n],axis,true).fit(.85);
++        for(int k=0;k<K;k++)ll[k]+=scores[k]/n;
++      }
++      const bool vertical=(!x&&!y);
++      for(int k=0;k<K;k++){
++        const double lp=std::log((vertical?.5+bud.neat*3:.9/24)/K)+.70*ll[k];
++        model.push_back({axis,lp,sigma[k]});
++        top=std::max(top,lp);
++      }
++    }
++    for(auto& h:model)mass+=h.weight=std::exp(h.weight-top);
++  }
++  void sample(Dealer& d,int copies,const Budget& bud,Rng& r)const{
++    if (model.empty()){ d.study(copies,float(bud.neat),bud.real,r);return; }
++    d.stock();
++    double draw = r.real()*mass;
++    for(auto& spec:model) if((draw-=spec.weight)<=0){
++      if(!spec.width)return;
++      Dealer::Axis a=spec.axis;
++      uint8_t remap[B]{};
++      const Map map(d.g,a,false);
++      for(int i=1;i<B;i++)remap[i]=uint8_t(std::clamp(1+int(std::round(2.*map.mid[i]/spec.width)),1,250));
++      a.rank=remap;
++      d.study(copies,.5f,false,r,a);
++      return;
++    }
++  }
++};
++}
++
+--- a/solver/core.hpp
++++ b/solver/core.hpp
+@@ -12,6 +12,7 @@
+ #include <exception>
+ #include <functional>
+ #include <mutex>
++#include <numeric>
+ #include <span>
+ #include <thread>
+ #include <vector>
+@@ -346,10 +347,18 @@
+ 
+   void close(int i) { int k = d.where[i]; d.open[k] = d.open[--d.nopen]; d.where[d.open[k]] = int16_t(k); d.where[i] = -1; d.fr[int(d.type[i])]--; }
+ 
+-  bool take(int i) {  // false：槽满，失败
++  template<bool ordered> bool takeBoard(int i) {  // false：槽满，失败
+     if (d.held >= 0) release();
+     int t = d.type[i];
+-    close(i); d.left--; d.last = drop(t) ? -1 : i;
++    close(i); d.left--;
++    if constexpr (ordered) d.last = drop(t) ? -1 : i;
++    else {
++      // 无道具推演不会移出、撤回，也不读槽位顺序，只维护每种图案数量与槽长。
++      const int count=d.cnt[t]+1;
++      d.slot += count==3 ? -2 : 1;
++      d.cnt[t]=count==3 ? 0 : int8_t(count);
++      d.last=-1;
++    }
+     const int16_t* flat = b.under.flat.data(); const int* from = b.under.start.data();
+     int lo = from[i], hi = from[i + 1];
+     for (int e = lo; e < hi; e++) if (int u = flat[e]; --d.blk[u] == 0) {
+@@ -361,6 +370,9 @@
+     return d.slot < CAP;
+   }
+ 
++  bool take(int i) { return takeBoard<true>(i); }
++  // 仅供一次性模拟。调用后不得执行依赖 bar 顺序的操作。
++  bool dryStep(int i) { return takeBoard<false>(i); }
+   bool drop(int t) { bool hit = insertBar(d.bar, d.slot, t); d.cnt[t] = hit ? 0 : int8_t(d.cnt[t] + 1); return hit; }
+ 
+   bool takeOut(int t) { if (d.held >= 0) release(); d.out[t]--; d.fr[t]--; d.nout--; drop(t); d.last = -1; return d.slot < CAP; }
+@@ -430,7 +442,16 @@
+ 
+   // 照快速策略挑分数最高的一张；false = 走不下去。能消的分数高出 1000，有的话只比它们
+   bool best(int& pick) const {
+-    bool any = false; for (int t = 0; t < kinds; t++) any |= (d.cnt[t] == 2) & (d.fr[t] > 0);
++    // 常见种类数先在同一段内统计。cnt、fr 都由 load 对全部 MAXT 种清零。
++    // 唯一能消的一张直接返回，避免给其余开放位置计算高度和分数。
++    static_assert(MAXT>=16);
++    int hits=0;
++    for(int t=0;t<16;t++)hits+=d.cnt[t]==2?d.fr[t]:0;
++    for(int t=16;t<kinds;t++)hits+=d.cnt[t]==2?d.fr[t]:0;
++    bool any=hits!=0;
++    if(hits==1 && !d.nout && d.held<0){
++      for(int k=0;k<d.nopen;k++)if(d.cnt[int(d.type[d.open[k]])]==2){pick=d.open[k];return true;}
++    }
+     if (!any && d.slot >= CAP - 1) return false;
+     float top = -1e30f; pick = 0;
+     if (any) {
+@@ -456,6 +477,18 @@
+ 
+   bool done() const { return !d.left && !d.nout; }
+ 
++  // 只在无道具的模拟中用。牌都能点且总数恰好成组时，先消对子，
++  // 再给槽里的单张补两张，最后按整组拿。六格全是单张则迈不出第一步。
++  bool openFinish() const {
++    if(d.left!=d.nopen || d.nout || d.held>=0 || d.slot>=CAP) return false;
++    bool room=d.slot<CAP-1;
++    for(int t=0;t<kinds;t++){
++      if((d.cnt[t]+d.fr[t])%3)return false;
++      room|=d.cnt[t]==2;
++    }
++    return room;
++  }
++
+   // 走投无路时用道具：先移出，再洗牌，最后撤回（推演里这个顺序最好）；都没有了就当作多移出一次，并记一笔“差一个道具”
+   void rescue(int& lack) {
+     if (d.moves > 0) { useMove(); return; }
+@@ -483,6 +516,7 @@
+   int kinds = 0;              // 猜这一关有几种图案，0 = 照给的数
+   bool blind = false;         // 有未定位的牌。连点只用当前已亮的牌。
+   bool uncertain = false;     // 还包括为凑齐总数临时补出的深层牌。不能用来证明必胜。
++  std::vector<Pos> pastAt{};  // 与 past 对应，保留已拿走的牌的位置
+   int count(int types) const { return kinds ? kinds : types; }   // 可能比给的数多：凡是照这副牌位发牌、打分的，都得用它
+ };
+ 
+@@ -519,6 +553,9 @@
+   bool routine = false;     // 当前局已确认按规律发牌，限时搜索可以较早检查是否值得继续
+   double ruled = 0.1;       // neat 比它高就不用网络，用快速策略打到底来估分，见 tree.hpp 的 search
+   uint64_t seed = 1;
++  int adapt = 0;
++  bool blindMode=false;
++  double phase=0;
+ };
+ 
+ // 值得考虑的几步，快速策略最看好的在最前面，prior 是归一化的先验概率。空表示不用道具就走不下去了。
+--- a/solver/deal.hpp
++++ b/solver/deal.hpp
+@@ -13,6 +13,8 @@
+ // 断定了的事，下一步接着用。sure：这一局是照真机的规律发牌；groups：由此反推一共有几组牌，slack：可能差几组，0 = 还不知道
+ // vague：这一步没看出来，groups 还是以前的；kinds：这一关有几种图案，各有多大可能（从 few 种开始），只管这一步
+ struct Law {
++  bool flexible = false;
++  bool blindMode = false;
+   int nominal = 0;  // 接口给出的图案种数。只用于这次推断，下次按新画面更新。
+   bool sure = false; double groups = 0, slack = 0; bool vague = false; int few = 0; std::array<double, 8> kinds{};
+   int draw(Rng& r) const { if (!few) return 0; double z = r.real(); int k = 0; while (k < 7 && (z -= kinds[size_t(k)]) > 0) k++; return few + k; }
+@@ -41,6 +43,32 @@
+ 
+   const Guess& g; Sim::Data base; std::vector<int16_t> hid; std::vector<int> seen; int groups = 0, kinds = MAXT; bool slow = false;
+   std::vector<int> lev, cut; std::vector<int8_t> bank; int many = 0;   // hid 从高到低排；lev：各在第几层；cut：每一层从第几张开始；bank：存好的 many 副
++  std::vector<double> odds{};
++  std::vector<int> profile;
++  int horizon = 0;
++  std::array<float,MAXT> affinity{};
++  // 假定各图案总数只差一组，恰好 extra 种多一组。观察到 v 张后，
++  // 两种总数的似然比是 (lo+3) 的 v 项下降阶乘除以 lo 的 v 项下降阶乘。
++  // 动态规划按这个比值对所有合法组合加权。假设矛盾时沿用原来的保底分配。
++  void stock() {
++    const int T = int(seen.size()), lo = 3 * (groups / T), extra = groups % T;
++    if (!extra || 3 * groups != int(hid.size()) + std::accumulate(seen.begin(), seen.end(), 0)) return;
++    std::vector<double> ratio(size_t(T) * size_t(extra + 1));
++    double ways[MAXT + 1] = {1};
++    for (int t = T-1; t >= 0; --t) {
++      const int v = seen[size_t(t)];
++      if (v > lo+3) return;
++      const double small = v > lo ? 0. : 1.;
++      double large = 1;
++      if (small) for (int i = 1; i <= 3; ++i) large *= double(lo+i) / (lo+i-v);
++      for (int k = extra; k >= 0; --k) {
++        const double w = k ? large * ways[k-1] : 0.;
++        ways[k] = small * ways[k] + w;
++        if (ways[k] > 0) ratio[size_t(t*(extra+1) + k)] = w / ways[k];
++      }
++    }
++    if (ways[extra] > 0) odds = std::move(ratio);
++  }
+ 
+   Dealer(const Guess& guess, int types, Sim& sim) : g(guess), seen(size_t(guess.count(types)), 0) {
+     types = int(seen.size()); const State& s = g.s; const int n = g.b.n; int total = n, need = 0;
+@@ -63,6 +91,23 @@
+   // 剩下的每种图案各有几张
+   void fillPool(int8_t* pool, int& m, Rng& r) const {
+     const int T = int(seen.size()); int need[MAXT], lo[MAXT], sum = 0;
++    if (!profile.empty()){
++      m=0;
++      for(int t=0;t<T;t++)for(int n=profile[t];n>0;n--)pool[m++]=int8_t(t);
++      return;
++    }
++    if (!odds.empty()) {
++      const int extra = groups%T;
++      int k = extra;
++      m = 0;
++      for (int t = 0; t < T; ++t) {
++        const int more = k && r.real() < odds[size_t(t*(extra+1) + k)];
++        k -= more;
++        const int n = 3 * (groups/T + more) - seen[size_t(t)];
++        for (int j = 0; j < n; ++j) pool[m++] = int8_t(t);
++      }
++      return;
++    }
+     for (int t = 0; t < T; t++) { lo[t] = (seen[size_t(t)] + 2) / 3; need[t] = std::max(lo[t], groups / T); sum += need[t]; }
+     while (sum != groups) {   // 多了就从有余量且最多的图案里减，少了就给最少的加；同样多时随机
+       int pick = -1, ties = 0; const bool more = sum < groups;
+@@ -78,6 +123,15 @@
+   // 和一张张记（Bill）的结果逐位相同：先数出在分界线以上、以下的各有几张，再一组一组加
+   static float cost(const uint8_t* h, int n, int split) {
+     auto gap = [&](int a, int b) { return size_t(std::min(FAR, int(h[a]) - int(h[b]))); };
++    if (split == -2) {
++      float value = 0;
++      for (int k = 0; k+2 < n; k+=3) {
++        const int u = h[k]-h[k+1], v = h[k+1]-h[k+2];
++        const float e = float(u*u+v*v+u*v)/12.f;
++        value += std::min(e, 6.f);
++      }
++      return value;
++    }
+     if (split < 0) { float near = 0; int k = 0; for (; k + 3 <= n; k += 3) near += COST[gap(k, k + 2)]; if (n - k == 2) near += COST[gap(k, k + 1)]; return near; }
+     int above = 0, under = n; while (above < n && h[above] > split) above++;
+     int in = above; while (in < n && h[in] == split) in++;
+@@ -101,12 +155,30 @@
+   }
+ 
+   // 见过的牌，按图案分好。不知道原来在哪一层的，当作在最上面（high：至少有这么高）。哪种图案多得放不下（小关），就返回空的
+-  static std::vector<Heap> known(const Guess& g, int T, int high = 0) {
++  struct Axis {
++    int x, y;
++    const uint8_t* rank = nullptr;
++    int operator()(const Pos& p, int h) const {
++      if (rank) return rank[std::clamp(h+32+int(std::round(double(x*(p.x-28)+y*(p.y-36))/16)),1,250)];
++      if (!x && !y) return h;
++      const int tilt = x*(p.x-28) + y*(p.y-36);
++      return std::clamp(h + 32 + int(std::round(double(tilt)/16)), 1, 250);
++    }
++  };
++  static std::vector<Heap> known(const Guess& g, int T, int high = 0, Axis axis = {0,0,nullptr}) {
+     std::vector<Heap> heap(static_cast<size_t>(T)); std::array<int, MAXT> rest = g.s.used, all = rest;
+     for (int t : g.s.type) if (t != UNKNOWN) all[size_t(t)]++;
+     for (int k : all) if (k > MOST) return {};
+-    for (int i = 0; i < g.b.n; i++) if (g.s.type[size_t(i)] != UNKNOWN) add(heap[size_t(g.s.type[size_t(i)])], g.b.height[size_t(i)], -1), high = std::max(high, g.b.height[size_t(i)]);
+-    for (auto& q : g.past) if (q[0] >= 0 && q[0] < T && rest[size_t(q[0])] > 0) add(heap[size_t(q[0])], q[1], -1), rest[size_t(q[0])]--, high = std::max(high, q[1]);
++    for (size_t i = 0; i < g.s.type.size(); ++i) if (g.s.type[i] != UNKNOWN) {
++      const int h = axis(g.b.pos[i], g.b.height[i]);
++      add(heap[size_t(g.s.type[i])], h, -1); high = std::max(high, h);
++    }
++    for (size_t j = 0; j < g.past.size(); ++j) {
++      const auto& q = g.past[j];
++      if (q[0] < 0 || q[0] >= T || rest[size_t(q[0])] <= 0) continue;
++      const int h = (j < g.pastAt.size()) ? axis(g.pastAt[j], q[1]) : q[1];
++      add(heap[size_t(q[0])], h, -1); rest[size_t(q[0])]--; high = std::max(high, h);
++    }
+     for (int t = 0; t < T; t++) for (; rest[size_t(t)] > 0; rest[size_t(t)]--) add(heap[size_t(t)], high, -1);
+     return heap;
+   }
+@@ -220,16 +292,32 @@
+   }
+ 
+   // 编 copies 副说得通的牌存起来。sure：这一局有多像照规律发的；real：是不是真机的规律（都来自 tree.hpp 的 neat）。完全不像，或者看不见的牌太少，就不用了
+-  void study(int copies, float sure, bool real, Rng& r) {
++  void study(int copies, float sure, bool real, Rng& r, Axis axis = {0,0,nullptr}) {
+     const int n = int(hid.size()), T = int(seen.size()); if (n < 6 || T < 2 || g.s.mixed || copies <= 0 || sure <= 0) return;
+     int8_t pool[MAXN * 2]; int m; fillPool(pool, m, r); if (m != n) return;   // 张数对不上（见过的太多）：没法讲究
+     std::array<int, MAXT> all{}; for (int t = 0; t < T; t++) all[size_t(t)] = seen[size_t(t)]; for (int k = 0; k < n; k++) all[size_t(pool[k])]++;
+     for (int k : all) if (k > MOST) return;
+-    std::stable_sort(hid.begin(), hid.end(), [&](int x, int y) { return g.b.height[size_t(x)] > g.b.height[size_t(y)]; });
+-    lev.clear(); cut.clear(); for (int k = 0; k < n; k++) { lev.push_back(g.b.height[size_t(hid[size_t(k)])]); if (!k || lev[size_t(k)] != lev[size_t(k - 1)]) cut.push_back(k); }
++    auto level = [&](int x) { return axis(g.b.pos[size_t(x)], g.b.height[size_t(x)]); };
++    // 每张暗牌的层高只计算一次。按层稳定分桶，层内仍保留原来的顺序。
++    int height[MAXN], high=0;
++    int at[MAXN+2]={};
++    for (int k=0;k<n;++k) {
++      int h=height[k]=level(hid[size_t(k)]);
++      ++at[h]; high=std::max(high,h);
++    }
++    std::vector<int16_t> sorted(size_t(n),0);
++    lev.clear(); cut.clear(); lev.reserve(size_t(n));
++    for(int h=high;h>=0;--h) if(at[h]){
++      int start=int(lev.size());
++      cut.push_back(start);
++      lev.insert(lev.end(),size_t(at[h]),h);
++      at[h]=start;
++    }
++    for(int k=0;k<n;++k) sorted[size_t(at[height[k]]++)]=hid[size_t(k)];
++    hid.swap(sorted);
+     cut.push_back(n);
+ 
+-    std::vector<Heap> heap = known(g, T, lev[0]); int split = NEAR; size_t on = 0; std::vector<Line> line;
++    std::vector<Heap> heap = known(g, T, lev[0], axis); int split = axis.rank ? -2 : NEAR; size_t on = 0; std::vector<Line> line;
+     std::vector<char> top(size_t(T), 0); double edge = 0;   // 照真机的规律：哪些图案在上面；看不见的牌里前几张在上面
+     if (real) line = lines(sizes(g));
+     if (!line.empty()) {   // 先照见过的牌抽一条分界线，再挑最像在上面的几种图案，放到够为止
+@@ -243,12 +331,16 @@
+       edge = double(std::lower_bound(lev.begin(), lev.end(), split, std::greater<int>()) - lev.begin());
+     }
+ 
++    if (horizon) {
++      edge=double(std::count_if(lev.begin(),lev.end(),[&](int h){return h>=horizon;}));
++      for (int t=0;t<T;t++)top[size_t(t)]=affinity[t]>0;
++    }
+     // 大致发一副：没凑齐的先在附近补齐，其余三张三张地放在随便哪里
+     std::vector<std::pair<float, int8_t>> order; auto rank = [&](int h) { return float(std::lower_bound(lev.begin(), lev.end(), h, std::greater<int>()) - lev.begin()); };
+     for (int t = 0; t < T; t++) {
+       const Heap& q = heap[size_t(t)]; int left = all[size_t(t)] - q.n; const int odd = q.n % 3;
+       if (odd) for (int k = odd; k < 3 && left; k++, left--) order.push_back({rank(q.h[size_t(q.n - 1)]) + float(r.real()) * 6, int8_t(t)});
+-      while (left > 0) { const float at = float(line.empty() ? r.real() * n : top[size_t(t)] ? r.real() * edge : edge + r.real() * (n - edge)); for (int k = 0; k < 3 && left; k++, left--) order.push_back({at + float(r.real()), int8_t(t)}); }
++      while (left > 0) { const float at = float(line.empty() && !horizon ? r.real() * n : top[size_t(t)] ? r.real() * edge : edge + r.real() * (n - edge)); for (int k = 0; k < 3 && left; k++, left--) order.push_back({at + float(r.real()), int8_t(t)}); }
+     }
+     std::sort(order.begin(), order.end()); std::vector<int8_t> now(static_cast<size_t>(n));
+     for (int k = 0; k < n; k++) now[size_t(k)] = order[size_t(k)].second, add(heap[size_t(now[size_t(k)])], lev[size_t(k)], k);
+@@ -259,7 +351,9 @@
+     auto change = [&](int i, int j) {
+       const int a = now[size_t(i)], b = now[size_t(j)]; if (a == b || lev[size_t(i)] == lev[size_t(j)]) return;
+       Heap &p = heap[size_t(a)], &q = heap[size_t(b)]; uint8_t hp[MOST + 1], hq[MOST + 1]; const int p0 = find(p, i), q0 = find(q, j), p1 = slide(p, p0, lev[size_t(j)], hp), q1 = slide(q, q0, lev[size_t(i)], hq);
+-      const float cp = cost(hp, p.n, split), cq = cost(hq, q.n, split), worse = sure * (cp + cq - p.cost - q.cost);
++      const float cp = cost(hp, p.n, split), cq = cost(hq, q.n, split);
++      float worse = sure * (cp + cq - p.cost - q.cost);
++      if(horizon) worse += ((lev[i]>=horizon)-(lev[j]>=horizon))*(affinity[a]-affinity[b]);
+       if (worse > 0 && r.real() >= std::exp(-worse)) return;
+       put(p, p0, p1, j, hp, cp); put(q, q0, q1, i, hq, cq); now[size_t(i)] = int8_t(b); now[size_t(j)] = int8_t(a);
+     };
+@@ -276,7 +370,10 @@
+       merge(p, i, q, j, x); merge(q, j, p, i, y);
+       auto whole = [](const Heap& h, const Heap& from, int k) { int at = 0; while (h.at[size_t(at)] != from.at[size_t(k)]) at++; return at % 3 == 0 && h.at[size_t(at + 1)] == from.at[size_t(k + 1)] && h.at[size_t(at + 2)] == from.at[size_t(k + 2)]; };
+       if (!whole(x, q, j) || !whole(y, p, i)) return;   // 换过去的三张在那边也得正好是一组，不然换不回来，抽出来的就会偏整齐
+-      x.cost = worth(x, split); y.cost = worth(y, split); const float worse = sure * (x.cost + y.cost - p.cost - q.cost); if (worse > 0 && r.real() >= std::exp(-worse)) return;
++      x.cost = worth(x, split); y.cost = worth(y, split); float worse = sure * (x.cost + y.cost - p.cost - q.cost);
++      if(horizon)for(int k=0;k<3;k++)
++        worse+=((p.h[size_t(i+k)]>=horizon)-(q.h[size_t(j+k)]>=horizon))*(affinity[a]-affinity[b]);
++      if (worse > 0 && r.real() >= std::exp(-worse)) return;
+       for (int k = 0; k < 3; k++) now[size_t(p.at[size_t(i + k)])] = int8_t(b), now[size_t(q.at[size_t(j + k)])] = int8_t(a);
+       p = x; q = y;
+     };
+--- a/solver/decide.cpp
++++ b/solver/decide.cpp
+@@ -14,7 +14,7 @@
+ //       mixed = 1：这一局洗过牌
+ // 输出：第一行 "left n"，估计牌堆里还有几张。然后每行 "编号 胜率 价值 推演次数 完整路线移出次数"；编号 -1-t 表示点回一张已移出的 t。
+ //       再一行 "line 编号..."：从最好的一步开始，可以连着点的几张，中间不用再看画面。
+-//       价值 = 0.5 的（还差几个道具）次方：平时当作手里一个道具也没有来想，省得浪费。
++//       普通模式按道具缺口打分。盲打模式的价值综合存活进度和无道具通关估计，不能直接当实测通关率。
+ //       不用道具就走不下去时，改为输出一行 "stuck 移出的价值 洗牌的价值 撤回的价值 编号"（-1 = 没有这个道具）；编号是复活前点满槽的那张，99999 = 没有。
+ //       最后若干行 "mind 内容"，记着推断出了什么，下一步从这里接着想会更准：tower 份数 十二个数 = 塔可能在哪；law 是不是 几组 差几组 = 断定了是照真机的规律发的牌，由此反推一共有几组牌。
+ #include <cstdio>
+@@ -23,11 +23,12 @@
+ #include <sstream>
+ #include "guess.hpp"
+ #include "tree.hpp"
++#include "networks.hpp"
+ using namespace sheep;
+ 
+-constexpr int HARD = 10;  // 看着不太稳的时候，最多多想这么多倍：完全随机的牌，过关率从 28% 提高到 34%
++constexpr int HARD = 10;  // 看着不太稳的时候，最多多想这么多倍
+ 
+-static int answer(std::istream& input, const Net* net) {
++static int answer(std::istream& input, const Networks* networks) {
+   View v; Budget bud; int types, guesses; std::string word; int n;
+   auto bad = [](const char* m) { std::cerr << "输入错误：" << m << "\n"; return 2; };
+   if (!(input >> types >> v.moves >> v.shuffles >> v.undos >> v.hidden >> bud.rollouts >> bud.millis >> bud.threads >> bud.seed >> guesses >> bud.most >> v.mixed)) return bad("参数");
+@@ -103,6 +104,8 @@
+ 
+   if (stale) mind.clear(), law = {};
+   if (stale || !anchored) progress = {};
++  enableAdaptive(v, types, bud, law);
++  const Net* net = networks->pick(bud);
+   bud.hard = HARD; Muse muse(v, bud.seed, bud.threads, &mind, law);
+   const Plan a = think([&](const Law& now) { return muse(std::max(1, guesses), now); }, types, net, bud, law);
+   printf("left %.0f\n", progress.update(v, a.left)); for (auto& x : a.c) printf("%d %.5f %.5f %d %d\n", x.tile, x.win, x.value, x.runs, x.routeMoves);
+@@ -127,10 +130,10 @@
+ // 缺省仍接受原来的一次性输入。--session 使用本机父进程传进来的标准输入输出，
+ // 每次先读字节长度，再在独立的流里解析一份完整局面。只复用网络和工作线程。
+ int main(int argc, char** argv) {
+-  auto net = std::make_unique<Net>();
++  auto net = std::make_unique<Networks>();
+   const bool session = argc == 3 && std::string(argv[2]) == "--session";
+   if ((!session && argc != 2) || !net->load(argv[1])) {
+-    std::cerr << "输入错误：读不出网络权重文件\n";
++    std::cerr << "输入错误：读不出网络权重文件，请检查 net.bin 和同目录的 blind.bin\n";
+     return 2;
+   }
+   if (!session) return answer(std::cin, net.get());
+--- a/solver/guess.hpp
++++ b/solver/guess.hpp
+@@ -214,6 +214,8 @@
+   int many(Rng& r) const { return int(std::lround(usual + spread * std::sqrt(-2 * std::log(1 - r.real())) * std::cos(6.283185307 * r.real()))); }
+   int least = 0;                                      // 总张数的下限：各种图案的组数差不多一样多，见过 c 组的有 m 种，别的至少也各有 c-1 组
+   int distinct = 0, upper = 0, peak = 0;
++  bool unequal = false;
++  bool neutral = false;
+   double upperMean = 0;  // 见到的图案明显分为两批时，上面那批每种平均至少有几组
+   std::vector<char> thin, core;                       // 每一堆：是不是盲堆（上下只错开 1 个单位）；是不是主堆的一块
+   std::vector<int> tall; int tallest = 0;             // 每一堆有几层；盲堆以外最高的有几层
+@@ -276,6 +278,9 @@
+   void survey();
+   double shafts(const Tower& t) const;
+   double judge(Tower& t) const;
++  double grade(Tower& t) const;
++  inline static std::atomic<uint64_t> nextView{1};
++  uint64_t epoch = nextView.fetch_add(1,std::memory_order_relaxed);
+   bool build(Tower& t) const;
+   int swing(const Tower& t, Rng& r) const;
+   Tower dream(Rng& r) const;
+@@ -300,6 +305,7 @@
+ 
+ inline Site::Site(const View& view, bool heaps, const Law& law)
+     : v(view), known(int(view.pos.size())), all(view.pos), roof(size_t(W * H), 1 << 20), mist(size_t(W * H), 0), wall(mist) {
++  neutral=law.blindMode;
+   if (law.groups > 0) usual = 3 * law.groups, spread = 3 * law.slack + 3;
+   for (int t = 0; t < MAXT; t++) seen[size_t(t)] = v.cleared[size_t(t)] + v.out[size_t(t)];
+   for (int t : v.bar) seen[size_t(t)]++;
+@@ -317,6 +323,19 @@
+     if (n >= 12 && met[0] - n <= 5) { upper++; groups += c; }
+   }
+   if (upper >= 4 && upper < distinct && met[upper] * 2 <= met[upper - 1]) upperMean = double(groups) / upper;
++  // 先验上每种图案的组数接近。只有这种假定所要求的牌数已经很大、
++  // 而且确实见到了足够多张牌，才退回三消给出的硬下界。要在推断塔高前更新。
++  const int observed = std::accumulate(met.begin(),met.end(),0);
++  if (law.flexible && !v.moves && !v.shuffles && !v.undos && !v.mixed && v.hidden<0 &&
++      law.nominal>=12 && distinct>=8 && observed>=90) {
++    int minimum=0;
++    for (int n:met) minimum+=3*((n+2)/3);
++    const int even=least+3*(peak-1)*std::max(0,law.nominal-distinct);
++    if (even>TYPICAL+SIGMA && even>minimum+12 && peak>=8) {
++      unequal=true;
++      least=minimum; usual=std::max(TYPICAL,double(minimum)); spread=SIGMA;
++    }
++  }
+   all.insert(all.end(), v.past.begin(), v.past.end()); center();
+   const int m = int(all.size());
+   // 左右对不对称：一开始就露在外面的牌（上面没有拿走过别的牌），对面同样的位置当时也该看得见
+@@ -500,7 +519,8 @@
+   for (auto& c : cols) if (goes(s, c)) for (int h = s.tall[size_t(c.block)] - (c.lev - blocks[size_t(c.block)].top) - 2; h > 0; h -= 2) count(h);
+   if (seen.kind.size() < 12) return;
+   seen.sort(); Rng r(all.size()); const int T = 1 + *std::max_element(seen.kind.begin(), seen.kind.end());
+-  s.gain = std::max(double(seen.real(size, T)), 0.65 * double(seen.chaos(6, r)) - double(seen.cost()));   // 每种高矮都用同样的打乱法，比起来才公平
++  s.gain=0.65*double(seen.chaos(6,r))-double(seen.cost());
++  if (!neutral) s.gain=std::max(s.gain,double(seen.real(size,T)));
+   if (memo) { std::lock_guard<std::mutex> guard(memo->lock); memo->values.emplace(Scores::Key{s.tall, s.low}, s.gain); }
+ }
+ 
+@@ -588,6 +608,30 @@
+ 
+ // 这种假设有多说得通（对数）：从塔顶开始一层层往上扩，看眼前的牌在不在扩出来的范围里、范围里露着的地方又缺了几张
+ inline double Site::judge(Tower& t) const {
++  // 同一帧里重采样后会反复遇到完全相同的塔。输入还包括逐层错开的猜测。
++  // 每个线程独立缓存，完整比对输入，任何碰撞只会重算。换帧必换序号。
++  struct Entry {
++    uint64_t frame;
++    std::array<int,12> dials;
++    std::array<int8_t,8> before, after;
++    double fit, tall;
++  };
++  static thread_local Entry cache[512]{};
++  std::array<int,12> key;
++  uint64_t h = 0; size_t i=0;
++  for (int* p:t.dials()) { key[i++]=*p; h=h*131+uint32_t(*p); }
++  uint64_t pattern; std::memcpy(&pattern,t.way.data(),sizeof pattern);
++  h = (h ^ pattern)*0x9e3779b97f4a7c15ull;
++  auto& e=cache[h>>55];
++  if (epoch==e.frame && key==e.dials && t.way==e.before) {
++    t.tall=e.tall; t.way=e.after; return e.fit;
++  }
++  e.frame=epoch; e.dials=key; e.before=t.way;
++  e.fit=grade(t); e.tall=t.tall; e.after=t.way;
++  return e.fit;
++}
++
++inline double Site::grade(Tower& t) const {
+   static const double WAY[4] = {-0.2, -2.6, -2.6, -3.5};
+   double sum = 0; bool mixed = false;                                       // mixed：下面有一层是“随便”错开的，几套格子混在一起
+   const uint32_t half = even ? 0x3FF : ~0u;                                 // 左右对称的，两边是一回事，只算左边（x 不超过 28）
+@@ -879,8 +923,8 @@
+   const int geometry = k.used + int(b.pos.size());
+   const double demand = std::max({double(k.least), 3. * law.groups, 3. * k.upperMean * law.nominal});
+   // 只在组数高于常见范围、差距超过两整层容量的候选上放宽。其它候选仍按均分估计。
+-  const bool skewed = plan && v.hidden < 0 && k.distinct >= 8 &&
+-      3 * k.peak * law.nominal > Site::TYPICAL + Site::SIGMA && demand > geometry + 2 * COLUMNS;
++  const bool skewed = k.unequal || (plan && v.hidden < 0 && k.distinct >= 8 &&
++      3 * k.peak * law.nominal > Site::TYPICAL + Site::SIGMA && demand > geometry + 2 * COLUMNS);
+   // 猜出来的总张数比下限还少，说明塔比想的深：每一摞接着往下接，接到够为止。真实的张数多半比下限再多一点，多多少随机
+   if (!skewed && !stacks && v.hidden < 0 && k.used + int(b.pos.size()) < k.least) {
+     const int want = k.least - int(std::log(1 - r.real()) * 0.15 * (k.least - k.used));
+@@ -944,6 +988,7 @@
+     for (auto [deep, i] : order) if (auto* c = spot(k.all[size_t(known + i)])) {
+       uint8_t h = 0; for (int row = 0; row < TILE; row++) for (int col = 0; col < TILE; col++) h = std::max(h, c[row * WIDE + col]);
+       lay(c, h + 1); g.past.push_back({v.pastType[size_t(i)], h + 1});
++      g.pastAt.push_back(k.all[size_t(known + i)]);
+     }
+   }
+   return g;
+--- /dev/null
++++ b/solver/networks.hpp
+@@ -0,0 +1,19 @@
++// 普通搜索继续用项目原有网络，未知发牌、无道具时才选另一套参数。
++// 两套权重的结构相同，额外文件和原来的 net.bin 放在一起。
++#pragma once
++#include <filesystem>
++#include "net.hpp"
++#include "adaptive.hpp"
++
++namespace sheep {
++struct Networks {
++  Net original, blind;
++  bool load(const char* file) {
++    const auto sibling = std::filesystem::path(file).parent_path() / "blind.bin";
++    return original.load(file) && blind.load(sibling.c_str());
++  }
++  const Net* pick(const Budget& b) const {
++    return b.blindMode && (b.adapt & RISK) ? &blind : &original;
++  }
++};
++}  // namespace sheep
+--- /dev/null
++++ b/solver/phase.hpp
+@@ -0,0 +1,132 @@
++// 只给不知道发牌机制、没有道具的搜索用。
++// 对所有可能的层间分界比较图案分布。分界和两边的图案集合都从本局观测估计，
++// 不假设分界出现在哪层，也不指定上部或下部的图案种数和牌数比例。
++#pragma once
++#include "core.hpp"
++namespace sheep {
++
++struct Change {
++  int level=0;
++  double score=0, reliability=0;
++  std::array<bool,MAXT> upper{};
++  std::array<float,MAXT> pref{};
++  static double xlog(int n) {
++    static const auto v=[](){
++      std::array<double,2*MAXN+1> a{};
++      for (size_t i=1; i<a.size(); i++) a[i]=double(i)*std::log(double(i));
++      return a;
++    }();
++    return n<=2*MAXN?v[size_t(n)]:n*std::log(double(n));
++  }
++  static double bits(int n,int k){return xlog(n)-xlog(k)-xlog(n-k);}
++  explicit Change(const Dealer::Seen& s) {
++    int m=int(s.kind.size());
++    if(m<32)return;
++    std::array<int,MAXT> count{}, high{};
++    int distinct=0;
++    for(int t:s.kind)distinct+=!count[t]++;
++    if(distinct<4)return;
++    double rem=0;
++    for(int i=0;i<m;i++){
++      const int t=s.kind[i], k=high[t]++;
++      rem+=bits(count[t],k+1)-bits(count[t],k);
++      if(i<11 || i+12>=m || s.high[i]==s.high[i+1])continue;
++      const double max_info=bits(m,i+1);
++      const double gain=max_info-rem-1.1*(distinct-1)-std::log(double(m));
++      if(gain<=score)continue;
++      double limit=(gain/max_info-.18)*2.5;
++      if(limit<=0)continue;
++      int up=0,down=0;
++      std::array<bool,MAXT> label{};
++      for(int x=0;x<MAXT;x++){
++        if(!count[x])continue;
++        label[x]=high[x]*5>=count[x]*3;
++        if(count[x]>=3){up+=label[x];down+=!label[x];}
++      }
++      if(up<2||down<2)continue;
++      score=gain; level=s.high[i];upper=label;
++      reliability=std::clamp(limit,0.,1.)*std::clamp(gain/16.,0.,1.);
++      for(int x=0;x<MAXT;x++){
++        pref[x]=float(std::clamp(std::log((high[x]+.75)/(count[x]-high[x]+.75)),-2.5,2.5));
++      }
++    }
++  }
++  float concentration(const Dealer::Seen& seen,Rng& r,float initial) const {
++    Dealer::Seen lower;
++    for(size_t i=0;i<seen.high.size();i++)if(seen.high[i]<level && !upper[seen.kind[i]])
++      lower.add(seen.high[i],seen.kind[i]);
++    if(lower.high.size()<32)return initial;
++    const double base=lower.chaos(6,r);
++    const double close=base?std::clamp((.95-double(lower.cost())/base)*3.2,0.,1.):.30;
++    const double trust=std::min(1.,double(lower.high.size())/72.)*reliability;
++    return float(std::max(.08,initial*(1-trust)+trust*close));
++  }
++  // 先给两区里的每种图案补齐已出现的零头。剩余整组按牌位容量分配，
++  // 有同样多的几种图案随机选。观测相互矛盾时保留普通抽样。
++  bool allocate(Dealer& d,Rng& r) const {
++    if(!level || reliability<r.real() || d.hid.empty())return false;
++    const int T=d.kinds;
++    int floor[2]{}, hi=0, total=0;
++    std::array<int,MAXT> n{};
++    for(int t=0;t<T;t++){
++      n[t]=(d.seen[t]+2)/3;
++      floor[upper[t]]+=n[t];
++      total+=d.seen[t];
++      if(upper[t])hi+=d.seen[t];
++    }
++    if(total+int(d.hid.size())!=3*d.groups || floor[0]+floor[1]>d.groups)return false;
++    for(int i:d.hid)hi+=d.g.b.height[i]>=level;
++    int high=std::clamp((hi+1)/3,floor[1],d.groups-floor[0]);
++    for(int u=0;u<2;u++){
++      int excess=(u?high:d.groups-high)-floor[u];
++      while(excess-->0){
++        int best=-1, same=0;
++        for(int t=0;t<T;t++)if(upper[t]==bool(u)){
++          if(best<0 || n[t]<n[best])best=t,same=1;
++          else if(n[t]==n[best] && !r.below(++same))best=t;
++        }
++        if(best<0)return false;
++        ++n[best];
++      }
++    }
++    d.profile.resize(size_t(T));
++    d.horizon=level;d.affinity=pref;
++    for(int t=0;t<T;t++)d.profile[t]=3*n[t]-d.seen[t];
++    return true;
++  }
++};
++
++struct Blind {
++  template<class Many> static std::vector<Guess> infer(const Many& many,int types,Law& law,Budget& bud) {
++    law.sure=false;
++    law.groups=law.slack=0;
++    law.vague=false;law.few=0;law.nominal=types;
++    auto gs=many(law);
++    bud.real=false;
++    bud.neat=0; bud.phase=0;
++    if(gs.empty() || gs.front().s.mixed)return gs;
++    double best=9, trust=0;
++    Rng r(bud.seed);
++    for(auto& g:gs){
++      auto obs=Dealer::seenIn(g,types);
++      if(obs.kind.empty())continue;
++      best=std::min(best,double(Dealer::mess(obs,r)));
++      if(bud.adapt & BELIEF)trust+=Change(obs).reliability;
++    }
++    bud.phase=trust/gs.size();
++    bud.neat=std::clamp((.85-best)/.16,0.,1.);
++    if(bud.adapt & BELIEF) {
++      int most=0, n=0;
++      for(int i=0;i<MAXT;i++)if(gs[0].s.used[i]){most=i+1;n+=gs[0].s.used[i];}
++      for(int t:gs[0].s.type) if(t!=UNKNOWN) {most=std::max(most,t+1);n++;}
++      if(most>=12 && most<types && n>=90) {
++        for(auto& g:gs) {
++          const double mass=std::clamp(double(n-75-65*bud.phase)/50.,0.,1.);
++          if(r.real()<mass)g.kinds=most;
++        }
++      }
++    }
++    return gs;
++  }
++};
++}  // namespace sheep
+--- /dev/null
++++ b/solver/threat-weights.inc
+@@ -0,0 +1,6 @@
++// 由离线训练生成。36 步、72 步、整局三个目标。
++static constexpr float weights[3][D] = {
++  {1.03637781e+01f,5.58898343e+00f,-1.63598544e+00f,-3.25725177e-01f,1.72561722e+00f,-1.46313286e+00f,-1.46271134e-01f,1.58181680e-01f,2.75841345e-02f,-9.10489900e-03f,-5.02384149e-02f,-2.36477012e-01f,-1.00055753e-01f,4.63943449e-01f,-3.67623774e-02f,-7.14504873e-02f,-8.70007924e-02f,-1.85002740e+00f,-1.55224022e-01f,1.60515620e-02f,1.30832539e-01f,1.79455851e-01f,-1.55113960e-01f,-3.60442072e+00f,-1.03164402e+00f,-4.10237869e-02f,-2.05961815e+00f,-1.77369177e-03f,9.24552555e-02f,-2.43765990e-02f,-4.62153804e-02f,-9.34602028e-02f,-2.19231069e-02f,-2.33563894e-02f,2.72148631e+00f,9.11419808e-01f},
++  {1.75821596e+01f,9.04769141e+00f,-3.47054066e+00f,-1.64961037e+00f,3.13246659e+00f,-8.83377418e-01f,-2.00547522e-01f,3.27097317e-01f,5.45682750e-02f,-8.78061208e-02f,-8.54536156e-02f,-1.92710485e-01f,-8.07011147e-02f,3.05769722e-01f,-7.20472451e-02f,-2.89703423e-02f,-1.57500861e-01f,-7.50872055e-01f,-1.89837665e-01f,-5.50454977e-02f,6.60549807e-02f,2.71002809e-01f,-4.95622925e-03f,-5.21917648e+00f,-1.55710197e+00f,-3.07581466e-02f,-2.49801034e+00f,1.38279261e-03f,2.02406849e-02f,-6.02457105e-02f,-1.19846408e-01f,-8.66000807e-02f,8.98098923e-03f,-2.36074036e-02f,1.42897495e+00f,1.41351880e+00f},
++  {8.54314669e+00f,5.02415926e+00f,-1.81158693e+00f,-1.61298048e+00f,1.98702582e+00f,2.01125919e+00f,-2.16565576e-01f,3.01273215e-01f,1.10116511e-01f,1.89856520e-02f,-2.00611892e-01f,-2.66445622e-01f,-1.46116046e-02f,2.66785420e-01f,-5.40105799e-02f,-8.43045728e-02f,-2.54622472e-01f,-9.99422835e-01f,-2.34844627e-01f,-3.81675574e-02f,8.09102096e-02f,3.22352646e-01f,-2.24606778e-03f,-3.70538899e+00f,-1.71279655e+00f,-8.35435147e-03f,-2.71538496e+00f,3.79291265e-02f,-4.18308083e-02f,-5.17452459e-02f,-2.01953971e-01f,-5.09403246e-02f,-9.45706353e-02f,-1.45302347e-01f,7.83650017e-01f,4.70437985e-01f},
++};
+--- /dev/null
++++ b/solver/threat.hpp
+@@ -0,0 +1,70 @@
++// 局面能否撑到下一段。只读槽、已露面图案、可点位置和推测的遮挡图。
++// 学习时也只能用这些量。暗牌的实际图案和剩余分配不作为特征。
++#pragma once
++#include "core.hpp"
++namespace sheep {
++struct Threat {
++  static constexpr int D = 36;
++  using Features = std::array<float, D>;
++  static Features inputs(const Sim& s){
++    const auto& d=s.d;
++    float slots=float(d.slot), open=float(d.nopen), left=float(d.left);
++    float pairs=0, hits=0, sets=0, triple=0, urgent=0, freeable=0, reach=0, orphan=0, together=0, colors=0, seen=0;
++    float prepare=0, almost=0, glance=0, anchored=0, rare=0;
++    for(int t=0;t<s.kinds;t++) {
++      const int c=d.cnt[t], a=d.fr[t], p=d.pk[t], n=c+a;
++      pairs+=c==2;
++      hits+=c==2 && a>0;
++      sets+=n/3;
++      triple+=n>=3;
++      urgent+=c && n<3 && n+p<3;
++      freeable+=n>=3?c:0;
++      reach+=(n+p)/3;
++      orphan+=a>0 && n<3;
++      together+=n==2;
++      colors+=a>0;
++      seen+=p;
++      prepare+=c==1 && a>=2;
++      almost+=n==2 && p>0;
++      glance+=c==2 && p>0;
++      anchored+=c==1 && a>0;
++      rare+=n==1 && p==0;
++    }
++    int height=0, load=0, top=0, terminal=0, unlock=0, visible=0, canOpen=0;
++    for(int k=0;k<d.nopen;k++){
++      const int x=d.open[k],h=s.b.height[x];
++      load+=s.b.load[x]/5;
++      if(h>height)height=h,top=0;
++      top+=h==height;
++      terminal+=s.b.under[x].empty();
++      int count=0;
++      for(int u:s.b.under[x])if(d.blk[u]==1){++count;visible+=d.vis[u]!=0;}
++      unlock+=count;canOpen+=count>0;
++    }
++    float loose=slots-freeable, T=float(s.kinds), logleft=std::log1p(left);
++    return {1.f,left/100,logleft,T/10.f,open/10,std::log1p(open),slots,pairs,hits,sets,triple,urgent,
++            freeable,reach,orphan,together,colors,seen/10,prepare,almost,glance,anchored,rare,
++            height/10.f,load/20.f,float(top),terminal/10.f,float(unlock),float(visible),float(canOpen),
++            loose,loose*loose,slots>=5?1.f:0.f,slots==6?1.f:0.f,open/(1+T),height/(1+open)};
++  }
++#ifndef FIT_THREAT
++  static float estimate(const Sim& s){
++    if(s.done())return s.d.slot ? 0.f : 1.f;
++    if(s.d.slot>=CAP-1){
++      bool free=false;
++      for(int t=0;t<s.kinds;t++)free|=(s.d.cnt[t]==2 && s.d.fr[t]);
++      if(!free)return 0.f;
++    }
++#include "threat-weights.inc"
++    const auto x=inputs(s);
++    float p[3]={};
++    for(int k=0;k<3;k++){
++      float l=0;
++      for(int j=0;j<D;j++)l+=x[j]*weights[k][j];
++      p[k]=1.f/(1.f+std::exp(-std::clamp(l,-25.f,25.f)));
++    }
++    return .30f*p[0]+.30f*p[1]+.40f*p[2];
++  }
++#endif
++};
++}  // namespace sheep
+--- a/solver/tree.hpp
++++ b/solver/tree.hpp
+@@ -11,6 +11,9 @@
+ #include <thread>
+ #include "ending.hpp"
+ #include "net.hpp"
++#include "adaptive.hpp"
++#include "coord.hpp"
++#include "phase.hpp"
+ namespace sheep {
+ 
+ // 多个线程同时读写、不加锁的散列表
+@@ -127,28 +130,58 @@
+   // 推演一次，第一步走 first 里的第 begin 种（它的格子已经记进 path 了）。返回 (价值, 不再缺道具的概率)
+   // key[i] 是第 i 张牌的编号：不同猜法里同一位置的牌编号相同，结果就能合在一起算。eye 为空时用快速策略打到底
+   std::pair<double, double> simulate(Sim& sim, const std::vector<int>& key, Eye* eye, int begin, Trail& path) {
+-    auto name = [&](int i) { return sign(i < 0 ? i : key[size_t(i)]); };
++    auto name = [&](int i) {
++      if (i < 0) return sign(i);
++      int a = key[size_t(i)];
++      // 同一个新位置翻出不同图案时，点它的得分应分开。没点它的其它路线仍共享统计。
++      if ((bud.adapt & INFO) && a >= MAXN) a += 1000000 * (1 + int(sim.d.type[i]));
++      return sign(a);
++    };
+     int lack = 0, pick = first[size_t(begin)].tile; uint64_t h = ROOT + name(pick); Table::Cell* at = path.at[path.n - 1]; std::pair<float, int> a[MAXN + MAXT]; double rest = 1, sure = 1; bool only = false;
+-    auto guess = [&](const float* y) { rest = sigmoid(y[1]); sure = sigmoid(y[2]); };
++    const bool dry = (bud.adapt & RISK) != 0;
++    const int before = sim.d.left;
++    auto guess = [&](const float* y) {
++      sure = sigmoid(y[2]);
++      rest = dry ? .70 * sigmoid(y[1]) + .30 * sure : sigmoid(y[1]);
++    };
++    // 纯胜负在难局前期常为全零。走死时胜率仍为零，价值里另记走了多远。
++    auto blocked = [&] {
++      sure = 0;
++      rest = (eye ? .12 : .60) * double(before - sim.d.left) / std::max(1, before);
++    };
+     auto finish = [&](int i) {   // 到此为止，估计点完第 i 张以后还值多少
+       if (eye) { float y[Net::OUT]; eye->look(sim); eye->value(sim, i, y); guess(y); return; }
+-      sim.step(i); const int end = sim.playout(6, lack); rest = end > 6 ? 0 : discount[size_t(end - lack)]; sure = end == lack;
++      if (dry) {
++        sim.dryStep(i);
++        while (!sim.done()) {
++          if(sim.openFinish())return;
++          int next;
++          if (!sim.best(next)) { blocked(); return; }
++          sim.dryStep(next);
++        }
++        if (sim.d.slot) blocked();
++        return;
++      }
++      sim.step(i);
++      const int end = sim.playout(6, lack); rest = end > 6 ? 0 : discount[size_t(end - lack)]; sure = end == lack;
+     };
+     for (int depth = 1; depth < 1000; depth++) {
+       if (!only && at->n.load(lax) == 1 && at->v0.load(lax) == 0) { finish(pick); goto done; }   // 第一次走、又没估过分的一步
+-      only = false; sim.step(pick); int keep = 0;
++      only = false;
++      if(dry)sim.dryStep(pick);else sim.step(pick);
++      int keep = 0;
+       for (;;) {   // 到了一个新局面：挑出值得考虑的几步
+-        if (sim.done()) goto done;
++        if (sim.done()) { if (dry && sim.d.slot) blocked(); goto done; }
+         // 只有一张能凑齐三张时，不必给其余牌打分。撤回后暂时不能拿的那张不在 open 里。
+         if (sim.d.slot >= 2) {
+           const auto& d = sim.d; int hits = 0, move = 0;
+           for (int k = 0; k < d.nopen && hits < 2; k++) if (d.cnt[int(d.type[d.open[k]])] == 2) hits++, move = d.open[k];
+           if (d.nout) for (int t = 0; t < sim.kinds && hits < 2; t++) if (d.out[t] && d.cnt[t] == 2) hits++, move = -1 - t;
+           if (hits == 1) { a[0] = {1000, move}; keep = 1; break; }
+-          if (!hits && d.slot >= CAP-1) { sim.rescue(lack); if (lack > 6) goto done; continue; }
++          if (!hits && d.slot >= CAP-1) { if (dry) { blocked(); goto done; } sim.rescue(lack); if (lack > 6) goto done; continue; }
+         }
+         int m = 0; float top = -1e30f; sim.scores([&](int i, float v) { a[m++] = {v, i}; top = std::max(top, v); });
+-        if (top < -500) { sim.rescue(lack); if (lack > 6) goto done; continue; }
++        if (top < -500) { if (dry) { blocked(); goto done; } sim.rescue(lack); if (lack > 6) goto done; continue; }
+         if (top > 500) { int n = 0; for (int k = 0; k < m; k++) if (a[k].first > 500) a[n++] = a[k]; m = n; }   // 能消就只考虑消除
+         keep = std::min(m, bud.width); std::partial_sort(a, a + keep, a + m, [](auto& x, auto& y) { return x.first > y.first; }); break;
+       }
+@@ -162,13 +195,23 @@
+         at->grown.store(1, lax); if (!eye) { finish(a[0].second); goto done; }
+         float y[Net::OUT], best[Net::OUT] = {}; int b = -1; eye->look(sim);
+         for (int k = 0; k < keep; k++) {
+-          eye->value(sim, a[k].second, y); if (b < 0 || y[1] > best[1]) b = k, std::memcpy(best, y, sizeof y);
++          eye->value(sim, a[k].second, y);
++          if (b < 0 || y[1] > best[1]) b = k, std::memcpy(best, y, sizeof y);
+           if (auto* c = tb.make(id[k])) note(c, y[0], float(sigmoid(y[1]) * worth));
+         }
+         enter(path, tb.find(id[b])); guess(best); goto done;
+       }
+       Table::Cell* child[64];
+-      for (int k = 0; k < keep; k++) { const auto* c = child[k] = tb.find(id[k]); ks[k] = eye && c && c->v0.load(lax) > 0 ? c->key.load(lax) : -1e30f; hi = std::max(hi, ks[k]); }
++      bool looked = false;
++      for (int k = 0; k < keep; k++) {
++        auto* c = child[k] = tb.find(id[k]);
++        if (eye && (bud.adapt & INFO) && !c && a[k].second >= 0 && key[size_t(a[k].second)] >= MAXN) {
++          if (!looked) { eye->look(sim); looked = true; }
++          float y[Net::OUT]; eye->value(sim,a[k].second,y);
++          if ((c = child[k] = tb.make(id[k]))) note(c, y[0], float(sigmoid(y[1]) * worth));
++        }
++        ks[k] = eye && c && c->v0.load(lax) > 0 ? c->key.load(lax) : -1e30f; hi = std::max(hi, ks[k]);
++      }
+       for (int k = 0; k < keep; k++) { pr[k] = (a[k].first - a[0].first) / bud.heat; if (hi > -1e29f) pr[k] += ks[k] < -1e29f ? -0.3 / bud.own : (ks[k] - hi) / bud.own; sum += pr[k] = std::exp(pr[k]); }
+       Selection best(at, bud);
+       for (int k = 0; k < keep; k++) best.offer(k, child[k], pr[k] / sum);
+@@ -239,7 +282,20 @@
+     table.reserve(many);
+     for (auto& g : gs) { Sim sim(g.b, p); table.emplace_back(g, types, sim); }
+     const int copies = std::clamp(std::min(bud.rollouts / int(many) / 3, bud.millis ? bud.millis / 2 : 48), 4, 48);
+-    share(bud.threads, int(many), [&](int w) { Rng r(bud.seed * 7907ull + uint64_t(w) + 5); table[size_t(w)].study(copies, float(bud.neat), bud.real, r); });
++    const Spacing cluster(gs, bud);
++    share(bud.threads, int(many), [&](int w) {
++      Rng r(bud.seed * 7907ull + uint64_t(w) + 5);
++      auto& d=table[size_t(w)];
++      if ((bud.adapt & BELIEF) && bud.phase>.15) {
++        const auto seen=Dealer::seenIn(d.g,d.kinds);
++        Change shift(seen);
++        if (shift.allocate(d,r)) {
++          d.study(copies,shift.concentration(seen,r,float(bud.neat)*.78f),false,r);
++          return;
++        }
++      }
++      cluster.sample(d,copies,bud,r);
++    });
+   } else {
+     for (auto& d : table) { Sim sim(d.g.b, p); d.refresh(sim); }
+   }
+@@ -251,6 +307,7 @@
+     for (size_t k = 0; k < c.size(); k++) all += c[k].prior = float(std::exp((sum[k] - top) / bud.lin));
+     for (auto& x : c) x.prior /= float(all);
+   }
++  if (!clear && (bud.adapt & (RISK | INFO))) probe(c, table, p, bud);
+   std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; }); if (int(c.size()) > bud.width) c.resize(size_t(bud.width));
+ 
+   // 连着点的时候，有的牌在一些猜法里亮了，在另一些里还被猜出来的牌压着：只在点得了的猜法里推演它
+@@ -266,10 +323,17 @@
+   using Clock = std::chrono::steady_clock; const auto begin = Clock::now(); auto ms = [&] { return std::chrono::duration<double, std::milli>(Clock::now() - begin).count(); };
+   std::vector<std::vector<double>> wins(size_t(nt), std::vector<double>(c.size(), 0.0));
+   struct Desk { std::vector<std::unique_ptr<Sim>> sims; std::vector<std::unique_ptr<Eye>> eyes; Tree::Trail path; };   // 每个线程一套
++  // 第 j 次试每条根边时使用同一套牌位和随机数。仅在可行动作集合一致时配对，
++  // 避免把在甲布局上能点、在乙布局上被压住的牌派到乙上。
++  std::atomic<int> draws[64]{};
++  const bool paired = (bud.adapt & RISK) && c.size() <= 64 &&
++      std::all_of(can.begin(), can.end(), [](const auto& q) { return std::find(q.begin(), q.end(), 0) == q.end(); });
+   std::vector<std::unique_ptr<Desk>> desks(static_cast<size_t>(nt));
+   auto once = [&](int id, int k) {   // 推演第 k 次
+     auto& d = desks[size_t(id)]; if (!d) { d = std::make_unique<Desk>(); for (auto& g : gs) d->sims.emplace_back(new Sim(g.b, p)), d->eyes.emplace_back(net ? new Eye(net, g.b, g.count(types)) : nullptr); }
+-    const size_t w = size_t(k) % many; const int a = tree.start(can[w]); if (a < 0) return;
++    const int a = tree.start(can[size_t(k) % many]); if (a < 0) return;
++    if (paired) k = draws[a].fetch_add(1, std::memory_order_relaxed);
++    const size_t w = size_t(k) % many;
+     d->path.n = 0; Tree::enter(d->path, tree.root); Tree::enter(d->path, tree.child(a)); Rng r(bud.seed * 1000003ull + uint64_t(k)); Sim& sim = *d->sims[w]; table[w].deal(sim, r); sim.salt = r.next();
+     const double sure = tree.simulate(sim, key[w], d->eyes[w].get(), a, d->path).second; wins[size_t(id)][size_t(a)] += sure;
+     if (clear && sure == 1 && sim.d.shuffles == gs[w].s.shuffles) proof = a;
+@@ -392,6 +456,7 @@
+     if (wait && int(initial.size() + line.size()) >= CAP) break;
+     if (wait && std::none_of(line.begin(), line.end(), [&](int i) { return std::count(initial.begin(), initial.end(), kindOf(now, i)) == 2; })) break;
+     for (auto& g : gs) fresh = take(g, line.back()) || fresh;
++    if ((bud.adapt & INFO) && fresh && road.path.empty() && ((n >= 4 && bud.neat<.75 && !bud.routine) || gs[0].b.n <= 48)) break;
+     // 布局没摸清时，不把刚才还是暗的牌排进连点。翻出新牌且胜算偏低，等看到图案再想。
+     if (blind && fresh && bud.neat <= 0.5 && bud.hard > 1 && choice.runs && choice.value < bud.safe) break;
+     const State& s = gs[0].s; auto pair = [&](int t) { return std::count(bar.begin(), bar.end(), t) == 2; };
+@@ -505,10 +570,18 @@
+ // 可是局面已经很难、多半得靠道具的时候，“不用道具就能过”的机会最大的一步，未必是“用上道具能过”的机会最大的一步，那就把手里的都算进去重新想。
+ // 不是照规律发的，本来就得靠道具，也都算进去，不然过关率要低好几个百分点
+ template <class Many> Plan think(const Many& many, int types, const Net* net, Budget bud, Law& law) {
+-  Plan a; auto gs = imagine(many, types, bud.seed, law, bud.neat, bud.real); a.neat = bud.neat; a.real = bud.real; a.save = bud.neat > 0.5; const Policy p = policyFor(bud);
+-  bud.routine = law.sure;
++  Plan a;
++  auto gs = bud.blindMode ? Blind::infer(many,types,law,bud) : imagine(many,types,bud.seed,law,bud.neat,bud.real);
++  a.neat=bud.neat; a.real=bud.real; a.save=bud.neat>.5;
++  bud.routine=law.sure || bud.phase>.65;
+   for (auto& g : gs) a.left += double(g.b.n - (g.s.last >= 0)) / double(gs.size());
+   const State& s = gs[0].s; const double poor = a.save && s.moves + s.shuffles + s.undos ? bud.poor : 0;
++  if (s.moves || s.shuffles || s.undos || s.mixed || !suits(gs, types) ||
++      std::any_of(s.out.begin(), s.out.end(), [](int n) { return n != 0; })) bud.adapt = 0;
++  // 有历史发牌信息的普通模式保留原来的发牌器与评分，盲打模式不走这里。
++  if (bud.real) bud.adapt = 0;
++  if (bud.adapt & BELIEF) bud.ruled = .66;
++  const Policy p = policyFor(bud);
+   // 第一次只改三个计数。决定仍要用道具时再恢复，不复制几十份牌位。
+   std::vector<Dealer> table;
+   const std::array<int, ITEMS> inventory{s.moves, s.shuffles, s.undos};
+--- /dev/null
++++ b/tests/adaptive_check.cpp
+@@ -0,0 +1,293 @@
++// 独立验证概率、风险、观察和库存边界。不读取真实关卡。
++#include <cassert>
++#include <bit>
++#include <cmath>
++#include "screen.hpp"
++#include "tree.hpp"
++#if SHEEP_ADAPTIVE >= 3
++#include "networks.hpp"
++#endif
++using namespace sheep;
++
++static Guess row(std::vector<int> types) {
++  Guess g;
++  for (int i=0; i<int(types.size()); ++i) g.b.pos.push_back({(i%8)*8, (i/8)*8, 1});
++  g.b.build();
++  g.s.type=std::move(types); g.s.gone.resize(g.s.type.size());
++  return g;
++}
++
++static void posterior() {
++  // 总共 9 张，两种图案各 3 或 6 张。见到两张 A、一张 B。
++  // A 多的似然比 B 多 = (6*5*3)/(3*2*6) = 5/2。
++  Guess g=row({0,0,1,-1,-1,-1,-1,-1,-1});
++  Policy p=Policy::tuned(); Sim s(g.b,p); Dealer d(g,2,s); d.stock();
++  assert(!d.odds.empty() && std::abs(d.odds[1]-5./7)<1e-10);
++  int more=0; Rng r(1);
++  for (int rep=0; rep<20000; ++rep) {
++    int8_t pool[MAXN*2]; int n;
++    d.fillPool(pool,n,r); assert(n==6);
++    const int a=int(std::count(pool,pool+n,0))+2;
++    assert(a==3 || a==6); more+=(a==6);
++  }
++  assert(std::abs(more/20000.-5./7)<.02);
++  // 总量不均，均分假设已不可能。不能强行补出多余的牌。
++  Guess h=row({0,0,0,0,0,0,0,-1,-1});
++  Sim u(h.b,p); Dealer skew(h,2,u); skew.stock(); assert(skew.odds.empty());
++  int8_t pool[MAXN*2]; int n;
++  skew.fillPool(pool,n,r); assert(n==2 && !pool[0] && !pool[1]);
++}
++
++// 枚举所有总量分配，按逐张不放回抽样的概率计算参考值。
++// 检查动态规划给每一整条抽样路径分配的概率，包含某些图案必须多一组的情况。
++static void posteriorReference() {
++  Rng rng(7831961);
++  auto p=Policy::tuned();
++  int tested=0;
++  for(int kinds=2;kinds<=6;kinds++)for(int extra=1;extra<kinds;extra++)
++  for(int lo:{0,3,6})for(int trial=0;trial<20;trial++){
++    std::vector<int> tiles;
++    for(int t=0;t<kinds;t++)for(int i=0;i<lo+3*(t<extra);i++)
++      tiles.push_back(rng.below(3)?t:UNKNOWN);
++    auto g=row(tiles);
++    Sim sim(g.b,p);
++    Dealer d(g,kinds,sim);
++    d.stock();
++    assert(!d.odds.empty() && d.groups%kinds==extra);
++    double sum=0, w[64]{};
++    for(int mask=0;mask<(1<<kinds);mask++)if(std::popcount(unsigned(mask))==extra){
++      w[mask]=1;
++      for(int t=0;t<kinds;t++)
++        for(int j=0;j<d.seen[t];j++)w[mask]*=std::max(0,lo+3*((mask>>t)&1)-j);
++      sum+=w[mask];
++    }
++    assert(sum>0);
++    for(int mask=0;mask<(1<<kinds);mask++)if(std::popcount(unsigned(mask))==extra){
++      double got=1;
++      int k=extra;
++      for(int t=0;t<kinds;t++){
++        double q=d.odds[size_t(t*(extra+1)+k)];
++        assert(q>=0 && q<=1);
++        if(mask&(1<<t))got*=q,k--;
++        else got*=1-q;
++      }
++      assert(k==0 && std::abs(got-w[mask]/sum)<1e-10);
++    }
++    ++tested;
++  }
++  assert(tested==900);
++}
++
++static void evidence() {
++  Guess g;
++  for(int tier=1;tier<=15;tier++)for(int x=0;x<8;x++){
++    g.b.pos.push_back({8*x,0,tier});g.s.type.push_back(tier-1);
++  }
++  g.b.build(); g.s.gone.resize(g.s.type.size());
++  auto scores=[&](int x,int y){ return Spacing::Map(g,{x,y},true).fit(); };
++  assert(scores(0,0)[0]>5.);
++  const auto first=scores(1,-1);
++  for(int& t:g.s.type)t=(t+3)%15;
++  assert(scores(1,-1)==first);
++  Budget b; b.adapt=BELIEF; b.neat=.1;
++  Spacing model({g},b);
++  double sum=0; for(auto& h:model.model) { assert(h.weight>=0);sum+=h.weight; }
++  assert(model.mass>0 && std::abs(sum-model.mass)<1e-9);
++  assert(model.model.front().weight/model.mass<.01);
++  b.adapt=INFO;
++  assert(Spacing({g},b).model.empty());
++  b.adapt=BELIEF;
++  auto p=Policy::tuned(); Sim sim(g.b,p);
++  for(int i=0;i<24;i++)g.s.type[size_t(i)]=UNKNOWN;
++  Dealer d(g,15,sim); Rng r(777); model.sample(d,8,b,r);
++  assert(d.many==8 && d.hid.size()==24);
++  for(int rep=0;rep<20;++rep){
++    d.deal(sim,r);
++    std::array<int,15> count{};
++    for(size_t i=0;i<g.s.type.size();i++){
++      const int t=sim.d.type[i]; assert(t>=0&&t<15); ++count[size_t(t)];
++      if(g.s.type[i]>=0)assert(t==g.s.type[i]);
++    }
++    for(int n:count)assert(n%3==0);
++  }
++}
++
++static void change_point() {
++  Dealer::Seen blend,split;
++  for(int layer=1;layer<=20;layer++)for(int j=0;j<6;j++){
++    blend.add(layer,j); split.add(layer,j+(layer>10?6:0));
++  }
++  split.sort();blend.sort();
++  Change shift(split);
++  assert(!Change(blend).level);
++  assert(shift.level==11 && shift.reliability>.999);
++  for(int t=0;t<12;t++){
++    assert(shift.upper[t]==(t>=6));
++    assert((shift.pref[t]>0)==(t>=6));
++  }
++  auto g=row({0,1,2,3,4,5,6,7,8,9,10,11});
++  for(int j=0;j<36;j++){
++    int x=j%6;
++    g.b.pos.push_back({8*x,24,1+j/6});
++    g.s.type.push_back(UNKNOWN);g.s.gone.push_back(false);
++  }
++  g.b.build();
++  auto p=Policy::sorted(); Sim sim(g.b,p); Dealer d(g,12,sim); Rng r(101);
++  assert(shift.allocate(d,r) && d.profile.size()==12);
++  assert(std::accumulate(d.profile.begin(),d.profile.end(),0)==int(d.hid.size()));
++  for(int i=0;i<12;i++)assert(d.profile[i]>=0 && (1+d.profile[i])%3==0);
++  d.study(8,.65f,false,r);
++  for(int j=0;j<20;j++){
++    d.deal(sim,r);
++    for(int i=0;i<12;i++)assert(sim.d.type[i]==i);
++    for(int i=0;i<12;i++)
++      assert(std::count(sim.d.type,sim.d.type+g.b.n,i)==1+d.profile[i]);
++  }
++}
++
++static void unseen() {
++  // 标签任意互换。相同的可见图案和遮挡关系必须得到完全相同的评估。
++  auto g=row({1,2,2,3,0,0});
++  for(int i=0;i<6;i++){
++    g.b.pos.push_back({8*i,0,0});g.s.type.push_back(UNKNOWN);g.s.gone.push_back(false);
++  }
++  g.b.build();
++  auto p=Policy::tuned();
++  Sim a(g.b,p),b(g.b,p);
++  a.load(g.s,{1,2,2,3,0,0,1,1,2,3,3,0});
++  b.load(g.s,{1,2,2,3,0,0,0,1,3,1,2,3});
++  assert(a.d.nopen==6 && b.d.nopen==6);
++  assert(Threat::inputs(a)==Threat::inputs(b));
++  assert(Threat::estimate(a)==Threat::estimate(b));
++  int u,v; assert(a.best(u) && b.best(v) && u==v);
++  // 必须到翻牌之后，观察才会产生分歧。
++  assert(a.step(0) && b.step(0));
++  assert(a.d.fr[1]!=b.d.fr[1]);
++}
++
++static void losses() {
++  Trial t; t.n=6; t.outcome={1.f,.6f,.8f,0.f,.9f,.7f};
++  assert(std::abs(t.tail()-.2)<1e-6);
++  Trial q; q.n=2; q.see(-.4); q.see(.8);
++  assert(std::abs(q.information()-.2)<1e-9);
++  Trial pass; pass.n=2; pass.see(.2);pass.see(.4);
++  assert(std::abs(pass.information())<1e-10);
++  // 六格占满，没有牌能消。禁止虚构移出后再把它算作通过。
++  auto g=row({5,6});
++  g.s.bar={0,1,2,3,4};
++  auto p=Policy::tuned(); Sim sim(g.b,p);sim.load(g.s,{5,6});
++  Budget b; b.adapt=RISK; b.rollouts=10;
++  std::vector<Candidate> opts={{0,.5f},{1,.5f}};
++  Tree tree(b,opts); Tree::Trail trail;
++  Tree::enter(trail,tree.root); Tree::enter(trail,tree.child(0));
++  auto result=tree.simulate(sim,{0,1},nullptr,0,trail);
++  assert(!result.second && result.first<1.);
++  assert(sim.d.slot==6 && sim.d.left==1 && !sim.d.moves && !sim.d.nout);
++}
++
++static void switches() {
++  Budget b; Law law; View v;
++  law.sure=true; law.groups=91; law.slack=3;
++  enableAdaptive(v,15,b,law); assert(b.adapt==ADAPT_ALL && law.flexible);
++#if SHEEP_ADAPTIVE >= 3
++  auto models=std::make_unique<Networks>();
++  assert(models->pick(b)==&models->blind);
++#endif
++  assert(b.blindMode && law.blindMode && !law.sure && !law.groups && !law.slack);
++  auto g=row({0,1,1,2,2,3});
++  auto gs=Blind::infer([&](const Law& fresh) {
++    assert(fresh.blindMode && !fresh.sure && !fresh.groups);
++    return std::vector<Guess>{g};
++  },15,law,b);
++  assert(!gs.empty() && !b.real && !b.phase && !law.sure);
++  enableAdaptive(v,15,b,law,INFO); assert(b.adapt==INFO && !law.flexible);
++#if SHEEP_ADAPTIVE >= 3
++  assert(models->pick(b)==&models->original);
++#endif
++  for(int* inventory:{&v.moves,&v.shuffles,&v.undos,&v.out[1]}) {
++    *inventory=1; enableAdaptive(v,15,b,law); assert(!b.adapt && !law.flexible && !law.blindMode); *inventory=0;
++#if SHEEP_ADAPTIVE >= 3
++    assert(models->pick(b)==&models->original);
++#endif
++  }
++  v.mixed=true; enableAdaptive(v,15,b,law); assert(!b.adapt);
++  v.mixed=false; enableAdaptive(v,5,b,law); assert(!b.adapt);
++  v.hidden=0; enableAdaptive(v,15,b,law); assert(!b.adapt);
++}
++
++static void drySteps() {
++  auto p=Policy::sorted(),q=Policy::tuned();
++  int tested=0;
++  for(int i=0;i<96;i++){
++    Rng r(71263412ull+uint64_t(i));
++    auto l=makeShape(r,10+i%9,i%3?daily:modern);
++    if(i%2)dealEven(l,r);else dealMixed(l,r);
++    auto state=fresh(l);look(l,state);
++    Sim normal(l.b,i%2?p:q),fast(l.b,i%2?p:q);
++    std::vector<int8_t> tiles(l.type.begin(),l.type.end());
++    normal.load(state,tiles);fast.load(state,tiles);
++    while(!normal.done()){
++      int x=-1,y=-1;
++      const bool can=normal.best(x);
++      assert(fast.best(y)==can && x==y);
++      if(!can)break;
++      assert(normal.step(x) && fast.dryStep(x));
++      auto& a=normal.d;auto& b=fast.d;
++      assert(a.slot==b.slot && a.left==b.left && a.nopen==b.nopen);
++      assert(std::equal(a.open,a.open+a.nopen,b.open));
++      assert(std::equal(a.cnt,a.cnt+normal.kinds,b.cnt));
++      assert(std::equal(a.fr,a.fr+normal.kinds,b.fr));
++      assert(std::equal(a.uns,a.uns+normal.kinds,b.uns));
++      assert(Threat::inputs(normal)==Threat::inputs(fast));
++      ++tested;
++    }
++  }
++  assert(tested>5000);
++  auto verify=[&](std::vector<int> bar,std::vector<int> tiles,bool expected){
++    Guess g=row(tiles);g.s.bar=bar;
++    Sim sim(g.b,p);sim.load(g.s,std::vector<int8_t>(tiles.begin(),tiles.end()));
++    assert(sim.openFinish()==expected);
++  };
++  verify({0,1,2,3,4},{0,0,1,1,2,2,3,3,4,4},true);
++  verify({0,1,2,3,4,5},{0,0,1,1,2,2,3,3,4,4,5,5},false);
++  verify({0,0,1,2,3,4},{0,1,1,2,2,3,3,4,4},true);
++  verify({0,0},{1},false);
++}
++
++
++// 明牌收尾的独立参考。每种图案有 0..2 张在槽里、0..4 张在桌上。
++// 依次尝试所有合法选择，一步会令索引变小，按索引递增即可取得已知答案。
++static void openReference() {
++  const auto p=Policy::tuned();
++  const auto g=row({0});
++  Sim sim(g.b,p);
++  sim.load(g.s,{0});
++  sim.kinds=4;
++  std::vector<char> solvable(15*15*15*15);
++  for(int code=0;code<int(solvable.size());code++){
++    auto& d=sim.d;
++    d.left=d.slot=0;
++    for(int t=0,k=code;t<4;t++,k/=15){
++      d.slot+=(d.cnt[t]=int8_t(k%3));
++      d.left+=(d.fr[t]=int8_t(k%15/3));
++    }
++    if(d.slot>=CAP)continue;
++    d.nopen=d.left;
++    bool win=code==0;
++    for(int t=0,unit=1;t<4;t++,unit*=15){
++      if(!d.fr[t])continue;
++      bool clear=d.cnt[t]==2;
++      if(!clear && d.slot==CAP-1)continue;
++      int after=code-(clear?5:2)*unit;
++      assert(after>=0 && after<code);
++      win|=bool(solvable[after]);
++    }
++    solvable[code]=char(win);
++    assert(sim.openFinish()==win);
++  }
++}
++
++int main(){
++  drySteps();openReference();posterior();posteriorReference();
++  evidence();change_point();unseen();losses();switches();
++}
+--- /dev/null
++++ b/tests/test_adaptive.py
+@@ -0,0 +1,121 @@
++"""零道具模式、出牌合法性与抽样模型。所有用例离线运行。"""
++from dataclasses import replace
++from pathlib import Path
++import subprocess
++import sys
++
++import pytest
++
++import play
++import solver
++from test_solver import screen
++
++
++def test_conditional_sampling_and_risk_bounds(tmp_path):
++    cpp = Path(__file__).with_name("adaptive_check.cpp")
++    exe = tmp_path / "adaptive_check"
++    subprocess.run(
++        ["clang++", "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror",
++         "-I", solver.HERE, cpp, "-o", exe], check=True,
++    )
++    subprocess.run([exe], check=True, timeout=45)
++
++
++@pytest.mark.parametrize("seed,taken", [(14, 0), (76, 64), (97, 120)])
++def test_adaptive_no_items_does_not_carry_hidden_information_across_games(seed, taken):
++    visible, _ = screen(seed, taken)
++    visible = replace(visible, moves=0, shuffles=0, undos=0)
++    kwargs = dict(seed=101, rollouts=64, threads=1, seconds=0, guesses=12)
++    first = solver.decide(visible, **kwargs)
++    other, _ = screen(seed+1000, 40)
++    with solver.Session() as session:
++        solver.decide(other, session=session, **kwargs)
++        again = solver.decide(visible, session=session, **kwargs)
++    assert first == again
++    assert first.line and visible.tiles[first.line[0]].lit
++    assert len(first.line) == len(set(first.line))
++    assert all(i >= 0 and visible.tiles[i].kind >= 0 for i in first.line)
++    assert first.move_out == first.undo == first.shuffle == -1
++    assert all(x.tile >= 0 and x.route_moves <= 0 for x in first.options)
++
++
++@pytest.mark.parametrize("groups", [50, 160])
++def test_no_deal_assumption_even_if_given_a_stale_rule(groups):
++    visible, _ = screen(41, 55)
++    visible = replace(visible, moves=0, shuffles=0, undos=0)
++    assert visible.hidden == -1
++    config = dict(seed=101, rollouts=80, threads=1, seconds=0, guesses=10)
++    ordinary = solver.decide(visible, **config)
++    changed = solver.decide(replace(visible, mind=[f"law 1 {groups} 2"]), **config)
++    assert ordinary == changed
++    assert not any(text.startswith("law ") for text in ordinary.mind)
++
++
++def test_no_items_option_disables_all_counts(monkeypatch):
++    calls = []
++    monkeypatch.setattr(play, "cmd_go", calls.append)
++    monkeypatch.setattr(sys, "argv", ["play.py", "go", "--no-items", "--tries", "1"])
++    play.main()
++    args, = calls
++    assert args.no_items
++    assert args.move_out == args.shuffle == args.undo == 0
++    assert args.total is None and args.tries == 1
++
++
++@pytest.mark.parametrize("key", ["--move-out", "--shuffle", "--undo"])
++def test_conflicting_item_options_do_not_launch_anything(monkeypatch, key):
++    monkeypatch.setattr(play, "cmd_go", lambda args: pytest.fail("unexpected launch"))
++    monkeypatch.setattr(sys, "argv", ["play.py", "go", "--no-items", key, "1"])
++    with pytest.raises(SystemExit) as err:
++        play.main()
++    assert err.value.code == 2
++
++
++def test_blind_run_cannot_open_item_helper_or_old_layout(monkeypatch, tmp_path):
++    from types import SimpleNamespace
++
++    parsed = []
++    monkeypatch.setattr(play, "cmd_go", parsed.append)
++    monkeypatch.setattr(sys, "argv", ["play.py", "go", "--blind"])
++    play.main()
++    args, = parsed
++    assert args.no_items and args.tries == 1 and args.total is None
++    assert args.move_out == args.shuffle == args.undo == 0
++    old = tmp_path / "old"
++    old.mkdir()
++    (old / "session.pkl").write_bytes(b"never read this")
++    monkeypatch.setattr(play, "DATA", old)
++    monkeypatch.setattr(play.subprocess, "Popen", lambda *a, **k: None)
++    for name in ("Shelf", "Helper"):
++        monkeypatch.setattr(play, name, lambda *a, **k: pytest.fail("persistent layout or item helper"))
++    homes = []
++
++    def guide(*a, home, **k):
++        assert home != old and not list(home.iterdir())
++        homes.append(home)
++
++    class ReachedPlayer(Exception):
++        pass
++
++    def player(phone, shelf, moves, shuffles, undos, seconds, **kwargs):
++        assert shelf is kwargs["on_stuck"] is kwargs["total"] is None
++        assert (moves, shuffles, undos) == (0, 0, 0)
++        assert kwargs["home"] == homes[-1]
++        (kwargs["home"] / "session.pkl").write_bytes(b"temporary")
++        raise ReachedPlayer
++
++    monkeypatch.setattr(play, "Guide", guide)
++    monkeypatch.setattr(play, "Player", player)
++    for _ in range(2):
++        with pytest.raises(ReachedPlayer):
++            play.run(args, SimpleNamespace(fast=False), None, lambda message: None)
++        assert not homes[-1].exists()
++    assert (old / "session.pkl").read_bytes() == b"never read this"
++
++
++def test_blind_total_conflict_stops_before_launch(monkeypatch):
++    monkeypatch.setattr(play, "cmd_go", lambda args: pytest.fail("unexpected launch"))
++    monkeypatch.setattr(sys, "argv", ["play.py", "go", "--blind", "--total", "240"])
++    with pytest.raises(SystemExit) as err:
++        play.main()
++    assert err.value.code == 2

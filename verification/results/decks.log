@@ -1,0 +1,11 @@
+dev 288 ok
+test2 288 ok
+pilot 640 ok
+hold 1152 ok
+open 384 ok
+confirm 2304 ok
+broader 768 ok
+clock 48 ok
+uniform 1536 ok
+7408 个独立编号的牌局均与新增训练的初始种子分离。
+7408 副牌重新生成后逐局一致，忽略文件行顺序仍然互不重复。

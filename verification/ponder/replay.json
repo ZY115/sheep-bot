@@ -1,0 +1,233 @@
+{
+  "after_answer_ms": 62927.051,
+  "groups_ms": {
+    "bar0": 0.202,
+    "bar2": 0.676,
+    "bar5": 13038.091,
+    "triple": 46096.824,
+    "bar1": 0.224,
+    "bar4": 4.299,
+    "bar6": 3786.351,
+    "bar3": 0.384
+  },
+  "review": {
+    "plans": 144,
+    "started": 19,
+    "finished": 19,
+    "errors": 0,
+    "changed": 0,
+    "runs": 1010869,
+    "ms": 3766.9570000000003
+  },
+  "records": [
+    {
+      "decision": 15,
+      "step": 24,
+      "available_ms": 439.42,
+      "spent_ms": 120.224,
+      "ready": true,
+      "runs": 6709,
+      "original": 17,
+      "proposal": 17,
+      "changed": false
+    },
+    {
+      "decision": 18,
+      "step": 31,
+      "available_ms": 997.97,
+      "spent_ms": 162.607,
+      "ready": true,
+      "runs": 10339,
+      "original": 28,
+      "proposal": 7,
+      "changed": false
+    },
+    {
+      "decision": 20,
+      "step": 33,
+      "available_ms": 336.53,
+      "spent_ms": 126.416,
+      "ready": true,
+      "runs": 11283,
+      "original": 32,
+      "proposal": 17,
+      "changed": false
+    },
+    {
+      "decision": 23,
+      "step": 37,
+      "available_ms": 691.74,
+      "spent_ms": 264.315,
+      "ready": true,
+      "runs": 72461,
+      "original": 18,
+      "proposal": 18,
+      "changed": false
+    },
+    {
+      "decision": 41,
+      "step": 75,
+      "available_ms": 501.27,
+      "spent_ms": 77.364,
+      "ready": true,
+      "runs": 15669,
+      "original": 8,
+      "proposal": 13,
+      "changed": false
+    },
+    {
+      "decision": 48,
+      "step": 85,
+      "available_ms": 498.92,
+      "spent_ms": 317.736,
+      "ready": true,
+      "runs": 47417,
+      "original": 10,
+      "proposal": 2,
+      "changed": false
+    },
+    {
+      "decision": 50,
+      "step": 87,
+      "available_ms": 334.99,
+      "spent_ms": 196.643,
+      "ready": true,
+      "runs": 29211,
+      "original": 8,
+      "proposal": 2,
+      "changed": false
+    },
+    {
+      "decision": 55,
+      "step": 93,
+      "available_ms": 299.91,
+      "spent_ms": 111.756,
+      "ready": true,
+      "runs": 15277,
+      "original": 1,
+      "proposal": 8,
+      "changed": false
+    },
+    {
+      "decision": 58,
+      "step": 96,
+      "available_ms": 368.91,
+      "spent_ms": 182.447,
+      "ready": true,
+      "runs": 26971,
+      "original": 9,
+      "proposal": 1,
+      "changed": false
+    },
+    {
+      "decision": 63,
+      "step": 105,
+      "available_ms": 706.46,
+      "spent_ms": 127.481,
+      "ready": true,
+      "runs": 10917,
+      "original": 1,
+      "proposal": 1,
+      "changed": false
+    },
+    {
+      "decision": 66,
+      "step": 109,
+      "available_ms": 850.11,
+      "spent_ms": 281.117,
+      "ready": true,
+      "runs": 47881,
+      "original": 1,
+      "proposal": 10,
+      "changed": false
+    },
+    {
+      "decision": 70,
+      "step": 115,
+      "available_ms": 546.2,
+      "spent_ms": 209.681,
+      "ready": true,
+      "runs": 45019,
+      "original": 4,
+      "proposal": 4,
+      "changed": false
+    },
+    {
+      "decision": 86,
+      "step": 142,
+      "available_ms": 688.15,
+      "spent_ms": 124.16,
+      "ready": true,
+      "runs": 20467,
+      "original": 0,
+      "proposal": 0,
+      "changed": false
+    },
+    {
+      "decision": 103,
+      "step": 180,
+      "available_ms": 817.88,
+      "spent_ms": 146.13,
+      "ready": true,
+      "runs": 55403,
+      "original": 2,
+      "proposal": 1,
+      "changed": false
+    },
+    {
+      "decision": 106,
+      "step": 184,
+      "available_ms": 589.44,
+      "spent_ms": 335.337,
+      "ready": true,
+      "runs": 127067,
+      "original": 2,
+      "proposal": 2,
+      "changed": false
+    },
+    {
+      "decision": 113,
+      "step": 198,
+      "available_ms": 662.25,
+      "spent_ms": 212.215,
+      "ready": true,
+      "runs": 92773,
+      "original": 6,
+      "proposal": 6,
+      "changed": false
+    },
+    {
+      "decision": 115,
+      "step": 201,
+      "available_ms": 877.31,
+      "spent_ms": 339.428,
+      "ready": true,
+      "runs": 149917,
+      "original": 10,
+      "proposal": 10,
+      "changed": false
+    },
+    {
+      "decision": 117,
+      "step": 204,
+      "available_ms": 797.13,
+      "spent_ms": 212.193,
+      "ready": true,
+      "runs": 96299,
+      "original": 6,
+      "proposal": 6,
+      "changed": false
+    },
+    {
+      "decision": 120,
+      "step": 208,
+      "available_ms": 648.9,
+      "spent_ms": 219.707,
+      "ready": true,
+      "runs": 129789,
+      "original": 7,
+      "proposal": 7,
+      "changed": false
+    }
+  ]
+}
