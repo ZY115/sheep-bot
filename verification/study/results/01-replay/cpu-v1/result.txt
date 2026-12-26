@@ -1,0 +1,3 @@
+CPU v1 d2c7ad7307a8a673 | 16 jobs | 1 x 1280 boards
+Median 644.39 s | 119.18 games/min | 557370.02 visits/s | 378.61 steps/s
+517 wins | 243975 steps | 359165449 visits | 0 invalid | path 2951582185863925616
