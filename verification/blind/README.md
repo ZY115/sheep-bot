@@ -56,4 +56,6 @@ python3 -B verification/blind/verify_results.py --levels out/unpacked/hold
 
 ## 交接状态
 
+新增[实战留出样本 live-174](holdout/live-174/README.md)。这局第二关在第 174 步无道具通关，与 234 张牌案例中的第 174 步是两局。样本只供 Windows 独立核验，保留一次布局冲突，排除训练、调参和汇总胜率。
+
 [隐藏牌预测明细](results/paired-reveal.csv) 已完成。Mac 的整局对照按要求中途停止，没有完整的 ordered.hold.csv。默认的证据核验不需要它。只有同环境、同批 1,280 局的新旧完整表都已具备时，才使用 `--paired`。Windows 的首次全量跑分是当前版本的独立基线，不与 Mac 的 current.hold.csv 直接作新旧算法比较。
