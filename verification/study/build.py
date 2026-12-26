@@ -65,6 +65,12 @@ def stage(folder, variant):
     if variant == 'ties':
         edit(tree, 'return x.first > y.first;',
              'return x.first!=y.first ? x.first>y.first : x.second<y.second;')
+    if variant in ('trial','agent'):
+        from experiments import tune
+        tune(folder)
+    if variant=='agent':
+        from experiments import guided
+        guided(folder)
     return src
 
 
@@ -82,6 +88,10 @@ def compile_study(zig, out, variant, extra=()):
     print(' '.join(map(str,args)), flush=True)
     subprocess.run(args,check=True)
     files = [*f.glob('*.*'),*HERE.glob('*.hpp'),HERE/'build.py',SOLVER/'net.bin',SOLVER/'blind.bin']
+    if variant in ('trial','agent'):
+        files.append(HERE/'experiments.py')
+    if variant=='agent':
+        files.extend((HERE/'gpu').glob('*.h*'))
     config = dict(variant=variant, compiler=subprocess.check_output([zig,'version'],text=True).strip(),
                   flags=[*TARGET,*flags,'-DSTATION',*extra], exe=sha(exe),
                   sha256={i.name:sha(i) for i in files}, git=subprocess.check_output(
@@ -92,7 +102,7 @@ def compile_study(zig, out, variant, extra=()):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties'])
+    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent'])
     cli.add_argument('--out',type=Path,default=Path('out/study/build'))
     cli.add_argument('--zig',default=os.environ.get('ZIG','zig'))
     opts=cli.parse_args()

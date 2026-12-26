@@ -36,6 +36,8 @@ static int run(int argc,char** argv){
   if(!list.eof() || ids.empty())throw std::runtime_error("invalid list");
   auto models=std::make_unique<Models>();
   if(!models->load("solver/net.bin"))throw std::runtime_error("model load failed");
+  if(const char* file=std::getenv("STUDY_NET"); file && *file && !models->blind.load(file))
+    throw std::runtime_error("alternate blind model failed");
   if(!fs::create_directories(out))throw std::runtime_error("use a new directory");
   std::ofstream csv(out/"games.csv"),events(out/"events.csv"),log(out/"run.txt");
   csv<<"case,n,win,steps,looks,blocked,invalid,path,visits_incl_review,ms,mae,neat,real,seen,blind,review,change,guard,infer,graph,sample,tree,model,guard_ms,p50_decision,p95_decision\n";

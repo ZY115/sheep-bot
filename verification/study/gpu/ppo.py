@@ -1,0 +1,226 @@
+"""Batched on-policy learning. All board sources are synthetic training assets.
+
+The CUDA step exposes masked action features, legal actions and training rewards.
+A separate synthetic seed block is used for greedy validation. A state from
+the actor never carries a layout ID, seed, undisclosed suit or generator label.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import time
+import torch
+from torch import nn
+import torch.nn.functional as F
+from cuda import Simulator
+
+A,D=64,80
+DEVICE='cuda'
+
+
+class Player(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.first=nn.Linear(D,64)
+        self.mid=nn.Linear(64,64)
+        self.actor=nn.Linear(64,1)
+        self.critic=nn.Sequential(nn.Linear(128,64),nn.SiLU(),nn.Linear(64,1))
+        self.actor.weight.data.zero_()
+        self.actor.bias.data.zero_()
+        # Simple height, congestion and immediate-triplet policy at initialization.
+        w=torch.zeros(D)
+        for k,v in {17:1.6,27:3.4,28:.1,31:.8,32:.6,34:-.4,40:5.4,42:.5,43:-.3,
+                    48:.65,52:1.,53:1.4,54:4.,57:1.6,58:.5,61:1.4,62:.7,64:.25,
+                    71:.8,72:1.8,74:1.7,78:4.5,79:5.}.items():
+            w[k]=v
+        self.register_buffer('prior',w)
+
+    def forward(self,x,mask):
+        h=F.silu(self.first(x))
+        z=F.silu(self.mid(h))
+        raw=self.actor(z).squeeze(-1)+F.linear(x,self.prior[None]).squeeze(-1)
+        logits=raw.float().masked_fill(~mask,-1.e8)
+        feat=z*mask.unsqueeze(2)
+        pooled=torch.cat((feat.sum(1)*.0625,feat.amax(1)),1)
+        return logits,self.critic(pooled).squeeze(1).float()
+
+
+def device_empty(*dims,dtype=torch.float32):
+    return torch.empty(*dims,dtype=dtype,device=DEVICE)
+
+
+class Arena:
+    def __init__(self,sim,net):
+        self.sim=sim
+        self.net=net
+        self.prev=torch.zeros((sim.batch,),dtype=torch.int32,device=DEVICE)
+        self.obs=device_empty(sim.batch,A,D)
+        self.mask=device_empty(sim.batch,A)
+        self.status=device_empty(sim.batch,4)
+
+    @torch.no_grad()
+    def step(self):
+        b=self.sim.batch
+        ids=torch.randint(len(self.sim.pool),(b,),device=DEVICE,dtype=torch.int32)
+        self.sim.step(self.prev,ids,self.obs,self.mask,self.status)
+        mask=self.mask.bool()
+        with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
+            logits,val=self.net(self.obs,mask)
+        choose=(logits-torch.empty_like(logits).exponential_().log()).argmax(1)
+        score=F.log_softmax(logits,1).gather(1,choose[:,None]).squeeze(1)
+        self.prev.copy_(choose)
+        return self.obs.bfloat16(),mask,choose,score,val,self.status
+
+
+@torch.no_grad()
+def validate(sim,net,validation,n):
+    pool=sim.pool
+    old=sim.states
+    sim.pool=validation
+    sim.states=torch.empty_like(old)
+    arena=Arena(sim,net)
+    results=[]
+    for start in range(0,n,sim.batch):
+        reset=(torch.arange(sim.batch,device=DEVICE,dtype=torch.int32)+start)%len(validation)
+        sim.states[:,0]=-1
+        left=torch.full_like(reset,-1)
+        err=torch.zeros((),device=DEVICE)
+        for _ in range(286):
+            sim.step(arena.prev,reset,arena.obs,arena.mask,arena.status)
+            logits,_=net(arena.obs,arena.mask.bool())
+            arena.prev.copy_(logits.argmax(1))
+            end=arena.status[:,0]!=0
+            left=torch.where((left<0)&end,arena.status[:,1].int(),left)
+            err+=arena.status[:,3].sum()+(arena.status[:,2]>A).float().sum()
+        assert err.item()==0 and left.min().item()>=0
+        results.append(left)
+    sim.pool=pool
+    sim.states=old
+    left=torch.cat(results)[:n].float()
+    return dict(wins=int((left==0).sum().item()),games=n,left=round(left.mean().item(),4))
+
+
+def main(args):
+    start=time.monotonic()
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(2)
+    torch.backends.cuda.matmul.allow_tf32=True
+    print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
+    sim=Simulator(args.decks,args.batch)
+    validation=sim.load(args.test)
+    net=Player().cuda()
+    if args.init:
+        net.load_state_dict(torch.load(args.init,weights_only=True,map_location='cuda'))
+    args.out.mkdir(exist_ok=False,parents=True)
+    (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
+    b,t=args.batch,args.steps
+    assert t*b%args.chunk==0 and args.check<=len(validation)
+    env=Arena(sim,net)
+    opt=torch.optim.AdamW(net.parameters(),lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
+    history=[]
+    def checkpoint(it):
+        metrics=validate(sim,net,validation,args.check)
+        metrics.update(iteration=it,seconds=round(time.monotonic()-start,2))
+        history.append(metrics)
+        torch.save(net.state_dict(),args.out/f'player-{it}.pt')
+        (args.out/'report.json').write_text(json.dumps(history,indent=2))
+        print('validation',metrics,flush=True)
+    checkpoint(0)
+    # Capture a complete step so the GPU can advance thousands of simultaneous
+    # boards without synchronizing the CPU for each board or selected move.
+    side=torch.cuda.Stream()
+    side.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(side):
+        for _ in range(4):env.step()
+    torch.cuda.current_stream().wait_stream(side)
+    graph=torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph):
+        result=env.step()
+    sim.states[:,0]=-1
+    graph.replay()
+    stash=[device_empty(t,*z.shape,dtype=z.dtype) for z in result]
+    x,mask,chosen,old,values,status=stash
+    acc=torch.zeros(8,device=DEVICE)
+    begin=time.monotonic()
+    for it in range(1,args.iterations+1):
+        for k in range(t):
+            for buf,cur in zip(stash[:-1],result[:-1]):
+                buf[k].copy_(cur)
+            graph.replay()
+            status[k].copy_(result[-1])
+        # Status refers to the last action, including the action causing a reset.
+        end=status[:,:,0]
+        boot=result[4]
+        adv=torch.empty_like(values)
+        last=0
+        for k in reversed(range(t)):
+            discount=args.gamma*(end[k]==0).float()
+            reward=end[k]+args.alive
+            td=reward+discount*boot-values[k]
+            last=td+args.trace*discount*last
+            adv[k]=last
+            boot=values[k]
+        target=values+adv
+        valid=mask.sum(2)>1
+        norm=(adv.square()*valid).sum()/valid.sum().clamp(min=1)
+        adv=(adv/torch.sqrt(norm+1.e-6)).clamp(-6,6)*valid
+        opt.param_groups[0]['lr']=args.lr*min(1.,it/25.)*(.15+.85*math.cos(.5*math.pi*it/args.iterations))
+        for _ in range(args.epochs):
+            for idx in torch.randperm(b*t,device=DEVICE).split(args.chunk):
+                xm=x.flatten(0,1)[idx]
+                legal=mask.flatten(0,1)[idx]
+                with torch.autocast('cuda',dtype=torch.bfloat16):
+                    logits,pred=net(xm,legal)
+                lp=F.log_softmax(logits,1)
+                action=chosen.flatten()[idx]
+                logp=lp.gather(1,action[:,None]).squeeze(1)
+                ratio=(logp-old.flatten()[idx]).clamp(-10,10).exp()
+                a=adv.flatten()[idx]
+                policy=-torch.minimum(a*ratio,a*ratio.clamp(.8,1.2)).mean()
+                value=(pred-target.flatten()[idx]).square().mean()
+                entropy=-(lp.exp()*lp).sum(1).mean()
+                loss=policy+args.critic*value-args.entropy*entropy
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                nn.utils.clip_grad_norm_(net.parameters(),1.)
+                opt.step()
+        with torch.no_grad():
+            acc+=torch.stack(((end>0).sum(),(end<0).sum(),status[:,:,1].sum(),status[:,:,3].sum(),
+                              (status[:,:,2]>A).sum(),entropy,value,policy))
+        if it%args.log==0 or it==args.iterations:
+            elapsed=time.monotonic()-begin
+            w,l,left,err,overflow,ent,val,pol=acc.tolist()
+            if err or overflow or not math.isfinite(ent+val+pol):
+                raise RuntimeError(acc)
+            print('train',it,'episodes',int(w+l),'win',round(w/max(1,w+l),4),'left',
+                  round(left/max(1,w+l),2),'entropy',round(ent/args.log,4),'v_loss',round(val/args.log,4),
+                  'steps/s',int(b*t*args.log/elapsed),'memory_MB',torch.cuda.max_memory_allocated()//2**20,flush=True)
+            acc.zero_()
+            begin=time.monotonic()
+        if it%args.save==0 or it==args.iterations:
+            checkpoint(it)
+            begin=time.monotonic()
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('out',type=Path)
+    p.add_argument('--decks',type=Path,default=Path('out/study/decks.bin'))
+    p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
+    p.add_argument('--init',type=Path)
+    p.add_argument('--batch',type=int,default=1024)
+    p.add_argument('--steps',type=int,default=32)
+    p.add_argument('--chunk',type=int,default=4096)
+    p.add_argument('--check',type=int,default=4096)
+    p.add_argument('--iterations',type=int,default=3000)
+    p.add_argument('--save',type=int,default=250)
+    p.add_argument('--log',type=int,default=25)
+    p.add_argument('--epochs',type=int,default=2)
+    p.add_argument('--seed',type=int,default=8420049)
+    p.add_argument('--lr',type=float,default=.0015)
+    p.add_argument('--critic',type=float,default=1.)
+    p.add_argument('--entropy',type=float,default=.006)
+    p.add_argument('--gamma',type=float,default=.996)
+    p.add_argument('--trace',type=float,default=.95)
+    p.add_argument('--alive',type=float,default=.002)
+    main(p.parse_args())

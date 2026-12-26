@@ -67,19 +67,29 @@ def run(name,dataset='dev',variant='base',ids=None,build='build',jobs=16,**opts)
         ids=list(map(int,id_file.read_text().split()))
         assert set(cases)==set(ids)
     else:
+        ids=list(ids)
         id_file=BASE/(name.replace('/','-')+'.ids')
         id_file.write_text(''.join(f'{i}\n' for i in ids))
+    assert ids and len(set(ids))==len(ids)
+    if dest.exists():
+        raise FileExistsError(dest)
     for i in ids:
         assert sha(src/f'{i}.txt')==cases[i]['sha256']
     env={k:v for k,v in os.environ.items() if not k.startswith('STUDY_')}
     env.update(dict(GUARD='4',LATE='0',SIMS='240',HARD='10',MILLIS='0',MOST='12',STUDY_NET='',
                     DETAILS='0',PROFILE='0',JOBS=str(jobs)))
     env.update({k:str(v) for k,v in opts.items()})
+    model=sha(env['STUDY_NET'] or 'solver/blind.bin')
+    agent=sha(env['STUDY_AGENT']) if env.get('STUDY_AGENT') else None
     print('run',name,variant,dataset,opts,flush=True)
     subprocess.run([exe,src,id_file,dest],check=True,env=env)
     info=dict(build=sha(config),dataset=dataset,manifest=sha(src/'manifest.csv'),ids=sha(id_file),
               parameters=dict(JOBS=jobs,**opts),results=sha(dest/'games.csv'))
-    info['model']=sha(env['STUDY_NET'] or 'solver/blind.bin')
+    info.update(exe=sha(exe),model=model,agent=agent,
+                settings={k:env[k] for k in sorted(env) if k.startswith('STUDY_') or
+                          k in ('GUARD','LATE','SIMS','HARD','MILLIS','MOST','DETAILS','PROFILE','JOBS')})
+    assert model==sha(env['STUDY_NET'] or 'solver/blind.bin')
+    if agent:assert agent==sha(env['STUDY_AGENT'])
     (dest/'meta.json').write_text(json.dumps(info,indent=2)+'\n')
     data=indexed(dest/'games.csv')
     assert set(data)==set(ids)

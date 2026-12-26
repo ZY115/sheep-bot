@@ -1,0 +1,88 @@
+"""Use NVRTC bundled with PyTorch. No system CUDA toolkit or host compiler required."""
+import ctypes as ct
+from pathlib import Path
+import numpy as np
+import torch
+
+HERE=Path(__file__).resolve().parent
+ROWS=288
+WIDTH=2+19*ROWS
+
+
+class Simulator:
+    def __init__(self,dataset,batch):
+        torch.cuda.init()
+        self.batch=batch
+        self.device=torch.device('cuda')
+        self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
+        self.states[:,0]=-1
+        source=(HERE/'features.h').read_bytes()+b'\n'+(HERE/'lanes.cu').read_bytes()
+        lib=Path(torch.__file__).resolve().parent/'lib'
+        self.nv=nv=ct.WinDLL(str(lib/'nvrtc64_120_0.dll'))
+        self.cu=cu=ct.WinDLL('nvcuda.dll')
+        def check(rc):
+            if rc:
+                detail=ct.c_char_p()
+                cu.cuGetErrorString(rc,ct.byref(detail))
+                raise RuntimeError(f'CUDA {rc}: {detail.value}')
+        self.check=check
+        prog=ct.c_void_p()
+        if nv.nvrtcCreateProgram(ct.byref(prog),source,b'lanes.cu',0,None,None):
+            raise RuntimeError('NVRTC creation failed')
+        cc=torch.cuda.get_device_capability()
+        flags=(ct.c_char_p*2)(f'--gpu-architecture=compute_{cc[0]}{cc[1]}'.encode(),b'--std=c++17')
+        size=ct.c_size_t()
+        rc=nv.nvrtcCompileProgram(prog,len(flags),flags)
+        nv.nvrtcGetProgramLogSize(prog,ct.byref(size))
+        log=ct.create_string_buffer(size.value)
+        nv.nvrtcGetProgramLog(prog,log)
+        if rc:raise RuntimeError(log.value.decode())
+        if nv.nvrtcGetPTXSize(prog,ct.byref(size)):raise RuntimeError('PTX size failed')
+        ptx=ct.create_string_buffer(size.value)
+        if nv.nvrtcGetPTX(prog,ptx):raise RuntimeError('PTX failed')
+        nv.nvrtcDestroyProgram(ct.byref(prog))
+        self.module=ct.c_void_p()
+        self.kernel=ct.c_void_p()
+        check(cu.cuModuleLoadData(ct.byref(self.module),ptx))
+        check(cu.cuModuleGetFunction(ct.byref(self.kernel),self.module,b'observe'))
+        self.pool=self.load(dataset)
+
+    def load(self,dataset):
+        a=np.memmap(dataset,mode='c',dtype='<i4').reshape(-1,WIDTH)
+        if not len(a) or not (a[:,0].min()>0 and a[:,0].max()<=ROWS and a[:,1].max()<=20):
+            raise ValueError(dataset)
+        return torch.from_numpy(a).to(self.device)
+
+    def step(self,prev,reset,features,legal,status):
+        args=(self.pool,self.states,prev,reset,features,legal,status)
+        assert all(x.is_cuda and x.is_contiguous() for x in args)
+        assert all(x.dtype==torch.int32 for x in args[:4])
+        assert all(x.dtype==torch.float32 for x in args[4:])
+        assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,5120,64,4)]
+        pointers=[ct.c_void_p(x.data_ptr()) for x in args]
+        values=(ct.c_void_p*len(args))(*[ct.addressof(p) for p in pointers])
+        stream=ct.c_void_p(torch.cuda.current_stream().cuda_stream)
+        self.check(self.cu.cuLaunchKernel(self.kernel,self.batch,1,1,320,1,1,0,stream,values,None))
+
+
+if __name__=='__main__':
+    import sys,time
+    B=2048
+    sim=Simulator(sys.argv[1],B)
+    def empty(*shape):
+        return torch.empty((B,*shape),device='cuda')
+    x,mask,z=empty(64,80),empty(64),empty(4)
+    choose=torch.zeros(B,dtype=torch.int32,device='cuda')
+    track=[]
+    for k in range(1024):
+        sim.step(choose,torch.randint(len(sim.pool),(B,),dtype=torch.int32,device='cuda'),x,mask,z)
+        if k==0:
+            print(mask.sum(1)[:8],x[0,0],flush=True)
+            t=time.monotonic()
+        score=2*x[:,:,40]+x[:,:,27]+x[:,:,68]+2*x[:,:,72]+3*x[:,:,54]+3*x[:,:,78]
+        choose=score.masked_fill(mask==0,-1e9).argmax(1).int()
+        track.append(z.clone())
+    results=torch.cat(track)
+    print(results[:3], 'errors',results[:,3].sum().item(),'wins',(results[:,0]>0).sum().item(),
+          'losses',(results[:,0]<0).sum().item(),'overflow',(results[:,2]>64).sum().item(),
+          'steps/sec',B*1024/(time.monotonic()-t))
