@@ -1,6 +1,6 @@
 # 盲打求解的独立复核
 
-手机操作和实验分开。这里所有程序都只读文件、运行离线求解或生成数据。以下命令在项目根目录执行。快速检查证据只需要 Python 3.11 或更新版本。更完整的结果说明见[从第 174 步往回找](../../隐藏牌与救场.md)，跨平台速度测试见[基准说明](../../benchmark/README.md)。
+后续试验、训练和离线求解都在 Windows，入口见[开发计划](../../DEVELOPMENT.md)。下文保留原始实验的复现方法和历史目录格式。Windows 的 Python 命令可用 `python` 代替 `python3`。纯数字证据核验只需要 Python 3.11 或更新版本。实机复盘见[从第 174 步往回找](../../隐藏牌与救场.md)，跨平台速度见[基准说明](../../benchmark/README.md)。
 
 ## 这副 234 张的牌能不能过
 
@@ -38,7 +38,7 @@ python3 -B verification/blind/verify_results.py --levels out/unpacked/hold
 
 ## 重建选择实验
 
-在 Mac 上可用以下命令。需支持 C++20 的 clang++。输出目录必须新建，避免覆盖已有实验。
+以下为早期 Unix 环境的复现记录，依赖支持 C++20 的 clang++。后续在 Windows 验证原生工具链，或在 Windows 的 WSL 环境使用这些命令，分别记录构建环境。不要把两个环境的逐局数据拼在一起。输出目录必须新建，避免覆盖已有实验。
 
 ```sh
 .venv/bin/python -B verification/blind/rebuild.py --out out/smoke --from-seed --smoke --jobs 2
@@ -53,3 +53,7 @@ python3 -B verification/blind/verify_results.py --levels out/unpacked/hold
 - [reveal.cpp](reveal.cpp) 每三步在同一公开局面上计算两版概率，选牌规则固定，不由预测模型决定。前景亮牌和盲堆下出现的图案会重叠。尚未见过的图案合为一类。previous.hpp 复用原抽样器。actual.cpp 只接收实机公开局面和点击，actual.py 用后一帧对照，并要求新见暗牌以后在相同位置变亮时得到确认。
 - [模型训练](training/calibrate.py) 可用 `--train` 重跑，额外需要 NumPy 和 PyTorch。输入为每个图案的 48 维可见特征，使用两层宽度 32 和 16 的隐藏层。训练数据 220,168 条，验证数据 6,826 条。按验证损失保存权重。训练产物只写新目录，不自动替换线上模型。直接运行无需安装 PyTorch。
 - 历史选择实验曾经用于诊断和比较方案。同一批合成牌、同局不同随机序列都不能当作独立的真机通关率样本。
+
+## 交接状态
+
+[隐藏牌预测明细](results/paired-reveal.csv) 已完成。Mac 的整局对照按要求中途停止，没有完整的 ordered.hold.csv。默认的证据核验不需要它。只有同环境、同批 1,280 局的新旧完整表都已具备时，才使用 `--paired`。Windows 的首次全量跑分是当前版本的独立基线，不与 Mac 的 current.hold.csv 直接作新旧算法比较。

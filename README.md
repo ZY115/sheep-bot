@@ -1,20 +1,22 @@
 # Sheep Bot · 盲打求解与离线研究
 
-同一套 C++20 求解器供两边使用。Windows 可以离线运行几百局对照，Mac 负责实机识别、决策和点击。所有跑分都在本地完成，不要求登录游戏。
+**[后续开发计划和下一次 Windows 会话入口](DEVELOPMENT.md)** · [两台机器的基准数据](benchmark/README.md) · [实机复盘](隐藏牌与救场.md)
+
+Windows 负责全部离线试验、训练和性能测试，Mac 负责实际游戏中的识别、决策和点击。两边用 Git 同步同一套 C++20 求解器和经过验证的模型。离线跑分不要求登录游戏。
 
 ## 先跑一份可比较的基准
 
-在两台机器上检出相同提交。关闭其他跑批任务，插电运行。Windows 在项目目录双击 **双击跑分.cmd**，或在 PowerShell 运行以下命令。
+Windows 在项目目录双击 **双击跑分.cmd**，或在 PowerShell 运行以下命令。批量研究优先用本机已测过的 16 路并发。
 
 ```powershell
 git clone https://github.com/ZY115/sheep-bot.git
 cd sheep-bot
-.\benchmark.cmd
+.\benchmark.cmd --jobs 16
 ```
 
-已经克隆过的目录可先运行 `git pull --ff-only`。Mac 进入同一版本的项目根目录，运行 `./benchmark.command`。Windows x64 提供可直接运行的 CPU 版本。源码构建、输入校验和其他并发档位见 [跨平台跑分说明](benchmark/README.md)。
+已经克隆过的目录可先运行 `git pull --ff-only`。Windows x64 提供可直接运行的 CPU 版本。源码构建、输入校验和其他并发档位见 [跨平台跑分说明](benchmark/README.md)。Mac 的历史数据已经归档，后续无需在 Mac 跑分。
 
-默认 8 个并发任务，每局单线程。10 种布局各取 8 局，热身后跑三轮。先看每分钟完成多少局，再核对每秒搜索访问量、总步数和非法动作数。编译、加载和写表不计时。每次结果单独保存在 `out/benchmarks/run-*/result.txt` 和同目录的 `summary.csv`。只需交换这两个文件。手机上的动画和截图不在这个测试范围内。
+未设置本地默认值时，裸命令使用 8 个并发任务，每局单线程。10 种布局各取 8 局，热身后跑三轮。先看每分钟完成多少局，再核对每秒搜索访问量、总步数和非法动作数。编译、加载和写表不计时。每次结果单独保存在 `out/benchmarks/run-*/result.txt` 和同目录的 `summary.csv`。跨平台走法不同时还要保留逐局 CSV。手机上的动画和截图不在这个测试范围内。
 
 ## 实战只在 Mac 上运行
 
@@ -37,19 +39,16 @@ cd sheep-bot
 
 实战记录、每步输入输出、截图和录像只写到本机 `out/runs/`。一次暂停或重新接续可能产生多段。无道具通关、使用道具后的通关和知道答案时的可解性是三种统计。离线验证中的完整盘面只给模拟器和事后验算使用。
 
-```sh
-.venv/bin/python -B review_match.py
-./run-adaptive --pace
-./run-adaptive --pace --run
-.venv/bin/python -B verification/blind/check.py
-.venv/bin/python -B verification/blind/verify_results.py
+```powershell
+python -B verification/blind/check.py
+python -B verification/blind/verify_results.py
 ```
 
-前面三条只读本机已有的记录，分别复盘、检查最近一段耗时和合计同一局的分段。后面两条只读仓库里的匿名化数据。历史报告中的本地录像和截图路径只在采集机有效。
+两条命令供 Windows 离线核验，只读仓库里的匿名化数据。历史报告中的本地录像和截图路径只在采集机有效。
 
 ## 协作与回归
 
 - 两台机器同步源码、模型、参数、合成牌和已经审阅过的汇总。实机日志、截图、录像、虚拟环境、个人配置、凭据及临时构建目录由 `.gitignore` 排除。测试目录自带固定的匿名牌面样张和模拟数据。
 - 新算法在分支上开发。切换机器前提交并推送，另一台机器先拉取同一分支。改动求解或模型时按跑分说明更新指纹、构建程序并记录新的基准，保留旧提交作为对照。
-- Mac 可用 `.venv/bin/python -B -m pytest -q tests` 跑离线回归。一部分系统 OCR 和录像编码测试需要 macOS 提供相应服务。
+- 离线回归放在 Windows。依赖 Apple 系统 OCR、镜像和录像服务的功能保留已有记录，缺少对应环境时标记为未验证。实机运行仍在 Mac。
 - 较早的 [verification](verification/README.md) 脚本有些需要相邻的 `sheep-bot-fast` 源码。当前跨平台跑分和本轮证据核验独立运行。
