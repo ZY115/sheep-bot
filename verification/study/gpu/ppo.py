@@ -124,7 +124,7 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch,limit=args.limit)
+    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface)
     validation=sim.load(args.test)
     net=Player().cuda()
     if args.init:
@@ -226,6 +226,7 @@ if __name__=='__main__':
     p.add_argument('--decks',type=Path,default=Path('out/study/decks.bin'))
     p.add_argument('--limit',type=int)
     p.add_argument('--jitter',type=float,default=0.)
+    p.add_argument('--surface',action='store_true')
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--batch',type=int,default=1024)

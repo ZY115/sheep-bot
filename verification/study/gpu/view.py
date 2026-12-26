@@ -1,0 +1,63 @@
+"""Replay CPU View actions in CUDA. Check for judge drift and information leaks."""
+from pathlib import Path
+import argparse
+import numpy as np
+import torch
+from ppo import Arena, Simulator
+
+@torch.no_grad()
+def compare(args):
+    torch.set_num_threads(2)
+    rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,81)
+    batch=len(rec)
+    sim=Simulator(args.decks,batch,surface=True)
+    env=Arena(sim,None)
+    index=torch.arange(batch,device='cuda')
+    cases=index.int()
+    data=torch.from_numpy(rec).cuda()
+    fs=data.view(torch.float32)
+    slot=data[:,:,0]
+    stats=torch.zeros(3,device='cuda')
+    mismatch=torch.zeros(80,device='cuda')
+    largest=torch.zeros_like(mismatch)
+    for step in range(286):
+        sim.step(env.prev,cases,env.obs,env.mask,env.status)
+        active=slot[:,step]>=0
+        ending=(slot[:,step]<0)&(slot[:,step-1]>=0) if step else torch.zeros_like(active)
+        locations=sim.states[:,320:]==slot[:,step,None]
+        pred=locations.int().argmax(1)
+        env.prev.copy_(torch.where(active,pred,0))
+        error=(active&((env.status[:,0]!=0)|~locations.any(1)))|(ending&(env.status[:,0]==0))
+        stats[0]+=error.sum()+(env.status[:,3]!=0).sum()
+        stats[1]+=active.sum()
+        delta=(env.obs[index,pred]-fs[:,step,1:]).abs()*active[:,None]
+        largest=torch.maximum(largest,delta.amax(0))
+        mismatch+=(delta>1e-5).sum(0)
+        stats[2]+=(delta>1e-5).any(1).sum()
+    print('status / active / mismatched frames',stats.tolist())
+    print('different columns',[(i,int(n),round(v,6)) for i,(n,v) in
+          enumerate(zip(mismatch.tolist(),largest.tolist())) if n])
+    sim.states[:,0]=-1
+    sim.step(env.prev,cases,env.obs,env.mask,env.status)
+    saved=env.obs.clone()
+    legal=env.mask.clone()
+    tiles=sim.pool[:batch,2:].view(batch,288,19)
+    count=tiles[:,:,3]
+    shadows=(count>0)&(count<6)&(((tiles[:,:,17]>>((1<<count)-1))&1)==0)
+    types=tiles[:,:,0]
+    types[shadows]=((types+1)%sim.pool[:batch,1,None])[shadows]
+    tiles[:,:,1][shadows]=99
+    # Keep the physical footprints fixed. A change in position can alter
+    # visibility. Remove only the unobserved stack length from those records.
+    tiles[:,:,2][shadows]&=(1<<22)-1
+    sim.states[:,0]=-1
+    sim.step(env.prev,cases,env.obs,env.mask,env.status)
+    assert torch.equal(env.obs,saved) and torch.equal(env.mask,legal)
+    print('Invariant to changing',int(shadows.sum().item()),'hidden estimates, faces and pile lengths')
+    assert stats[0].item()==0
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('frames',type=Path)
+    p.add_argument('decks',type=Path)
+    compare(p.parse_args())

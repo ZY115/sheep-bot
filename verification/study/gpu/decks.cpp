@@ -7,6 +7,8 @@
 #include <array>
 #include <bit>
 #include "diverse.hpp"
+#include "features.h"
+#include "surface.h"
 constexpr int Size=288,NeighborsCount=6;
 struct Tile {
   int32_t kind,h,load,nabove,nbelow;
@@ -20,12 +22,30 @@ struct Game {
 static_assert(sizeof(Tile)==19*4);
 static_assert(sizeof(Game)==(2+Size*19)*4);
 
-bool exportBoard(Game& out,const Level& l){
+bool exportBoard(Game& out,const Level& l,bool surface=false){
   const Board& b=l.b;
   if(b.n>Size || l.types>18)return false;
   out={};out.n=b.n;out.k=l.types;
+  int depth[Size]={};
+  auto distance=[&](auto&& recur,int i)->int{
+    if(depth[i])return depth[i];
+    int result=1;
+    for(int p:b.above[i])result=std::max(result,1+recur(recur,p));
+    return depth[i]=result;
+  };
   for(int i=0;i<b.n;++i){
     auto& c=out.cells[i];c.h=b.height[i];c.load=b.load[i];c.kind=l.type[i];
+    if(surface){
+      int pile=0;
+      for(int j=i;j>=0;){
+        int next=-1;
+        for(int w:b.under[j])if(std::abs(b.pos[w].x-b.pos[j].x)+std::abs(b.pos[w].y-b.pos[j].y)==1)next=w;
+        pile+=next>=0;j=next;
+      }
+      lane::Surface s{b.pos[i].x,b.pos[i].y,distance(distance,i),pile};
+      if(s.x<0||s.y<0||s.x>127||s.y>127||s.depth>255||s.pile>511)return false;
+      c.h=s.estimate();c.load=s.pack();
+    }
     if(b.under[i].size()>NeighborsCount || b.over[i].size()>NeighborsCount)return false;
     c.nabove=int(b.over[i].size());c.nbelow=int(b.under[i].size());
     for(int j=0;j<c.nabove;++j)c.above[j]=b.over[i][j].id;
@@ -41,7 +61,8 @@ bool exportBoard(Game& out,const Level& l){
   return true;
 }
 int main(int argc,char**argv){
-  const bool rich=argc==6 && std::string(argv[5])=="rich";
+  const bool surface=argc==6 && std::string(argv[5])=="surface";
+  const bool rich=surface || (argc==6 && std::string(argv[5])=="rich");
   if((argc!=5&&!rich)||std::filesystem::exists(argv[1]))return 2;
   int count=std::stoi(argv[2]),workers=std::stoi(argv[4]);
   uint64_t seed=std::stoull(argv[3]);
@@ -53,7 +74,7 @@ int main(int argc,char**argv){
     std::vector<Game> games(n);
     share(workers,n,[&](int i){
       Rng r(seed+k+i);
-      while(!exportBoard(games[i],rich?practice::diversified(r):trainingBoard(r)))++retries;
+      while(!exportBoard(games[i],rich?practice::diversified(r):trainingBoard(r),surface))++retries;
     });
     out.write(reinterpret_cast<const char*>(games.data()),games.size()*sizeof(Game));
     if(!out)return 4;

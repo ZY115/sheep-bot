@@ -40,7 +40,8 @@ def tune(folder):
 
 def guided(folder):
     tree=folder/'tree.hpp'
-    edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/guide.hpp"')
+    edit(folder/'race.cpp','study::begin(v,budget,round);','study::begin(v,budget,round);lane::bind(v);')
+    edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/options.hpp"\n#include "branch.hpp"')
     edit(tree,'  Tree tree(bud, c);','  Tree tree(bud, c); tree.enableEstimate=!clear;')
     edit(tree,'  struct Trail {','  bool enableEstimate=false;\n  struct Trail {')
     edit(tree,'    auto finish = [&](int i) {', '''    const bool guidedLeaf=enableEstimate && dry && lane::useLeaf(sim,bud,eye!=nullptr);
@@ -83,5 +84,7 @@ def guided(folder):
   // 第一次只改''')
     edit(tree,'  std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; }); if (int(c.size())',
          '''  if(!clear && lane::config.mode>=2)lane::priors(gs,types,p,bud,c,lane::config);
+  if(!clear)lane::look.apply(table,p,bud,c);
+  if(!clear)branch::risk.apply(table,p,bud,c);
   std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; }); if (int(c.size())''')
-    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),true); }\n#include "driver.hpp"')
+    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),lane::look.read(),branch::risk.read(),true); }\n#include "driver.hpp"')

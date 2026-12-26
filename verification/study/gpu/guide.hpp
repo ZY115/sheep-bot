@@ -2,12 +2,14 @@
 // No training dataset or CUDA dependencies in this path.
 #pragma once
 #include "value.hpp"
+#include "public.hpp"
 namespace lane {
 using namespace sheep;
 struct Config {
   Player model{};
   Forecast forecast{};
   bool compact=false;
+  bool surface=false;
   int head=1;
   double odds=.65;
   int mode=0,limit=8,minimum=0,maximum=100, leaf=0, valueLeft=640;
@@ -29,12 +31,20 @@ struct Config {
     leaf=get("STUDY_LEAF",compact?1:0);valueLeft=get("STUDY_VALUE_LEFT",640);
     blend=.01*get("STUDY_BLEND",100);
     head=get("STUDY_HEAD",1);odds=.01*get("STUDY_ODDS",65);
-    if(temperature<=0||limit<=0||strength<0||mode<0||mode>3||(mode==2&&strength>1)||
+    surface=get("STUDY_SURFACE",0)!=0;
+    if((surface&&(!hasActor||(leaf&&!compact)))||
+       temperature<=0||limit<=0||strength<0||mode<0||mode>3||(mode==2&&strength>1)||
        (!hasActor&&mode)||head<1||head>3||odds<0||odds>1||
        leaf<0||leaf>4||blend<0||blend>1)throw std::runtime_error("invalid guide configuration");
   }
 };
 inline Config config;
+inline thread_local Public scene;
+inline thread_local bool available=false;
+inline void bind(const View& v){
+  if(!config.surface)return;
+  scene=Public{};available=scene.read(v);
+}
 
 // Evaluate a new tree state after selecting an action and revealing only what
 // it uncovers within one hypothesis. 1=all, 2=replace old neural leaves,
@@ -81,6 +91,20 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   }
   if(options.empty())return options;
   if(options.size()==1){options[0].prob=1;options[0].n=1;return options;}
+  if(cfg.surface){
+    if(!available||scene.options.size()!=base.lit.size()||
+       std::any_of(base.s.gone.begin(),base.s.gone.begin()+base.lit.size(),[](auto c){return c!=0;}))return {};
+    for(auto& o:options){
+      float x[D];
+      if(!scene.features(o.tile,x))return {};
+      o.n=1;o.score=cfg.model.evaluate(x);
+    }
+    std::stable_sort(options.begin(),options.end(),[](auto& a,auto& b){return a.score>b.score;});
+    double sum=0;
+    for(auto& o:options)sum+=o.prob=std::exp((o.score-options.front().score)/cfg.temperature);
+    for(auto& o:options)o.prob/=sum;
+    return options;
+  }
   const int count=std::min(cfg.limit,int(gs.size()));
   std::vector<float> score(options.size());
   int valid=0;

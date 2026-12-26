@@ -10,7 +10,7 @@ WIDTH=2+19*ROWS
 
 
 class Simulator:
-    def __init__(self,dataset,batch,aggregate=False,limit=None):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False):
         torch.cuda.init()
         self.batch=batch
         self.device=torch.device('cuda')
@@ -18,6 +18,9 @@ class Simulator:
         self.states[:,0]=-1
         self.summary=None
         source=(HERE/'features.h').read_bytes()+b'\n'
+        if surface:
+            if aggregate:raise ValueError('The inventory and screen actors use different encoders')
+            source+=b'#define LANE_SURFACE\n'+(HERE/'surface.h').read_bytes()+b'\n'
         if aggregate:
             source+=b'#define LANE_ESTIMATE\n'+(HERE/'summary.h').read_bytes()+b'\n'
             self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
@@ -51,6 +54,10 @@ class Simulator:
         check(cu.cuModuleLoadData(ct.byref(self.module),ptx))
         check(cu.cuModuleGetFunction(ct.byref(self.kernel),self.module,b'observe'))
         self.pool=self.load(dataset,limit)
+        # A surface deck reserves the high bits of the load field for public
+        # depth. A normal deck has height and load only.
+        if bool(self.pool[0,4].item()>255)!=surface:
+            raise ValueError('Deck type and actor do not match')
 
     def load(self,dataset,limit=None):
         a=np.memmap(dataset,mode='c',dtype='<i4').reshape(-1,WIDTH)

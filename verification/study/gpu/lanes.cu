@@ -9,6 +9,18 @@ struct Game {
   Tile cells[288];
 };
 static_assert(sizeof(Game)==(2+288*19)*4);
+#ifdef LANE_SURFACE
+// Direct cover edges suffice for legality. For a face's area *all* higher
+// overlapping tiles matter, including those that are covered themselves.
+__device__ __forceinline__ unsigned long long cover(int top,int low){
+  if(!top||((top>>14)&255)>=((low>>14)&255))return 0;
+  int dx=(top&127)-(low&127),dy=((top>>7)&127)-((low>>7)&127);
+  if(dx<=-8||dx>=8||dy<=-8||dy>=8)return 0;
+  unsigned row=dx>=0?(255u<<dx)&255u:255u>>(-dx);
+  unsigned long long pixels=0x0101010101010101ull*row;
+  return dy>=0?pixels<<(8*dy):pixels>>(8*(-dy));
+}
+#endif
 extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     const int* reset,float* features,float* legal,float* status
 #ifdef LANE_ESTIMATE
@@ -20,6 +32,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
   legal+=id*A;features+=id*A*D;status+=id*4;
   __shared__ int active[288],visible[288],counts[10],available,resetting;
   __shared__ Stats s;
+#ifdef LANE_SURFACE
+  __shared__ int footprint[288],seenFace[288],exposed[288],shade[288],dimmer;
+#endif
   if(i==0){
     resetting=state[0]<0;
     status[0]=status[1]=status[2]=status[3]=0;
@@ -49,6 +64,10 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     if(i==0){s.left=state[1];s.types=g.k;}
     const bool live=i<g.n&&!gone[i];
+#ifdef LANE_SURFACE
+    if(i<288)footprint[i]=live?g.cells[i].load:0;
+    if(!i)dimmer=0;
+#endif
     int mask=0;
     if(live){
       const Tile& c=g.cells[i];
@@ -60,6 +79,34 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       }
     }
     __syncthreads();
+#ifdef LANE_SURFACE
+    if(i<288){
+      bool seen=live&&!mask;
+      if(live&&mask){
+        const Tile& c=g.cells[i];
+        if(((mask<32?c.lo:c.hi)>>(mask&31))&1){
+          unsigned long long area=0;
+          for(int j=0;j<g.n;++j)area|=cover(footprint[j],c.load);
+          seen=__popcll(area)<=38;
+        }
+      }
+      seenFace[i]=seen;
+    }
+    __syncthreads();
+    if(live&&mask&&seenFace[i]){
+      int parents=0;
+      for(int j=0;j<g.n;++j)if(seenFace[j]&&cover(footprint[j],footprint[i])){
+        if(active[j]){parents=0;break;}
+        ++parents;
+      }
+      if(parents&&parents<=6){
+        const int t=g.cells[i].kind;
+        atomicAdd(&s.dim[t],1);atomicAdd(&s.known,1);
+        if(parents==1)atomicAdd(&s.near[t],1);
+        shade[i]=parents;exposed[atomicAdd(&dimmer,1)]=i;
+      }
+    }
+#else
     if(live){
       const Tile& c=g.cells[i];
       bool seen=bool(((mask<32?c.lo:c.hi)>>(mask&31))&1);
@@ -72,6 +119,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       }
       visible[i]=seen;
     }
+#endif
     __syncthreads();
     if(i<K){
       int c=s.held[i],f=s.free[i],p=s.dim[i];
@@ -94,6 +142,10 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     __syncthreads();
     if(resetting)continue;
+#ifdef LANE_SURFACE
+    if(i==0)Surface::geometry(s);
+    __syncthreads();
+#endif
 #ifdef LANE_ESTIMATE
     __shared__ int x[WIDTH];
     if(i<WIDTH)x[i]=0;
@@ -131,6 +183,21 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       }else{
         const Tile& c=g.cells[moves[i]];
         Action a;
+#ifdef LANE_SURFACE
+        a.type=c.kind;a.h=c.h;a.n=0;
+        // A currently bright tile has no remaining ancestors. Only already
+        // visible cards can be represented as known children.
+        for(int j=0;j<dimmer;++j){
+          int u=exposed[j];
+          if(!cover(c.load,footprint[u]))continue;
+          if(a.n==6){status[3]=4;break;}
+          int slot=a.n++;
+          a.blockers[slot]=shade[u];a.visible[slot]=1;
+          a.label[slot]=g.cells[u].kind;
+          a.childH[slot]=0;
+        }
+        Surface::unpack(c.load).encode(s,a,features+i*D);
+#else
         a.type=c.kind;a.h=c.h;a.load=c.load;a.n=c.nbelow;
         for(int j=0;j<a.n;++j){
           int u=c.below[j];
@@ -139,6 +206,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
           a.childH[j]=g.cells[u].h;
         }
         describe(s,a,features+i*D);
+#endif
       }
     }
     return;

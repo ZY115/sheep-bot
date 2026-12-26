@@ -16,6 +16,10 @@ def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
 ARMS={
  'stock':{},
  'guide1':model(),
+ 'precise':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0),
+ 'chance':dict(WORLDS=48,PRESSURE=14,SLOT=3),
+ 'belief':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,WORLDS=48,PRESSURE=14,SLOT=3),
+ 'belief2':model(P2,65,340,4,WORLDS=64,PRESSURE=28,SLOT=3,FOLD=80,GAP=20),
  'guide2':model(P2,65,340),
  'guide3':model(P2,42,260,3,SURVIVAL=15,QUOTA=4),
  'guide4':model(P2,35,400,4,3,PROBE=0),
@@ -25,6 +29,10 @@ ARMS={
  'val-mix':model(P2,65,340,4,VALUE=V1,LEAF=1,HEAD=3,ODDS=77),
  'val-fast':model(P2,62,290,4,VALUE=V1,LEAF=3,HEAD=3,ODDS=65,PROBE=0),
  'supervised':dict(NET='out/study/fit131/epoch-10.bin'),
+ 'q1':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=12,SCALE=34),
+ 'q2':model(P2,50,300,3,VALUE=V1,LEAF=0,SAMPLES=20,SCALE=26,PROBE=0),
+ 'q3':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=16,SCALE=17,
+            PROBE=0,PLAYER=1,DEPTH=4,KEEP=5),
 }
 
 def by_group(dataset,data):
