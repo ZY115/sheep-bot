@@ -41,8 +41,38 @@ def tune(folder):
 def guided(folder):
     tree=folder/'tree.hpp'
     edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/guide.hpp"')
-    edit(tree,'  if (c.empty() || bud.rollouts <= 0) return c;',
-         '  if (c.empty() || bud.rollouts <= 0) return c;')
+    edit(tree,'  Tree tree(bud, c);','  Tree tree(bud, c); tree.enableEstimate=!clear;')
+    edit(tree,'  struct Trail {','  bool enableEstimate=false;\n  struct Trail {')
+    edit(tree,'    auto finish = [&](int i) {', '''    const bool guidedLeaf=enableEstimate && dry && lane::useLeaf(sim,bud,eye!=nullptr);
+    const double weight=eye ? lane::config.blend : 1.;
+    auto evaluate=[&](){
+      const auto& guide=lane::config;
+      if(guide.compact){
+        auto e=guide.forecast.predict(sim);
+        double aux=guide.head==1?e.progress:guide.head==2?e.shortTerm:e.longTerm;
+        double score=guide.odds*e.win+(1-guide.odds)*aux;
+        sure=e.win*weight+(1-weight)*sure;
+        rest=score*weight+(1-weight)*rest;
+        return;
+      }
+      double score=lane::predict(sim,guide.model);
+      sure=score*weight+(1-weight)*sure;
+      rest=score*weight+(1-weight)*rest;
+    };
+    auto finish = [&](int i) {
+      if(guidedLeaf){
+        if(weight<1. && eye){float y[Net::OUT];eye->look(sim);eye->value(sim,i,y);guess(y);}
+        sim.dryStep(i);evaluate();return;
+      }
+      ''')
+    edit(tree, 'at->grown.store(1, lax); if (!eye)',
+         '''at->grown.store(1, lax);
+        if(guidedLeaf && lane::config.leaf!=4 && weight>=1.){evaluate();goto done;}
+        if (!eye)''')
+    edit(tree, 'enter(path, tb.find(id[b])); guess(best); goto done;',
+         '''enter(path, tb.find(id[b])); guess(best);
+        if(guidedLeaf && lane::config.leaf!=4)evaluate();
+        goto done;''')
     edit(tree,'  const Policy p = policyFor(bud);\n  // 第一次只改',
          '''  const Policy p = policyFor(bud);
   if(lane::config.mode==1 && std::any_of(gs.front().s.type.begin(),gs.front().s.type.end(),

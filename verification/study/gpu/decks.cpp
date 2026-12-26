@@ -6,6 +6,7 @@
 #undef main
 #include <array>
 #include <bit>
+#include "diverse.hpp"
 constexpr int Size=288,NeighborsCount=6;
 struct Tile {
   int32_t kind,h,load,nabove,nbelow;
@@ -40,9 +41,11 @@ bool exportBoard(Game& out,const Level& l){
   return true;
 }
 int main(int argc,char**argv){
-  if(argc!=5||std::filesystem::exists(argv[1]))return 2;
+  const bool rich=argc==6 && std::string(argv[5])=="rich";
+  if((argc!=5&&!rich)||std::filesystem::exists(argv[1]))return 2;
   int count=std::stoi(argv[2]),workers=std::stoi(argv[4]);
   uint64_t seed=std::stoull(argv[3]);
+  if(count<1 || workers<1 || workers>32)return 2;
   std::ofstream out(argv[1],std::ios::binary);
   std::atomic<int> retries{0};
   for(int k=0;k<count;k+=512){
@@ -50,7 +53,7 @@ int main(int argc,char**argv){
     std::vector<Game> games(n);
     share(workers,n,[&](int i){
       Rng r(seed+k+i);
-      while(!exportBoard(games[i],trainingBoard(r)))++retries;
+      while(!exportBoard(games[i],rich?practice::diversified(r):trainingBoard(r)))++retries;
     });
     out.write(reinterpret_cast<const char*>(games.data()),games.size()*sizeof(Game));
     if(!out)return 4;

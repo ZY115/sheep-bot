@@ -10,7 +10,11 @@ struct Game {
 };
 static_assert(sizeof(Game)==(2+288*19)*4);
 extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
-    const int* reset,float* features,float* legal,float* status){
+    const int* reset,float* features,float* legal,float* status
+#ifdef LANE_ESTIMATE
+    ,int* aggregate
+#endif
+    ){
   const int i=threadIdx.x,id=blockIdx.x;
   int *state=memory+id*384,*gone=state+32,*took=state+8,*moves=state+320;
   legal+=id*A;features+=id*A*D;status+=id*4;
@@ -90,6 +94,26 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     __syncthreads();
     if(resetting)continue;
+#ifdef LANE_ESTIMATE
+    __shared__ int x[WIDTH];
+    if(i<WIDTH)x[i]=0;
+    __syncthreads();
+    if(i==0)totals(s,x);
+    if(i<g.k)suit(s,i,x);
+    if(live&&!mask){
+      const Tile& c=g.cells[i];
+      Action a;
+      a.type=c.kind;a.h=c.h;a.load=c.load;a.n=c.nbelow;
+      for(int j=0;j<a.n;++j){
+        int u=c.below[j];
+        a.blockers[j]=active[u];a.visible[j]=visible[u];
+        a.label[j]=visible[u]?g.cells[u].kind:-1;
+      }
+      opening(s,a,x);
+    }
+    __syncthreads();
+    if(i<WIDTH)aggregate[id*WIDTH+i]=x[i];
+#endif
     const bool allowed=live && !mask && (!s.hit||s.held[g.cells[i].kind]==2);
     const unsigned ballot=__ballot_sync(~0u,allowed);
     if((i&31)==0)counts[i>>5]=__popc(ballot);

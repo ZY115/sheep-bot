@@ -1,26 +1,62 @@
 // Public decision, with only *estimated* geometry. Vote across guesses.
 // No training dataset or CUDA dependencies in this path.
 #pragma once
-#include "player.hpp"
+#include "value.hpp"
 namespace lane {
 using namespace sheep;
 struct Config {
   Player model{};
-  int mode=0,limit=8,minimum=0,maximum=100;
+  Forecast forecast{};
+  bool compact=false;
+  int head=1;
+  double odds=.65;
+  int mode=0,limit=8,minimum=0,maximum=100, leaf=0, valueLeft=640;
+  double blend=1.;
   double strength=1.,temperature=1.;
   void configure(){
     const char* path=std::getenv("STUDY_AGENT");
-    if(!path || !*path)return;
-    if(!model.load(path))throw std::runtime_error("invalid lane model");
+    const char* value=std::getenv("STUDY_VALUE");
+    compact=value&&*value;
+    const bool hasActor=path&&*path;
+    if(!hasActor && !compact)return;
+    if(hasActor&&!model.load(path))throw std::runtime_error("invalid lane model");
+    if(compact&&!forecast.load(value))throw std::runtime_error("invalid value model");
     const auto get=variations::get;
-    mode=get("STUDY_MODE",1);limit=get("STUDY_LIMIT",8);
+    mode=get("STUDY_MODE",hasActor?1:0);limit=get("STUDY_LIMIT",8);
     strength=.01*get("STUDY_WEIGHT",100);
     temperature=.01*get("STUDY_TEMP",100);
     minimum=get("STUDY_MIN",0);maximum=get("STUDY_MAX",100);
-    if(temperature<=0||limit<=0||strength<0)throw std::runtime_error("invalid guide configuration");
+    leaf=get("STUDY_LEAF",compact?1:0);valueLeft=get("STUDY_VALUE_LEFT",640);
+    blend=.01*get("STUDY_BLEND",100);
+    head=get("STUDY_HEAD",1);odds=.01*get("STUDY_ODDS",65);
+    if(temperature<=0||limit<=0||strength<0||mode<0||mode>3||(mode==2&&strength>1)||
+       (!hasActor&&mode)||head<1||head>3||odds<0||odds>1||
+       leaf<0||leaf>4||blend<0||blend>1)throw std::runtime_error("invalid guide configuration");
   }
 };
 inline Config config;
+
+// Evaluate a new tree state after selecting an action and revealing only what
+// it uncovers within one hypothesis. 1=all, 2=replace old neural leaves,
+// 3=replace rule-based rollouts, 4=score initial visits only.
+inline bool useLeaf(const Sim& s,const Budget& budget,bool neural){
+  if(!config.leaf||!budget.blindMode||budget.afterItem||s.d.nout||s.d.held>=0||
+     s.kinds>K||s.d.left>config.valueLeft)return false;
+  return (config.leaf!=2||neural)&&(config.leaf!=3||!neural);
+}
+inline double predict(const Sim& s,const Player& model){
+  if(s.done())return s.d.slot?0.:1.;
+  Input input;
+  if(!input.prepare(s))return 0.;
+  float pool[128]={};
+  for(int j=0;j<s.d.nopen;++j){
+    float x[D];
+    if(input.features(s,s.d.open[j],x))model.evaluate(x,pool);
+  }
+  // PPO predicts a signed discounted return. This is a bounded search score,
+  // not a calibrated estimate of the probability of success on real games.
+  return std::clamp(.5+.5*model.value(pool),0.,1.);
+}
 struct Vote {
   int tile,n=0;
   double score=0,prob=0;

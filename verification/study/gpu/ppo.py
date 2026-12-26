@@ -50,9 +50,10 @@ def device_empty(*dims,dtype=torch.float32):
 
 
 class Arena:
-    def __init__(self,sim,net):
+    def __init__(self,sim,net,jitter=0.):
         self.sim=sim
         self.net=net
+        self.jitter=jitter
         self.prev=torch.zeros((sim.batch,),dtype=torch.int32,device=DEVICE)
         self.obs=device_empty(sim.batch,A,D)
         self.mask=device_empty(sim.batch,A)
@@ -64,6 +65,23 @@ class Arena:
         ids=torch.randint(len(self.sim.pool),(b,),device=DEVICE,dtype=torch.int32)
         self.sim.step(self.prev,ids,self.obs,self.mask,self.status)
         mask=self.mask.bool()
+        if self.jitter:
+            # Imperfect posterior geometry. Perturb depth and inventory size at
+            # training time, never the cards, tray, face labels, or legal mask.
+            # A common scale per board plus some local jitter per position.
+            x=self.obs
+            amp=torch.rand_like(x[:,:1,0])*self.jitter
+            scale=1.+amp*(2.*torch.rand_like(amp)-1.)
+            x[:,:,0]*=scale
+            depth=x[:,:,41]
+            local=(2.*torch.rand_like(depth)-1.)*amp
+            depth.copy_((depth*(1.+local)).clamp(min=.05))
+            peak=depth.amax(1,keepdim=True)
+            x[:,:,40].copy_(depth/peak)
+            x[:,:,12].copy_(peak)
+            x[:,:,42].copy_(depth==peak)
+            x[:,:,74].copy_(x[:,:,40]*x[:,:,27])
+            x.masked_fill_(~mask.unsqueeze(2),0)
         with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
             logits,val=self.net(self.obs,mask)
         choose=(logits-torch.empty_like(logits).exponential_().log()).argmax(1)
@@ -106,7 +124,7 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch)
+    sim=Simulator(args.decks,args.batch,limit=args.limit)
     validation=sim.load(args.test)
     net=Player().cuda()
     if args.init:
@@ -115,7 +133,7 @@ def main(args):
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
     assert t*b%args.chunk==0 and args.check<=len(validation)
-    env=Arena(sim,net)
+    env=Arena(sim,net,args.jitter)
     opt=torch.optim.AdamW(net.parameters(),lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
     history=[]
     def checkpoint(it):
@@ -206,6 +224,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('out',type=Path)
     p.add_argument('--decks',type=Path,default=Path('out/study/decks.bin'))
+    p.add_argument('--limit',type=int)
+    p.add_argument('--jitter',type=float,default=0.)
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--batch',type=int,default=1024)

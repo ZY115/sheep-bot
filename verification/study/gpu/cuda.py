@@ -10,13 +10,18 @@ WIDTH=2+19*ROWS
 
 
 class Simulator:
-    def __init__(self,dataset,batch):
+    def __init__(self,dataset,batch,aggregate=False,limit=None):
         torch.cuda.init()
         self.batch=batch
         self.device=torch.device('cuda')
         self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
         self.states[:,0]=-1
-        source=(HERE/'features.h').read_bytes()+b'\n'+(HERE/'lanes.cu').read_bytes()
+        self.summary=None
+        source=(HERE/'features.h').read_bytes()+b'\n'
+        if aggregate:
+            source+=b'#define LANE_ESTIMATE\n'+(HERE/'summary.h').read_bytes()+b'\n'
+            self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
+        source+=(HERE/'lanes.cu').read_bytes()
         lib=Path(torch.__file__).resolve().parent/'lib'
         self.nv=nv=ct.WinDLL(str(lib/'nvrtc64_120_0.dll'))
         self.cu=cu=ct.WinDLL('nvcuda.dll')
@@ -45,10 +50,11 @@ class Simulator:
         self.kernel=ct.c_void_p()
         check(cu.cuModuleLoadData(ct.byref(self.module),ptx))
         check(cu.cuModuleGetFunction(ct.byref(self.kernel),self.module,b'observe'))
-        self.pool=self.load(dataset)
+        self.pool=self.load(dataset,limit)
 
-    def load(self,dataset):
+    def load(self,dataset,limit=None):
         a=np.memmap(dataset,mode='c',dtype='<i4').reshape(-1,WIDTH)
+        if limit is not None:a=a[:limit]
         if not len(a) or not (a[:,0].min()>0 and a[:,0].max()<=ROWS and a[:,1].max()<=20):
             raise ValueError(dataset)
         return torch.from_numpy(a).to(self.device)
@@ -59,6 +65,7 @@ class Simulator:
         assert all(x.dtype==torch.int32 for x in args[:4])
         assert all(x.dtype==torch.float32 for x in args[4:])
         assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,5120,64,4)]
+        if self.summary is not None:args=(*args,self.summary)
         pointers=[ct.c_void_p(x.data_ptr()) for x in args]
         values=(ct.c_void_p*len(args))(*[ct.addressof(p) for p in pointers])
         stream=ct.c_void_p(torch.cuda.current_stream().cuda_stream)
