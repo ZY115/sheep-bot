@@ -1,0 +1,5 @@
+CPU v1 d2c7ad7307a8a673 | 16 jobs | 3 x 80 boards
+Median 38.48 s | 124.73 games/min | 555319.51 visits/s | 374.82 steps/s
+26 wins | 14424 steps | 21370168 visits | 0 invalid | path 5958565373020729145
+vs Mac M1 Pro (8 jobs): 1.78x games/min | 1.77x visits/s
+Search paths differ across builds. Compare both rates, not just elapsed time.
