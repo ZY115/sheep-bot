@@ -1,0 +1,30 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/judge1/pivot-8.bin": {
+    "file": "82-forks/weights/judge1/pivot-8.bin",
+    "sha256": "b2e867bc08a3fe375b93df861aa996cbb9b0e8311369c605d7c81f4a3f2ce093"
+  },
+  "out/study/judge2/pivot-10.bin": {
+    "file": "82-forks/weights/judge2/pivot-10.bin",
+    "sha256": "95a6f6d89ee1c7fc2623400e4ea41d28aa66b11524f9460204a21677d69b6806"
+  },
+  "out/study/judge2/pivot-3.bin": {
+    "file": "82-forks/weights/judge2/pivot-3.bin",
+    "sha256": "c15eb6bb8320f357290a59bc2e20e193b12f0db22079eba861304b1566aaed5c"
+  },
+  "out/study/judge2/pivot-8.bin": {
+    "file": "82-forks/weights/judge2/pivot-8.bin",
+    "sha256": "e899088ef1c59e772289e5595dc37026a9a821307f4026d90cecd88c85c04707"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

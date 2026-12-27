@@ -1,0 +1,10 @@
+{
+  "old": "screen-q/slack6500u50z0d",
+  "new": "screen-u/draw1f0m0b3",
+  "manifest": "d40a2af09d7a56da505fae6b8163e7bf67179afe4ea3d48a4e5d68481065233e",
+  "exe": "da9fe91530a63a4b1ee964ef1b8e34f342991af9eb8f05a0107f7f4586f9e8b0",
+  "jobs": 2,
+  "old_out": "7bc0e93c0f7b3cf8f4ea1a3564098cc04e77555104cc13d1a932ce1e755fa116",
+  "new_out": "6e4abb955e37efc0da35e5d2fabafff6bd173cf4afef55b7d9b31a122773cdc5",
+  "pairs": "a7ba8ac2b50d8015f63c4ee8ee2ed64b2cff895ecec686db01c2693c611accb2"
+}

@@ -11,9 +11,11 @@
 #include "cascade.hpp"
 #include "rates.hpp"
 #include "mixer.hpp"
+#include "pivot_net.hpp"
 #include "review.hpp"
 #include "tight.hpp"
 #include "trail.hpp"
+#include "lastdraw.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -30,6 +32,7 @@ namespace lane {
 struct Flow {
   Player other{},third{};
   std::shared_ptr<Router> router;
+  Pivot pivot;
   bool pair=false,trio=false,correctAll=false;
   int merger=0;   // 0: log odds, 1: probability mixture, 2: clipped log odds
   int veto=0,begin=4;
@@ -54,6 +57,7 @@ struct Flow {
   Rates rates;
   Review review;
   TightRule tight;
+  DrawPolicy draw;
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
@@ -127,10 +131,18 @@ struct Flow {
     if(rates.reader&&(!cascade.rule||cascade.prior))throw std::runtime_error("invalid spatial probe");
     review.configure(option);
     tight.configure(option);
+    draw.configure(option);
+    if(draw.mode&&(chain||risk||alternative.model||review.projected()||pace||veto))
+      throw std::invalid_argument("draw policy requires public one-click play");
     protectOrder.configure(option);
-    if((protectOrder.period&&(!tight.criterion||protectOrder.period<2))||
+    pivot.configure(option,specified);
+    if(pivot.model&&(!pair||!correctAll||trio||merger||ratio!=.5||router||!other.publicInputs||
+                     other.tactical||other.context||review.rule||chain||tight.criterion||horizon||
+                     lens||advice.reader||veto||pace||settle.rule||capacityMode))
+      throw std::runtime_error("invalid disagreement pair");
+    if((protectOrder.period&&((!tight.criterion&&!review.projected())||protectOrder.period<2))||
        ((protectOrder.flags||protectOrder.complete)&&(chain||review.rule))||
-       (protectOrder.period&&!protectOrder.flags&&!protectOrder.complete&&review.rule!=13))
+       (protectOrder.period&&!protectOrder.flags&&!protectOrder.complete&&review.rule<13))
       throw std::runtime_error("invalid continuation option");
     if((review.rule==13&&!tight.criterion)||(tight.criterion&&(chain||(review.rule&&review.rule!=13))))
       throw std::runtime_error("saturated tray rule requires a single public action");
@@ -306,12 +318,18 @@ struct Flow {
         throw std::logic_error("routing needs a depth-corrected capacity model");
       router->blend(rows,first,secondary,cfg.temperature);
     }else if(pair){
+      if(pivot.model&&(!cfg.model.capacity||cfg.restore!=1||cfg.gain!=1||cfg.model.context||
+                       cfg.temperature!=1.3))
+        throw std::logic_error("unexpected primary for disagreement model");
+      auto a=pivot.model?first:std::vector<float>{};
+      auto b=pivot.model?secondary:std::vector<float>{};
       scale(first,cfg.temperature,merger);scale(secondary,cfg.temperature,merger);
       if(trio)scale(tertiary,cfg.temperature,merger);
       for(size_t k=0;k<first.size();++k){
         first[k]=float((first[k]+ratio*secondary[k]+(trio?weight*tertiary[k]:0.))/
                        (1.+ratio+(trio?weight:0.)));
       }
+      if(pivot.model)pivot.apply(v,graph,legal,rows,a,b,first);
     }
     std::vector<float> raw;
     if((risk&&q.slot>=2)||aid.enabled(graph))raw=first;
@@ -336,6 +354,7 @@ struct Flow {
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
       protect(v,graph,legal,first);
     }
+    if(draw.mode)draw.apply(v,graph,legal,first);
     if(risk&&!raw.empty()){
       RiskInputs inputs;
       if(inputs.collect(v,graph,legal,rows,raw)){
@@ -520,13 +539,13 @@ struct Flow {
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
-    if(review.request(original,kinds))return false;
+    if(!review.projected()&&review.request(original,kinds))return false;
     bool active=false;
     if(protectOrder.period){
       if(!trail)throw std::logic_error("continuation needs a client");
       active=trail->resume(original);
       if(active&&protectOrder.finished(original)){*trail=Trail{};active=false;}
-      if(active&&review.rule==13)return false;
+      if(active&&review.rule>=13)return false;
     }
     if(lens||(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end())){
       View view;
@@ -543,6 +562,10 @@ struct Flow {
   template<class Params,class Result>
   bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
               std::vector<Pause::Row>* examples=nullptr,Trail* trail=nullptr,bool active=false)const{
+    if(review.projected()&&review.request(original,kinds)){
+      if(protectOrder.period&&trail)trail->begin(original,protectOrder.period);
+      return false;
+    }
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
     int proposed=active&&protectOrder.complete&&trail?trail->follow(original,result.c):-1;

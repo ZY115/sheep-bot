@@ -1,0 +1,84 @@
+{
+  "args": {
+    "out": "out\\study\\judge2",
+    "train": "out\\study\\pivot-train",
+    "valid": "out\\study\\pivot-valid",
+    "limit": null,
+    "epochs": 10,
+    "batch": 1536,
+    "seed": 85010387,
+    "aux": 0.55,
+    "dropout": 0.15,
+    "lr": 0.002,
+    "anchor": true,
+    "device": "cuda"
+  },
+  "train": {
+    "name": "pivot-train",
+    "configuration": {
+      "games": 16384,
+      "seed": 3221765903,
+      "jobs": 5,
+      "audit": 16
+    },
+    "games": 16384,
+    "wins": 8236,
+    "states": 1168482,
+    "three": 89867,
+    "trials": 1258349,
+    "different": 27930,
+    "informative": 93378,
+    "salvage": 2485,
+    "harm": 2733,
+    "merged": 1036431,
+    "columns": "4310a070efd12975864615cda4a5006a1ff82791391852b921288d3c171490e4",
+    "outcomes": "1e57cceed4822444772c192654df12fbeee672b492c529618820ac3b92030574"
+  },
+  "valid": {
+    "name": "pivot-valid",
+    "configuration": {
+      "games": 4096,
+      "seed": 2183096981,
+      "jobs": 2,
+      "audit": 48
+    },
+    "games": 4096,
+    "wins": 2041,
+    "states": 290301,
+    "three": 22125,
+    "trials": 312426,
+    "different": 7208,
+    "informative": 23723,
+    "salvage": 641,
+    "harm": 685,
+    "merged": 256139,
+    "columns": "8310b364e4b35da138870e6c0ef2b3cf539080c461c31440d7664a6ea4c93a0b",
+    "outcomes": "00659dec23f577041555cb5ab9d859a3d88e01cab10372b91ef5aa37605a1019"
+  },
+  "experts": {
+    "0": {
+      "changes": 131413,
+      "gain": 1337,
+      "loss": 1643,
+      "net": -306,
+      "margin95": 245.03,
+      "games": 4092,
+      "first_gain": 83,
+      "first_loss": 79,
+      "first_net": 4
+    },
+    "1": {
+      "changes": 181013,
+      "gain": 2012,
+      "loss": 2424,
+      "net": -412,
+      "margin95": 354.17,
+      "games": 4094,
+      "first_gain": 65,
+      "first_loss": 72,
+      "first_net": -7
+    }
+  },
+  "script": "91a8385657207927aef569beb0bb652ae28073db7be6ca69965e779965b1122b",
+  "torch": "2.8.0+cu128"
+}

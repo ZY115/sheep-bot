@@ -12,9 +12,12 @@ struct Review {
     from=get("STUDY_RECALL_FROM",3);
     allow=get("STUDY_RECALL_TO",6);
     after=get("STUDY_RECALL_AFTER",0);
-    if(rule<0||rule>13||from<0||from>6||allow<from||allow>6||after<0||after>600)
+    if(rule<0||rule>26||from<0||from>6||allow<from||allow>6||after<0||after>600)
       throw std::runtime_error("invalid review trigger");
   }
+  // 14+ runs after public projection so a patch whose identity is
+  // unknown does not disable diagnostics for all recognized tiles.
+  bool projected()const{return rule>=14;}
   bool request(const View& v,int kinds)const{
     if(!rule||int(v.past.size())<after||int(v.bar.size())<from||int(v.bar.size())>allow)return false;
     if(rule==12)return true;
@@ -38,6 +41,19 @@ struct Review {
       case 9:return !one&&full==2;
       case 10:return full<3&&!g.q.group;
       case 11:return full<3&&one<2;
+      case 14:return !one;
+      case 15:return !full;
+      case 16:return full<2&&!g.q.hit;
+      case 17:return !one&&full;
+      case 18:return !one&&full<3;
+      case 19:return !g.q.group&&full<3;
+      case 20:return !g.q.group&&one<2;
+      case 21:return !one&&g.q.locked>=2;
+      case 22:return !one&&full&&g.q.locked;
+      case 23:return !g.q.hit&&full<3&&g.q.locked>=2;
+      case 24:return one<2&&full>=2&&g.q.locked>=2;
+      case 25:return !one&&full>0&&std::popcount(space.out[0])<=2;
+      case 26:return !g.q.group&&!two&&g.q.locked>=2;
       default:return false;
     }
   }

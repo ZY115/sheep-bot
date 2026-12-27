@@ -118,7 +118,7 @@ int main(int argc,char** argv){
   uint64_t base=std::stoull(argv[3]);
   auto p=std::make_unique<lane::PolicyInput>();p->load();
   const auto& f=p->flow;
-  if(!f.pair||!f.correctAll||f.trio||f.router||f.ratio!=.5||f.merger||!p->model.capacity||
+  if(!f.pair||!f.correctAll||f.trio||f.router||f.pivot.model||f.draw.mode||f.ratio!=.5||f.merger||!p->model.capacity||
      !f.other.publicInputs||f.other.tactical||p->restore!=1||p->gain!=1||p->temperature!=1.3||
      f.settle.rule||f.capacityMode||f.horizon||f.chain||f.veto||f.lens||f.pace||f.cascade.rule||
      f.advice.reader||f.messages||f.risk||f.alternative.model)

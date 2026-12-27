@@ -588,7 +588,7 @@ for series,host in [('due','slack6500u50z0d'),('need','slack6500u50z0'),('bill',
 
 for key,base in [('carry','due3f1m0'),('wait','need3f1m0'),('saved','bill3f1m0'),
                  ('rare','due1f3m0'),('strict','due3f1m100')]:
-    for length in (0,2,4,7,10,16,24,40,80,240):
+    for length in (0,2,4,7,10,16,17,18,19,20,21,22,23,24,40,80,240):
         for flags in (1,2,3,4,6,7,11,15,19,23,31,35,39):
             ARMS[f'{key}{length}m{flags}']=with_flow(base,MAINTAIN=flags,PROLONG=length)
         if length:
@@ -600,6 +600,58 @@ for key,base in [('finish','due3f1m0'),('follow','need3f1m0'),('cover','bill3f1m
     for length in (4,7,10,16,24,40,80,240):
         for flags in (0,1,2,3,4,6,7,11,15,19,23,31,35,39):
             ARMS[f'{key}{length}m{flags}']=with_flow(base,COMPLETE=1,MAINTAIN=flags,PROLONG=length)
+
+for series in range(1,6):
+    for epoch in range(1,11):
+        model=f'out/study/judge{series}/pivot-{epoch}.bin'
+        for head in range(6):
+            for threshold in (3,10,25,50,100,200):
+                for guard in (0,1,4):
+                    tag=f'judge{series}e{epoch}h{head}t{threshold}g{guard}'
+                    ARMS[tag]=with_flow('slack6500u50z0',PIVOT=model,PIVOT_HEAD=head,
+                                        PIVOT_RULE=guard,PIVOT_CUT=threshold)
+
+for prefix,host in [('watch','slack6500u50z0d'),('note','slack6500u50z0'),('mind','owe14w11s3p500')]:
+    for trigger in range(14,27):
+        for begin in (3,4):
+            for after in (0,60,100,120,150):
+                for period,stop in ((0,0),(7,0),(16,3),(24,3),(24,0),(40,3)):
+                    key=f'{prefix}{trigger}b{begin}a{after}n{period}r{stop}'
+                    ARMS[key]=with_flow(host,RECALL=trigger,RECALL_FROM=begin,RECALL_TO=5,
+                                        RECALL_AFTER=after,PROLONG=period,RELAX=stop)
+
+for step in range(7500,13501,500):
+    for ratio in (25,50,100):
+        for suffix in ('','d'):
+            ARMS[f'late{step}u{ratio}{suffix}']=with_flow('slack6500u50z0'+suffix,
+                           AGENT=f'out/study/room2/player-{step}.bin',RATIO=ratio)
+for label,host in [('draw','slack6500u50z0d'),('flip','slack6500u50z0'),('look','owe14w11s3p500'),
+                   ('extra','carry16r0'),('over','carry10m3'),('reach','finish10m3')]:
+    for mode in range(1,7):
+        for flags in (0,1,2,3,4,5,8,9,16):
+            for threshold in (0,100,300,500,1000):
+                for begin in (3,4):
+                    name=f'{label}{mode}f{flags}m{threshold}b{begin}'
+                    ARMS[name]=with_flow(host,DRAW=mode,DRAW_FLAGS=flags,DRAW_FROM=begin,
+                                         DRAW_MARGIN=threshold)
+
+for i in (*range(9),12,13,14):
+    for j in (0,9,10,11):
+        for suffix in ('','d'):
+            opts={'AGENT':f'out/study/means1/player-{i}.bin'}
+            if j:opts['OTHER']=f'out/study/means1/player-{j}.bin'
+            ARMS[f'mean{i}v{j}{suffix}']=with_flow('slack6500u50z0'+suffix,**opts)
+    ARMS[f'mean{i}']=with_flow('slack6500',AGENT=f'out/study/means1/player-{i}.bin')
+
+# A saturated visible closure can lead to a state where new information
+# is necessary. Let the no-known-exit test handle that distinct case.
+for stem in ('clean','finish','promise','follow','cover'):
+    for period in (4,7,10,16,24,40):
+        for flags in (0,1,2,3,4,6,7,11,15,19,23,31,35,39):
+            for mode in (1,2):
+                host=f'{stem}{period}m{flags}'
+                ARMS[host+f'p{mode}']=with_flow(host,DRAW=mode,DRAW_FLAGS=0,
+                                               DRAW_FROM=3,DRAW_MARGIN=0)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

@@ -37,7 +37,7 @@ def include_models(name,runs=()):
     for m in idx.values():
         for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE','STUDY_HEIGHT','STUDY_OTHER',
                     'STUDY_THIRD','STUDY_RISK','STUDY_LINKS','STUDY_READER','STUDY_SWITCH','STUDY_PAUSE','STUDY_CONTRAST',
-                    'STUDY_EXPOSURE','STUDY_SCOUT','STUDY_ROUTER']:
+                    'STUDY_EXPOSURE','STUDY_SCOUT','STUDY_ROUTER','STUDY_PIVOT']:
             if key not in m['parameters']:continue
             src=Path(m['parameters'][key])
             if not src.is_file() or src.suffix!='.bin':raise ValueError(src)
@@ -74,7 +74,7 @@ def archive(name,ref,arms):
     metrics=[]
     groups=[]
     index={}
-    for what in [ref,*arms]:
+    for what in dict.fromkeys([ref,*arms]):
         folder,m,data=readset(what)
         if m['manifest']!=base[1]['manifest']:raise ValueError('mixed dataset')
         matched={i:base[2][i] for i in data}
@@ -113,7 +113,7 @@ def archive(name,ref,arms):
                                 ('reader','STUDY_READER',None),('switch','STUDY_SWITCH',None),
                                 ('pause','STUDY_PAUSE',None),('contrast','STUDY_CONTRAST',None),
                                 ('exposure','STUDY_EXPOSURE',None),('scout','STUDY_SCOUT',None),
-                                ('router','STUDY_ROUTER',None)]:
+                                ('router','STUDY_ROUTER',None),('pivot','STUDY_PIVOT',None)]:
             path=m['parameters'].get(opt,default)
             if not path:continue
             if key in m:assert sha(path)==m[key]

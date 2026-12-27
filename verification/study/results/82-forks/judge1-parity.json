@@ -1,0 +1,21 @@
+{
+  "rows": 290301,
+  "choices": 602727,
+  "heads": 6,
+  "changed": 0,
+  "changed_order": 0,
+  "maximum": 1.1920928955078125e-06,
+  "mean": 1.733518217861274e-08,
+  "threshold_flips": {
+    "0.03": 0,
+    "0.1": 0,
+    "0.25": 0,
+    "0.5": 0,
+    "1.0": 0,
+    "2.0": 0
+  },
+  "model": "b2e867bc08a3fe375b93df861aa996cbb9b0e8311369c605d7c81f4a3f2ce093",
+  "executable": "aa6a174757e70c03a10ba9135929792e07c3ececa515161338bd464cdd0c3130",
+  "device": "cuda",
+  "scores": "6cf86f66f80bff3e15173f18ff9b13cdafdc8959a354569e7ab4a1a5fd9ddd01"
+}
