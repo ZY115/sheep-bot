@@ -1,0 +1,314 @@
+{
+  "batch0": {
+    "inputs": {
+      "parameters": {
+        "name": "batch0",
+        "seed": 812560431714,
+        "games": 32,
+        "exe": "out\\study\\prefix-cases.exe",
+        "jobs": 2,
+        "teacher": "duet2e4000d",
+        "rate": 60,
+        "check": 24
+      },
+      "expo": {
+        "STUDY_AGENT": "out/study/duet2/player-4000.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/duet2/partner-4000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "exe": "97488a9bcc62c6d05afd2da2c49035e7123658031bc0b598d2262fd08d070b36",
+      "weights": {
+        "out/study/duet2/player-4000.bin": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "out/study/hs1/height-24.bin": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "out/study/duet2/partner-4000.bin": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+      },
+      "code": {
+        "prefix_cases.cpp": "ae912b71297dbd9cfcc8f91241fc73a5dd9b6d42a0ed5daa3ba567d24ca479de",
+        "duals.cpp": "2ec86d9825a007760ca9a99c1e4e55c2db82c0664f76f67135af82dd4e9414d7",
+        "after.cpp": "e9eb428edc0c1b45228f4eab6c10fb9ddc66b4f1d0194a49da17976d0accd4b3",
+        "pause.hpp": "15959910e960df1f962ca5846502fb8e831a52addf8f149c1325775b98c1acb6",
+        "flow.hpp": "b8b99a0a463eb64b0278b195ee4e7c031c8737d4194f7f4be01ae071b5061968",
+        "observed.hpp": "fb61aa1460c3ddda99307a2865f1c9f09b8c279e0a08c2a6324066c5ef0099ba",
+        "diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+        "stage.hpp": "a8830bb32fe2ba9f49583a7d34b093a0dbb034ce20fbc46bc179d48092ec9997",
+        "prefix_run.py": "a856fe309b269118b9752b893c925474ac708cbf70a5915ddc7e6a684cc868a1"
+      }
+    },
+    "results": {
+      "plans": 2980,
+      "rows": 7359,
+      "checked": 5389,
+      "disagreements": 1841,
+      "immediate": 5637,
+      "joined": 7046,
+      "gain": 51,
+      "loss": 31,
+      "win": 19,
+      "files": {
+        "teacher/cases.csv": "66f919d3198f3a777ddb7b67070639e2b941f8298f82ea13f26718495cbbfb13",
+        "teacher/params.json": "1dc0ae398d84b95a3b17bf03968fb7443041ef6d29d34f8dfc86f02f8000cdea",
+        "batch/cases.csv": "a36dff5cc9b750de1f9afadcc81e761f091d4c07572ec9134e60e402f75824f3",
+        "batch/params.json": "5bcc2afa9f014357b621505ebc0afb01de6a13007fbecd220ea8b5dc498eb38b",
+        "batch/records": "f865824ba509d79528114d1b87de4247fbffc7ed6f1d2d8672487970d076d4ba",
+        "setup.json": "e10f73a1904c17aec9edb3dfd5b81bf55174409e62865e5df9e36b6a63e19c01"
+      }
+    }
+  },
+  "batchtest": {
+    "inputs": {
+      "parameters": {
+        "name": "batchtest",
+        "seed": 812560531714,
+        "games": 32,
+        "exe": "out\\study\\prefix-cases.exe",
+        "jobs": 1,
+        "teacher": "duet2e4000d",
+        "rate": 45,
+        "check": 0
+      },
+      "expo": {
+        "STUDY_AGENT": "out/study/duet2/player-4000.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/duet2/partner-4000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "exe": "97488a9bcc62c6d05afd2da2c49035e7123658031bc0b598d2262fd08d070b36",
+      "weights": {
+        "out/study/duet2/player-4000.bin": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "out/study/hs1/height-24.bin": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "out/study/duet2/partner-4000.bin": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+      },
+      "code": {
+        "prefix_cases.cpp": "ae912b71297dbd9cfcc8f91241fc73a5dd9b6d42a0ed5daa3ba567d24ca479de",
+        "duals.cpp": "2ec86d9825a007760ca9a99c1e4e55c2db82c0664f76f67135af82dd4e9414d7",
+        "after.cpp": "e9eb428edc0c1b45228f4eab6c10fb9ddc66b4f1d0194a49da17976d0accd4b3",
+        "pause.hpp": "15959910e960df1f962ca5846502fb8e831a52addf8f149c1325775b98c1acb6",
+        "flow.hpp": "b8b99a0a463eb64b0278b195ee4e7c031c8737d4194f7f4be01ae071b5061968",
+        "observed.hpp": "fb61aa1460c3ddda99307a2865f1c9f09b8c279e0a08c2a6324066c5ef0099ba",
+        "diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+        "stage.hpp": "a8830bb32fe2ba9f49583a7d34b093a0dbb034ce20fbc46bc179d48092ec9997",
+        "prefix_run.py": "a856fe309b269118b9752b893c925474ac708cbf70a5915ddc7e6a684cc868a1"
+      }
+    },
+    "results": {
+      "plans": 2248,
+      "rows": 6048,
+      "checked": 0,
+      "disagreements": 1666,
+      "immediate": 4484,
+      "joined": 5784,
+      "gain": 26,
+      "loss": 6,
+      "win": 18,
+      "files": {
+        "teacher/cases.csv": "1516da864ed24573fa9968c9a68361ad8c4efb7aafdfb3e9b02fdc85e3d5c84a",
+        "teacher/params.json": "8a9920b9cac7466e5fa748ce3c9e3631e14ad7bb1d92dcc3578d700826bc5288",
+        "batch/cases.csv": "0e3d648770a6bd91049cd107cffe43681e1f38ff2f997259d951bd056bb8c9f4",
+        "batch/params.json": "6d72eca06e49f731b3039ff1f58b4d2a53fe7e89ce9eeb11961a105c445510bb",
+        "batch/records": "68af8d7a3dd577d8542cbb5ee8f6007b66a00f62786c24a2814caf893775c3a3",
+        "setup.json": "efd59c05a277439e07c3f884bb0116f64aa6feddc8a944c535ab6819e77844b1"
+      }
+    }
+  },
+  "batch1": {
+    "inputs": {
+      "parameters": {
+        "name": "batch1",
+        "seed": 812561731714,
+        "games": 8192,
+        "exe": "out\\study\\prefix-cases.exe",
+        "jobs": 5,
+        "teacher": "duet2e4000d",
+        "rate": 40,
+        "check": 8
+      },
+      "expo": {
+        "STUDY_AGENT": "out/study/duet2/player-4000.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/duet2/partner-4000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "exe": "97488a9bcc62c6d05afd2da2c49035e7123658031bc0b598d2262fd08d070b36",
+      "weights": {
+        "out/study/duet2/player-4000.bin": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "out/study/hs1/height-24.bin": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "out/study/duet2/partner-4000.bin": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+      },
+      "code": {
+        "prefix_cases.cpp": "ae912b71297dbd9cfcc8f91241fc73a5dd9b6d42a0ed5daa3ba567d24ca479de",
+        "duals.cpp": "2ec86d9825a007760ca9a99c1e4e55c2db82c0664f76f67135af82dd4e9414d7",
+        "after.cpp": "e9eb428edc0c1b45228f4eab6c10fb9ddc66b4f1d0194a49da17976d0accd4b3",
+        "pause.hpp": "15959910e960df1f962ca5846502fb8e831a52addf8f149c1325775b98c1acb6",
+        "flow.hpp": "b8b99a0a463eb64b0278b195ee4e7c031c8737d4194f7f4be01ae071b5061968",
+        "observed.hpp": "fb61aa1460c3ddda99307a2865f1c9f09b8c279e0a08c2a6324066c5ef0099ba",
+        "diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+        "stage.hpp": "a8830bb32fe2ba9f49583a7d34b093a0dbb034ce20fbc46bc179d48092ec9997",
+        "prefix_run.py": "a856fe309b269118b9752b893c925474ac708cbf70a5915ddc7e6a684cc868a1"
+      }
+    },
+    "results": {
+      "plans": 468188,
+      "rows": 1177395,
+      "checked": 1252,
+      "disagreements": 322933,
+      "immediate": 876509,
+      "joined": 1123019,
+      "gain": 4111,
+      "loss": 4602,
+      "win": 4124,
+      "files": {
+        "teacher/cases.csv": "f21c0d8b26b1f30adade2e0eac6325cb6590331c6411e3b983e2e8c14ee3f5bb",
+        "teacher/params.json": "18c1826264a6872f1a76d76ec0d682b4f25deb9ea7edaf04c67725f6301a2294",
+        "batch/cases.csv": "3fc4c352956f31366d6879449cd80dd551dfd9f543ba24eab258e557181077e8",
+        "batch/params.json": "74cc08827c353e6428c1ae5adfca35e920f73989a80e5d1f02cadcc4b17a4c80",
+        "batch/records": "b47dfaff2cd4d4e987675952adc039dba5390f193cb57cbd38d58d2fec347af1",
+        "setup.json": "2b8682535f50786197fe9b55c20cc42bf20cd769a7a102c0394dcf4fa0a3427d"
+      }
+    }
+  },
+  "batch2": {
+    "inputs": {
+      "parameters": {
+        "name": "batch2",
+        "seed": 812562931714,
+        "games": 2048,
+        "exe": "out\\study\\prefix-cases.exe",
+        "jobs": 2,
+        "teacher": "duet2e4000d",
+        "rate": 40,
+        "check": 12
+      },
+      "expo": {
+        "STUDY_AGENT": "out/study/duet2/player-4000.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/duet2/partner-4000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "exe": "97488a9bcc62c6d05afd2da2c49035e7123658031bc0b598d2262fd08d070b36",
+      "weights": {
+        "out/study/duet2/player-4000.bin": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "out/study/hs1/height-24.bin": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "out/study/duet2/partner-4000.bin": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+      },
+      "code": {
+        "prefix_cases.cpp": "ae912b71297dbd9cfcc8f91241fc73a5dd9b6d42a0ed5daa3ba567d24ca479de",
+        "duals.cpp": "2ec86d9825a007760ca9a99c1e4e55c2db82c0664f76f67135af82dd4e9414d7",
+        "after.cpp": "e9eb428edc0c1b45228f4eab6c10fb9ddc66b4f1d0194a49da17976d0accd4b3",
+        "pause.hpp": "15959910e960df1f962ca5846502fb8e831a52addf8f149c1325775b98c1acb6",
+        "flow.hpp": "b8b99a0a463eb64b0278b195ee4e7c031c8737d4194f7f4be01ae071b5061968",
+        "observed.hpp": "fb61aa1460c3ddda99307a2865f1c9f09b8c279e0a08c2a6324066c5ef0099ba",
+        "diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+        "stage.hpp": "a8830bb32fe2ba9f49583a7d34b093a0dbb034ce20fbc46bc179d48092ec9997",
+        "prefix_run.py": "a856fe309b269118b9752b893c925474ac708cbf70a5915ddc7e6a684cc868a1"
+      }
+    },
+    "results": {
+      "plans": 115610,
+      "rows": 289810,
+      "checked": 1565,
+      "disagreements": 78900,
+      "immediate": 216390,
+      "joined": 276017,
+      "gain": 1119,
+      "loss": 1313,
+      "win": 977,
+      "files": {
+        "teacher/cases.csv": "6714d195d0351051e0e50daf8cd83d690ca393d9a409abed70e1b92735f99d7e",
+        "teacher/params.json": "5e9da14264b719607260663bab2a7fdd1bfa93eadd309f3751c104e8d7b8ad98",
+        "batch/cases.csv": "e75a025350a3e0c90d6ac61002acc7d093499daa9442766f9f50f78b20819947",
+        "batch/params.json": "2a542082a02a96d2e519e9514f9487be74d9247c6f26f6929cbf9d9d16e568e9",
+        "batch/records": "eaf5f25e5c26903f68de537c754c7b0d53545fcb944d09fc67fc1f6508b44915",
+        "setup.json": "78f8ff0c14036aabd06f028a34bf1b58a26d14385040997418f6077423204ae3"
+      }
+    }
+  }
+}

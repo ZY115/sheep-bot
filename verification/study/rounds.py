@@ -977,6 +977,21 @@ for letter,host in [('d','duet2e4000g'),('l','glances'),('r','bothRd48'),('f','b
                     ARMS[key]=dict(template,BATCH_PLAN=binary,BATCH_PRICE=credit,BATCH_REBATE=rebate)
 
 
+# Verify the public space left at successive attainable clears.
+for label,host in [('r','bothRd48'),('f','bothFd48'),('h','savepay50v1'),
+                   ('a','planf1e14p500r0'),('b','planf1e14p800r0'),
+                   ('c','planf1e14p1500r0'),('d','planr1e14p1500r0')]:
+    assert ARMS[host]['RESERVE']>0
+    for depth in (2,3,4,5):
+        for cost in (0,1,6):
+            for minimum in (1,2):
+                for scope in (0,1,2):
+                    key=f'cover{label}{depth}c{cost}n{minimum}s{scope}'
+                    assert key not in ARMS
+                    ARMS[key]=dict(ARMS[host],ROOM_DEPTH=depth,ROOM_COST=cost,ROOM_MIN=minimum,
+                                   ROOM_SCOPE=scope,ROOM_NODES=4096)
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

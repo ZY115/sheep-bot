@@ -1,0 +1,69 @@
+{
+  "options": {
+    "out": "out\\study\\buttons0",
+    "check": "out\\study\\batchtest",
+    "train": "out\\study\\batch0",
+    "epochs": 2,
+    "lr": 0.002,
+    "seed": 38075449,
+    "batch": 128,
+    "plain": false,
+    "test": false
+  },
+  "train": {
+    "plans": 2980,
+    "rows": 7359,
+    "checked": 5389,
+    "disagreements": 1841,
+    "immediate": 5637,
+    "joined": 7046,
+    "gain": 51,
+    "loss": 31,
+    "win": 19,
+    "files": {
+      "teacher/cases.csv": "66f919d3198f3a777ddb7b67070639e2b941f8298f82ea13f26718495cbbfb13",
+      "teacher/params.json": "1dc0ae398d84b95a3b17bf03968fb7443041ef6d29d34f8dfc86f02f8000cdea",
+      "batch/cases.csv": "a36dff5cc9b750de1f9afadcc81e761f091d4c07572ec9134e60e402f75824f3",
+      "batch/params.json": "5bcc2afa9f014357b621505ebc0afb01de6a13007fbecd220ea8b5dc498eb38b",
+      "batch/records": "f865824ba509d79528114d1b87de4247fbffc7ed6f1d2d8672487970d076d4ba",
+      "setup.json": "e10f73a1904c17aec9edb3dfd5b81bf55174409e62865e5df9e36b6a63e19c01"
+    }
+  },
+  "check": {
+    "plans": 2248,
+    "rows": 6048,
+    "checked": 0,
+    "disagreements": 1666,
+    "immediate": 4484,
+    "joined": 5784,
+    "gain": 26,
+    "loss": 6,
+    "win": 18,
+    "files": {
+      "teacher/cases.csv": "1516da864ed24573fa9968c9a68361ad8c4efb7aafdfb3e9b02fdc85e3d5c84a",
+      "teacher/params.json": "8a9920b9cac7466e5fa748ce3c9e3631e14ad7bb1d92dcc3578d700826bc5288",
+      "batch/cases.csv": "0e3d648770a6bd91049cd107cffe43681e1f38ff2f997259d951bd056bb8c9f4",
+      "batch/params.json": "6d72eca06e49f731b3039ff1f58b4d2a53fe7e89ce9eeb11961a105c445510bb",
+      "batch/records": "68af8d7a3dd577d8542cbb5ee8f6007b66a00f62786c24a2814caf893775c3a3",
+      "setup.json": "efd59c05a277439e07c3f884bb0116f64aa6feddc8a944c535ab6819e77844b1"
+    }
+  },
+  "train_classes": [
+    5637,
+    668,
+    771,
+    201,
+    31,
+    51
+  ],
+  "check_classes": [
+    4484,
+    619,
+    713,
+    200,
+    6,
+    26
+  ],
+  "source": "e685a12472126232afef8381fa8a82b3af9b51ad5b357850ddce11fda13420c4",
+  "torch": "2.8.0+cu128"
+}

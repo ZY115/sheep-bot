@@ -18,6 +18,7 @@
 #include "lastdraw.hpp"
 #include "double_draw.hpp"
 #include "reserve.hpp"
+#include "continuity.hpp"
 #include "substitute.hpp"
 #include "precedence.hpp"
 #include "bottlenecks.hpp"
@@ -70,6 +71,7 @@ struct Flow {
   DrawPolicy draw;
   DoublePolicy future;
   Reserve reserve;
+  KeepRoom keep;
   Substitute substitute;
   Precedence precedence;
   OptionsPolicy routes;
@@ -160,6 +162,8 @@ struct Flow {
     if(future.depth&&(draw.mode||chain||risk||alternative.model||review.projected()||pace||veto))
       throw std::invalid_argument("future draws require one new observation per tap");
     reserve.configure(option);
+    keep.configure(option);
+    if(keep.depth&&!reserve.horizon)throw std::logic_error("room curve without a reservation");
     substitute.configure(option);
     precedence.configure(option);
     routes.configure(option);
@@ -638,6 +642,13 @@ struct Flow {
     return decide(original,kinds,bud,result,cfg,nullptr,trail,active);
   }
 
+  template<class List>
+  int reserveIfSupported(const View& v,int kinds,const List& order)const{
+    int i=reserve.nominate(v,kinds,order);
+    if(i>=0&&keep.depth&&!keep.permits(v,kinds,order.front().tile,i))return -1;
+    return i;
+  }
+
   template<class Params,class Result>
   bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
               std::vector<Pause::Row>* examples=nullptr,Trail* trail=nullptr,bool active=false)const{
@@ -669,7 +680,7 @@ struct Flow {
         trail->commit(original,proposed,plan);
       }
     }
-    if(proposed<0&&reserve.horizon)proposed=reserve.nominate(original,kinds,result.c);
+    if(proposed<0&&reserve.horizon)proposed=reserveIfSupported(original,kinds,result.c);
     if(proposed<0&&!active&&precedence.gain)
       proposed=precedence.nominate(original,kinds,result.c);
     bool wait=false;
@@ -705,7 +716,7 @@ struct Flow {
       if(batchCap&&v.bar.size()>=3){
         if(tight.criterion&&tight.nominate(v,kinds,next)>=0)break;
         if(!protectOrder.period&&protectOrder.flags&&protectOrder.next(v,next)>=0)break;
-        if(reserve.horizon&&reserve.nominate(v,kinds,next)>=0)break;
+        if(reserve.horizon&&reserveIfSupported(v,kinds,next)>=0)break;
         if(substitute.depth&&substitute.nominate(v,kinds,next)>=0)break;
       }
       if(precedence.gain&&precedence.nominate(v,kinds,next)>=0)break;

@@ -1,0 +1,24 @@
+{
+  "source": "986a920c99bfb2fb7c32d4b51c2bb0faea2890d9bcf9619b7a6a04fa86d98d21",
+  "exe": "f821b80967a03b90630fed05f74685d53e26079f06360950b97d542c45679e47",
+  "weights": "eab2a506d733d6d8f22c307cf05114bec4f68f851ab40b46e69f85ac0fb6fef1",
+  "data": "eaf5f25e5c26903f68de537c754c7b0d53545fcb944d09fc67fc1f6508b44915",
+  "seed": 537688911,
+  "plans": 8192,
+  "prefixes": 20642,
+  "probabilities": 123852,
+  "max_error": 3.5762786865234375e-07,
+  "changed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "comparisons": 73728,
+  "max_regret": 0.0
+}
