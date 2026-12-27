@@ -6,11 +6,23 @@
 #include <stdexcept>
 namespace lane {
 struct Reserve {
-  int horizon=0,flags=0,ready=0;
+  int horizon=0,flags=0,ready=0,distinct=0;
+  // With two groups available, ask whether the two triples have a
+  // unique set of currently recognized members. A new matching tile
+  // on the pile can then change the available choice of physical cards.
+  bool accepts(bool spare,int held,int hitCopies,int optionCopies)const{
+    if(!spare)return !(distinct&8)||held==0;
+    if((distinct&1)&&hitCopies!=3)return false;
+    if((distinct&2)&&optionCopies!=3)return false;
+    return true;
+  }
   template<class Get>void configure(Get get){
     horizon=get("STUDY_RESERVE",0);
     flags=get("STUDY_RESERVE_FLAGS",0);
     ready=get("STUDY_RESERVE_READY",0);
+    distinct=get("STUDY_RESERVE_DISTINCT",0);
+    if(distinct<0||distinct>15||(distinct&&(ready!=7||!horizon)))
+      throw std::invalid_argument("need a guarded reserve with alternate groups");
     if(horizon<0||horizon>4||flags<0||flags>255||ready<0||ready>7)
       throw std::logic_error("invalid reserve options");
   }
@@ -25,6 +37,7 @@ struct Reserve {
     const auto& q=g.q;
     bool stored=q.group==2&&q.hit==1;
     if(v.bar.size()==6){
+      if(distinct&4)return -1;
       if(!(flags&16)&&!(ready>=5&&stored))return -1;
       for(auto& c:rank){
         int i=c.tile,k=v.type[i];
@@ -56,6 +69,7 @@ struct Reserve {
       if(!spare&&(((flags&2)&&q.group!=1)||((flags&8)&&q.dim[t]<2)||
                   ((flags&4)&&has!=2)||ready==3))continue;
       if(spare&&(ready==2||ready>=6)&&q.held[k])continue;
+      if(distinct&&!accepts(spare,q.held[k],q.held[t]+q.free[t]+q.dim[t],has+q.dim[k]))continue;
       // The two tiles are already lit. The non-hit goes into slot six,
       // the old hit clears slot seven. Compare their joint continuation
       // with immediately spending the hit, still on the original graph.

@@ -1021,6 +1021,18 @@ for letter,host in [('p','planf1e14p500r0'),('q','planf1e14p800r0'),('f','bothFd
                     ARMS[key]=x
 
 
+# Intervene only when there is no surplus recognized copy in one or
+# both complete groups. Also test limiting changes to a five-card tray.
+for letter,host in [('p','planf1e14p500r0'),('f','bothFd48'),('r','bothRd48'),
+                    ('w','planr1e14p1500r0'),('a','relay2e500p'),('b','relay2e2000p')]:
+    assert ARMS[host]['RESERVE_READY']==7
+    for mask in range(16):
+        for trigger in (3,4):
+            key=f'exact{letter}{mask}b{trigger}'
+            assert key not in ARMS
+            ARMS[key]=dict(ARMS[host],RESERVE_DISTINCT=mask,DRAW_FROM=trigger)
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
