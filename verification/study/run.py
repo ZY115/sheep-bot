@@ -82,16 +82,18 @@ def run(name,dataset='dev',variant='base',ids=None,build='build',jobs=16,**opts)
     model=sha(env['STUDY_NET'] or 'solver/blind.bin')
     agent=sha(env['STUDY_AGENT']) if env.get('STUDY_AGENT') else None
     value=sha(env['STUDY_VALUE']) if env.get('STUDY_VALUE') else None
+    face=sha(env['STUDY_FACE']) if env.get('STUDY_FACE') else None
     print('run',name,variant,dataset,opts,flush=True)
     subprocess.run([exe,src,id_file,dest],check=True,env=env)
     info=dict(build=sha(config),dataset=dataset,manifest=sha(src/'manifest.csv'),ids=sha(id_file),
               parameters=dict(JOBS=jobs,**opts),results=sha(dest/'games.csv'))
-    info.update(exe=sha(exe),model=model,agent=agent,value=value,
+    info.update(exe=sha(exe),model=model,agent=agent,value=value,face=face,
                 settings={k:env[k] for k in sorted(env) if k.startswith('STUDY_') or
                           k in ('GUARD','LATE','SIMS','HARD','MILLIS','MOST','DETAILS','PROFILE','JOBS')})
     assert model==sha(env['STUDY_NET'] or 'solver/blind.bin')
     if agent:assert agent==sha(env['STUDY_AGENT'])
     if value:assert value==sha(env['STUDY_VALUE'])
+    if face:assert face==sha(env['STUDY_FACE'])
     (dest/'meta.json').write_text(json.dumps(info,indent=2)+'\n')
     data=indexed(dest/'games.csv')
     assert set(data)==set(ids)

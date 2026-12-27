@@ -15,7 +15,8 @@ struct Frame {
 };
 static_assert(sizeof(Frame)==(1+192+80+5)*4);
 int main(int argc,char**argv){
-  if(argc!=6||std::filesystem::exists(argv[1]))return 1;
+  const bool relaxed=argc==7&&std::string(argv[6])=="--relaxed";
+  if((argc!=6&&!relaxed)||std::filesystem::exists(argv[1]))return 1;
   int count=std::stoi(argv[2]);uint64_t seed=std::stoull(argv[3]);
   lane::Player model;
   lane::Forecast critic;
@@ -34,11 +35,11 @@ int main(int argc,char**argv){
     int n=0;
     while(!sim.done()){
       auto& rec=frames[n];
-      int act=lane::greedy(model,sim,&rec.logit);
+      int act=lane::greedy(model,sim,&rec.logit,relaxed);
       if(act<0)break;
       rec.tile=act;
       lane::Input input;
-      if(!input.prepare(sim)||!input.features(sim,act,rec.x)||
+      if(!input.prepare(sim)||!input.features(sim,act,rec.x,relaxed)||
          !critic.inventory(sim,rec.features))return 3;
       rec.pred=critic.evaluate(rec.features);
       if(!sim.dryStep(act))return 4;

@@ -92,12 +92,12 @@ struct Input {
     }
     return q.hit||q.slot<6;
   }
-  bool features(const Sim& s,int i,float* x)const{
+  bool features(const Sim& s,int i,float* x,bool relaxed=false)const{
     const auto& d=s.d;
     if(i<0 || i>=s.b.n || d.where[i]<0 || d.where[i]>=d.nopen)return false;
     Action a;
     a.type=d.type[i];a.h=s.b.height[i];a.load=s.b.load[i];a.n=0;
-    if(a.type<0||a.type>=q.types||(q.hit&&q.held[a.type]!=2))return false;
+    if(a.type<0||a.type>=q.types||(q.hit&&(!relaxed||q.slot>=6)&&q.held[a.type]!=2))return false;
     for(int u:s.b.under[i]){
       if(a.n>=6)break;
       int j=a.n++;
@@ -109,14 +109,14 @@ struct Input {
     return true;
   }
 };
-inline int greedy(const Player& model,const Sim& s,float* selected=nullptr){
+inline int greedy(const Player& model,const Sim& s,float* selected=nullptr,bool relaxed=false){
   Input f;
   if(!f.prepare(s))return -1;
   if(model.context){
     float pooled[128]={},saved[A*64],score[A];int candidates[A],n=0;
     for(int k=0;k<s.d.nopen;++k){
       int i=s.d.open[k];float x[D];
-      if(!f.features(s,i,x))continue;
+      if(!f.features(s,i,x,relaxed))continue;
       if(n==A)return -1;
       candidates[n]=i;score[n]=model.evaluate(x,pooled,saved+n*64);++n;
     }
@@ -130,7 +130,7 @@ inline int greedy(const Player& model,const Sim& s,float* selected=nullptr){
   float top=-1e30f;int best=-1;
   for(int k=0;k<s.d.nopen;++k){
     const int i=s.d.open[k];float x[D];
-    if(!f.features(s,i,x))continue;
+    if(!f.features(s,i,x,relaxed))continue;
     const float score=model.evaluate(x);
     if(score>top||(score==top&&i<best))top=score,best=i;
   }

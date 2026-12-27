@@ -40,10 +40,40 @@ def tune(folder):
 
 def guided(folder):
     tree=folder/'tree.hpp'
+    deal=folder/'deal.hpp'
+    edit(deal,'#pragma once','#pragma once\n#include "gpu/assign.hpp"')
+    edit(deal,'  const Guess& g; Sim::Data base;', '  face::Assignment assignment;\n  const Guess& g; Sim::Data base;')
+    edit(deal,'    if (slow) { std::vector<int8_t> ty',
+         '    if(!assignment.entries.empty())assignment.apply(pool,n,r);\n    if (slow) { std::vector<int8_t> ty')
     edit(folder/'race.cpp','study::begin(v,budget,round);','study::begin(v,budget,round);lane::bind(v);')
     edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/options.hpp"\n#include "branch.hpp"')
     edit(tree,'#include "branch.hpp"','#include "branch.hpp"\n#include "outcomes.hpp"')
     edit(tree,'#include "outcomes.hpp"','#include "outcomes.hpp"\n#include "halving.hpp"')
+    edit(tree,'#include "halving.hpp"','#include "halving.hpp"\n#include "gpu/reweight.hpp"')
+    edit(tree,'#include "gpu/reweight.hpp"','#include "gpu/reweight.hpp"\n#include "postpone.hpp"')
+    edit(tree,'#include "postpone.hpp"','#include "postpone.hpp"\n#include "reserve.hpp"')
+    edit(tree,'  if (c.size() == 1 && !rate) return c;',
+         '''  if(!clear&&reserve::reduce(gs,bud,types,p,road!=nullptr,c))road->observe=true;
+  if (c.size() == 1 && !rate) return c;''')
+    edit(tree,'          sim.dryStep(next);',
+         '          sim.dryStep(enableEstimate?reserve::spare(sim,next):next);')
+    edit(tree,'        if (sim.d.slot >= 2) {','        int bank=-1;\n        if (sim.d.slot >= 2) {')
+    edit(tree,'          if (hits == 1) { a[0] = {1000, move};',
+         '''          if ((reserve::mode&2)&&enableEstimate&&dry&&hits==1&&reserve::alone(sim,move))bank=move;
+          else if (hits == 1) { a[0] = {1000, move};''')
+    edit(tree,'sim.scores([&](int i, float v) { a[m++] = {v, i};',
+         'sim.scores([&](int i, float v) { if(bank>=0&&bank==i)return; a[m++] = {v, i};')
+    edit(tree,'    }else a.line = ahead(gs,table,a.c[0],types,p,net,bud,road);',
+         '''    }else {
+      postpone::Choice delay;
+      delay.save(gs,a.c[0],bud,!road.path.empty()||road.observe);
+      a.line=ahead(gs,table,a.c[0],types,p,net,bud,road);
+      delay.revise(a.line);
+    }''')
+    edit(tree,'      cluster.sample(d,copies,bud,r);\n    });',
+         '''      cluster.sample(d,copies,bud,r);
+    });
+    if(!clear&&bud.blindMode&&!bud.afterItem)face::update.prepare(table);''')
     edit(tree,'  auto once = [&](int id, int k) {',
          '''  halving::Pool halve(int(c.size()),bud.rollouts,paired&&nt==1&&!clear&&bud.blindMode);
   auto once = [&](int id, int k) {''')
@@ -105,4 +135,4 @@ def guided(folder):
   if(!clear)lane::look.apply(table,p,bud,c);
   if(!clear)branch::risk.apply(table,p,bud,c);
   std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; }); if (int(c.size())''')
-    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),lane::look.read(),branch::risk.read(),true); }\n#include "driver.hpp"')
+    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),lane::look.read(),branch::risk.read(),face::update.read(),true); }\n#include "driver.hpp"')

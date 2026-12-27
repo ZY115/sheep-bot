@@ -14,7 +14,7 @@ def compare(args):
     torch.backends.cuda.matmul.allow_tf32=False
     rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,278)
     batch=len(rec)
-    sim=Simulator(args.decks,batch,aggregate=True)
+    sim=Simulator(args.decks,batch,aggregate=True,relaxed=args.relaxed)
     def get(what,path):
         state=torch.load(path,weights_only=True,map_location='cuda')
         net=(what('fuse.weight' in state) if what==Player else what()).cuda().eval()
@@ -53,5 +53,6 @@ def compare(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
+    p.add_argument('--relaxed',action='store_true')
     for field in ['frames','decks','player','value']:p.add_argument(field,type=Path)
     compare(p.parse_args())

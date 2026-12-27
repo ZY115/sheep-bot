@@ -63,10 +63,10 @@ struct Public {
     Surface::geometry(facts);
     return facts.open&&(facts.hit||facts.slot<6);
   }
-  bool features(int i,float* x) const{
+  bool features(int i,float* x,bool relaxed=false) const{
     if(i<0||i>=int(options.size())||!options[i].h)return false;
     Action a=options[i];
-    if(facts.hit&&facts.held[a.type]!=2)return false;
+    if(facts.hit&&(!relaxed||facts.slot>=6)&&facts.held[a.type]!=2)return false;
     place[i].encode(facts,a,x);
     return true;
   }

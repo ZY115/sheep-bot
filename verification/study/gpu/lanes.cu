@@ -166,7 +166,13 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     __syncthreads();
     if(i<WIDTH)aggregate[id*WIDTH+i]=x[i];
 #endif
+#ifdef LANE_RELAXED
+    // At six slots only a capture is legal. With space left a later
+    // capture of a newly exposed copy can be strictly better.
+    const bool allowed=live && !mask && (s.slot<6||s.held[g.cells[i].kind]==2);
+#else
     const bool allowed=live && !mask && (!s.hit||s.held[g.cells[i].kind]==2);
+#endif
     const unsigned ballot=__ballot_sync(~0u,allowed);
     if((i&31)==0)counts[i>>5]=__popc(ballot);
     __syncthreads();

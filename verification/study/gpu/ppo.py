@@ -134,13 +134,14 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface)
+    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed)
     validation=sim.load(args.test)
     net=Player(args.context).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
         if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
         net.load_state_dict(params)
+    if args.relaxed:net.prior[18]+=args.capture
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
@@ -239,6 +240,8 @@ if __name__=='__main__':
     p.add_argument('--limit',type=int)
     p.add_argument('--jitter',type=float,default=0.)
     p.add_argument('--surface',action='store_true')
+    p.add_argument('--relaxed',action='store_true')
+    p.add_argument('--capture',type=float,default=5.)
     p.add_argument('--context',action='store_true')
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)

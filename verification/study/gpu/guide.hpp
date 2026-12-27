@@ -10,6 +10,7 @@ struct Config {
   Forecast forecast{};
   bool compact=false;
   bool surface=false;
+  bool relaxed=false;
   int head=1;
   double odds=.65;
   int mode=0,limit=8,minimum=0,maximum=100, leaf=0, valueLeft=640;
@@ -32,6 +33,7 @@ struct Config {
     blend=.01*get("STUDY_BLEND",100);
     head=get("STUDY_HEAD",1);odds=.01*get("STUDY_ODDS",65);
     surface=get("STUDY_SURFACE",0)!=0;
+    relaxed=get("STUDY_FREE",0)!=0;
     if((surface&&(!hasActor||(leaf&&!compact)))||
        temperature<=0||limit<=0||strength<0||mode<0||mode>3||(mode==2&&strength>1)||
        (!hasActor&&mode)||head<1||head>3||odds<0||odds>1||
@@ -86,7 +88,7 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   for(size_t i=0;i<base.lit.size();++i){
     const int t=base.s.type[i];
     if(t<0 || t>=kinds || !base.lit[i] || base.s.gone[i])continue;
-    if(bar[t]==2&&!hits){options.clear();hits=true;}
+    if(bar[t]==2&&!hits&&!cfg.relaxed){options.clear();hits=true;}
     if(bar[t]==2 || (!hits&&base.s.bar.size()<CAP-1))options.push_back({int(i)});
   }
   if(options.empty())return options;
@@ -105,7 +107,7 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   if(cfg.surface){
     if(!available||scene.options.size()!=base.lit.size()||
        std::any_of(base.s.gone.begin(),base.s.gone.begin()+base.lit.size(),[](auto c){return c!=0;}))return {};
-    if(!infer([&](int i,float* x){return scene.features(i,x);}))return {};
+    if(!infer([&](int i,float* x){return scene.features(i,x,cfg.relaxed);}))return {};
     for(size_t i=0;i<options.size();++i){options[i].n=1;options[i].score=score[i];}
     std::stable_sort(options.begin(),options.end(),[](auto& a,auto& b){return a.score>b.score;});
     double sum=0;
@@ -121,7 +123,7 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
     Rng r(bud.seed+40387+w);table.deal(sim,r);
     Input view;
     if(!view.prepare(sim))continue;
-    if(!infer([&](int i,float* x){return view.features(sim,i,x);}))continue;
+    if(!infer([&](int i,float* x){return view.features(sim,i,x,cfg.relaxed);}))continue;
     const float best=*std::max_element(score.begin(),score.end());
     ++valid;
     double total=0;

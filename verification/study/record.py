@@ -80,7 +80,7 @@ def archive(name,ref,arms):
         shutil.copyfile(signature,dest/signature_name)
         m['build_file']=signature_name
         for key,opt,default in [('agent','STUDY_AGENT',None),('model','STUDY_NET','solver/blind.bin'),
-                                ('value','STUDY_VALUE',None)]:
+                                ('value','STUDY_VALUE',None),('face','STUDY_FACE',None)]:
             path=m['parameters'].get(opt,default)
             if not path:continue
             if key in m:assert sha(path)==m[key]

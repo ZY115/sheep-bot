@@ -9,22 +9,9 @@ ROWS=288
 WIDTH=2+19*ROWS
 
 
-class Simulator:
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False):
+class Kernel:
+    def __init__(self,source,entry=b'observe'):
         torch.cuda.init()
-        self.batch=batch
-        self.device=torch.device('cuda')
-        self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
-        self.states[:,0]=-1
-        self.summary=None
-        source=(HERE/'features.h').read_bytes()+b'\n'
-        if surface:
-            if aggregate:raise ValueError('The inventory and screen actors use different encoders')
-            source+=b'#define LANE_SURFACE\n'+(HERE/'surface.h').read_bytes()+b'\n'
-        if aggregate:
-            source+=b'#define LANE_ESTIMATE\n'+(HERE/'summary.h').read_bytes()+b'\n'
-            self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
-        source+=(HERE/'lanes.cu').read_bytes()
         lib=Path(torch.__file__).resolve().parent/'lib'
         self.nv=nv=ct.WinDLL(str(lib/'nvrtc64_120_0.dll'))
         self.cu=cu=ct.WinDLL('nvcuda.dll')
@@ -52,7 +39,32 @@ class Simulator:
         self.module=ct.c_void_p()
         self.kernel=ct.c_void_p()
         check(cu.cuModuleLoadData(ct.byref(self.module),ptx))
-        check(cu.cuModuleGetFunction(ct.byref(self.kernel),self.module,b'observe'))
+        check(cu.cuModuleGetFunction(ct.byref(self.kernel),self.module,entry))
+
+    def launch(self,blocks,threads,*args):
+        pointers=[ct.c_void_p(x.data_ptr()) for x in args]
+        values=(ct.c_void_p*len(args))(*[ct.addressof(p) for p in pointers])
+        stream=ct.c_void_p(torch.cuda.current_stream().cuda_stream)
+        self.check(self.cu.cuLaunchKernel(self.kernel,blocks,1,1,threads,1,1,0,stream,values,None))
+
+
+class Simulator(Kernel):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False):
+        self.batch=batch
+        self.device=torch.device('cuda')
+        self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
+        self.states[:,0]=-1
+        self.summary=None
+        source=(HERE/'features.h').read_bytes()+b'\n'
+        if relaxed:source+=b'#define LANE_RELAXED\n'
+        if surface:
+            if aggregate:raise ValueError('The inventory and screen actors use different encoders')
+            source+=b'#define LANE_SURFACE\n'+(HERE/'surface.h').read_bytes()+b'\n'
+        if aggregate:
+            source+=b'#define LANE_ESTIMATE\n'+(HERE/'summary.h').read_bytes()+b'\n'
+            self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
+        source+=(HERE/'lanes.cu').read_bytes()
+        super().__init__(source)
         self.pool=self.load(dataset,limit)
         # A surface deck reserves the high bits of the load field for public
         # depth. A normal deck has height and load only.
@@ -73,10 +85,7 @@ class Simulator:
         assert all(x.dtype==torch.float32 for x in args[4:])
         assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,5120,64,4)]
         if self.summary is not None:args=(*args,self.summary)
-        pointers=[ct.c_void_p(x.data_ptr()) for x in args]
-        values=(ct.c_void_p*len(args))(*[ct.addressof(p) for p in pointers])
-        stream=ct.c_void_p(torch.cuda.current_stream().cuda_stream)
-        self.check(self.cu.cuLaunchKernel(self.kernel,self.batch,1,1,320,1,1,0,stream,values,None))
+        self.launch(self.batch,320,*args)
 
 
 if __name__=='__main__':

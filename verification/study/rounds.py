@@ -13,6 +13,11 @@ P4='out/study/ppo3/player-2800.bin'
 S1='out/study/surface1/player-9000.bin'
 C1='out/study/context1/player-500.bin'
 V1='out/study/compact1/value-448.bin'
+D1='out/study/density1/face-10.bin'
+S2='out/study/distill2/player-3200.bin'
+R0='out/study/free1/player-0.bin'
+R1='out/study/free1/player-1000.bin'
+F0='out/study/fork1/player-500.bin'
 
 def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
     return dict(AGENT=actor,MODE=mode,WEIGHT=mix,TEMP=temp,LIMIT=count,**kw)
@@ -36,6 +41,31 @@ ARMS={
  'p4':model(P4,28,150,2,3,QUOTA=4,SURVIVAL=0),
  'c1':model(C1,28,150,2,3,QUOTA=4,SURVIVAL=0),
  's1':model(S1,28,150,2,3,QUOTA=4,SURVIVAL=0,SURFACE=1),
+ 's2':model(S2,28,150,2,3,QUOTA=4,SURVIVAL=0,SURFACE=1),
+ 's3':model(S2,66,245,1,2,SURFACE=1,VALUE=V1,LEAF=3,HEAD=3,ODDS=75,PROBE=0),
+ 'face':dict(FACE=D1,DEGREE=2),
+ 'face1':dict(FACE=D1,RATE=90,SOFT=91),
+ 'face2':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,FACE=D1,DEGREE=2),
+ 'face3':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,FACE=D1,DEGREE=2,VALUE=V1,LEAF=0,SAMPLES=12,SCALE=34),
+ 'face4':model(P3,48,240,3,2,VALUE=V1,LEAF=3,HEAD=3,ODDS=75,PROBE=0,FACE=D1,RATE=80,DEGREE=2),
+ 'face5':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,FACE=D1,RATE=98,DEGREE=2,SOFT=80),
+ 'wait1':dict(DELAY=1),
+ 'wait2':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,DELAY=1),
+ 'wait3':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,DELAY=3),
+ 'wait4':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,DELAY=4),
+ 'bank':dict(BANK=1),
+ 'bankall':dict(BANK=7),
+ 'banktree':dict(BANK=6),
+ 'unlock0':model(R0,28,150,3,3,QUOTA=4,SURVIVAL=0,FREE=1,FLEX=1,FLEX_AT=0),
+ 'unlock1':model(R1,28,150,3,3,QUOTA=4,SURVIVAL=0,FREE=1,FLEX=1,FLEX_AT=0),
+ 'unlock2':model(R1,38,240,3,3,FREE=1,FLEX=2,FLEX_AT=10,BANK=7),
+ 'unlock3':model(R1,48,220,3,2,FREE=1,FLEX=1,FLEX_AT=0,VALUE=V1,LEAF=3,HEAD=3,ODDS=74,PROBE=0),
+ 'unlock4':model(R1,0,180,4,3,FREE=1,FLEX=1,FLEX_AT=20),
+ 'unlock5':model(R1,55,220,3,2,FREE=1,FLEX=1,FLEX_AT=0,FACE=D1,DEGREE=2,RATE=80),
+ 'guidedbank':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,BANK=7),
+ 'greedy0':model(R0,100,100,5,1,FREE=1,GUARD=0),
+ 'greedy1':model(R1,100,100,5,1,FREE=1,GUARD=0),
+ 'fork0':model(F0,28,150,2,3,QUOTA=4,SURVIVAL=0),
  'c2':model(C1,38,420,3,3,QUOTA=4,SURVIVAL=0,PROBE=0),
  'p3fast':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,PROBE=0,VALUE=V1,LEAF=3,HEAD=3),
  'q4':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=12,SCALE=34),

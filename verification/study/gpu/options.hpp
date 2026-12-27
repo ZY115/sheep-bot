@@ -21,7 +21,7 @@ struct Options {
     for(int j=0;j<depth;++j){
       if(j>0){
         if(neural){
-          action=greedy(config.model,sim);
+          action=greedy(config.model,sim,nullptr,config.relaxed);
           if(action<0)return 0;
         }else if(!sim.best(action))return 0;
       }

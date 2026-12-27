@@ -1,0 +1,29 @@
+{
+  "reference": "a93a8825fc0e00af9db06aefd414a3e62d46ab2caa382b45d8f9410797112182",
+  "dataset": "cc62bb89984b438d27a32940fdf365939c7321d15c542c915659ba9eb52927b8",
+  "ids": "414c3a6f217371068c9663ceb2dd0b60eb98642feea6ff691986d3a055ab93c8",
+  "games": "d83c19384dc7cc0426c8d3b8f08702ee8014bfe7bd39f972fdff7f3db19eb013",
+  "weight": "b6ffc936cf7224321acc7275fa0f55c9fd6803cd5d6c2009519780ebaea5239a",
+  "predictor": "37449fc022bf6b4bdc4ab63e39444305fbc4d60e92ab826ae75309ed7c7c592a",
+  "train_actor": "a42261f739fae5ca17ca44d51945a1d7f40c3b77fdc627d46cb09ca76633af6a",
+  "profile": "Zig 0.15.2 c++ -target x86_64-windows-gnu -mcpu=x86_64_v3 -std=c++20 -O3 -ffast-math -Isolver -fno-sanitize=all -s",
+  "code": {
+    "reveal_eval.cpp": "1df89f2ed489773749c2edba12507a212170355e45b7c4455df327161c4ba406",
+    "conditional.cu": "1b002b15b089af163a3b696b788d60968b04ba29ad7aec40c2cf0fb3924f19ec",
+    "conditional.h": "3ecbcf72cf0c116d841ebd20a767aa9574915399ee6d958127fab33abb062768",
+    "conditional.py": "580c17192965612345e28328531f94ce3e181eb3b82759a76ef5153ac7d713cc",
+    "geometry.hpp": "3b0ce40d3142094551dfef8bba3ef86b63ace4381734009a9d89875e35b6d8dd",
+    "density.hpp": "2c130e47d2fbf94d6f93c66a7a54b7d91ffcaaeeec055872cc594b4dcb7b5fd0",
+    "reveals.cpp": "2388d0b3fd89553909dced91202bfff898e5c836a6feaefe77cbfbee1155afb6",
+    "check_density.cpp": "d3c5ad1b8f9618089ea7f50448b6e1a2d67f0af29482990df7f3d9bed1afef12",
+    "check_density.py": "af26fd8bfb585bf85ebcde9f6291b2e72bf4a0a16b9ecba5cc5a4cbed3bdfb68",
+    "diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+    "cuda.py": "95f8cba0dd8bfe247ad965bb5ad1b47568f3db4824327a51c02a3d99d8a7a49e"
+  },
+  "generators": {
+    "face-train.obs": "ed4bd169af46a94355842a840e349f72a346752c6e7189588689e7379aa091a8",
+    "face-train.maps": "ce95f24f2be1824888bbd32c2cbf3e53736521595f0db91b357a95d4548f6a5f",
+    "face-test.obs": "72c07a92e40a9290e860075b6a915a96e7ab082a56f1f64d8d4deb40ddfd47f8",
+    "face-test.maps": "09e4cdfc801cf4ccc6f75776b74e3410d3a2175a034a83d6699caaf65e00fbcb"
+  }
+}
