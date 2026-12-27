@@ -10,6 +10,7 @@
 #include "rescue.hpp"
 #include "messages.hpp"
 #include "timing.hpp"
+#include "pause.hpp"
 #include "height.hpp"
 #include <stdexcept>
 #include <numeric>
@@ -31,6 +32,7 @@ struct Flow {
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
   Intervention alternative;
+  Pause pause;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
   float strength=1.f;
@@ -86,6 +88,9 @@ struct Flow {
     }
     advice.load(option,specified);
     alternative.load(option,specified);
+    pause.load(option,specified);
+    if(pause.net&&(!chain||ordering||advice.reader))
+      throw std::runtime_error("the re-observation test requires an ordered public plan");
     if(alternative.model&&(pair||risk||advice.reader||messages||veto||pace||horizon!=3||kind!=1))
       throw std::runtime_error("switches require the plain public three-clear actor");
     if(advice.reader&&advice.turn&&chain)throw std::runtime_error("online forecasts require one step at a time");
@@ -446,7 +451,8 @@ struct Flow {
   }
 
   template<class Params,class Result>
-  bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg)const{
+  bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
+              std::vector<Pause::Row>* examples=nullptr)const{
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
@@ -456,6 +462,7 @@ struct Flow {
     View v=original;
     std::vector<int> id(v.pos.size());std::iota(id.begin(),id.end(),0);
     const int limit=std::min(span,bud.most);
+    float running=0;
     while(int(result.line.size())<limit){
       const size_t before=v.bar.size();
       const int prev=v.type[chosen];
@@ -477,6 +484,11 @@ struct Flow {
       }
       if(next.size()>1&&next[0].prior-next[1].prior<margin*.01f)break;
       if(chain==5&&original.type[j]!=original.type[result.line.back()])break;
+      if(pause.net||examples){
+        auto row=Pause::encode(original,result.c,result.line,v,id,next);
+        if(examples)examples->push_back(row);
+        if(pause.net&&pause.stop(row,running))break;
+      }
       result.line.push_back(j);
     }
     schedule(original,result);
