@@ -1,0 +1,244 @@
+{
+  "args": {
+    "out": "out\\study\\panel4",
+    "checkpoints": [
+      "duet2/0",
+      "duet2/4000",
+      "partner1/500",
+      "partner1/1500",
+      "partner1/2000",
+      "partner1/2500",
+      "partner1/3000",
+      "partner1/3500",
+      "partner1/4000",
+      "partner1/4500",
+      "partner1/5000",
+      "partner2/500",
+      "partner2/1500",
+      "partner2/2000",
+      "partner2/2500",
+      "partner2/3000",
+      "partner2/3500",
+      "partner2/4000",
+      "partner2/4500",
+      "partner2/5000",
+      "partner3/500",
+      "partner3/1500",
+      "partner3/2000",
+      "partner3/2500",
+      "partner3/3000",
+      "partner3/3500",
+      "partner3/4000",
+      "partner3/4500",
+      "partner3/5000"
+    ],
+    "batch": 512,
+    "decks": "out\\study\\rival-odds.bin",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "count": 32768
+  },
+  "sources": {
+    "reference": [
+      "out\\study\\room2\\player-12500.pt",
+      "out\\study\\vision1\\player-16000.pt"
+    ],
+    "duet2/0": [
+      "out\\study\\duet2\\player-0.pt",
+      "out\\study\\duet2\\partner-0.pt"
+    ],
+    "duet2/4000": [
+      "out\\study\\duet2\\player-4000.pt",
+      "out\\study\\duet2\\partner-4000.pt"
+    ],
+    "partner1/500": [
+      "out\\study\\partner1\\player-500.pt",
+      "out\\study\\partner1\\partner-500.pt"
+    ],
+    "partner1/1500": [
+      "out\\study\\partner1\\player-1500.pt",
+      "out\\study\\partner1\\partner-1500.pt"
+    ],
+    "partner1/2000": [
+      "out\\study\\partner1\\player-2000.pt",
+      "out\\study\\partner1\\partner-2000.pt"
+    ],
+    "partner1/2500": [
+      "out\\study\\partner1\\player-2500.pt",
+      "out\\study\\partner1\\partner-2500.pt"
+    ],
+    "partner1/3000": [
+      "out\\study\\partner1\\player-3000.pt",
+      "out\\study\\partner1\\partner-3000.pt"
+    ],
+    "partner1/3500": [
+      "out\\study\\partner1\\player-3500.pt",
+      "out\\study\\partner1\\partner-3500.pt"
+    ],
+    "partner1/4000": [
+      "out\\study\\partner1\\player-4000.pt",
+      "out\\study\\partner1\\partner-4000.pt"
+    ],
+    "partner1/4500": [
+      "out\\study\\partner1\\player-4500.pt",
+      "out\\study\\partner1\\partner-4500.pt"
+    ],
+    "partner1/5000": [
+      "out\\study\\partner1\\player-5000.pt",
+      "out\\study\\partner1\\partner-5000.pt"
+    ],
+    "partner2/500": [
+      "out\\study\\partner2\\player-500.pt",
+      "out\\study\\partner2\\partner-500.pt"
+    ],
+    "partner2/1500": [
+      "out\\study\\partner2\\player-1500.pt",
+      "out\\study\\partner2\\partner-1500.pt"
+    ],
+    "partner2/2000": [
+      "out\\study\\partner2\\player-2000.pt",
+      "out\\study\\partner2\\partner-2000.pt"
+    ],
+    "partner2/2500": [
+      "out\\study\\partner2\\player-2500.pt",
+      "out\\study\\partner2\\partner-2500.pt"
+    ],
+    "partner2/3000": [
+      "out\\study\\partner2\\player-3000.pt",
+      "out\\study\\partner2\\partner-3000.pt"
+    ],
+    "partner2/3500": [
+      "out\\study\\partner2\\player-3500.pt",
+      "out\\study\\partner2\\partner-3500.pt"
+    ],
+    "partner2/4000": [
+      "out\\study\\partner2\\player-4000.pt",
+      "out\\study\\partner2\\partner-4000.pt"
+    ],
+    "partner2/4500": [
+      "out\\study\\partner2\\player-4500.pt",
+      "out\\study\\partner2\\partner-4500.pt"
+    ],
+    "partner2/5000": [
+      "out\\study\\partner2\\player-5000.pt",
+      "out\\study\\partner2\\partner-5000.pt"
+    ],
+    "partner3/500": [
+      "out\\study\\partner3\\player-500.pt",
+      "out\\study\\partner3\\partner-500.pt"
+    ],
+    "partner3/1500": [
+      "out\\study\\partner3\\player-1500.pt",
+      "out\\study\\partner3\\partner-1500.pt"
+    ],
+    "partner3/2000": [
+      "out\\study\\partner3\\player-2000.pt",
+      "out\\study\\partner3\\partner-2000.pt"
+    ],
+    "partner3/2500": [
+      "out\\study\\partner3\\player-2500.pt",
+      "out\\study\\partner3\\partner-2500.pt"
+    ],
+    "partner3/3000": [
+      "out\\study\\partner3\\player-3000.pt",
+      "out\\study\\partner3\\partner-3000.pt"
+    ],
+    "partner3/3500": [
+      "out\\study\\partner3\\player-3500.pt",
+      "out\\study\\partner3\\partner-3500.pt"
+    ],
+    "partner3/4000": [
+      "out\\study\\partner3\\player-4000.pt",
+      "out\\study\\partner3\\partner-4000.pt"
+    ],
+    "partner3/4500": [
+      "out\\study\\partner3\\player-4500.pt",
+      "out\\study\\partner3\\partner-4500.pt"
+    ],
+    "partner3/5000": [
+      "out\\study\\partner3\\player-5000.pt",
+      "out\\study\\partner3\\partner-5000.pt"
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "hashes": {
+    "out\\study\\rival-odds.bin": "1fca08032d0e2f23397313fbd59c4e01ea1b801778d288710f9b6c545505c0ae",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+    "out\\study\\room2\\player-12500.pt": "ffb9b0860e22de191cedb79388ca1173f08923604421161d747f00b439411ac5",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\duet2\\player-0.pt": "2527c74faa9e794cea692c7f4a5b69326e4799ab53d56b4abcedc284f2a43f0c",
+    "out\\study\\duet2\\partner-0.pt": "712abec2aefa724afaff39c32b06e915ad0514b89e5bda2bbc24278dbe12934f",
+    "out\\study\\duet2\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\duet2\\partner-4000.pt": "7f7234f8b0e65e509ca2548105da9d93d432ead5ed6b784492d365fbaf407aa6",
+    "out\\study\\partner1\\player-500.pt": "5b2a052b7f9c62e8e81b990d8f0c81e6d1f2f3fb932da4b22cec6c7ac383b264",
+    "out\\study\\partner1\\partner-500.pt": "ef189f71c362d525bda8ca0d614185b9b2b99bb37cccfb6abf17e9512d5f1b76",
+    "out\\study\\partner1\\player-1500.pt": "0f74c829906fc11d684cbcfba891364b30e54648b4fbd2a9802aed1b83d3d98a",
+    "out\\study\\partner1\\partner-1500.pt": "9e89e791f2b5977e5b2b147bdc08f2590e695a856957f09716f274f8809b1819",
+    "out\\study\\partner1\\player-2000.pt": "87afbabe12b52b1aabcf19efd0f3af9b59f6617fcaaa14febe868760cc690d5b",
+    "out\\study\\partner1\\partner-2000.pt": "5198f72a5ea69897e314e9f498e1b30d145fc96d2be05219eb0ace809f49c0c7",
+    "out\\study\\partner1\\player-2500.pt": "f50ae5112c25f2087a2bffdc3e407523836d719d3f29e60e8307618da1f4db6e",
+    "out\\study\\partner1\\partner-2500.pt": "3e940e225d7a265e44fa47f3885fc8d1b349f8d2a44f7cb95ec0561dd7beb155",
+    "out\\study\\partner1\\player-3000.pt": "9ea32c613ffd9fbd191890a8f7e92ecdbed7fa5db8c164bdd8acd80a728e81ee",
+    "out\\study\\partner1\\partner-3000.pt": "61d9a885f98208634a9e50d1e37e4bfb0d094eac3c80e3bcf8919d0c1b5f3938",
+    "out\\study\\partner1\\player-3500.pt": "f27158a5a48016be601cc498b6a911c582724d436299f528816404f697732bb7",
+    "out\\study\\partner1\\partner-3500.pt": "d2946c0f166688d375e4ae5e679aeb494890a3ca5ad58630a4621acd73e71399",
+    "out\\study\\partner1\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\partner1\\partner-4000.pt": "ae4683921fda9805b5d58f376c272b562f7e3fa872a33593553790712dad5d83",
+    "out\\study\\partner1\\player-4500.pt": "b1cc285b00f666ec53b4d46cc68f126f750d8eff4a7f95abfcc99d3e49025a90",
+    "out\\study\\partner1\\partner-4500.pt": "0d2d320ad8c76526e04cd7727472ee716a3da4f7fcbef8ac821db02873d5c17c",
+    "out\\study\\partner1\\player-5000.pt": "f514b2a8acb2259ea38d14e6c27768e08506fc5fdd8589c68dd77eca8084381f",
+    "out\\study\\partner1\\partner-5000.pt": "05b2ae8408b4dc41df015f19cc6bdb562f2079b311e25546a7d693a0c7c99bb9",
+    "out\\study\\partner2\\player-500.pt": "5b2a052b7f9c62e8e81b990d8f0c81e6d1f2f3fb932da4b22cec6c7ac383b264",
+    "out\\study\\partner2\\partner-500.pt": "da9db1b6373c6dd046cfee49cc3541fd50597f6111063e7851673af76bc961a9",
+    "out\\study\\partner2\\player-1500.pt": "0f74c829906fc11d684cbcfba891364b30e54648b4fbd2a9802aed1b83d3d98a",
+    "out\\study\\partner2\\partner-1500.pt": "bc86a2807f9f66460795d93af983a3ff3197c42efeca6d4760ca0675f426f55e",
+    "out\\study\\partner2\\player-2000.pt": "87afbabe12b52b1aabcf19efd0f3af9b59f6617fcaaa14febe868760cc690d5b",
+    "out\\study\\partner2\\partner-2000.pt": "43e730456929b25bed17ed094981c9bad3e6282a2fbdb3effcef7d88ddd1bbe8",
+    "out\\study\\partner2\\player-2500.pt": "f50ae5112c25f2087a2bffdc3e407523836d719d3f29e60e8307618da1f4db6e",
+    "out\\study\\partner2\\partner-2500.pt": "efab0a268ceb6d14860b57e005a6cc21e050f3bb75028832b70c17d0d2e0a1cf",
+    "out\\study\\partner2\\player-3000.pt": "9ea32c613ffd9fbd191890a8f7e92ecdbed7fa5db8c164bdd8acd80a728e81ee",
+    "out\\study\\partner2\\partner-3000.pt": "037559d0dbc5cf9cb665f4124f5a23a4efe4b2da12bda4daa400965c1b84c20d",
+    "out\\study\\partner2\\player-3500.pt": "f27158a5a48016be601cc498b6a911c582724d436299f528816404f697732bb7",
+    "out\\study\\partner2\\partner-3500.pt": "646e3af31bb7c39fbe41a479fa5023d2f8e29f0f7279127218a4688a302c115e",
+    "out\\study\\partner2\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\partner2\\partner-4000.pt": "b21134ae0916f370c2f1556df80112a5b1eab491ae44e458f33a74bed0ec6831",
+    "out\\study\\partner2\\player-4500.pt": "b1cc285b00f666ec53b4d46cc68f126f750d8eff4a7f95abfcc99d3e49025a90",
+    "out\\study\\partner2\\partner-4500.pt": "120b50f3efc0ba180b7b01f2abf5203b58dab30747204c0f345a218fe018a618",
+    "out\\study\\partner2\\player-5000.pt": "f514b2a8acb2259ea38d14e6c27768e08506fc5fdd8589c68dd77eca8084381f",
+    "out\\study\\partner2\\partner-5000.pt": "308e665c66c15e361dc1af42ca80c0a6dcf463bda6f98f8d2d5aa2b61d643089",
+    "out\\study\\partner3\\player-500.pt": "5b2a052b7f9c62e8e81b990d8f0c81e6d1f2f3fb932da4b22cec6c7ac383b264",
+    "out\\study\\partner3\\partner-500.pt": "902a41e3182d5094525e31eff11a5dcab08fd9ece9c9f5d9ca32bf0f80dfa8ab",
+    "out\\study\\partner3\\player-1500.pt": "0f74c829906fc11d684cbcfba891364b30e54648b4fbd2a9802aed1b83d3d98a",
+    "out\\study\\partner3\\partner-1500.pt": "eaebca671992b21399816f94ee2c0a747f8c33026719b03103d329bb1eac7faf",
+    "out\\study\\partner3\\player-2000.pt": "87afbabe12b52b1aabcf19efd0f3af9b59f6617fcaaa14febe868760cc690d5b",
+    "out\\study\\partner3\\partner-2000.pt": "cb80b1699901d0845ea40c275aad20fc3b5689ce9b1a56cf02c3afd88e05859d",
+    "out\\study\\partner3\\player-2500.pt": "f50ae5112c25f2087a2bffdc3e407523836d719d3f29e60e8307618da1f4db6e",
+    "out\\study\\partner3\\partner-2500.pt": "5888e93c290b2d2dc034ae5d935e3230b31849550e3b98c6cc355b94e6f9f6f8",
+    "out\\study\\partner3\\player-3000.pt": "9ea32c613ffd9fbd191890a8f7e92ecdbed7fa5db8c164bdd8acd80a728e81ee",
+    "out\\study\\partner3\\partner-3000.pt": "2bab2a5d33252bcf7c73ce034d903ac05bab2c51769f1c505f5034237322cadf",
+    "out\\study\\partner3\\player-3500.pt": "f27158a5a48016be601cc498b6a911c582724d436299f528816404f697732bb7",
+    "out\\study\\partner3\\partner-3500.pt": "d6fb2cfb309f05cb69d515fc40bc622b79ea12532c4a2fd56d2dfcd82358b28e",
+    "out\\study\\partner3\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\partner3\\partner-4000.pt": "5007ff8705e9d0aa7c4cb4c96e69a5b2f9b0c82bcd547bbbfebb920b799e563c",
+    "out\\study\\partner3\\player-4500.pt": "b1cc285b00f666ec53b4d46cc68f126f750d8eff4a7f95abfcc99d3e49025a90",
+    "out\\study\\partner3\\partner-4500.pt": "697c5a14a52296ce8d9ab05f10b3f2489e88393076b334b0cd53e30741a72410",
+    "out\\study\\partner3\\player-5000.pt": "f514b2a8acb2259ea38d14e6c27768e08506fc5fdd8589c68dd77eca8084381f",
+    "out\\study\\partner3\\partner-5000.pt": "8452d259d04f42f9b8e559270ce2886e96e2a7efc195759866efacc49ab9331d"
+  },
+  "code": {
+    "panel.py": "1eb12c535b046017938dcbfb022883f52f80fefcc1709f1a87fea3e4173bd263",
+    "ppo.py": "684f92fa7f8beded85f775bfcdcdeb6bc6c061ddae6d97434cfea715666a871c",
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "cuda.py": "269ad4c56b4fd0bfabff2f1b5dc04b7a17f292e2f069d9beb7074c5b2a064f4d",
+    "paired_returns.py": "a1fe59b5050e2b0b2a429b5b0971ef616273e4a90dd6924f06de0037ebacdf49",
+    "partnership.py": "24c9ee43984b955b7e59166b71e7779d15c0781798702cbc50e713b989446327",
+    "height.py": "f0284d1f2f16ca8f1f236bb5437b763e6dae4f0c39d97dd127b2468761798b32",
+    "lanes.cu": "e62d9f5941f96d82eeba756121a4963d09cbcfad79cacf2807f89ae8ba444743",
+    "sky.cu": "dd303c535ccb5795c661efa543fd57e15b728b00cf55e8ca7f949aa4efcd27a3",
+    "space.cu": "8077efc554947f30d2fb15b4fc1564cf82b662fb0a78893131fec3cef9375331",
+    "capacity.h": "3a18251f79aa6c5f22f7e8b1d4db84ac66a8c433e7c09cd010f7ede78d772d19",
+    "topology.h": "892c95c84f1eab0e4966a299a2ece349087b186bece19a12af6d8df261e1bc9a",
+    "features.h": "0ed6b49d3797591590d3ffa94e4e060634f77829beb4bdf6d74d618fda05cef1",
+    "surface.h": "5db297f037530befe12f4a3a149ea10ec25c40aa4d86b80d508df6a7bf5940a5",
+    "outlook.h": "96b5f396b5ace7a3c6aed3a976c67a46de2a30d56d8cc48cce8585606797fd11"
+  }
+}
