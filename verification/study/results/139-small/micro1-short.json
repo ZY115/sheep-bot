@@ -1,0 +1,238 @@
+{
+  "support": 24,
+  "masses": [
+    24,
+    65
+  ],
+  "clairvoyant": [
+    24,
+    65
+  ],
+  "optimal": [
+    24,
+    65
+  ],
+  "opening": {
+    "0": [
+      24,
+      65
+    ],
+    "1": [
+      24,
+      65
+    ],
+    "2": [
+      24,
+      65
+    ],
+    "3": [
+      24,
+      65
+    ]
+  },
+  "belief_states": 177,
+  "uniform_states": 177,
+  "spec": [
+    "ABCD",
+    "ABCD",
+    "2222"
+  ],
+  "actions": [
+    {
+      "policy": "optimal_uniform",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "fe0d3b849fdd2f5e14fac44c602e43e04e6bbf2bed34f845fa606f526d5623d7"
+    },
+    {
+      "policy": "optimal_local",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "fe0d3b849fdd2f5e14fac44c602e43e04e6bbf2bed34f845fa606f526d5623d7"
+    },
+    {
+      "policy": "deep",
+      "won": [
+        20,
+        61
+      ],
+      "query_nodes": 12,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 7
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 4,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 4,
+          "2": 0
+        }
+      ],
+      "signature": "d0806d53754ccc9d1b1713f4491a8cdb6f02a41b0aad88d909a9c9998a627b84"
+    },
+    {
+      "policy": "match",
+      "won": [
+        20,
+        61
+      ],
+      "query_nodes": 12,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 7
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 4,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 4,
+          "2": 0
+        }
+      ],
+      "signature": "d0806d53754ccc9d1b1713f4491a8cdb6f02a41b0aad88d909a9c9998a627b84"
+    },
+    {
+      "policy": "stock",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "fe0d3b849fdd2f5e14fac44c602e43e04e6bbf2bed34f845fa606f526d5623d7"
+    },
+    {
+      "policy": "late12500u50d",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 1,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "5a78afaa9614194f8e961319575fddf85b85094e6482b82f2e038387da538894"
+    },
+    {
+      "policy": "array4v48r0",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 1,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "5a78afaa9614194f8e961319575fddf85b85094e6482b82f2e038387da538894"
+    }
+  ]
+}

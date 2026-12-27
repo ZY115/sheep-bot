@@ -1,0 +1,34 @@
+{
+  "cases": [
+    "square",
+    "wings",
+    "pair",
+    "double",
+    "fork",
+    "four",
+    "three",
+    "short",
+    "tower",
+    "triple"
+  ],
+  "policies": [
+    "stock"
+  ],
+  "seed": 97113027,
+  "limit": 600000,
+  "jobs": 2,
+  "files": {
+    "micro.py": "a8658a96e351b4d8fdf39754cfc447484f464a5800c6cc1f484919d41a80cd6e",
+    "micro_policy.py": "9ff4827afa06b305b31d33f6e8d75754a176fc2bbc7010e462317feea15e2d4e",
+    "micro_build.py": "bde912bd4b86d7e1daaa3d6632bde081eda6bf336287e8fd4ef5d1162050fa7d",
+    "decider.py": "725fcf876f654139807dd4d98981494f09bcca7e26cf6eaa0a8f580ccababdf5",
+    "prefix.py": "cdcfe5fabbe94ba0b2b4c423ff94fe95ba94f33a7ab9a8a5006ebae64ee0aef4"
+  },
+  "model": "f4bc2c8575fc130acec5acca8fe00e735b60e82e90ea186c4d2c9d0547e8d0e3",
+  "exe": "90dc4d642da57988b495ffa08471c867ce412bc86b563579cea18a17b3600108",
+  "build": "d73c745f6e84b3ac0a4cb1905e9db4ddfee22bdf4b8d738785f0c812f10ca88b",
+  "settings": {
+    "stock": {}
+  },
+  "weights": {}
+}
