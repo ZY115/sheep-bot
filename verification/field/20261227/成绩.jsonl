@@ -1,0 +1,16 @@
+{"when": "2026-12-27 12:05", "level": [1, 2], "result": "won", "steps": 18, "seconds": 14, "items": [], "log": "20261227-120528"}
+{"when": "2026-12-27 13:03", "level": [1, 2], "result": "won", "steps": 18, "seconds": 10, "items": [], "log": "20261227-130301"}
+{"when": "2026-12-27 13:04", "level": [2, 2], "result": "lost", "steps": 150, "seconds": 88, "items": [], "log": "20261227-130313"}
+{"when": "2026-12-27 13:08", "level": [2, 2], "result": "stopped", "steps": 150, "seconds": 3, "items": [], "log": "20261227-130817"}
+{"when": "2026-12-27 13:08", "level": [2, 2], "result": "stopped", "steps": 150, "seconds": 17, "items": [], "log": "20261227-130843"}
+{"when": "2026-12-27 13:12", "level": null, "result": "stopped", "steps": 189, "seconds": 45, "items": ["移出"], "log": "20261227-131142"}
+{"when": "2026-12-27 13:14", "level": null, "result": "stopped", "steps": 190, "seconds": 22, "items": ["移出", "撤回"], "log": "20261227-131357"}
+{"when": "2026-12-27 13:15", "level": null, "result": "stopped", "steps": 190, "seconds": 11, "items": ["移出", "撤回"], "log": "20261227-131507"}
+{"when": "2026-12-27 13:15", "level": [2, 2], "result": "stopped", "steps": 190, "seconds": 10, "items": ["移出", "撤回", "洗牌"], "log": "20261227-131547"}
+{"when": "2026-12-27 13:18", "level": null, "result": "lost", "steps": 198, "seconds": 86, "items": ["移出", "撤回", "洗牌", "复活"], "log": "20261227-131652"}
+{"when": "2026-12-27 13:22", "level": [1, 2], "result": "won", "steps": 18, "seconds": 14, "items": [], "log": "20261227-132227"}
+{"when": "2026-12-27 13:24", "level": [2, 2], "result": "lost", "steps": 126, "seconds": 82, "items": [], "log": "20261227-132242"}
+{"when": "2026-12-27 13:30", "level": [2, 2], "result": "stopped", "steps": 16, "seconds": 61, "items": ["移出", "撤回"], "log": "20261227-132947"}
+{"when": "2026-12-27 13:37", "level": [1, 2], "result": "won", "steps": 18, "seconds": 19, "items": [], "log": "20261227-133645"}
+{"when": "2026-12-27 13:38", "level": [2, 2], "result": "stopped", "steps": 130, "seconds": 93, "items": ["移出", "撤回", "洗牌"], "log": "20261227-133705"}
+{"when": "2026-12-27 13:43", "level": [2, 2], "result": "lost", "steps": 153, "seconds": 61, "items": ["移出", "撤回", "洗牌", "复活"], "log": "20261227-134243"}
