@@ -1,6 +1,8 @@
 // NVRTC translation unit. One CTA per game. features.h is prepended by cuda.py.
 using namespace lane;
-#ifdef LANE_PLUS
+#ifdef LANE_SKY
+constexpr int Columns=192;
+#elif defined(LANE_PLUS)
 constexpr int Columns=Whole;
 #else
 constexpr int Columns=D;
@@ -26,6 +28,7 @@ __device__ __forceinline__ unsigned long long cover(int top,int low){
   return dy>=0?pixels<<(8*dy):pixels>>(8*(-dy));
 }
 #endif
+// SKYLINE_DATATYPE
 extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     const int* reset,float* features,float* legal,float* status
 #ifdef LANE_ESTIMATE
@@ -37,6 +40,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
   legal+=id*A;features+=id*A*Columns;status+=id*4;
   __shared__ int active[288],visible[288],counts[10],available,resetting;
   __shared__ Stats s;
+#ifdef LANE_SKY
+  __shared__ Roof roof;
+#endif
 #ifdef LANE_PLUS
   __shared__ Topology topo;
 #endif
@@ -86,7 +92,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       active[i]=__popc(mask);
       if(mask==0){
         atomicAdd(&s.free[c.kind],1);atomicAdd(&s.open,1);
+#ifndef LANE_SKY
         atomicMax(&s.h,c.h);atomicMax(&s.tall[c.kind],c.h);
+#endif
       }
     }
     __syncthreads();
@@ -104,6 +112,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       seenFace[i]=seen;
     }
     __syncthreads();
+#ifdef LANE_SKY
+    roof.project(g,gone,active,seenFace,footprint,exposed,shade,dimmer,s);
+#else
     if(live&&mask&&seenFace[i]){
       int parents=0;
       for(int j=0;j<g.n;++j)if(seenFace[j]&&cover(footprint[j],footprint[i])){
@@ -117,6 +128,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
         shade[i]=parents;exposed[atomicAdd(&dimmer,1)]=i;
       }
     }
+#endif
 #else
     if(live){
       const Tile& c=g.cells[i];
@@ -144,10 +156,10 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     __syncthreads();
     if(i==0){
       if(s.slot>6)status[3]=2;
-      resetting=!s.left||!s.open||(s.slot>=6&&!s.hit);
+      resetting=!state[1]||!s.open||(s.slot>=6&&!s.hit);
       if(resetting){
-        status[0]=!s.left&&!s.slot?1:-1;
-        status[1]=s.left;
+        status[0]=!state[1]&&!s.slot?1:-1;
+        status[1]=state[1];
         if(repeat)status[3]=3;
       }
     }
@@ -168,7 +180,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     __syncthreads();
 #endif
-#ifdef LANE_SURFACE
+#if defined(LANE_SURFACE) && !defined(LANE_SKY)
     if(i==0)Surface::geometry(s);
     __syncthreads();
 #endif
@@ -215,7 +227,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       }else{
         const Tile& c=g.cells[moves[i]];
         Action a;
-#ifdef LANE_SURFACE
+#ifdef LANE_SKY
+        roof.render(moves[i],g.n,gone,active,exposed,shade,dimmer,s,features+i*Columns);
+#elif defined(LANE_SURFACE)
         a.type=c.kind;a.h=c.h;a.n=0;
         // A currently bright tile has no remaining ancestors. Only already
         // visible cards can be represented as known children.

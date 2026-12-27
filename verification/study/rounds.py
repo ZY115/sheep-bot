@@ -25,6 +25,7 @@ W1='out/study/warp1/player-500.bin'
 H1='out/study/h1/height-36.bin'
 B1='out/study/bridge1/player-24.bin'
 HS1='out/study/hs1/height-24.bin'
+HS2='out/study/hs2/height-20.bin'
 SK1='out/study/student1/player-16.bin'
 F0='out/study/fork1/player-500.bin'
 
@@ -140,6 +141,15 @@ ARMS={
  'q3':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=16,SCALE=17,
             PROBE=0,PLAYER=1,DEPTH=4,KEEP=5),
 }
+
+for checkpoint in (1500,3000,4500,7500,9000,12000):
+    for geometry,knobs in [('ha',dict(HEIGHT=HS2)),('hz',dict(HEIGHT=HS2,RESTORE=1))]:
+        ARMS[geometry+str(checkpoint)]=visible(f'out/study/plus1/player-{checkpoint}.bin',**knobs)
+for checkpoint in range(0,17,2):
+    ARMS['sk'+str(checkpoint)]=visible(f'out/study/student2/player-{checkpoint}.bin')
+for checkpoint in range(0,18001,500):
+    ARMS['vs'+str(checkpoint)]=visible(f'out/study/vision1/player-{checkpoint}.bin',HEIGHT=HS1,RESTORE=1)
+    ARMS['vt'+str(checkpoint)]=visible(f'out/study/vision2/player-{checkpoint}.bin')
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

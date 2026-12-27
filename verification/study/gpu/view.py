@@ -8,9 +8,10 @@ from ppo import Arena, Simulator
 @torch.no_grad()
 def compare(args):
     torch.set_num_threads(2)
-    rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,81)
+    dim=192 if args.sky else 80
+    rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,dim+1)
     batch=len(rec)
-    sim=Simulator(args.decks,batch,surface=True)
+    sim=Simulator(args.decks,batch,surface=True,relaxed=args.sky,sky=args.sky)
     env=Arena(sim,None)
     index=torch.arange(batch,device='cuda')
     cases=index.int()
@@ -18,7 +19,7 @@ def compare(args):
     fs=data.view(torch.float32)
     slot=data[:,:,0]
     stats=torch.zeros(3,device='cuda')
-    mismatch=torch.zeros(80,device='cuda')
+    mismatch=torch.zeros(dim,device='cuda')
     largest=torch.zeros_like(mismatch)
     for step in range(286):
         sim.step(env.prev,cases,env.obs,env.mask,env.status)
@@ -58,6 +59,7 @@ def compare(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
+    p.add_argument('--sky',action='store_true')
     p.add_argument('frames',type=Path)
     p.add_argument('decks',type=Path)
     compare(p.parse_args())

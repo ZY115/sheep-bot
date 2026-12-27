@@ -77,6 +77,7 @@ class Arena:
         ids=torch.randint(len(self.sim.pool),(b,),device=DEVICE,dtype=torch.int32)
         self.sim.step(self.prev,ids,self.obs,self.mask,self.status)
         mask=self.mask.bool()
+        if hasattr(self.sim,'restore'):self.sim.restore(self.obs,mask)
         if self.transform is not None:
             draw=torch.rand((b,64,10),device=DEVICE)
             self.transform.launch(b,64,self.obs,self.mask,draw)
@@ -120,6 +121,7 @@ def validate(sim,net,validation,n):
         err=torch.zeros((),device=DEVICE)
         for _ in range(286):
             sim.step(arena.prev,reset,arena.obs,arena.mask,arena.status)
+            if hasattr(sim,'restore'):sim.restore(arena.obs,arena.mask.bool())
             logits,_=net(arena.obs,arena.mask.bool())
             arena.prev.copy_(logits.argmax(1))
             end=arena.status[:,0]!=0
@@ -139,13 +141,31 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,plus=args.plus)
+    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,plus=args.plus,sky=args.sky)
+    if args.height:
+        if not args.sky:raise ValueError('Lift the visible graph only')
+        # A frozen auxiliary model. Keep correction and policy separate so
+        # either can be ablated without changing the other.
+        from height import Estimator,FIELDS
+        height=Estimator().cuda().eval().requires_grad_(False)
+        height.load_state_dict(torch.load(args.height,weights_only=True,map_location='cuda'))
+        chosen=[f for f in FIELDS if args.restore==2 or f in (12,40,41,42,43,44,74,83,87,96,97,98)
+                or (args.restore==3 and f in (0,13))]
+        fields=torch.tensor(chosen,device='cuda')
+        keep=torch.tensor([FIELDS.index(i) for i in chosen],device='cuda')
+        def restore(x,mask):
+            pred=height(x,mask,True).index_select(2,keep)
+            values=x.index_select(2,fields)
+            updated=values+args.gain*(pred-values)
+            x.index_copy_(2,fields,updated*mask[:,:,None])
+        sim.restore=restore
     validation=sim.load(args.test)
-    net=Player(args.context,args.plus).cuda()
+    net=Player(args.context,args.plus,args.sky).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
-        if args.plus and params['first.weight'].size(1)==D:
-            for key in ('first.weight','prior'):params[key]=F.pad(params[key],(0,128-D))
+        delta=sim.dim-params['first.weight'].size(1)
+        if delta>0:
+            for key in ('first.weight','prior'):params[key]=F.pad(params[key],(0,delta))
         if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
         net.load_state_dict(params)
     if args.relaxed:net.prior[18]+=args.capture
@@ -253,6 +273,10 @@ if __name__=='__main__':
     p.add_argument('--capture',type=float,default=5.)
     p.add_argument('--context',action='store_true')
     p.add_argument('--plus',action='store_true')
+    p.add_argument('--sky',action='store_true')
+    p.add_argument('--height',type=Path)
+    p.add_argument('--restore',type=int,choices=(1,2,3),default=2)
+    p.add_argument('--gain',type=float,default=1.)
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--batch',type=int,default=1024)

@@ -1,0 +1,26 @@
+{
+  "out/study/free1/player-5000.bin": {
+    "file": "08-observation/weights/free1/player-5000.bin",
+    "sha256": "0ce6470a24d799f69674c5cd6af23ff4c15cf22a8cf20f051ce488fc2af4c0f1"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/plus1/player-1500.bin": {
+    "file": "08-observation/weights/plus1/player-1500.bin",
+    "sha256": "dbe54db8c10dafde11968191743fdf410d68e4567cb31fa1a935ac092e29b971"
+  },
+  "out/study/plus1/player-3000.bin": {
+    "file": "08-observation/weights/plus1/player-3000.bin",
+    "sha256": "f7b7d45ec836a71968ffcdd932e53f5b3627330c22726c6263bfc96fc0f716f7"
+  },
+  "out/study/student1/player-16.bin": {
+    "file": "08-observation/weights/student1/player-16.bin",
+    "sha256": "6d53bc70feb863050aceb1991efc6af487181445006eff65d64a22213dc5824a"
+  },
+  "out/study/warp1/player-500.bin": {
+    "file": "08-observation/weights/warp1/player-500.bin",
+    "sha256": "0f382c9bdb33faecc84b0f3c08478c08da517f92a4219b6b71289168d9284686"
+  }
+}

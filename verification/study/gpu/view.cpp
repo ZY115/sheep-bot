@@ -2,6 +2,7 @@
 // projection. Frame indices are translated back to the judge only after picking.
 #include "screen.hpp"
 #include "public.hpp"
+#include "skyline.hpp"
 #include "diverse.hpp"
 #include <filesystem>
 #include <fstream>
@@ -10,10 +11,11 @@
 using namespace sheep;
 struct Frame {
   int tile=-1;
-  float x[lane::D];
+  float x[lane::Features];
 };
 int main(int argc,char**argv){
-  if(argc!=4||std::filesystem::exists(argv[1]))return 1;
+  const bool sky=argc==5&&std::string(argv[4])=="--sky";
+  if((argc!=4&&!sky)||std::filesystem::exists(argv[1]))return 1;
   int count=std::stoi(argv[2]);uint64_t seed=std::stoull(argv[3]);
   std::ofstream out(argv[1],std::ios::binary);
   int total=0;
@@ -30,14 +32,28 @@ int main(int argc,char**argv){
       visible.type=s.type;
       std::vector<int> id;
       auto v=screen(visible,s,id);
+      int names[MAXT],distinct=0;std::fill_n(names,MAXT,-1);
+      auto known=[&](int& t){if(names[t]<0)names[t]=distinct++;t=names[t];};
+      if(sky){
+        for(int& t:v.type)known(t);
+        for(int& t:v.pastType)known(t);
+        for(int& t:v.bar)known(t);
+      }
       lane::Public q;
       if(!q.read(v))break;
+      lane::Skyline cards;
+      if(sky&&!cards.read(v,std::max(15,distinct)))return 4;
       auto& f=frames[n];
       float best=-1.e20f;
       int act=-1;
       for(size_t k=0;k<v.lit.size();++k){
-        float x[lane::D];
-        if(!q.features(int(k),x))continue;
+        float x[lane::Features]={};
+        if(!q.features(int(k),x,sky))continue;
+        if(sky){
+          std::vector<lane::Moments> rows;
+          if(!cards.extract(v,{int(k)},rows))return 5;
+          std::memcpy(x,rows[0].sum,sizeof x);
+        }
         const float score=x[27]+x[68]+4*x[54]+1.5f*x[72]+2*x[40]+x[17]+r.real();
         if(score>best){
           best=score;
@@ -46,7 +62,7 @@ int main(int argc,char**argv){
         }
       }
       if(act<0)return 2;
-      int tile=f.tile=id[act],t=v.type[act];
+      int tile=f.tile=id[act],t=s.type[tile];
       s.gone[tile]=true;
       int len=int(s.bar.size());s.bar.push_back(0);
       s.last=insertBar(s.bar.data(),len,t)?-1:tile;
@@ -55,7 +71,7 @@ int main(int argc,char**argv){
       ++n;
     }
     total+=n;
-    out.write(reinterpret_cast<char*>(frames.data()),frames.size()*sizeof(Frame));
+    for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),sky?sizeof(Frame):(lane::D+1)*4);
   }
   out.close();
   std::cout<<count<<" public projections, "<<total<<" active frames\n";

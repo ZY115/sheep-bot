@@ -49,9 +49,10 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False):
         self.batch=batch
-        self.dim=128 if plus else 80
+        self.dim=192 if sky else 128 if plus else 80
+        surface=surface or sky
         self.device=torch.device('cuda')
         self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
         self.states[:,0]=-1
@@ -67,7 +68,11 @@ class Simulator(Kernel):
         if aggregate:
             source+=b'#define LANE_ESTIMATE\n'+(HERE/'summary.h').read_bytes()+b'\n'
             self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
-        source+=(HERE/'lanes.cu').read_bytes()
+        body=(HERE/'lanes.cu').read_bytes()
+        if sky:
+            source+=b'#define LANE_SKY\n'+(HERE/'topology.h').read_bytes()+b'\n'
+            body=body.replace(b'// SKYLINE_DATATYPE',(HERE/'sky.cu').read_bytes())
+        source+=body
         super().__init__(source)
         self.pool=self.load(dataset,limit)
         # A surface deck reserves the high bits of the load field for public
