@@ -1,0 +1,24 @@
+{
+  "exe": "1f8c51169d659c8d2d0a5cdcb16c84e78ae8f143f54e1c89e4f6cc412bc08406",
+  "code": {
+    "check_double_draw.cpp": "b9e7f229e9d22948e4c85810270ed7b42023fa733802d8d0f66780bc9a640956",
+    "gpu/double_draw.hpp": "73ae54957aa9919694d77abd652922303d3a8d1451a22512d04545eea1fc9860",
+    "gpu/lastdraw.hpp": "19f07b6b580f7d0816cdec42d6c49907bae927ae281c059991ce947dfa453c77",
+    "gpu/frontier.hpp": "8be25ac547207668f7ddcf73be1f6fb4d7a123818861e0270911050a35e3a755"
+  },
+  "version": "0.15.2",
+  "flags": [
+    "-target",
+    "x86_64-windows-gnu",
+    "-mcpu=x86_64_v3",
+    "-std=c++20",
+    "-O3",
+    "-fno-sanitize=all",
+    "-s",
+    "-ffast-math",
+    "-Isolver",
+    "-Iverification/blind",
+    "-Iverification/study"
+  ],
+  "cases": 400000
+}

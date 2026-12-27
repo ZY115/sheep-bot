@@ -1,0 +1,6 @@
+sample,case,arm,offset,steps,lo,hi,status
+rep79a,6,rfit5e24d,0,177,92,94,unknown
+rep79b,4,twice3s3b100f0m0,0,177,92,94,unknown
+rep79b,6,twice3s3b100f1m0,0,177,92,94,unknown
+rep79b,8,twice3s3b100f3m0,0,177,92,94,unknown
+rep79b,10,twice4s3b100f0m0,0,177,92,94,unknown

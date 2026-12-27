@@ -1,0 +1,181 @@
+{
+  "args": {
+    "out": "out\\study\\panel1",
+    "checkpoints": [
+      "duet2/0",
+      "duet2/4000",
+      "duet1/3000",
+      "rfit1/12",
+      "rfit2/9",
+      "rfit3/12",
+      "rfit4/17",
+      "rfit5/6",
+      "rfit5/9",
+      "rfit5/12",
+      "rfit5/17",
+      "rfit5/18",
+      "rfit5/21",
+      "rfit5/24",
+      "rfit6/12",
+      "rfit6/17",
+      "rfit6/24",
+      "credit3/3000",
+      "tune1/6",
+      "tune2/6"
+    ],
+    "batch": 512,
+    "decks": "out\\study\\rival-general.bin",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "count": 16384
+  },
+  "sources": {
+    "reference": [
+      "out\\study\\room2\\player-12500.pt",
+      "out\\study\\vision1\\player-16000.pt"
+    ],
+    "duet2/0": [
+      "out\\study\\duet2\\player-0.pt",
+      "out\\study\\duet2\\partner-0.pt"
+    ],
+    "duet2/4000": [
+      "out\\study\\duet2\\player-4000.pt",
+      "out\\study\\duet2\\partner-4000.pt"
+    ],
+    "duet1/3000": [
+      "out\\study\\duet1\\player-3000.pt",
+      "out\\study\\duet1\\partner-3000.pt"
+    ],
+    "rfit1/12": [
+      "out\\study\\rfit1\\player-12.pt",
+      "out\\study\\rfit1\\partner-12.pt"
+    ],
+    "rfit2/9": [
+      "out\\study\\rfit2\\player-9.pt",
+      "out\\study\\rfit2\\partner-9.pt"
+    ],
+    "rfit3/12": [
+      "out\\study\\rfit3\\player-12.pt",
+      "out\\study\\rfit3\\partner-12.pt"
+    ],
+    "rfit4/17": [
+      "out\\study\\rfit4\\player-17.pt",
+      "out\\study\\rfit4\\partner-17.pt"
+    ],
+    "rfit5/6": [
+      "out\\study\\rfit5\\player-6.pt",
+      "out\\study\\rfit5\\partner-6.pt"
+    ],
+    "rfit5/9": [
+      "out\\study\\rfit5\\player-9.pt",
+      "out\\study\\rfit5\\partner-9.pt"
+    ],
+    "rfit5/12": [
+      "out\\study\\rfit5\\player-12.pt",
+      "out\\study\\rfit5\\partner-12.pt"
+    ],
+    "rfit5/17": [
+      "out\\study\\rfit5\\player-17.pt",
+      "out\\study\\rfit5\\partner-17.pt"
+    ],
+    "rfit5/18": [
+      "out\\study\\rfit5\\player-18.pt",
+      "out\\study\\rfit5\\partner-18.pt"
+    ],
+    "rfit5/21": [
+      "out\\study\\rfit5\\player-21.pt",
+      "out\\study\\rfit5\\partner-21.pt"
+    ],
+    "rfit5/24": [
+      "out\\study\\rfit5\\player-24.pt",
+      "out\\study\\rfit5\\partner-24.pt"
+    ],
+    "rfit6/12": [
+      "out\\study\\rfit6\\player-12.pt",
+      "out\\study\\rfit6\\partner-12.pt"
+    ],
+    "rfit6/17": [
+      "out\\study\\rfit6\\player-17.pt",
+      "out\\study\\rfit6\\partner-17.pt"
+    ],
+    "rfit6/24": [
+      "out\\study\\rfit6\\player-24.pt",
+      "out\\study\\rfit6\\partner-24.pt"
+    ],
+    "credit3/3000": [
+      "out\\study\\credit3\\player-3000.pt",
+      "out\\study\\credit3\\partner-3000.pt"
+    ],
+    "tune1/6": [
+      "out\\study\\tune1\\player-6.pt",
+      "out\\study\\tune1\\partner-6.pt"
+    ],
+    "tune2/6": [
+      "out\\study\\tune2\\player-6.pt",
+      "out\\study\\tune2\\partner-6.pt"
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "hashes": {
+    "out\\study\\rival-general.bin": "5df606e7f3f5add816fee98f12a67fe11e487bc8541764bf884bafda9bb2b50a",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+    "out\\study\\room2\\player-12500.pt": "ffb9b0860e22de191cedb79388ca1173f08923604421161d747f00b439411ac5",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\duet2\\player-0.pt": "2527c74faa9e794cea692c7f4a5b69326e4799ab53d56b4abcedc284f2a43f0c",
+    "out\\study\\duet2\\partner-0.pt": "712abec2aefa724afaff39c32b06e915ad0514b89e5bda2bbc24278dbe12934f",
+    "out\\study\\duet2\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\duet2\\partner-4000.pt": "7f7234f8b0e65e509ca2548105da9d93d432ead5ed6b784492d365fbaf407aa6",
+    "out\\study\\duet1\\player-3000.pt": "88a69f07579eff8a2bf43c56fce5dbc5c8ef142e4d621912e073d7ded5da57af",
+    "out\\study\\duet1\\partner-3000.pt": "73b1f1b6af621f03339f16aa3f4eb85360ce07ec22ef2769930e1b54e3657fc5",
+    "out\\study\\rfit1\\player-12.pt": "eb6f4f59084727a77f0d87a89555afc53811af704e6f80c577a2fee14f6ec0ae",
+    "out\\study\\rfit1\\partner-12.pt": "f20f4ff1bf32422903b561123a3cf4a02eca22efe66f1082a34948a212efbf4a",
+    "out\\study\\rfit2\\player-9.pt": "6453442532d9f9d8c338fa11aa0bd8b865631ceab7a7172a36f29acd4fa6fcfa",
+    "out\\study\\rfit2\\partner-9.pt": "9209e4851dc5a79647f7ada67166a2ace37e4aecd3771a4f711461dec5b94d12",
+    "out\\study\\rfit3\\player-12.pt": "d99519df5a0b03e96d4e6db3d41b4055e2c0e48214f735c0e323eff9b57dc5ed",
+    "out\\study\\rfit3\\partner-12.pt": "fe2f477db341ca274c60c9b42d4308adc32065fda53c38c1d76422e5bcc9c1cc",
+    "out\\study\\rfit4\\player-17.pt": "3d1039fbda9ae54229bc0d1d22689b2682fa9ecc843c577d25f2d3063260fa23",
+    "out\\study\\rfit4\\partner-17.pt": "9debbefd5b1a2a01e2f53aafb5b81b0f754b53b3c70e3d2fe56ce27292280f83",
+    "out\\study\\rfit5\\player-6.pt": "7448fe3c977fdf0a7709fa9f133922efe46fc57b77fdf0faf2721aa59959af72",
+    "out\\study\\rfit5\\partner-6.pt": "43c9dde250f137a82f1c084af6ab7463b53273f858a6c788a12e724d67803de3",
+    "out\\study\\rfit5\\player-9.pt": "a1a581552c4b892ba252c2577e8496e9dfad68bb1d7e79205c4ce750dbda8ea2",
+    "out\\study\\rfit5\\partner-9.pt": "e20737903423af57adfb7c0567154994d6bba92fc93a478f18499382990c6eb3",
+    "out\\study\\rfit5\\player-12.pt": "678a3f87d940e7e10332eb51917b337cdd398c65e9caeb459b50670bce560004",
+    "out\\study\\rfit5\\partner-12.pt": "304b5f81210fc399e8a05c5c0ef36de04a8eb1fb9678f0667a9000597466fdac",
+    "out\\study\\rfit5\\player-17.pt": "7ba00e0120557a559b1504777f096360df7f5be5062fcdc933a6746c3dc500cf",
+    "out\\study\\rfit5\\partner-17.pt": "92206d6d29a218112d4fcad41c3f7a269afc8614336080a8594f529d5c292395",
+    "out\\study\\rfit5\\player-18.pt": "a2eff99bcc73892e6d01639c559e1c9229d93d59ee7ffc472e302e5d72da7d69",
+    "out\\study\\rfit5\\partner-18.pt": "f5fc25f407b244b02d4c6865513f2d78b573461a82b901fb29a8087e76f99a3c",
+    "out\\study\\rfit5\\player-21.pt": "23cc6de39bdf68660f7f28d50097e274cbfa2c7d9feb9c5d7b48b63ed43c2ae7",
+    "out\\study\\rfit5\\partner-21.pt": "310efce2248b6915b78779eab482238c72ad997a5393980470df79d4451d1c7d",
+    "out\\study\\rfit5\\player-24.pt": "a6c356068ffc8654b5a97fda99f18216ba4741dc618d771eb15ed523a02f377f",
+    "out\\study\\rfit5\\partner-24.pt": "67da2070df47eefe50704bdd691681f6644e542b9e95784eaa5ad298ad3fedbb",
+    "out\\study\\rfit6\\player-12.pt": "f8fa984b9ec108e902ffe89c66d67d9c8afa89ffe58d4c59cb976aab3401b949",
+    "out\\study\\rfit6\\partner-12.pt": "e193fa57ed6e701bdc6169a5b43a7b0726b4e530542cdeb0ecbc11213517deef",
+    "out\\study\\rfit6\\player-17.pt": "d4ed64c1786f0ac99a053bee4d6e9e274a1fa40032198db07c8f1f67350d43d7",
+    "out\\study\\rfit6\\partner-17.pt": "cb180bc3408d0913b699cec871e32da0e59f3ded4661cb36afa08d31d9d8d3bf",
+    "out\\study\\rfit6\\player-24.pt": "50f236fde827582f4301c17d87bb2ed9916b5f2b30d19ff05926a0063b3dd0bf",
+    "out\\study\\rfit6\\partner-24.pt": "164622a5d0ae04df0d05c7c4aca01d454bce41a38ff354a07617481e12e31025",
+    "out\\study\\credit3\\player-3000.pt": "6009db021d91c0a1159ed6c4de3f32ec7c2a70c7dc16d07649aacb2c073e97c1",
+    "out\\study\\credit3\\partner-3000.pt": "6856f8fc9719ac953c5c789b7a47aa29405981676e6c0b62cb3e26eae1648d9c",
+    "out\\study\\tune1\\player-6.pt": "0714009ade5295b6be7836946668de8505934af611fa570cc099b7e7b2f977b7",
+    "out\\study\\tune1\\partner-6.pt": "db3485ec6e90bb305e8fb7e024666deb1af37ce696f967bdbb135d0b819e9f1b",
+    "out\\study\\tune2\\player-6.pt": "304577ec6ffbe5e279dc7beb3bdbbc842be3e85f10a4b1991fbdaa11ad91e6c1",
+    "out\\study\\tune2\\partner-6.pt": "648965387020fbaf51b0763968da3905e9e3a100eac130e2b7ff67d1da202d98"
+  },
+  "code": {
+    "panel.py": "1eb12c535b046017938dcbfb022883f52f80fefcc1709f1a87fea3e4173bd263",
+    "ppo.py": "684f92fa7f8beded85f775bfcdcdeb6bc6c061ddae6d97434cfea715666a871c",
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "cuda.py": "269ad4c56b4fd0bfabff2f1b5dc04b7a17f292e2f069d9beb7074c5b2a064f4d",
+    "paired_returns.py": "a1fe59b5050e2b0b2a429b5b0971ef616273e4a90dd6924f06de0037ebacdf49",
+    "partnership.py": "24c9ee43984b955b7e59166b71e7779d15c0781798702cbc50e713b989446327",
+    "height.py": "f0284d1f2f16ca8f1f236bb5437b763e6dae4f0c39d97dd127b2468761798b32",
+    "lanes.cu": "e62d9f5941f96d82eeba756121a4963d09cbcfad79cacf2807f89ae8ba444743",
+    "sky.cu": "dd303c535ccb5795c661efa543fd57e15b728b00cf55e8ca7f949aa4efcd27a3",
+    "space.cu": "8077efc554947f30d2fb15b4fc1564cf82b662fb0a78893131fec3cef9375331",
+    "capacity.h": "3a18251f79aa6c5f22f7e8b1d4db84ac66a8c433e7c09cd010f7ede78d772d19",
+    "topology.h": "892c95c84f1eab0e4966a299a2ece349087b186bece19a12af6d8df261e1bc9a",
+    "features.h": "0ed6b49d3797591590d3ffa94e4e060634f77829beb4bdf6d74d618fda05cef1",
+    "surface.h": "5db297f037530befe12f4a3a149ea10ec25c40aa4d86b80d508df6a7bf5940a5",
+    "outlook.h": "96b5f396b5ace7a3c6aed3a976c67a46de2a30d56d8cc48cce8585606797fd11"
+  }
+}

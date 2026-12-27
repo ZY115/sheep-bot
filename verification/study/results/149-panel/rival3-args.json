@@ -1,0 +1,40 @@
+{
+  "args": {
+    "out": "out\\study\\rival3",
+    "test": false,
+    "primary": "out\\study\\room2\\player-12500.pt",
+    "partner": "out\\study\\vision1\\player-16000.pt",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "decks": "out\\study\\rival-large.bin",
+    "start": 0,
+    "count": 65536,
+    "batch": 512,
+    "audit": 6144,
+    "margin": 1.5,
+    "seed": 8673103
+  },
+  "torch": "2.8.0+cu128",
+  "files": {
+    "out\\study\\room2\\player-12500.pt": "ffb9b0860e22de191cedb79388ca1173f08923604421161d747f00b439411ac5",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+    "out\\study\\rival-large.bin": "5ce467883147b93068975939eb170746251a602c59079fefafe0cd1a705ecc90"
+  },
+  "implementation": {
+    "rival.py": "5905fc8d25b7ee85a7a605e9d5d7d814c77ef1e4484dd19390b487030812bbe8",
+    "ppo.py": "684f92fa7f8beded85f775bfcdcdeb6bc6c061ddae6d97434cfea715666a871c",
+    "cuda.py": "269ad4c56b4fd0bfabff2f1b5dc04b7a17f292e2f069d9beb7074c5b2a064f4d",
+    "lanes.cu": "e62d9f5941f96d82eeba756121a4963d09cbcfad79cacf2807f89ae8ba444743",
+    "space.cu": "8077efc554947f30d2fb15b4fc1564cf82b662fb0a78893131fec3cef9375331",
+    "sky.cu": "dd303c535ccb5795c661efa543fd57e15b728b00cf55e8ca7f949aa4efcd27a3",
+    "capacity.h": "3a18251f79aa6c5f22f7e8b1d4db84ac66a8c433e7c09cd010f7ede78d772d19",
+    "topology.h": "892c95c84f1eab0e4966a299a2ece349087b186bece19a12af6d8df261e1bc9a",
+    "surface.h": "5db297f037530befe12f4a3a149ea10ec25c40aa4d86b80d508df6a7bf5940a5",
+    "features.h": "0ed6b49d3797591590d3ffa94e4e060634f77829beb4bdf6d74d618fda05cef1",
+    "outlook.h": "96b5f396b5ace7a3c6aed3a976c67a46de2a30d56d8cc48cce8585606797fd11",
+    "partnership.py": "24c9ee43984b955b7e59166b71e7779d15c0781798702cbc50e713b989446327",
+    "paired_returns.py": "a1fe59b5050e2b0b2a429b5b0971ef616273e4a90dd6924f06de0037ebacdf49",
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "height.py": "f0284d1f2f16ca8f1f236bb5437b763e6dae4f0c39d97dd127b2468761798b32"
+  }
+}

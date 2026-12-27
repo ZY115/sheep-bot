@@ -1,0 +1,14 @@
+{
+  "games": 4096,
+  "steps": 804384,
+  "wins": 2045,
+  "jobs": 194534,
+  "joined": 160264,
+  "checked": 1536,
+  "gained": 1588,
+  "lost": 1309,
+  "saved_games": 480,
+  "lost_games": 457,
+  "chunks": "0ef63177d073c4a1cf1b844748ca30fbb47f807b9c3e88cc798004cf1b8dc080",
+  "args": "40685603033742fa799a26f967c159a2e2fed26674d46e4a0bf047be1dc79bfa"
+}

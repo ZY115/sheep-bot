@@ -1,0 +1,346 @@
+{
+  "out/study/credit1/partner-5000.bin": {
+    "file": "148-rivals/weights/credit1/partner-5000.bin",
+    "sha256": "03ec2931069f203e7af8f3032447c571d160aee98741c18b9f06db57d00f63ec"
+  },
+  "out/study/credit1/player-5000.bin": {
+    "file": "148-rivals/weights/credit1/player-5000.bin",
+    "sha256": "c118f820fbb7dd173555f01ce84089fdde70015ebb37cf32d1b989b0c2552fe1"
+  },
+  "out/study/credit2/partner-5000.bin": {
+    "file": "148-rivals/weights/credit2/partner-5000.bin",
+    "sha256": "e272cdb4a9c618c9f1bcd7de98a3bb493caf6d9003e40f6466bfd55023b369d4"
+  },
+  "out/study/credit2/player-5000.bin": {
+    "file": "148-rivals/weights/credit2/player-5000.bin",
+    "sha256": "26bddc3de9bc8f019d91d5f3b379b4696d5c8d18ff2f4ce236f53fe4d1f90198"
+  },
+  "out/study/credit3/partner-4000.bin": {
+    "file": "148-rivals/weights/credit3/partner-4000.bin",
+    "sha256": "e4e47e8819df2c68f1284112ffe4434e865c9ec17189c170774cc59da39afc78"
+  },
+  "out/study/credit3/player-4000.bin": {
+    "file": "148-rivals/weights/credit3/player-4000.bin",
+    "sha256": "697e4809dec55c254de3cec22ee81cb44dcd3bb877f44d9182148470805e4e2a"
+  },
+  "out/study/credit4/partner-2500.bin": {
+    "file": "148-rivals/weights/credit4/partner-2500.bin",
+    "sha256": "73cb9aa253293f666e147f955ec24c3b11f1ddad287b56cb5ffb0581bd30114a"
+  },
+  "out/study/credit4/player-2500.bin": {
+    "file": "148-rivals/weights/credit4/player-2500.bin",
+    "sha256": "caaf77221f90dfe7fbdcc95f79b74e20b66749d8398708d3c896bf98c1de168d"
+  },
+  "out/study/district1/partner-1000.bin": {
+    "file": "148-rivals/weights/district1/partner-1000.bin",
+    "sha256": "ba45b054bc075d3d1d69dac2870274f16c0b2b1e48a6bb9d4e7160f99fdf0ccf"
+  },
+  "out/study/district1/player-1000.bin": {
+    "file": "148-rivals/weights/district1/player-1000.bin",
+    "sha256": "166ad36072f3ea54cfd91ed144dfb44a3f90dec1cc118e7408bc3978245f8d1b"
+  },
+  "out/study/duet3/partner-5000.bin": {
+    "file": "148-rivals/weights/duet3/partner-5000.bin",
+    "sha256": "148b8dbeb809883e8bf22f5e7d84710d970f0bb392a6904d5fec438c780db9b5"
+  },
+  "out/study/duet3/player-5000.bin": {
+    "file": "148-rivals/weights/duet3/player-5000.bin",
+    "sha256": "d54e905cafff5bbbfd70fdfff3cf84278eda9897e2b2ce962af74bcee78d9a39"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/lag2/pause-12.bin": {
+    "file": "42-pauses/weights/lag2/pause-12.bin",
+    "sha256": "b91be6be9bbc94d9b6efd080226a58df8c86de8ec0f13ecf174812453f5bb8f5"
+  },
+  "out/study/rfit1/partner-12.bin": {
+    "file": "148-rivals/weights/rfit1/partner-12.bin",
+    "sha256": "a35190066ca9af4514c2417a17e60fb7964ae7e62a1eb0c82aab71b5b69a417e"
+  },
+  "out/study/rfit1/partner-17.bin": {
+    "file": "148-rivals/weights/rfit1/partner-17.bin",
+    "sha256": "6a612f107ed8ba79123710c30110949b36897392c7bcfb8eaf9ec80caf2314b9"
+  },
+  "out/study/rfit1/partner-18.bin": {
+    "file": "148-rivals/weights/rfit1/partner-18.bin",
+    "sha256": "33b8bac6b3218a9e597ff7809ef588bf4a06113b523f09ee340b022e04d29822"
+  },
+  "out/study/rfit1/partner-22.bin": {
+    "file": "148-rivals/weights/rfit1/partner-22.bin",
+    "sha256": "c4287d964538e79a4ce1c120874f3b2ba0912d784d67210cee04ffe02d43c2f3"
+  },
+  "out/study/rfit1/partner-24.bin": {
+    "file": "148-rivals/weights/rfit1/partner-24.bin",
+    "sha256": "59042e0c64279a4d2218c7b6e9104bda48b5c124923f8933e6fe013c2484086a"
+  },
+  "out/study/rfit1/player-12.bin": {
+    "file": "148-rivals/weights/rfit1/player-12.bin",
+    "sha256": "3673216554dc4db34d185de66ad6ec99a4e7a3c755f3d6f9423d84dc573b4416"
+  },
+  "out/study/rfit1/player-17.bin": {
+    "file": "148-rivals/weights/rfit1/player-17.bin",
+    "sha256": "a9069d3893108a9dbe702a367e93bf7aba7d9c3b901fbd0e9a6ac8e7543c0520"
+  },
+  "out/study/rfit1/player-18.bin": {
+    "file": "148-rivals/weights/rfit1/player-18.bin",
+    "sha256": "75ab35e1718aedf6b24ade076689e098f8b87cf3d82e4b1e2ae62ae670049712"
+  },
+  "out/study/rfit1/player-22.bin": {
+    "file": "148-rivals/weights/rfit1/player-22.bin",
+    "sha256": "f1c443edc58f29fb665f98d7f15a161c9fe29ceed64b5dd2f6aac5a73a335b9e"
+  },
+  "out/study/rfit1/player-24.bin": {
+    "file": "148-rivals/weights/rfit1/player-24.bin",
+    "sha256": "f30c08964f29d5bfdeb6a4377a369bb027ce092ce9528b96e4d4f809f22b18c6"
+  },
+  "out/study/rfit2/partner-12.bin": {
+    "file": "148-rivals/weights/rfit2/partner-12.bin",
+    "sha256": "451efccce09ed566fc94bb88bc27bca6d37be7b7044fe3abc38a1fa15eae199f"
+  },
+  "out/study/rfit2/partner-17.bin": {
+    "file": "148-rivals/weights/rfit2/partner-17.bin",
+    "sha256": "6fd5eba670afa1a91f5cc409e6ebb02d960da0d1dad9d5710377a49a9193dfd8"
+  },
+  "out/study/rfit2/partner-18.bin": {
+    "file": "148-rivals/weights/rfit2/partner-18.bin",
+    "sha256": "f8da3c227fce8d59d61133d76cbe2a635c39ada6b527ee75a819b321c3e1c9a0"
+  },
+  "out/study/rfit2/partner-21.bin": {
+    "file": "148-rivals/weights/rfit2/partner-21.bin",
+    "sha256": "17c5d312d982ecc9e7ca045345c71ced2f578a2e0898c38776a285b50bed78d2"
+  },
+  "out/study/rfit2/partner-6.bin": {
+    "file": "148-rivals/weights/rfit2/partner-6.bin",
+    "sha256": "514889fd27d2ff2d9558857ec2689de0b81954ba815f6e8a23e9866b6f167fe7"
+  },
+  "out/study/rfit2/partner-9.bin": {
+    "file": "148-rivals/weights/rfit2/partner-9.bin",
+    "sha256": "7aa9035bc0314747abec68de0281fd54c421efe194192d483c42e88a60d5d025"
+  },
+  "out/study/rfit2/player-12.bin": {
+    "file": "148-rivals/weights/rfit2/player-12.bin",
+    "sha256": "d06433056825376202dea203d07cd94b6b401b31ed5a44201584114b0906e625"
+  },
+  "out/study/rfit2/player-17.bin": {
+    "file": "148-rivals/weights/rfit2/player-17.bin",
+    "sha256": "f7fa48473204d1cfba29aa15fd7888f3790d48781531ea9ca529f31681bac2e7"
+  },
+  "out/study/rfit2/player-18.bin": {
+    "file": "148-rivals/weights/rfit2/player-18.bin",
+    "sha256": "a6bff922be9dd8976a735cf6a30dbaffce974617891bb13e86a7d22467997c4e"
+  },
+  "out/study/rfit2/player-21.bin": {
+    "file": "148-rivals/weights/rfit2/player-21.bin",
+    "sha256": "80304bf81d9007688df6f0bf874d35935a3f1815e3c4b58f38682de4c15dfacd"
+  },
+  "out/study/rfit2/player-6.bin": {
+    "file": "148-rivals/weights/rfit2/player-6.bin",
+    "sha256": "e2667b795b60355d8ff2f12c72520f47d4bcc9e1c39c1d91d7d72008e5879901"
+  },
+  "out/study/rfit2/player-9.bin": {
+    "file": "148-rivals/weights/rfit2/player-9.bin",
+    "sha256": "34cdd7a578a6c638d0ff6743545c3c5b28a92a8ef64ca56f48e47614bb46dcea"
+  },
+  "out/study/rfit3/partner-12.bin": {
+    "file": "148-rivals/weights/rfit3/partner-12.bin",
+    "sha256": "d83bac9f774d1e19c151a8c17aedae7861b90dfceb702260ec2744e16cebb4c8"
+  },
+  "out/study/rfit3/partner-17.bin": {
+    "file": "148-rivals/weights/rfit3/partner-17.bin",
+    "sha256": "a3a1c0b2acc6ddc22f98bf125a5e6e67f559c9e25616c7e6bc4f3e03a4b0168e"
+  },
+  "out/study/rfit3/partner-24.bin": {
+    "file": "148-rivals/weights/rfit3/partner-24.bin",
+    "sha256": "54a9505d35404b9a46a4ede914bfbcd6b4322130cc19062ad5a0df4233257c0c"
+  },
+  "out/study/rfit3/player-12.bin": {
+    "file": "148-rivals/weights/rfit3/player-12.bin",
+    "sha256": "a1f892bd328555763e13ae453eab009d3a824bd52bd1612eaf61d4fb88fe1c35"
+  },
+  "out/study/rfit3/player-17.bin": {
+    "file": "148-rivals/weights/rfit3/player-17.bin",
+    "sha256": "f8b56202f125a8cdee740e5f06c6ccfde49050a81c26e84138a259e6840b9b34"
+  },
+  "out/study/rfit3/player-24.bin": {
+    "file": "148-rivals/weights/rfit3/player-24.bin",
+    "sha256": "219bd6e25c90d621b207f24b24180de55f447f4c587ddaac37146cc7d96daf97"
+  },
+  "out/study/rfit4/partner-12.bin": {
+    "file": "148-rivals/weights/rfit4/partner-12.bin",
+    "sha256": "8f35b35701c5277b1619c099663bf3e73aef8a5cf0645a5dca23f1e42f4a66fc"
+  },
+  "out/study/rfit4/partner-17.bin": {
+    "file": "145-roots/weights/rfit4/partner-17.bin",
+    "sha256": "5f7d210db7da65947ad5eb2aa254769837dcc0883aa9eeba1a06354a232f53ec"
+  },
+  "out/study/rfit4/partner-24.bin": {
+    "file": "148-rivals/weights/rfit4/partner-24.bin",
+    "sha256": "d4fa1bd82732914f1253c8943e62c401d9a8a20f75995bb558a05e409f18b5dd"
+  },
+  "out/study/rfit4/partner-6.bin": {
+    "file": "148-rivals/weights/rfit4/partner-6.bin",
+    "sha256": "e94e3683b5020746b2f5c3ec5fa51c8ac300d09e7fb9bbf664b4c7f727ce402e"
+  },
+  "out/study/rfit4/partner-9.bin": {
+    "file": "148-rivals/weights/rfit4/partner-9.bin",
+    "sha256": "da97360ddd1574024dfab8a5add0e59937c74508fa9a40231ccb2e403070484c"
+  },
+  "out/study/rfit4/player-12.bin": {
+    "file": "148-rivals/weights/rfit4/player-12.bin",
+    "sha256": "6760816a9969b23058d3179fd6e538d76ef73c4cf045ca395fff2ac04483fc55"
+  },
+  "out/study/rfit4/player-17.bin": {
+    "file": "145-roots/weights/rfit4/player-17.bin",
+    "sha256": "17a4a61f901f287fd5a503a416b230ae64c714073fa41af8894cba552456c569"
+  },
+  "out/study/rfit4/player-24.bin": {
+    "file": "148-rivals/weights/rfit4/player-24.bin",
+    "sha256": "6b13209c8fd2e20ad846ef0cefccec96e2d931d230af5bbb1eb3d6f258775f97"
+  },
+  "out/study/rfit4/player-6.bin": {
+    "file": "148-rivals/weights/rfit4/player-6.bin",
+    "sha256": "8b23de2e9139db2b02ded2585b1c2c6d538f9ccee099dc6710d0d35850c8d644"
+  },
+  "out/study/rfit4/player-9.bin": {
+    "file": "148-rivals/weights/rfit4/player-9.bin",
+    "sha256": "fd1630fc3bde38b3f48bf287ff35f1d6a7be123b0d67337c43a63d57b3bdca44"
+  },
+  "out/study/rfit5/partner-12.bin": {
+    "file": "145-roots/weights/rfit5/partner-12.bin",
+    "sha256": "05cdf4d3300091f52a0273360a00aa57e6178073358dc12ace18f17f543876f7"
+  },
+  "out/study/rfit5/partner-17.bin": {
+    "file": "145-roots/weights/rfit5/partner-17.bin",
+    "sha256": "99fd18b566a893081af62bc362a776e0863336177f3f42df226d15c7f9c997c8"
+  },
+  "out/study/rfit5/partner-18.bin": {
+    "file": "148-rivals/weights/rfit5/partner-18.bin",
+    "sha256": "aa8a9a294cf3dcf0726430f8ce537e01b0acea9e733bf84ae5433a5c0c6469d2"
+  },
+  "out/study/rfit5/partner-21.bin": {
+    "file": "148-rivals/weights/rfit5/partner-21.bin",
+    "sha256": "45c1eb9b768ec80799941485f0612826a746c51e51fef3f4ed1e485283913b77"
+  },
+  "out/study/rfit5/partner-24.bin": {
+    "file": "145-roots/weights/rfit5/partner-24.bin",
+    "sha256": "07c550ed7703dbbe3181320fed9f265888793962543a5c5eaf4ed95df7edc4ac"
+  },
+  "out/study/rfit5/partner-6.bin": {
+    "file": "148-rivals/weights/rfit5/partner-6.bin",
+    "sha256": "e8509ef6879a4f9f7f47230131ff4c92a766ef910eef886f69f52c8806053e53"
+  },
+  "out/study/rfit5/partner-9.bin": {
+    "file": "148-rivals/weights/rfit5/partner-9.bin",
+    "sha256": "9c176eee9f038fb46ed3644d7530b5714f7444425449c9951972147dc0d9c03a"
+  },
+  "out/study/rfit5/player-12.bin": {
+    "file": "145-roots/weights/rfit5/player-12.bin",
+    "sha256": "8948fad8cbfff3fad1ad8ee4681a544aefbb119cb789f0de60f97fb79e1c8413"
+  },
+  "out/study/rfit5/player-17.bin": {
+    "file": "145-roots/weights/rfit5/player-17.bin",
+    "sha256": "30e78b861d0871afb696bf4aa63538c981dd8625b5babde04aec107c64257ec6"
+  },
+  "out/study/rfit5/player-18.bin": {
+    "file": "148-rivals/weights/rfit5/player-18.bin",
+    "sha256": "b806f01520577aaded25cc2a82a38d65e8e51c73bb071ff1e39727ed3fcb6a39"
+  },
+  "out/study/rfit5/player-21.bin": {
+    "file": "148-rivals/weights/rfit5/player-21.bin",
+    "sha256": "7e6b1e75dd6c209c4d4bcdcfa9972c535309e58f8c0571d130024a62a2d880f8"
+  },
+  "out/study/rfit5/player-24.bin": {
+    "file": "145-roots/weights/rfit5/player-24.bin",
+    "sha256": "89597392a24dba3fe87517d12c9bcc5182b384d370647eb950882c3cb45d7c86"
+  },
+  "out/study/rfit5/player-6.bin": {
+    "file": "148-rivals/weights/rfit5/player-6.bin",
+    "sha256": "546130bac5b2b09d0e889236b61420701a1466b2f6ff4c7a41b86973286e979d"
+  },
+  "out/study/rfit5/player-9.bin": {
+    "file": "148-rivals/weights/rfit5/player-9.bin",
+    "sha256": "0fcc442245e9acfedf7d180a130f5c1878b82b3b3c492b84be723684a0929fcb"
+  },
+  "out/study/rfit6/partner-12.bin": {
+    "file": "145-roots/weights/rfit6/partner-12.bin",
+    "sha256": "b0decd55e2caa8bd82901d8dc8bd0686a5a7a3fd0c5f4b7a5184dfc87b38c997"
+  },
+  "out/study/rfit6/partner-17.bin": {
+    "file": "148-rivals/weights/rfit6/partner-17.bin",
+    "sha256": "75ae219720124ec089bb4272d1fba2b027dc6367f1969ac934e1d08718628633"
+  },
+  "out/study/rfit6/partner-18.bin": {
+    "file": "148-rivals/weights/rfit6/partner-18.bin",
+    "sha256": "8bf7860dbead68d53cfed4eeaff6311ed5c3136cb561fd213841c39801285b00"
+  },
+  "out/study/rfit6/partner-21.bin": {
+    "file": "148-rivals/weights/rfit6/partner-21.bin",
+    "sha256": "fae7e0df5e98ff8e09d056fae73bc5ba85e9ad8212eb929d01b54e0ee390e3e3"
+  },
+  "out/study/rfit6/partner-24.bin": {
+    "file": "148-rivals/weights/rfit6/partner-24.bin",
+    "sha256": "33595cb2dd7ec0a48482cf91cde8cf3289a22616d631f30a77211885124891a3"
+  },
+  "out/study/rfit6/partner-6.bin": {
+    "file": "148-rivals/weights/rfit6/partner-6.bin",
+    "sha256": "2365821fb1a34e250babb384d42e9d714f7b36168edf01b44b71fbfaac8ac081"
+  },
+  "out/study/rfit6/partner-9.bin": {
+    "file": "148-rivals/weights/rfit6/partner-9.bin",
+    "sha256": "da45352093f29606b5ea47b968d9337f50d9888a6ee8c378c87a9b673e71e432"
+  },
+  "out/study/rfit6/player-12.bin": {
+    "file": "145-roots/weights/rfit6/player-12.bin",
+    "sha256": "06858c910fc174d9f2da2c582e9951686f41848897f7b2ea4e636fd6d1fa47e7"
+  },
+  "out/study/rfit6/player-17.bin": {
+    "file": "148-rivals/weights/rfit6/player-17.bin",
+    "sha256": "d56c021523ffcf8eb51751e20ecb5dbf2dabd3a37543420bc2c5d5aed8529416"
+  },
+  "out/study/rfit6/player-18.bin": {
+    "file": "148-rivals/weights/rfit6/player-18.bin",
+    "sha256": "7e2b20c23def43dd40b0a0c962f08f470062595cd6e90d6a93054e747e0663f2"
+  },
+  "out/study/rfit6/player-21.bin": {
+    "file": "148-rivals/weights/rfit6/player-21.bin",
+    "sha256": "fd475f00402fc1fd7499b69440659f705b4374495b38b28c5309d828b4682bc4"
+  },
+  "out/study/rfit6/player-24.bin": {
+    "file": "148-rivals/weights/rfit6/player-24.bin",
+    "sha256": "a06433080e133ab74740109eb8a56c9b76ee187dc05d509ae3643614fc36b5a9"
+  },
+  "out/study/rfit6/player-6.bin": {
+    "file": "148-rivals/weights/rfit6/player-6.bin",
+    "sha256": "0991bc9420c2a64fd716d4ef51385ea85979c01ac8773226790de21420648af2"
+  },
+  "out/study/rfit6/player-9.bin": {
+    "file": "148-rivals/weights/rfit6/player-9.bin",
+    "sha256": "93038d79b3d457940bd334b9d1f9d566b1de1c6da1c3d6713db0a0b19ea8ce27"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/sharp1/partner-1500.bin": {
+    "file": "148-rivals/weights/sharp1/partner-1500.bin",
+    "sha256": "4e5febd8f0c0fd4d6b66db18debd6cfb303296bc3cd83fef87fb61f10d5e56e2"
+  },
+  "out/study/sharp1/player-1500.bin": {
+    "file": "148-rivals/weights/sharp1/player-1500.bin",
+    "sha256": "ffb732b0555b562737c618c45ca486e45932a1f89cdf29b18c60863207cc2f8d"
+  },
+  "out/study/sharp2/partner-1000.bin": {
+    "file": "148-rivals/weights/sharp2/partner-1000.bin",
+    "sha256": "a75b5f52960e6d2c1124c71916b4e1f9acf15e960cae1022e52a052773b722d4"
+  },
+  "out/study/sharp2/player-1000.bin": {
+    "file": "148-rivals/weights/sharp2/player-1000.bin",
+    "sha256": "4d0dff8e63aab19e9042104a34f049d3d651c9c4d7d18d060522fee8258604ee"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "epoch": 0,
+    "validation": {
+      "jobs": 194534,
+      "swaps": 0,
+      "up": 0,
+      "down": 0,
+      "changed": 0,
+      "new_wins": 0,
+      "lost_wins": 0,
+      "net": 0,
+      "rms": 0.0,
+      "mean_signed_change": 0.0,
+      "max_rounding": 0.08582544326782227
+    }
+  },
+  {
+    "epoch": 1,
+    "temperature": 0.32,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": 0.02994963340461254,
+      "gain": 2.7866990421898663e-06,
+      "rms": 0.09046594127847607
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 4520,
+      "up": 70,
+      "down": 53,
+      "changed": 2504,
+      "new_wins": 41,
+      "lost_wins": 40,
+      "net": 1,
+      "rms": 0.09272004502255342,
+      "mean_signed_change": -0.004980103944421514,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "95a0773bf9176d7242b352df0d98d89da7b155fe3929275a796248fc1f9ba328",
+    "partner": "294fdabb16ba047ba22a6bb0ccba97dd8b6252e8f493bcea88e008fc08086a80"
+  },
+  {
+    "epoch": 2,
+    "temperature": 0.29380483194262574,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.014938771724700928,
+      "gain": 6.116611621109769e-05,
+      "rms": 0.10750271183158626
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 5892,
+      "up": 76,
+      "down": 63,
+      "changed": 2857,
+      "new_wins": 43,
+      "lost_wins": 45,
+      "net": -2,
+      "rms": 0.12122755929051877,
+      "mean_signed_change": -0.0039071454237381426,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "5ea8544058b3b58d003c35fa56a3d5208c1c6d987bc0f2b776015eae3efa5326",
+    "partner": "0ddddcdcac679c70fa9a7e9bbfc840e828356e53e41612135848143d2069cbed"
+  },
+  {
+    "epoch": 3,
+    "temperature": 0.26975399772760794,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.052620865404605865,
+      "gain": 0.000113078007416334,
+      "rms": 0.12294009661901907
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 6268,
+      "up": 75,
+      "down": 64,
+      "changed": 2925,
+      "new_wins": 45,
+      "lost_wins": 38,
+      "net": 7,
+      "rms": 0.12550918663209562,
+      "mean_signed_change": -0.004488356644850293,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "8a09d670cbd47d274a25c6cf15a2aecaa7e5c94e94b7475ea1d2e2b9f872eb4b",
+    "partner": "1fa5af317d06da999448691da4c71324af0f2bc051e93ee22692b5cbf2d6af9e"
+  },
+  {
+    "epoch": 4,
+    "temperature": 0.2476719624006603,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.0870329886674881,
+      "gain": 0.00015618762699887156,
+      "rms": 0.1314863019179858
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 6792,
+      "up": 83,
+      "down": 73,
+      "changed": 3028,
+      "new_wins": 49,
+      "lost_wins": 42,
+      "net": 7,
+      "rms": 0.1363933155798898,
+      "mean_signed_change": -0.0017419830433996043,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "ce4f47232a74db1671c267b2ddd5dea2cd68f2b1567dc43ea275a6b6b5ab9c39",
+    "partner": "b6bfe51f6dda893df2fc4024f456cb434101884ee6392e031895011e406e0a4a"
+  },
+  {
+    "epoch": 5,
+    "temperature": 0.22739756028133226,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.11450041830539703,
+      "gain": 0.00019322012667544186,
+      "rms": 0.14028528691943945
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 7095,
+      "up": 98,
+      "down": 78,
+      "changed": 3041,
+      "new_wins": 48,
+      "lost_wins": 39,
+      "net": 9,
+      "rms": 0.13998482784607286,
+      "mean_signed_change": -0.004606882166818252,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "d7d228909581dfaf736ec3594fed1ca009f6f8ed5a10da08c031604139dbc95f",
+    "partner": "387459de0935f3d21f3f3821be8f27886410ed00e0c3951c02b2e58e234d90cf"
+  },
+  {
+    "epoch": 6,
+    "temperature": 0.20878281869568724,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.15169882774353027,
+      "gain": 0.00023868160496931523,
+      "rms": 0.14746434795149468
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 7480,
+      "up": 111,
+      "down": 80,
+      "changed": 3108,
+      "new_wins": 54,
+      "lost_wins": 45,
+      "net": 9,
+      "rms": 0.15000831013265598,
+      "mean_signed_change": -0.0014310528710355912,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "48204ab3078bfb3ec74ed9a5cc85b755dd4d6b9edfa963553c66d57a2ba03e87",
+    "partner": "44343a9ddc1e7ee011fc0be3558e30b5e2873e1d9a2f8b2abaa610c8ba46e72a"
+  },
+  {
+    "epoch": 7,
+    "temperature": 0.19169187799810655,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.17609819769859314,
+      "gain": 0.0002692776033654809,
+      "rms": 0.15262650878497908
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 7680,
+      "up": 109,
+      "down": 89,
+      "changed": 3132,
+      "new_wins": 57,
+      "lost_wins": 53,
+      "net": 4,
+      "rms": 0.1530018700322137,
+      "mean_signed_change": -0.0015429434362345,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "e41e64e5d121f2dc1ac806cee1651bf51a8ee1ee775b65577bf544da72ab0f14",
+    "partner": "406842ff11fd96d02afd5b332daa86391c67dcabc02019dd7fc38ff998e0b770"
+  },
+  {
+    "epoch": 8,
+    "temperature": 0.17600000000000002,
+    "fit": {
+      "steps": 459,
+      "examples": 3164498,
+      "train_loss": -0.20906007289886475,
+      "gain": 0.0003122515045106411,
+      "rms": 0.16061703756835566
+    },
+    "validation": {
+      "jobs": 194534,
+      "swaps": 8364,
+      "up": 116,
+      "down": 103,
+      "changed": 3256,
+      "new_wins": 57,
+      "lost_wins": 58,
+      "net": -1,
+      "rms": 0.16419397297316063,
+      "mean_signed_change": -0.00451424420535729,
+      "max_rounding": 0.08582544326782227
+    },
+    "player": "8044dfeb203511e22de0457b38a4bc62b1d2ea789b3c26d2cd9c7db634eeb5c9",
+    "partner": "b8dd3204ff9fe199f3b260de28ecccd94f69789202d1f6dc158d570f82fd9c47"
+  }
+]
