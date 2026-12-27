@@ -151,7 +151,7 @@ def main(args):
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
     sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,
-                  plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links)
+                  plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links,quadrants=args.quadrants)
     if args.height:
         if not args.sky:raise ValueError('Lift the visible graph only')
         # A frozen auxiliary model. Keep correction and policy separate so
@@ -293,6 +293,7 @@ if __name__=='__main__':
     p.add_argument('--context',action='store_true')
     p.add_argument('--plus',action='store_true')
     p.add_argument('--sky',action='store_true')
+    p.add_argument('--quadrants',type=int,default=0,choices=range(17))
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
     p.add_argument('--height',type=Path)

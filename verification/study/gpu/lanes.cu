@@ -110,10 +110,27 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       bool seen=live&&!mask;
       if(live&&mask){
         const Tile& c=g.cells[i];
-        if(((mask<32?c.lo:c.hi)>>(mask&31))&1){
+        bool tryFace=((mask<32?c.lo:c.hi)>>(mask&31))&1;
+#ifdef LANE_QUADRANTS
+        // Synthetic sensor only. Never pass the pool index, this code,
+        // unrecognized faces or the per-tile coverage to the actor.
+        int code=LANE_QUADRANTS;
+        if(code==16){
+          unsigned x=(unsigned(state[0])+13u)*0x9e3779b9u,k=x>>29;
+          code=k<2?0:k>=6?15:((x>>20)&15u);
+        }
+        tryFace|=code!=0;
+#endif
+        if(tryFace){
           unsigned long long area=0;
-          for(int j=0;j<g.n;++j)area|=cover(footprint[j],c.load);
+          for(int j=0;j<g.n&&area!=~0ull;++j)area|=cover(footprint[j],c.load);
           seen=__popcll(area)<=38;
+#ifdef LANE_QUADRANTS
+          if(!seen&&__popcll(area)<=48)for(int q=0;q<4;++q){
+            auto quadrant=0x0f0f0f0full<<((q&1)*4+(q>>1)*32);
+            seen|=(code&(1<<q))&&!(area&quadrant);
+          }
+#endif
         }
       }
       seenFace[i]=seen;

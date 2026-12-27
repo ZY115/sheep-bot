@@ -13,7 +13,8 @@ def compare(args):
     dim=288 if args.links else 224 if args.tactical else 192 if args.sky else 80
     rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,dim+1)
     batch=len(rec)
-    sim=Simulator(args.decks,batch,surface=True,relaxed=args.sky,sky=args.sky,tactical=args.tactical,links=args.links)
+    sim=Simulator(args.decks,batch,surface=True,relaxed=args.sky,sky=args.sky,tactical=args.tactical,
+                  links=args.links,quadrants=args.quadrants)
     env=Arena(sim,None)
     index=torch.arange(batch,device='cuda')
     cases=index.int()
@@ -47,6 +48,15 @@ def compare(args):
     tiles=sim.pool[:batch,2:].view(batch,288,19)
     count=tiles[:,:,3]
     shadows=(count>0)&(count<6)&(((tiles[:,:,17]>>((1<<count)-1))&1)==0)
+    if args.quadrants:
+        # For this check use an independent sufficient condition for being
+        # hidden. At least 7 of 8 rows or columns have a single cover.
+        coords=tiles[:,:,2].long()
+        first=coords.gather(1,tiles[:,:,5].long())
+        dx=((coords&127)-(first&127)).abs()
+        dy=(((coords>>7)&127)-((first>>7)&127)).abs()
+        shadows=(count>0)&(dx+dy<=1)
+        assert int(shadows.sum())>=batch
     types=tiles[:,:,0]
     types[shadows]=((types+1)%sim.pool[:batch,1,None])[shadows]
     tiles[:,:,1][shadows]=99
@@ -62,6 +72,7 @@ def compare(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--sky',action='store_true')
+    p.add_argument('--quadrants',type=int,default=0,choices=range(17))
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
     p.add_argument('frames',type=Path)

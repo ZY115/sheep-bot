@@ -357,6 +357,22 @@ for version,stage in [(1,6),(2,8),(3,6),(3,10),(4,8),(5,10)]:
                 ARMS[arm+'u']=with_flow(arm,DIARY=0)
                 ARMS[arm+'c']=with_flow('vs16000cn3',READER=src,AIM=aim,BELIEVE=weight*100,UNLIT=dim,DIARY=0)
 
+# New checkpoints leave the original actor, risk and renderer arms intact.
+for name in ('vs16000n3','vs16000cn3'):
+    ARMS[name+'mask']=with_flow(name,LENS=2)
+    ARMS[name+'camera']=with_flow(name,LENS=1)
+    ARMS[name+'trim']=with_flow(name,LENS=3)
+for family,target,checkpoints in [
+        ('vr','vision4',range(18500,20001,500)),
+        ('mate','cohort1',range(0,3001,200)),
+        ('return','cohort2',range(0,3201,200)),
+        ('corner','vision7',range(0,16001,500)),
+        ('adapt','vision8',range(0,16001,500))]:
+    for step in checkpoints:
+        for suffix in ('','c','a','e'):
+            root=f'{family}{step}{suffix}n3'
+            ARMS[root]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/{target}/player-{step}.bin')
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

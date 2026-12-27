@@ -49,7 +49,7 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False,quadrants=0):
         self.batch=batch
         if tactical and not sky:raise ValueError('Public graph required')
         if links and not tactical:raise ValueError('Links require the tactical actor')
@@ -60,6 +60,9 @@ class Simulator(Kernel):
         self.states[:,0]=-1
         self.summary=None
         source=(HERE/'features.h').read_bytes()+b'\n'
+        if quadrants:
+            if quadrants not in range(1,17) or not sky:raise ValueError('Sensor mode needs public observations')
+            source+=f'#define LANE_QUADRANTS {int(quadrants)}\n'.encode()
         if plus:
             if surface:raise ValueError('Support hypotheses require non-surface decks')
             source+=b'#define LANE_PLUS\n'+(HERE/'topology.h').read_bytes()+b'\n'

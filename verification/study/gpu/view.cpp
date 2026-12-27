@@ -1,6 +1,7 @@
 // Generate reference surface features using the repository's actual screen()
 // projection. Frame indices are translated back to the judge only after picking.
 #include "screen.hpp"
+#include "../survey.hpp"
 #include "public.hpp"
 #include "skyline.hpp"
 #include "links.hpp"
@@ -31,7 +32,11 @@ int main(int argc,char**argv){
     frames.assign(286,Frame{});
     int n=0;
     while(n<l.b.n){
-      look(l,s);
+      const int mask=survey::permission(survey::profile(),i);
+      if(mask){
+        for(int u=0;u<l.b.n;++u)
+          if(!s.gone[u]&&s.type[u]==UNKNOWN&&survey::revealed(l.b,u,s.gone,mask))s.type[u]=l.type[u];
+      }else look(l,s);
       visible.type=s.type;
       std::vector<int> id;
       auto v=screen(visible,s,id);

@@ -65,12 +65,18 @@ def stage(folder, variant):
     if variant == 'ties':
         edit(tree, 'return x.first > y.first;',
              'return x.first!=y.first ? x.first>y.first : x.second<y.second;')
-    if variant in ('trial','agent','boardrate'):
+    if variant in ('trial','agent','boardrate','scope'):
         from experiments import tune
         tune(folder)
-    if variant in ('agent','boardrate'):
+    if variant in ('agent','boardrate','scope'):
         from experiments import guided
         guided(folder)
+    if variant=='scope':
+        # The extra camera model is isolated from the official blind judge.
+        edit(src,'#include "screen.hpp"','#include "screen.hpp"\n#include "survey.hpp"')
+        edit(src,'  while(a.steps<a.n){','''  const int permission=survey::permission(survey::profile(),id);
+  while(a.steps<a.n){''')
+        edit(src,'L.b.visible(i,s.gone)>=SEEN','survey::revealed(L.b,i,s.gone,permission)')
     if variant=='boardrate':
         from pacebench import setup
         setup(folder)
@@ -100,9 +106,9 @@ def compile_study(zig, out, variant, extra=()):
     print(' '.join(map(str,args)), flush=True)
     subprocess.run(args,check=True)
     files = [*f.glob('*.*'),*HERE.glob('*.hpp'),HERE/'build.py',SOLVER/'net.bin',SOLVER/'blind.bin']
-    if variant in ('trial','agent','boardrate'):
+    if variant in ('trial','agent','boardrate','scope'):
         files.append(HERE/'experiments.py')
-    if variant in ('agent','boardrate'):
+    if variant in ('agent','boardrate','scope'):
         files.extend((HERE/'gpu').glob('*.h*'))
     if variant=='boardrate':
         files.extend([HERE/'pacebench.py',f/'gpu/flow.hpp'])
@@ -123,7 +129,7 @@ def compile_study(zig, out, variant, extra=()):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent','roots','boardrate','priors','course'])
+    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent','roots','boardrate','priors','course','scope'])
     cli.add_argument('--out',type=Path,default=Path('out/study/build'))
     cli.add_argument('--zig',default=os.environ.get('ZIG','zig'))
     opts=cli.parse_args()
