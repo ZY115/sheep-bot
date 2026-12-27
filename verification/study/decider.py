@@ -21,6 +21,7 @@ def build(out, zig):
 using namespace sheep;
 namespace {
 std::unique_ptr<lane::PolicyInput> observed;
+lane::Trail publicTrail;
 }''')
     edit(source,'  auto net = std::make_unique<Networks>();','''  auto net = std::make_unique<Networks>();
   if(const char* file=std::getenv("STUDY_AGENT");file&&*file){
@@ -32,7 +33,7 @@ std::unique_ptr<lane::PolicyInput> observed;
   Plan a = think([&](const Law& now) { return muse(std::max(1, guesses), now); }, types, net, bud, law);
   if(bud.blindMode && !bud.afterItem)protectKnown(v,a);''','''  bud.hard = HARD;
   Plan a;
-  if(observed && observed->flow.choose(v,types,bud,a,*observed)){
+  if(observed && observed->flow.choose(v,types,bud,a,*observed,&publicTrail)){
     mind.clear();
   }else{
     Muse muse(v, bud.seed, bud.threads, &mind, law);

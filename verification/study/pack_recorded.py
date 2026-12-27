@@ -12,10 +12,13 @@ def summarize(name,groups):
     dst=ROOT/name
     dst.mkdir(exist_ok=False)
     numbers=[]
+    intervals=[]
     weights={sha(q):q for q in ROOT.glob('*/weights/**/*.bin')}
     refs={}
     for item in groups:
         sample,build,folder=item.split('/')
+        folder,_,kind=folder.partition(':')
+        assert kind in ('','wins')
         src=BASE/(sample+'.csv')
         meta=json.loads(src.with_suffix('.json').read_text())
         assert sha(src)==meta['csv'] and meta['permuted']
@@ -43,14 +46,25 @@ def summarize(name,groups):
         if folder=='none':continue
         d=BASE/folder
         checked=indexed(d/'checked.csv')
-        assert {(r['arm'],r['offset'],r['path']) for r in checked.values()}==traces.keys()
+        audit={(r['arm'],r['offset'],r['path']) for r in checked.values()}
+        assert len(audit)==len(checked)
+        assert audit=={k for k,r in traces.items() if kind!='wins' or int(r['win'])}
+        for r in checked.values():
+            v=traces[r['arm'],r['offset'],r['path']]
+            assert r['steps']==v['steps'] and r['win']==v['win']
         shutil.copyfile(d/'checked.csv',dst/(sample+'-checked.csv'))
         cases=indexed(d/'diagnostic/cases.csv') if (d/'diagnostic').is_dir() else {}
         assert set(cases)=={j for j,v in checked.items() if not int(v['win'])}
         for j,r in sorted(cases.items()):
             v=checked[j]
             lo,hi=int(r['lo']),int(r['hi'])
-            assert hi==lo+1 and lo>=int(v['offset'])
+            assert -1<=lo<hi<=int(v['steps'])
+            if hi!=lo+1 or lo<int(v['offset']):
+                assert r['status']=='unknown'
+                intervals.append(dict(sample=sample,case=j,arm=v['arm'],offset=v['offset'],
+                                      steps=v['steps'],lo=lo,hi=hi,status=r['status']))
+                continue
+            assert r['status']=='lost' and int(r['boundary'])==hi
             deck=[int(a.split()[3]) for a in (d/f'{j}.txt').read_text().splitlines()]
             taps=[int(t['judge']) for t in rows(d/f'{j}.taps.csv')]
             assert len(taps)==int(v['steps']) and len(set(taps))==len(taps)
@@ -58,6 +72,7 @@ def summarize(name,groups):
             numbers.append(dict(sample=sample,case=j,arm=v['arm'],offset=v['offset'],
                             steps=len(taps),tray=tray,last_live=lo,first_dead=hi,delay=len(taps)-hi))
     if numbers:write(dst/'boundaries.csv',numbers)
+    if intervals:write(dst/'intervals.csv',intervals)
     print('resolved',len(numbers),Counter((s['sample'],s['offset'],s['first_dead']) for s in numbers))
     (dst/'coefficients.json').write_text(json.dumps(refs,sort_keys=True,indent=2)+'\n')
 
@@ -65,6 +80,6 @@ def summarize(name,groups):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('name')
-    p.add_argument('groups',nargs='+',help='replay/build/audit, e.g. rep56/route56/fp56b')
+    p.add_argument('groups',nargs='+',help='replay/build/audit or replay/build/audit:wins')
     a=p.parse_args()
     summarize(a.name,a.groups)

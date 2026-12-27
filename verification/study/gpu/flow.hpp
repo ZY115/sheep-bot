@@ -13,6 +13,7 @@
 #include "mixer.hpp"
 #include "review.hpp"
 #include "tight.hpp"
+#include "trail.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -53,6 +54,7 @@ struct Flow {
   Rates rates;
   Review review;
   TightRule tight;
+  Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
   anticipate::Adviser advice;
@@ -125,6 +127,11 @@ struct Flow {
     if(rates.reader&&(!cascade.rule||cascade.prior))throw std::runtime_error("invalid spatial probe");
     review.configure(option);
     tight.configure(option);
+    protectOrder.configure(option);
+    if((protectOrder.period&&(!tight.criterion||protectOrder.period<2))||
+       ((protectOrder.flags||protectOrder.complete)&&(chain||review.rule))||
+       (protectOrder.period&&!protectOrder.flags&&!protectOrder.complete&&review.rule!=13))
+      throw std::runtime_error("invalid continuation option");
     if((review.rule==13&&!tight.criterion)||(tight.criterion&&(chain||(review.rule&&review.rule!=13))))
       throw std::runtime_error("saturated tray rule requires a single public action");
     exposure.load(option,specified);
@@ -508,36 +515,54 @@ struct Flow {
   }
 
   template<class Params,class Result>
-  bool choose(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg)const{
+  bool choose(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
+              Trail* trail=nullptr)const{
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
     if(review.request(original,kinds))return false;
+    bool active=false;
+    if(protectOrder.period){
+      if(!trail)throw std::logic_error("continuation needs a client");
+      active=trail->resume(original);
+      if(active&&protectOrder.finished(original)){*trail=Trail{};active=false;}
+      if(active&&review.rule==13)return false;
+    }
     if(lens||(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end())){
       View view;
       std::vector<int> id;
-      if(!Lens::project(original,lens,partial,view,id)||!decide(view,kinds,bud,result,cfg))return false;
+      if(!Lens::project(original,lens,partial,view,id)||!decide(view,kinds,bud,result,cfg,nullptr,trail,active))return false;
       for(auto& c:result.c)c.tile=id[c.tile];
       for(auto& j:result.line)j=id[j];
       result.left=std::max(double(result.left),double(original.pos.size()));
       return true;
     }
-    return decide(original,kinds,bud,result,cfg);
+    return decide(original,kinds,bud,result,cfg,nullptr,trail,active);
   }
 
   template<class Params,class Result>
   bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
-              std::vector<Pause::Row>* examples=nullptr)const{
+              std::vector<Pause::Row>* examples=nullptr,Trail* trail=nullptr,bool active=false)const{
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
-    if(tight.criterion){
-      int proposed=tight.nominate(original,kinds,result.c);
+    int proposed=active&&protectOrder.complete&&trail?trail->follow(original,result.c):-1;
+    if(proposed<0){
+      Frontier::Set plan=0;
+      proposed=tight.criterion?tight.nominate(original,kinds,result.c,&plan):-1;
       if(proposed>=0){
+        if(protectOrder.period&&trail){
+          trail->begin(original,protectOrder.period);
+          if(protectOrder.complete)trail->commit(original,proposed,plan);
+        }
         if(review.rule==13){result.c.clear();return false;}
-        auto it=std::find_if(result.c.begin(),result.c.end(),[&](const auto& x){return x.tile==proposed;});
-        if(it==result.c.end())throw std::logic_error("missing request nominee");
-        std::rotate(result.c.begin(),it,it+1);
+      }else if(protectOrder.flags&&(active||!protectOrder.period)){
+        proposed=protectOrder.next(original,result.c);
       }
+    }
+    if(proposed>=0){
+      auto it=std::find_if(result.c.begin(),result.c.end(),[&](const auto& x){return x.tile==proposed;});
+      if(it==result.c.end())throw std::logic_error("missing request nominee");
+      std::rotate(result.c.begin(),it,it+1);
     }
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;

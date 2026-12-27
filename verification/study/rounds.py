@@ -586,6 +586,21 @@ for series,host in [('due','slack6500u50z0d'),('need','slack6500u50z0'),('bill',
                 ARMS[root]=base
                 ARMS[root+'r']=dict(base,RECALL=13)
 
+for key,base in [('carry','due3f1m0'),('wait','need3f1m0'),('saved','bill3f1m0'),
+                 ('rare','due1f3m0'),('strict','due3f1m100')]:
+    for length in (0,2,4,7,10,16,24,40,80,240):
+        for flags in (1,2,3,4,6,7,11,15,19,23,31,35,39):
+            ARMS[f'{key}{length}m{flags}']=with_flow(base,MAINTAIN=flags,PROLONG=length)
+        if length:
+            for stop in (0,3,4):
+                ARMS[f'{key}{length}r{stop}']=with_flow(base,RECALL=13,PROLONG=length,RELAX=stop)
+
+for key,base in [('finish','due3f1m0'),('follow','need3f1m0'),('cover','bill3f1m0'),
+                 ('clean','due1f3m0'),('promise','due3f1m100')]:
+    for length in (4,7,10,16,24,40,80,240):
+        for flags in (0,1,2,3,4,6,7,11,15,19,23,31,35,39):
+            ARMS[f'{key}{length}m{flags}']=with_flow(base,COMPLETE=1,MAINTAIN=flags,PROLONG=length)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

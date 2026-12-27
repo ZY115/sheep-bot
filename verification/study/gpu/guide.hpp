@@ -200,8 +200,8 @@ inline bool direct(const std::vector<Guess>& gs,int kinds,const Policy& p,const 
 }
 // Optional fast path when inference requires only the observed contact graph.
 // A rejected observation or a terminal position falls back to the normal solver.
-template<class Result> inline bool quickChoice(const View& v,int kinds,const Budget& bud,Result& result){
-  if(config.streamlined)return config.flow.choose(v,kinds,bud,result,config);
+template<class Result> inline bool quickChoice(const View& v,int kinds,const Budget& bud,Result& result,Trail* trail=nullptr){
+  if(config.streamlined)return config.flow.choose(v,kinds,bud,result,config,trail);
   if(!config.quick||!bud.blindMode||v.mixed||v.moves||v.shuffles||v.undos||v.held>=0||
      int(v.past.size())>=config.quick||v.type.size()!=v.lit.size()||v.type.size()!=v.pos.size()||
      v.pos.empty()||v.bar.size()>=CAP||kinds<1||kinds>K||

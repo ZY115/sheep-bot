@@ -1,0 +1,5 @@
+sample,case,arm,offset,steps,lo,hi,status
+rep60,5,carry0m3,0,96,38,89,unknown
+rep60,7,carry0m7,0,108,59,92,unknown
+rep60,11,carry0m23,0,105,34,91,unknown
+rep60,13,carry0m35,0,96,30,89,unknown

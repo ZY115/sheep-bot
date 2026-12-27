@@ -23,6 +23,7 @@ struct Tight {
   using Bits=F::Set;
   static constexpr double unknown=1.e6;
   Bits best=0,entry=0,supported=0;
+  Bits route[F::Capacity]{};
   double price[F::Capacity]{};
   double lowest=unknown,highest=-1.;
   int tight=0;
@@ -64,7 +65,9 @@ struct Tight {
       ++tight;
       supported|=first;
       for(Bits x=first;x;x&=x-1){
-        auto& z=price[F::firstBit(x)];z=std::min(z,cost);
+        int i=F::firstBit(x);
+        auto& z=price[i];
+        if(cost<z||(cost==z&&used<route[i])){z=cost;route[i]=used;}
       }
       if(cost<lowest){lowest=cost;best=entry=0;}
       if(cost==lowest){
@@ -106,7 +109,7 @@ struct TightRule {
   }
   // -1 means retain the policy's proposal. A nonnegative tile can either
   // replace that proposal or trigger an independent search on this screen.
-  template<class List>int nominate(const View& v,int kinds,const List& rank)const{
+  template<class List>int nominate(const View& v,int kinds,const List& rank,Frontier::Set* selected=nullptr)const{
     if(!criterion||rank.size()<2||v.bar.size()<3||v.bar.size()>5||
        int(v.past.size())<after||v.type.size()>Frontier::Capacity)return -1;
     Skyline g;
@@ -126,7 +129,10 @@ struct TightRule {
       if(!window.read(v,g))return -1;
       for(int j=1;j<=2;++j)if(window.out[j]&Frontier::bit(top))choices&=window.out[j];
     }
-    for(const auto& c:rank)if(choices&Frontier::bit(c.tile))return c.tile;
+    for(const auto& c:rank)if(choices&Frontier::bit(c.tile)){
+      if(selected)*selected=q.route[c.tile];
+      return c.tile;
+    }
     return -1;
   }
 };
