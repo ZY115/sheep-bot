@@ -119,8 +119,13 @@ def decision(case,group,r,moves,picked,pivot,truth,rollout):
 
 
 def analyze(table,source,ready,counter,out):
-    counter=BASE/counter
-    seq=indexed(counter/'trace.csv')
+    folders=[BASE/name for name in counter.split(',')]
+    seq={};origins={}
+    for folder in folders:
+        added=indexed(folder/'trace.csv')
+        assert not seq.keys()&added.keys()
+        seq.update(added)
+        origins.update({i:folder for i in added})
     assert sorted(seq)==list(ready)
     each=[]
     games=[]
@@ -132,7 +137,7 @@ def analyze(table,source,ready,counter,out):
         at=ready[case]
         stats=seq[case]
         assert all(stats[k]==r[k] for k in ('n','steps')) and stats['win']=='0'
-        file=counter/f'{case}.decisions.csv'
+        file=origins[case]/f'{case}.decisions.csv'
         digest[case]=sha(file)
         captures=[]
         for key,batch in groupby(rows(file),key=lambda r:r['after']):
@@ -164,12 +169,12 @@ def analyze(table,source,ready,counter,out):
     write(out/'rescues.csv',games)
     write(out/'positions.csv',each)
     write(out/'distance.csv',summaries)
-    tmp=counter/'options.csv'
+    tmp=folders[-1]/'options.csv'
     write(tmp,arms)
     pack(tmp,out/'options.csv.gz')
     metadata=dict(choices=sha(tmp),cases=digest,
               sha256={f.as_posix():sha(f) for f in [TRACE/'trace.csv',POLICY/'meta.json',PILOT/'manifest.csv',
-                      counter/'trace.csv',BASE/'branch.exe',BASE/'certify2.exe']})
+                      *(d/'trace.csv' for d in folders),BASE/'branch.exe',BASE/'certify2.exe']})
     (out/'branch.json').write_text(json.dumps(metadata,indent=2)+'\n')
 
 
