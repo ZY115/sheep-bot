@@ -373,6 +373,15 @@ for family,target,checkpoints in [
             root=f'{family}{step}{suffix}n3'
             ARMS[root]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/{target}/player-{step}.bin')
 
+for series in range(1,7):
+    for epoch in (1,2,4,6,8,10,12,16):
+        for rule in range(5):
+            for cut in (0,10,30,75,1000):
+                for guard in range(4):
+                    label=f'cx{series}e{epoch}r{rule}c{cut}g{guard}'
+                    ARMS[label]=with_flow('vs16000n3',SWITCH=f'out/study/compare{series}/switch-{epoch}.bin',
+                                          TARGET=rule,DEBT=guard,MARGIN_MIN=cut)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

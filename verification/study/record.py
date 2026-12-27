@@ -36,7 +36,7 @@ def include_models(name,runs=()):
     idx=json.loads((dest/'index.json').read_text())
     for m in idx.values():
         for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE','STUDY_HEIGHT','STUDY_OTHER',
-                    'STUDY_THIRD','STUDY_RISK','STUDY_LINKS','STUDY_READER']:
+                    'STUDY_THIRD','STUDY_RISK','STUDY_LINKS','STUDY_READER','STUDY_SWITCH']:
             if key not in m['parameters']:continue
             src=Path(m['parameters'][key])
             if not src.is_file() or src.suffix!='.bin':raise ValueError(src)
@@ -109,7 +109,7 @@ def archive(name,ref,arms):
                                 ('value','STUDY_VALUE',None),('face','STUDY_FACE',None),
                                 ('height','STUDY_HEIGHT',None),('other','STUDY_OTHER',None),
                                 ('third','STUDY_THIRD',None),('risk','STUDY_RISK',None),('links','STUDY_LINKS',None),
-                                ('reader','STUDY_READER',None)]:
+                                ('reader','STUDY_READER',None),('switch','STUDY_SWITCH',None)]:
             path=m['parameters'].get(opt,default)
             if not path:continue
             if key in m:assert sha(path)==m[key]

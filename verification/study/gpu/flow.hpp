@@ -5,6 +5,7 @@
 #include "frontier.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
+#include "switch_model.hpp"
 #include "rescue.hpp"
 #include "messages.hpp"
 #include "timing.hpp"
@@ -26,6 +27,7 @@ struct Flow {
   int horizon=0,kind=0,pressure=3,effort=256;
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
+  Intervention alternative;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
   float strength=1.f;
@@ -76,6 +78,9 @@ struct Flow {
         throw std::runtime_error("invalid edge model");
     }
     advice.load(option,specified);
+    alternative.load(option,specified);
+    if(alternative.model&&(pair||risk||advice.reader||messages||veto||pace||horizon!=3||kind!=1))
+      throw std::runtime_error("switches require the plain public three-clear actor");
     if(advice.reader&&advice.turn&&chain)throw std::runtime_error("online forecasts require one step at a time");
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
@@ -243,6 +248,7 @@ struct Flow {
       result.push_back({legal[k],float(prior)});total+=prior;
     }
     for(auto& c:result)c.prior=float(c.prior/total);
+    if(alternative.model)alternative.apply(v,graph,legal,rows,result);
     if(veto&&q.slot>=begin){
       auto safe=[&](const Candidate& c){
         int t=v.type[c.tile];
