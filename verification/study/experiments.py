@@ -46,6 +46,11 @@ def guided(folder):
     edit(deal,'    if (slow) { std::vector<int8_t> ty',
          '    if(!assignment.entries.empty())assignment.apply(pool,n,r);\n    if (slow) { std::vector<int8_t> ty')
     edit(folder/'race.cpp','study::begin(v,budget,round);','study::begin(v,budget,round);lane::bind(v);')
+    edit(folder/'race.cpp','    const auto inferenceStart=Clock::now();','''    Plan quick;
+    if(lane::quickChoice(v,kinds,budget,quick)){
+      study::guard(v,quick,budget);study::plan(quick,round);return quick;
+    }
+    const auto inferenceStart=Clock::now();''')
     edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/options.hpp"\n#include "branch.hpp"')
     edit(tree,'#include "branch.hpp"','#include "branch.hpp"\n#include "outcomes.hpp"')
     edit(tree,'#include "outcomes.hpp"','#include "outcomes.hpp"\n#include "halving.hpp"')

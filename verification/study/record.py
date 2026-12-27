@@ -35,7 +35,7 @@ def include_models(name,runs=()):
     refs={}
     idx=json.loads((dest/'index.json').read_text())
     for m in idx.values():
-        for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE']:
+        for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE','STUDY_HEIGHT']:
             if key not in m['parameters']:continue
             src=Path(m['parameters'][key])
             if not src.is_file() or src.suffix!='.bin':raise ValueError(src)
@@ -105,7 +105,8 @@ def archive(name,ref,arms):
         shutil.copyfile(signature,dest/signature_name)
         m['build_file']=signature_name
         for key,opt,default in [('agent','STUDY_AGENT',None),('model','STUDY_NET','solver/blind.bin'),
-                                ('value','STUDY_VALUE',None),('face','STUDY_FACE',None)]:
+                                ('value','STUDY_VALUE',None),('face','STUDY_FACE',None),
+                                ('height','STUDY_HEIGHT',None)]:
             path=m['parameters'].get(opt,default)
             if not path:continue
             if key in m:assert sha(path)==m[key]

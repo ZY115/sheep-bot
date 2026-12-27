@@ -32,10 +32,10 @@ struct Compare {
     double progress=1.-s.d.left*(1.-y.progress)/left;
     return {utility*y.win+(1.-utility)*progress,y.win};
   }
-  Future extend(Sim& s,int act)const{
+  Future extend(Sim& s,int act,const Guess& g)const{
     const int base=s.d.left;
     for(int j=0;j<layers;++j){
-      if(j>0)act=greedy(config.model,s,nullptr,config.relaxed);
+      if(j>0)act=greedy(config.model,s,nullptr,config.relaxed,&g);
       if(act<0||!s.dryStep(act))return {(1.-utility)*(1.-double(s.d.left)/base),0.};
       if(s.done())break;
     }
@@ -92,7 +92,7 @@ struct Compare {
       double ref=0;
       for(int j=0;j<k;++j){
         s.d=base;
-        const auto y=extend(s,c[j].tile);
+        const auto y=extend(s,c[j].tile,d.g);
         if(!j)ref=y.score;
         const double v=y.score-ref;
         stats[j].sum+=v;stats[j].square+=v*v;

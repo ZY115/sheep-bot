@@ -1,6 +1,7 @@
 #pragma once
 #include "features.h"
 #include "core.hpp"
+#include "topology.h"
 #include <cstdio>
 #include <cstddef>
 
@@ -10,16 +11,22 @@ struct Player {
   float w[D][64],b[64],u[64][64],d[64],policy[64],bias,prior[D];
   float v[128][64],vb[64],finish[64],end;
   float fuse[64][64];
-  bool context=false;
+  float extra[Whole-D][64];
+  float side[64][64];
+  bool context=false,plus=false,publicInputs=false;
   bool load(const char* path){
     FILE* f=std::fopen(path,"rb");if(!f)return false;
     char header[4]={};
     const bool read=std::fread(header,1,4,f)==4;
-    context=read&&!std::memcmp(header,"LN02",4);
+    context=header[3]=='2'||header[3]=='4'||header[3]=='6';
+    plus=header[3]>='3';
+    publicInputs=header[3]>='5';
     static_assert(offsetof(Player,fuse)==71240);
     const size_t bytes=offsetof(Player,fuse)+(context?sizeof(fuse):0);
-    bool ok=read && (context||!std::memcmp(header,"LN01",4)) &&
-       std::fread(this,1,bytes,f)==bytes && std::fgetc(f)==EOF;
+    bool ok=read && !std::memcmp(header,"LN0",3) && header[3]>='1' && header[3]<='6' &&
+       std::fread(this,1,bytes,f)==bytes && (!plus||std::fread(extra,1,sizeof extra,f)==sizeof extra) &&
+       (!publicInputs||std::fread(side,1,sizeof side,f)==sizeof side) &&
+       std::fgetc(f)==EOF;
     std::fclose(f);
     return ok;
   }
@@ -28,16 +35,22 @@ struct Player {
     // NaN. The context layer can have much larger logits than the actor.
     for(int i=0;i<64;++i)h[i]=h[i]/(1.f+std::exp(std::min(80.f,-h[i])));
   }
-  template<int Size> static void layer(const float* x,const float (&weights)[Size][64],const float* add,float* y){
-    std::memcpy(y,add,64*sizeof(float));
+  template<int Size> static void accumulate(const float* x,const float (&weights)[Size][64],float* y){
     for(int k=0;k<Size;k+=4){
       const float a=x[k],b=x[k+1],c=x[k+2],d=x[k+3];
       for(int i=0;i<64;++i)y[i]+=(a*weights[k][i]+b*weights[k+1][i])+(c*weights[k+2][i]+d*weights[k+3][i]);
     }
-    activate(y);
   }
-  float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr) const {
-    float h[64],z[64];layer(x,w,b,h);layer(h,u,d,z);
+  template<int Size> static void layer(const float* x,const float (&weights)[Size][64],const float* add,float* y){
+    std::memcpy(y,add,64*sizeof(float));
+    accumulate(x,weights,y);activate(y);
+  }
+  float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr,const float* publicData=nullptr) const {
+    float h[64],z[64];
+    std::memcpy(h,b,sizeof h);
+    accumulate(x,w,h);if(plus)accumulate(x+D,extra,h);
+    if(publicInputs&&publicData)accumulate(publicData,side,h);
+    activate(h);layer(h,u,d,z);
     float out=bias;
     for(int i=0;i<D;i++)out+=x[i]*prior[i];
     for(int i=0;i<64;i++)out+=z[i]*policy[i];
@@ -72,7 +85,9 @@ struct Player {
 // seen inventory = total minus cards never seen; no individual hidden labels.
 struct Input {
   Stats q{};
-  bool prepare(const Sim& s){
+  Topology topo;
+  bool extended=false;
+  bool prepare(const Sim& s,bool plus=false,const Guess* g=nullptr){
     const auto& d=s.d;
     if(!d.nopen || d.nout || d.held>=0 || s.kinds>K || s.kinds<1 || d.slot>=CAP)return false;
     q.types=s.kinds;q.left=d.left;q.slot=d.slot;q.open=d.nopen;
@@ -90,7 +105,22 @@ struct Input {
       q.h=std::max(q.h,h);q.tall[t]=std::max(q.tall[t],h);
       for(int u:s.b.under[i])if(d.vis[u]&&d.blk[u]==1)++q.near[int(d.type[u])];
     }
-    return q.hit||q.slot<6;
+    if(!q.hit&&q.slot>=6)return false;
+    if((extended=plus)){
+      topo=Topology{};
+      if(g)for(auto [t,h]:g->past)if(t>=0&&t<q.types&&h>0)topo.put(t,h);
+      for(int i=0;i<s.b.n;++i){
+        if(d.blk[i]&&!d.vis[i])continue;
+        const int t=d.type[i],h=s.b.height[i];
+        if(t<0||t>=q.types)return false;
+        topo.put(t,h);
+        if(d.blk[i]||d.where[i]<0)continue;
+        int freed=0,hidden=0;
+        for(int u:s.b.under[i])if(d.blk[u]==1){++freed;hidden+=!d.vis[u];}
+        topo.offer(q,t,h,s.b.load[i],int(s.b.under[i].size()),freed,hidden);
+      }
+    }
+    return true;
   }
   bool features(const Sim& s,int i,float* x,bool relaxed=false)const{
     const auto& d=s.d;
@@ -106,16 +136,17 @@ struct Input {
       a.childH[j]=s.b.height[u];
     }
     describe(q,a,x);
+    if(extended)topo.encode(q,a,x);
     return true;
   }
 };
-inline int greedy(const Player& model,const Sim& s,float* selected=nullptr,bool relaxed=false){
+inline int greedy(const Player& model,const Sim& s,float* selected=nullptr,bool relaxed=false,const Guess* g=nullptr){
   Input f;
-  if(!f.prepare(s))return -1;
+  if(!f.prepare(s,model.plus,g))return -1;
   if(model.context){
     float pooled[128]={},saved[A*64],score[A];int candidates[A],n=0;
     for(int k=0;k<s.d.nopen;++k){
-      int i=s.d.open[k];float x[D];
+      int i=s.d.open[k];float x[Whole];
       if(!f.features(s,i,x,relaxed))continue;
       if(n==A)return -1;
       candidates[n]=i;score[n]=model.evaluate(x,pooled,saved+n*64);++n;
@@ -129,7 +160,7 @@ inline int greedy(const Player& model,const Sim& s,float* selected=nullptr,bool 
   }
   float top=-1e30f;int best=-1;
   for(int k=0;k<s.d.nopen;++k){
-    const int i=s.d.open[k];float x[D];
+    const int i=s.d.open[k];float x[Whole];
     if(!f.features(s,i,x,relaxed))continue;
     const float score=model.evaluate(x);
     if(score>top||(score==top&&i<best))top=score,best=i;

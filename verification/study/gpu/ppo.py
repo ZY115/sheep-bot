@@ -12,16 +12,16 @@ import time
 import torch
 from torch import nn
 import torch.nn.functional as F
-from cuda import Simulator
+from cuda import Simulator, Kernel, HERE
 
 A,D=64,80
 DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self,context=False):
+    def __init__(self,context=False,plus=False,side=False):
         super().__init__()
-        self.first=nn.Linear(D,64)
+        self.first=nn.Linear(192 if side else 128 if plus else D,64)
         self.mid=nn.Linear(64,64)
         self.actor=nn.Linear(64,1)
         self.critic=nn.Sequential(nn.Linear(128,64),nn.SiLU(),nn.Linear(64,1))
@@ -34,7 +34,7 @@ class Player(nn.Module):
             self.fuse=nn.Linear(64,64,bias=False)
             self.fuse.weight.data.zero_()
         # Simple height, congestion and immediate-triplet policy at initialization.
-        w=torch.zeros(D)
+        w=torch.zeros(self.first.in_features)
         for k,v in {17:1.6,27:3.4,28:.1,31:.8,32:.6,34:-.4,40:5.4,42:.5,43:-.3,
                     48:.65,52:1.,53:1.4,54:4.,57:1.6,58:.5,61:1.4,62:.7,64:.25,
                     71:.8,72:1.8,74:1.7,78:4.5,79:5.}.items():
@@ -60,12 +60,14 @@ def device_empty(*dims,dtype=torch.float32):
 
 
 class Arena:
-    def __init__(self,sim,net,jitter=0.):
+    def __init__(self,sim,net,jitter=0.,augment=False):
         self.sim=sim
+        if augment and sim.dim!=80:raise ValueError('Augmentation needs an 80-input actor')
+        self.transform=Kernel((HERE/'augment.cu').read_bytes(),b'transform') if augment else None
         self.net=net
         self.jitter=jitter
         self.prev=torch.zeros((sim.batch,),dtype=torch.int32,device=DEVICE)
-        self.obs=device_empty(sim.batch,A,D)
+        self.obs=device_empty(sim.batch,A,sim.dim)
         self.mask=device_empty(sim.batch,A)
         self.status=device_empty(sim.batch,4)
 
@@ -75,6 +77,9 @@ class Arena:
         ids=torch.randint(len(self.sim.pool),(b,),device=DEVICE,dtype=torch.int32)
         self.sim.step(self.prev,ids,self.obs,self.mask,self.status)
         mask=self.mask.bool()
+        if self.transform is not None:
+            draw=torch.rand((b,64,10),device=DEVICE)
+            self.transform.launch(b,64,self.obs,self.mask,draw)
         if self.jitter:
             # Imperfect posterior geometry. Perturb depth and inventory size at
             # training time, never the cards, tray, face labels, or legal mask.
@@ -134,11 +139,13 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed)
+    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,plus=args.plus)
     validation=sim.load(args.test)
-    net=Player(args.context).cuda()
+    net=Player(args.context,args.plus).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
+        if args.plus and params['first.weight'].size(1)==D:
+            for key in ('first.weight','prior'):params[key]=F.pad(params[key],(0,128-D))
         if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
         net.load_state_dict(params)
     if args.relaxed:net.prior[18]+=args.capture
@@ -146,7 +153,8 @@ def main(args):
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
     assert t*b%args.chunk==0 and args.check<=len(validation)
-    env=Arena(sim,net,args.jitter)
+    if args.augment and (args.jitter or args.surface):raise ValueError('Use one geometry encoder')
+    env=Arena(sim,net,args.jitter,args.augment)
     opt=torch.optim.AdamW(net.parameters(),lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
     history=[]
     def checkpoint(it):
@@ -239,10 +247,12 @@ if __name__=='__main__':
     p.add_argument('--decks',type=Path,default=Path('out/study/decks.bin'))
     p.add_argument('--limit',type=int)
     p.add_argument('--jitter',type=float,default=0.)
+    p.add_argument('--augment',action='store_true')
     p.add_argument('--surface',action='store_true')
     p.add_argument('--relaxed',action='store_true')
     p.add_argument('--capture',type=float,default=5.)
     p.add_argument('--context',action='store_true')
+    p.add_argument('--plus',action='store_true')
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--batch',type=int,default=1024)

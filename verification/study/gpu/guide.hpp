@@ -3,15 +3,21 @@
 #pragma once
 #include "value.hpp"
 #include "public.hpp"
+#include "belief.hpp"
+#include "height.hpp"
+#include "skyline.hpp"
 namespace lane {
 using namespace sheep;
 struct Config {
   Player model{};
+  Height estimator{};
+  int restore=0;
+  float gain=1;
   Forecast forecast{};
   bool compact=false;
   bool surface=false;
   bool relaxed=false;
-  int head=1;
+  int head=1,project=0,quick=0;
   double odds=.65;
   int mode=0,limit=8,minimum=0,maximum=100, leaf=0, valueLeft=640;
   double blend=1.;
@@ -34,7 +40,17 @@ struct Config {
     head=get("STUDY_HEAD",1);odds=.01*get("STUDY_ODDS",65);
     surface=get("STUDY_SURFACE",0)!=0;
     relaxed=get("STUDY_FREE",0)!=0;
-    if((surface&&(!hasActor||(leaf&&!compact)))||
+    project=get("STUDY_PROJECT",0);
+    quick=get("STUDY_QUICK",0);
+    if(const char* source=std::getenv("STUDY_HEIGHT");source&&*source){
+      restore=get("STUDY_RESTORE",2);gain=.01f*get("STUDY_GAIN",100);
+      if(!estimator.load(source)||(project!=1&&project!=3)||restore<1||restore>3||gain<0||gain>1)
+        throw std::runtime_error("invalid height correction");
+    }
+    if(project<0||project>3||(project&&surface)||(model.publicInputs&&project!=1&&project!=3)||
+       (quick&&(mode!=1||project!=3||get("STUDY_PLAN",0))))
+      throw std::runtime_error("invalid observation projection");
+    if((surface&&(!hasActor||model.plus||(leaf&&!compact)))||
        temperature<=0||limit<=0||strength<0||mode<0||mode>3||(mode==2&&strength>1)||
        (!hasActor&&mode)||head<1||head>3||odds<0||odds>1||
        leaf<0||leaf>4||blend<0||blend>1)throw std::runtime_error("invalid guide configuration");
@@ -42,8 +58,10 @@ struct Config {
 };
 inline Config config;
 inline thread_local Public scene;
+inline thread_local View record;
 inline thread_local bool available=false;
 inline void bind(const View& v){
+  if(config.project){record=v;available=true;return;}
   if(!config.surface)return;
   scene=Public{};available=scene.read(v);
 }
@@ -59,10 +77,10 @@ inline bool useLeaf(const Sim& s,const Budget& budget,bool neural){
 inline double predict(const Sim& s,const Player& model){
   if(s.done())return s.d.slot?0.:1.;
   Input input;
-  if(!input.prepare(s))return 0.;
+  if(!input.prepare(s,model.plus))return 0.;
   float pool[128]={};
   for(int j=0;j<s.d.nopen;++j){
-    float x[D];
+    float x[Whole];
     if(input.features(s,s.d.open[j],x))model.evaluate(x,pool);
   }
   // PPO predicts a signed discounted return. This is a bounded search score,
@@ -97,17 +115,34 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   auto infer=[&](const auto& feature){
     float pool[128]={};
     for(size_t j=0;j<options.size();++j){
-      float x[D];
+      float x[Features];
       if(!feature(options[j].tile,x))return false;
-      score[j]=cfg.model.context?cfg.model.evaluate(x,pool,vectors.data()+64*j):cfg.model.evaluate(x);
+      auto* extra=cfg.model.publicInputs?x+Whole:nullptr;
+      score[j]=cfg.model.context?cfg.model.evaluate(x,pool,vectors.data()+64*j,extra):
+                                  cfg.model.evaluate(x,nullptr,nullptr,extra);
     }
     cfg.model.rescore(pool,vectors.data(),score.data(),int(options.size()));
     return true;
   };
-  if(cfg.surface){
-    if(!available||scene.options.size()!=base.lit.size()||
+  if(cfg.surface||cfg.project==1||cfg.project==3){
+    if(!available||(cfg.surface?scene.options.size():record.pos.size())!=base.lit.size()||
        std::any_of(base.s.gone.begin(),base.s.gone.begin()+base.lit.size(),[](auto c){return c!=0;}))return {};
-    if(!infer([&](int i,float* x){return scene.features(i,x,cfg.relaxed);}))return {};
+    if(cfg.surface){
+      if(!infer([&](int i,float* x){return scene.features(i,x,cfg.relaxed);}))return {};
+    }else{
+      std::vector<int> legal;for(const auto& o:options)legal.push_back(o.tile);
+      std::vector<Moments> mean;
+      if(cfg.project==3){
+        Skyline cards;
+        if(!cards.read(record,kinds)||!cards.extract(record,legal,mean))return {};
+      }else if(!collect(gs,record,kinds,legal,cfg.limit,mean))return {};
+      if(cfg.restore)cfg.estimator.correct(mean,cfg.restore,cfg.gain);
+      size_t at=0;
+      if(!infer([&](int i,float* x){
+        if(at>=legal.size()||legal[at]!=i)return false;
+        std::memcpy(x,mean[at++].sum,Features*sizeof(float));return true;
+      }))return {};
+    }
     for(size_t i=0;i<options.size();++i){options[i].n=1;options[i].score=score[i];}
     std::stable_sort(options.begin(),options.end(),[](auto& a,auto& b){return a.score>b.score;});
     double sum=0;
@@ -119,11 +154,17 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   int valid=0;
   for(int w=0;w<count;w++){
     const auto& g=gs[w*gs.size()/count];
-    Sim sim(g.b,p);Dealer table(g,kinds,sim);
-    Rng r(bud.seed+40387+w);table.deal(sim,r);
-    Input view;
-    if(!view.prepare(sim))continue;
-    if(!infer([&](int i,float* x){return view.features(sim,i,x,cfg.relaxed);}))continue;
+    if(cfg.project==2){
+      Projected view;
+      if(!available||!view.prepare(g,record,kinds)||
+         !infer([&](int i,float* x){return view.features(g,record,i,x);}))continue;
+    }else{
+      Sim sim(g.b,p);Dealer table(g,kinds,sim);
+      Rng r(bud.seed+40387+w);table.deal(sim,r);
+      Input view;
+      if(!view.prepare(sim,cfg.model.plus,&g))continue;
+      if(!infer([&](int i,float* x){return view.features(sim,i,x,cfg.relaxed);}))continue;
+    }
     const float best=*std::max_element(score.begin(),score.end());
     ++valid;
     double total=0;
@@ -147,6 +188,26 @@ inline bool direct(const std::vector<Guess>& gs,int kinds,const Policy& p,const 
   if(votes.empty())return false;
   for(auto& o:votes)result.push_back({o.tile,float(o.prob)});
   return true;
+}
+// Optional fast path when inference requires only the observed contact graph.
+// A rejected observation or a terminal position falls back to the normal solver.
+template<class Result> inline bool quickChoice(const View& v,int kinds,const Budget& bud,Result& result){
+  if(!config.quick||!bud.blindMode||v.mixed||v.moves||v.shuffles||v.undos||v.held>=0||
+     int(v.past.size())>=config.quick||v.type.size()!=v.lit.size()||v.type.size()!=v.pos.size()||
+     v.pos.empty()||v.bar.size()>=CAP||kinds<1||kinds>K||
+     std::any_of(v.out.begin(),v.out.end(),[](int n){return n!=0;}))return false;
+  std::vector<Guess> gs(1);
+  auto& base=gs[0];
+  base.lit=v.lit;base.s.type=v.type;base.s.bar=v.bar;
+  base.s.gone.assign(v.pos.size(),0);base.b.n=int(v.pos.size());
+  for(int t:v.bar)if(t<0||t>=kinds)return false;
+  for(int t:v.pastType){
+    if(t<0||t>=kinds)return false;
+    ++base.s.used[t];
+  }
+  if(!direct(gs,kinds,Policy::tuned(),bud,result.c,config))return false;
+  result.left=std::max(int(v.pos.size()),240-int(v.past.size()));
+  result.line={result.c.front().tile};return true;
 }
 inline void priors(const std::vector<Guess>& gs,int kinds,const Policy& p,const Budget& bud,
                    std::vector<Candidate>& choices,const Config& cfg){

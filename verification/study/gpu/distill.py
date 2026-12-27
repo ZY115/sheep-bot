@@ -17,7 +17,7 @@ from ppo import Arena, Simulator, Player, validate, device_empty
 
 def read(path,context=False):
     data=torch.load(path,map_location='cuda',weights_only=True)
-    net=Player(context or 'fuse.weight' in data).cuda()
+    net=Player(context or 'fuse.weight' in data,data['first.weight'].size(1)==128).cuda()
     if context and 'fuse.weight' not in data:data['fuse.weight']=net.fuse.weight.detach().clone()
     net.load_state_dict(data)
     return net
@@ -70,8 +70,9 @@ def main(args):
     torch.backends.cuda.matmul.allow_tf32=True
     coach=read(args.teacher).eval()
     student=read(args.student,True)
-    sim=Simulator(args.surface,args.batch,limit=args.limit,surface=True)
-    hints=Simulator(args.full,args.batch,limit=args.limit)
+    assert student.first.in_features==80
+    sim=Simulator(args.surface,args.batch,limit=args.limit,surface=True,relaxed=args.relaxed)
+    hints=Simulator(args.full,args.batch,limit=args.limit,plus=coach.first.in_features==128,relaxed=args.relaxed)
     validation=sim.load(args.test)
     assert args.check<=len(validation)
     args.out.mkdir(parents=True,exist_ok=False)
@@ -132,6 +133,7 @@ def main(args):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
+    p.add_argument('--relaxed',action='store_true')
     for key in ('out','teacher','student'):p.add_argument(key,type=Path)
     p.add_argument('--surface',type=Path,default=Path('out/study/surf-train.bin'))
     p.add_argument('--full',type=Path,default=Path('out/study/teacher.bin'))

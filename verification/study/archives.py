@@ -7,11 +7,13 @@ import gzip
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 from run import BASE, indexed, rows, run, pair, sha, summary
 from record import ROOT, check_params
 
-MODELS={'STUDY_AGENT':'agent','STUDY_NET':'model','STUDY_VALUE':'value','STUDY_FACE':'face'}
+MODELS={'STUDY_AGENT':'agent','STUDY_NET':'model','STUDY_VALUE':'value','STUDY_FACE':'face',
+        'STUDY_HEIGHT':'height'}
 
 def weights():
     catalog={}
@@ -54,6 +56,41 @@ def verify(folder,catalog):
         n+=len(games)
     print(folder.name,len(table),'arms',n,'games checked')
 
+def check_reveals(folder,catalog):
+    fp=json.loads((folder/'fingerprints.json').read_text())
+    assert fp['weight'] in catalog
+    report=json.loads((folder/'training.json').read_text())
+    assert report['history'][-1]['sha']==fp['weight']
+    path=ROOT.parents[1]/'blind'/'results'/'paired-reveal.csv'
+    assert sha(path)==fp['reference']
+    original=indexed(path)
+    raw=gzip.decompress((folder/'reveals.csv.gz').read_bytes())
+    assert hashlib.sha256(raw).hexdigest()==fp['games']
+    games=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+    metrics=rows(folder/'metrics.csv')
+    categories={'all':('reveals','correct'),'bright':('bright','lit_hit'),'pile':('pile','pile_hit')}
+    for subset,(amount,hit) in categories.items():
+        group=[r for r in games if r['subset']==subset]
+        assert len(group)==len(original) and {int(r['case']) for r in group}==original.keys()
+        for r in group:
+            old=original[int(r['case'])]
+            assert r['checks']==old['checks'] and r['count']==old[amount] and r['original_hit']==old[hit]
+    assert len(metrics)==27
+    for m in metrics:
+        sample=[r for r in games if r['subset']==m['subset']]
+        key=m['model']+'_'+m['metric']
+        n=sum(int(g['count']) for g in sample)
+        assert len(sample)==int(m['games']) and n==int(m['samples'])
+        assert sum(int(g['support']) for g in sample)==int(m['support'])
+        observed=sum(float(g[key]) for g in sample)
+        changes=[float(g[key])-float(g['original_'+m['metric']]) for g in sample]
+        delta=sum(changes)/n
+        residual=sum((d-int(g['count'])*delta)**2 for d,g in zip(changes,sample))
+        radius=1.96*math.sqrt(residual*len(sample)/(len(sample)-1))/n
+        for k,v in dict(observed=observed,mean=observed/n,delta=delta,low=delta-radius,high=delta+radius).items():
+            assert abs(float(m[k])-v)<1e-8,(key,m['subset'],k,m[k],v)
+    print(folder.name,len(original),'boards,',len(metrics),'reveal metrics checked')
+
 def reproduce(folder,arm,build,out,catalog):
     info=json.loads((folder/'index.json').read_text())[arm]
     if info['dataset'] not in ('dev','pilot','hold'):raise ValueError('exploratory sets only')
@@ -78,5 +115,6 @@ if __name__=='__main__':
     if a.replay:reproduce(ROOT/a.replay[0],a.replay[1],a.build,a.out,catalog)
     else:
         for folder in sorted(ROOT.iterdir()):
+            if (folder/'reveals.csv.gz').is_file():check_reveals(folder,catalog)
             if (folder/'index.json').is_file() and (folder/'summary.csv').is_file():
                 verify(folder,catalog)

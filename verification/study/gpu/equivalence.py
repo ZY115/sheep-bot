@@ -12,15 +12,20 @@ from critic import Predictor
 def compare(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False
-    rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,278)
+    # CPU builds through equal4 wrote 80 floats per action. Keep those
+    # recordings explicitly readable without guessing ambiguous file sizes.
+    stride=80 if args.legacy else 128
+    rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,198+stride)
     batch=len(rec)
-    sim=Simulator(args.decks,batch,aggregate=True,relaxed=args.relaxed)
     def get(what,path):
         state=torch.load(path,weights_only=True,map_location='cuda')
-        net=(what('fuse.weight' in state) if what==Player else what()).cuda().eval()
+        net=(what('fuse.weight' in state,state['first.weight'].size(1)==128) if what==Player else what()).cuda().eval()
         net.load_state_dict(state)
         return net
     player=get(Player,args.player)
+    dim=player.first.in_features
+    assert dim<=stride
+    sim=Simulator(args.decks,batch,aggregate=True,relaxed=args.relaxed,plus=dim==128)
     estimator=get(Predictor,args.value)
     env=Arena(sim,player)
     index=torch.arange(batch,device='cuda')
@@ -41,11 +46,11 @@ def compare(args):
         counts[0]+=error.sum()+(env.status[:,3]!=0).sum()
         counts[1]+=((data[:,step,1:193]!=sim.summary)&active[:,None]).sum()
         current=env.obs[index,pred]
-        counts[2]=torch.maximum(counts[2],((current-fs[:,step,193:273]).abs()*active[:,None]).max())
+        counts[2]=torch.maximum(counts[2],((current-fs[:,step,193:193+dim]).abs()*active[:,None]).max())
         logits,_=player(env.obs,env.mask.bool())
-        counts[3]=torch.maximum(counts[3],((logits[index,pred]-fs[:,step,273]).abs()*active).max())
+        counts[3]=torch.maximum(counts[3],((logits[index,pred]-fs[:,step,-5]).abs()*active).max())
         probs=estimator(sim.summary).sigmoid()
-        counts[4]=torch.maximum(counts[4],((probs-fs[:,step,274:]).abs()*active[:,None]).max())
+        counts[4]=torch.maximum(counts[4],((probs-fs[:,step,-4:]).abs()*active[:,None]).max())
         total+=active.sum()
     errors=counts.tolist()
     print('active',int(total.item()),'status / inventory / feature / policy / value',errors)
@@ -54,5 +59,6 @@ def compare(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--relaxed',action='store_true')
+    p.add_argument('--legacy',action='store_true')
     for field in ['frames','decks','player','value']:p.add_argument(field,type=Path)
     compare(p.parse_args())

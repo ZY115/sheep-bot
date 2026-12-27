@@ -17,6 +17,15 @@ D1='out/study/density1/face-10.bin'
 S2='out/study/distill2/player-3200.bin'
 R0='out/study/free1/player-0.bin'
 R1='out/study/free1/player-1000.bin'
+R5='out/study/free1/player-5000.bin'
+T1='out/study/plus1/player-1500.bin'
+V2='out/study/compact2/value-640.bin'
+T3='out/study/plus1/player-3000.bin'
+W1='out/study/warp1/player-500.bin'
+H1='out/study/h1/height-36.bin'
+B1='out/study/bridge1/player-24.bin'
+HS1='out/study/hs1/height-24.bin'
+SK1='out/study/student1/player-16.bin'
 F0='out/study/fork1/player-500.bin'
 
 def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
@@ -25,6 +34,9 @@ def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
 def paired(actor=R1,value=V1,worlds=12,plies=5,temp=190,maps=6,fan=3,**kw):
     return model(actor,100,temp,5,1,FREE=1,PLAN=worlds,PLIES=plies,MAPS=maps,FAN=fan,
                  VALUE=value,LEAF=0,GUARD=0,**kw)
+
+def visible(actor=T3,cutoff=600,guard=0,**kw):
+    return model(actor,100,130,1,1,FREE=1,GUARD=guard,PROJECT=3,QUICK=cutoff,**kw)
 
 ARMS={
  'stock':{},
@@ -74,6 +86,41 @@ ARMS={
  'pair1':paired(),
  'pair2':paired(worlds=24,plies=10,fan=4,maps=12,FACE=D1,DEGREE=2,ERROR=15,PENALTY=11),
  'pair3':paired(worlds=18,plies=4,temp=320,fan=5,FACE=D1,ERROR=0,PENALTY=8),
+ 'r5':model(R5,100,125,5,1,FREE=1,GUARD=0),
+ 'rp':model(R5,100,125,5,1,FREE=1,GUARD=0,PROJECT=2),
+ 'rm':model(R5,100,125,5,1,FREE=1,GUARD=0,PROJECT=1),
+ 'tp':model(T1,100,135,5,1,FREE=1,GUARD=0,PROJECT=2),
+ 'tm':model(T1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1),
+ 'height':model(T1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,HEIGHT=H1),
+ 'alt':model(T1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,HEIGHT=H1,RESTORE=1),
+ 'level':model(T3,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,HEIGHT=H1),
+ 'level2':model(R5,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,HEIGHT=H1),
+ 'warp':model(W1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1),
+ 'bridge':model(B1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1),
+ 'bridge2':paired(B1,V2,12,4,190,6,4,PROJECT=1,FACE=D1,UTILITY=67,PENALTY=22),
+ 'pheight':paired(T3,V2,14,5,210,7,4,PROJECT=1,HEIGHT=H1,FACE=D1,UTILITY=67),
+ 'palt':paired(T3,V2,12,4,250,6,4,PROJECT=1,HEIGHT=H1,RESTORE=1,ERROR=12,PENALTY=10),
+ 'tall':model(T3,45,235,5,2,QUOTA=4,SURVIVAL=0,FREE=1,PROJECT=1,HEIGHT=H1),
+ 'sky0':visible(R5),
+ 'sky1':visible(),
+ 'sky2':visible(W1),
+ 'sky3':visible(T3,HEIGHT=HS1),
+ 'sky4':visible(T3,HEIGHT=HS1,RESTORE=1),
+ 'sky5':visible(R5,HEIGHT=HS1),
+ 'sky6':visible(SK1),
+ 'sky7':visible(SK1,guard=4),
+ 'sky8':visible(T3,guard=4,HEIGHT=HS1),
+ 'sky9':visible(T1,HEIGHT=HS1),
+ 'narrow':model(T3,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,HEIGHT=H1,GUESSES=5),
+ 'narrow2':model(B1,100,135,5,1,FREE=1,GUARD=0,PROJECT=1,GUESSES=5),
+ 'short':paired(T3,V2,14,5,210,7,4,PROJECT=1,HEIGHT=H1,FACE=D1,UTILITY=67,GUESSES=7),
+ 'paired5':paired(R5,V2,16,5,220,8,4,FACE=D1,PROJECT=2),
+ 'pt':paired(T1,V2,16,5,240,8,4,FACE=D1,PROJECT=2),
+ 'mt':paired(T1,V2,16,5,240,8,4,FACE=D1,PROJECT=1),
+ 'pt2':paired(T1,V2,12,4,265,6,4,PROJECT=2,ERROR=10,PENALTY=6,CERTAINTY=97),
+ 'pt3':paired(T1,V2,16,6,240,8,4,PROJECT=2,FACE=D1,UTILITY=25,PENALTY=10),
+ 'pt4':model(T1,35,220,3,3,QUOTA=4,SURVIVAL=0,FREE=1,PROJECT=2),
+ 'pt5':model(T1,55,240,3,2,QUOTA=4,SURVIVAL=0,FREE=1,PROJECT=2,VALUE=V2,HEAD=3,LEAF=3,PROBE=0),
  'fork0':model(F0,28,150,2,3,QUOTA=4,SURVIVAL=0),
  'c2':model(C1,38,420,3,3,QUOTA=4,SURVIVAL=0,PROBE=0),
  'p3fast':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,PROBE=0,VALUE=V1,LEAF=3,HEAD=3),

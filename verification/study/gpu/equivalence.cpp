@@ -10,10 +10,10 @@ using namespace sheep;
 
 struct Frame {
   int tile=-1,features[lane::WIDTH]{};
-  float x[lane::D],logit;
+  float x[lane::Whole],logit;
   lane::Outcome pred;
 };
-static_assert(sizeof(Frame)==(1+192+80+5)*4);
+static_assert(sizeof(Frame)==(1+192+lane::Whole+5)*4);
 int main(int argc,char**argv){
   const bool relaxed=argc==7&&std::string(argv[6])=="--relaxed";
   if((argc!=6&&!relaxed)||std::filesystem::exists(argv[1]))return 1;
@@ -39,7 +39,7 @@ int main(int argc,char**argv){
       if(act<0)break;
       rec.tile=act;
       lane::Input input;
-      if(!input.prepare(sim)||!input.features(sim,act,rec.x,relaxed)||
+      if(!input.prepare(sim,model.plus)||!input.features(sim,act,rec.x,relaxed)||
          !critic.inventory(sim,rec.features))return 3;
       rec.pred=critic.evaluate(rec.features);
       if(!sim.dryStep(act))return 4;

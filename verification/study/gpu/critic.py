@@ -115,11 +115,12 @@ def main(args):
     config=dict(args=vars(args),player=hashlib.sha256(args.player.read_bytes()).hexdigest(),
                 torch=torch.__version__,gpu=torch.cuda.get_device_name())
     print(config,flush=True)
-    sim=Simulator(args.decks,args.batch,aggregate=True,limit=args.limit,relaxed=args.relaxed)
-    check=Simulator(args.test,args.batch,aggregate=True,relaxed=args.relaxed)
-    assert args.check<=len(check.pool)
     weights=torch.load(args.player,map_location='cuda',weights_only=True)
-    actor=Player('fuse.weight' in weights).cuda().eval()
+    plus=weights['first.weight'].size(1)==128
+    sim=Simulator(args.decks,args.batch,aggregate=True,limit=args.limit,relaxed=args.relaxed,plus=plus)
+    check=Simulator(args.test,args.batch,aggregate=True,relaxed=args.relaxed,plus=plus)
+    assert args.check<=len(check.pool)
+    actor=Player('fuse.weight' in weights,plus).cuda().eval()
     actor.load_state_dict(weights)
     val=Segment(check,actor)
     valid=[]

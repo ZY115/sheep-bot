@@ -1,5 +1,10 @@
 // NVRTC translation unit. One CTA per game. features.h is prepended by cuda.py.
 using namespace lane;
+#ifdef LANE_PLUS
+constexpr int Columns=Whole;
+#else
+constexpr int Columns=D;
+#endif
 struct Tile {
   int kind,h,load,nabove,nbelow,above[6],below[6];
   unsigned lo,hi;
@@ -29,9 +34,12 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     ){
   const int i=threadIdx.x,id=blockIdx.x;
   int *state=memory+id*384,*gone=state+32,*took=state+8,*moves=state+320;
-  legal+=id*A;features+=id*A*D;status+=id*4;
+  legal+=id*A;features+=id*A*Columns;status+=id*4;
   __shared__ int active[288],visible[288],counts[10],available,resetting;
   __shared__ Stats s;
+#ifdef LANE_PLUS
+  __shared__ Topology topo;
+#endif
 #ifdef LANE_SURFACE
   __shared__ int footprint[288],seenFace[288],exposed[288],shade[288],dimmer;
 #endif
@@ -56,6 +64,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       if(i==0){state[0]=reset[id];state[1]=pool[state[0]].n;}
     }
     if(i<sizeof(Stats)/sizeof(int))((int*)&s)[i]=0;
+#ifdef LANE_PLUS
+    for(int k=i;k<sizeof(Topology)/sizeof(int);k+=blockDim.x)((int*)&topo)[k]=0;
+#endif
     __syncthreads();
     const Game& g=pool[state[0]];
     if(i<K){
@@ -142,6 +153,21 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     __syncthreads();
     if(resetting)continue;
+#ifdef LANE_PLUS
+    if(i<g.n&&(!live||!mask||visible[i])){
+      const Tile& c=g.cells[i];
+      topo.put(c.kind,c.h);
+      if(live&&!mask){
+        int count=0,hidden=0;
+        for(int j=0;j<c.nbelow;++j){
+          const int u=c.below[j];
+          if(active[u]==1){++count;hidden+=!visible[u];}
+        }
+        topo.offer(s,c.kind,c.h,c.load,c.nbelow,count,hidden);
+      }
+    }
+    __syncthreads();
+#endif
 #ifdef LANE_SURFACE
     if(i==0)Surface::geometry(s);
     __syncthreads();
@@ -185,7 +211,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
       legal[i]=i<available?1.f:0.f;
       if(i>=available){
         moves[i]=-1;
-        for(int j=0;j<D;++j)features[i*D+j]=0.f;
+        for(int j=0;j<Columns;++j)features[i*Columns+j]=0.f;
       }else{
         const Tile& c=g.cells[moves[i]];
         Action a;
@@ -211,7 +237,10 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
           a.label[j]=visible[u]?g.cells[u].kind:-1;
           a.childH[j]=g.cells[u].h;
         }
-        describe(s,a,features+i*D);
+        describe(s,a,features+i*Columns);
+#ifdef LANE_PLUS
+        topo.encode(s,a,features+i*Columns);
+#endif
 #endif
       }
     }

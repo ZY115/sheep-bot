@@ -17,11 +17,11 @@ struct Options {
        (count&&(!config.compact||(neural&&!std::getenv("STUDY_AGENT")))))
       throw std::runtime_error("invalid paired lookahead configuration");
   }
-  double rollout(Sim& sim,int action) const{
+  double rollout(Sim& sim,int action,const Guess& g) const{
     for(int j=0;j<depth;++j){
       if(j>0){
         if(neural){
-          action=greedy(config.model,sim,nullptr,config.relaxed);
+          action=greedy(config.model,sim,nullptr,config.relaxed,&g);
           if(action<0)return 0;
         }else if(!sim.best(action))return 0;
       }
@@ -57,7 +57,7 @@ struct Options {
         const int act=c[k].tile;
         if(act<0||act>=dealer.g.b.n||state.where[act]<0||state.where[act]>=state.nopen){ok=false;break;}
         sim.d=state;
-        mean+=score[k]=rollout(sim,act);
+        mean+=score[k]=rollout(sim,act,dealer.g);
       }
       if(!ok)continue;
       ++used;

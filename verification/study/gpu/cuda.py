@@ -49,13 +49,17 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False):
         self.batch=batch
+        self.dim=128 if plus else 80
         self.device=torch.device('cuda')
         self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
         self.states[:,0]=-1
         self.summary=None
         source=(HERE/'features.h').read_bytes()+b'\n'
+        if plus:
+            if surface:raise ValueError('Support hypotheses require non-surface decks')
+            source+=b'#define LANE_PLUS\n'+(HERE/'topology.h').read_bytes()+b'\n'
         if relaxed:source+=b'#define LANE_RELAXED\n'
         if surface:
             if aggregate:raise ValueError('The inventory and screen actors use different encoders')
@@ -83,7 +87,7 @@ class Simulator(Kernel):
         assert all(x.is_cuda and x.is_contiguous() for x in args)
         assert all(x.dtype==torch.int32 for x in args[:4])
         assert all(x.dtype==torch.float32 for x in args[4:])
-        assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,5120,64,4)]
+        assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,64*self.dim,64,4)]
         if self.summary is not None:args=(*args,self.summary)
         self.launch(self.batch,320,*args)
 
