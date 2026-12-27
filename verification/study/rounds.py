@@ -403,7 +403,7 @@ for series,key in enumerate(('width','slack','allow','space','keep','flex'),1):
             ARMS[label]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/room{series}/player-{step}.bin',FRONT=0)
             ARMS[label+'n3']=with_flow(label,FRONT=3)
 
-for run in range(1,5):
+for series in range(1,5):
     for step in (2,4,6,8,10,12,16):
         for target,cuts in [(0,(10,30,60,100,150,250,400,650,1000,2000,4000)),
                             (1,(5,10,20,50,100,200,300,500,1000,2000)),
@@ -412,8 +412,8 @@ for run in range(1,5):
             for cut in cuts:
                 for method in (0,1):
                     base='vs16000an3'
-                    arm=f'wait{run}e{step}d{target}c{cut}a{method}'
-                    ARMS[arm]=with_flow(base,PAUSE=f'out/study/lag{run}/pause-{step}.bin',
+                    arm=f'wait{series}e{step}d{target}c{cut}a{method}'
+                    ARMS[arm]=with_flow(base,PAUSE=f'out/study/lag{series}/pause-{step}.bin',
                                         DIVERGE=target,CHANCE=cut,ACCUMULATE=method)
 
 def by_group(dataset,data):

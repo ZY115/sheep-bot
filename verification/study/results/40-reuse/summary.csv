@@ -1,0 +1,4 @@
+arm,n,wins,steps,median_ms,p95_ms,visits,interventions,gained,lost,delta_pp,p,paths_changed,lower,upper,illegal,reviews,changes,matched_wins,clear_by_3,no_next_clear
+tower1original,320,120,187.43,7301.262,13386.539,288467,2000,0,0,0,1,0,0.0,0.0,0,7818,346,120,1837,81
+tower3cold,320,125,187.95,11778.411,19313.635,290575,1913,20,15,1.562,0.49955983320251107,320,-2.063,5.188,0,7995,418,120,1761,86
+tower3anchored,320,119,187.46,7390.875,13249.329,288788,1999,1,2,-0.312,1,99,-1.374,0.749,0,7828,349,120,1836,82
