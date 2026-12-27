@@ -10,13 +10,36 @@ struct Cascade {
   using Mask=F::Set;
   using State=Peek::Position;
   using Unit=unsigned char;
-  using Line=std::array<Unit,K>;
-  using Grid=std::array<Line,K>;
-  using Conditional=std::array<int,K>;
+  // Index types is the additional outcome "no new playable card".
+  // It contributes probability but cannot be clicked or form a triple.
+  using Line=std::array<Unit,K+1>;
+  using Grid=std::array<Line,K+1>;
+  using Conditional=std::array<int,K+1>;
+  struct Law {
+    int mass=512;
+    struct Head {Conditional value[K+2]{};};
+    std::unique_ptr<Head> data[F::Capacity];
+    void check(Mask heads,int n) const {
+      for(Mask h=heads;h;h&=h-1){
+        auto& a=data[F::firstBit(h)];
+        if(!a)throw std::logic_error("missing probe distribution");
+        for(int x=0;x<n+2;++x){
+          int total=0;
+          for(int t=0;t<=n;++t){
+            if(a->value[x][t]<0)throw std::logic_error("negative mass");
+            total+=a->value[x][t];
+          }
+          if(total!=mass)throw std::logic_error("inconsistent probe mass");
+        }
+      }
+    }
+  };
   static constexpr int None=Peek::None;
   Peek p;
   Mask chains; // heads known to have >=2 cards underneath
   int types,depth,mass,roomBonus,reachBonus;
+  const Law* law;
+  int support;
   template<class T>struct Cell {Mask key;int a,b;T value;};
   Cell<Unit> done[1024]{};
   Cell<Line> single[512]{};
@@ -24,10 +47,12 @@ struct Cascade {
   Cell<int> empty[256]{},start[256]{};
   Cell<Conditional> seen[256]{};
   Cascade(const F& graph,Mask heads,Mask deep,int n,int h,int credit,int limit,const int* weights,
-          int room=0,int reach=0):p(graph,heads,n,h,credit,limit,weights),chains(deep),
-          types(n),depth(h),mass(p.mass),roomBonus(room),reachBonus(reach){
-    if(mass>1024||room<0||room>4||reach<0||reach>64||(deep&~heads))
+          int room=0,int reach=0,const Law* local=nullptr):p(graph,heads,n,h,credit,limit,weights),chains(deep),
+          types(n),depth(h),mass(local?local->mass:p.mass),roomBonus(room),reachBonus(reach),
+          law(local),support(types+int(local!=nullptr)){
+    if(mass<1||mass>1024||room<0||room>4||reach<0||reach>64||(deep&~heads))
       throw std::logic_error("cascade settings");
+    if(law)law->check(heads,n);
   }
   int reward(const State& s)const{
     return p.utility(s)+roomBonus*(6-s.slot)+(s.groups==depth?reachBonus:0);
@@ -36,14 +61,11 @@ struct Cascade {
     return array[(Peek::index(m)^(a*61)^(b*251))&(size-1)];
   }
   bool legal(const State& s,int t)const{return s.slot<6||s.held[t]==2;}
-  int sum(const Line& r)const{
+  template<class T>int average(const T& r,Mask head,int first=-1)const{
+    if(!head||(head&(head-1)))throw std::logic_error("ambiguous reveal");
+    const int* weights=law?law->data[F::firstBit(head)]->value[first+1].data():p.weights;
     int z=0;
-    for(int t=0;t<types;++t)z+=p.weights[t]*r[t];
-    return z;
-  }
-  int total(const Conditional& r)const{
-    int z=0;
-    for(int t=0;t<types;++t)z+=p.weights[t]*r[t];
+    for(int t=0;t<support;++t)z+=weights[t]*r[t];
     return z;
   }
 
@@ -71,12 +93,12 @@ struct Cascade {
     Line r{};
     if(!p.room())return r;
     State s(p,m,a);
-    std::fill_n(r.begin(),types,Unit(reward(s)));
+    std::fill_n(r.begin(),support,Unit(reward(s)));
     if(s.groups<depth)p.next(m,s,0,true,[&](Mask v,int extra){
       if(extra!=None)r[extra]=std::max(r[extra],Unit(ordinary(v,a,extra)));
       else {
         auto child=one(v,a);
-        for(int t=0;t<types;++t)r[t]=std::max(r[t],child[t]);
+        for(int t=0;t<support;++t)r[t]=std::max(r[t],child[t]);
       }
     });
     if(!p.stop)cache={m,a,0,r};
@@ -90,15 +112,15 @@ struct Cascade {
     Grid r{};
     if(!p.room())return r;
     State s(p,m,None);
-    for(int i=0;i<types;++i)std::fill_n(r[i].begin(),types,Unit(reward(s)));
+    for(int i=0;i<support;++i)std::fill_n(r[i].begin(),support,Unit(reward(s)));
     if(s.groups<depth)p.variants(m,s,0,2,[&](Mask v,int t,int required){
       if(required==2)r[t][t]=std::max(r[t][t],Unit(ordinary(v,t,t)));
       else if(required==1){
         auto child=one(v,t);
-        for(int x=0;x<types;++x)r[x][t]=r[t][x]=std::max(r[t][x],child[x]);
+        for(int x=0;x<support;++x)r[x][t]=r[t][x]=std::max(r[t][x],child[x]);
       }else{
         auto child=two(v);
-        for(int x=0;x<types;++x)for(int y=0;y<types;++y)r[x][y]=std::max(r[x][y],child[x][y]);
+        for(int x=0;x<support;++x)for(int y=0;y<support;++y)r[x][y]=std::max(r[x][y],child[x][y]);
       }
     });
     if(!p.stop)cache={m,0,0,r};
@@ -120,7 +142,7 @@ struct Cascade {
     State s(p,m,x);
     int z=reward(s)*mass;
     if(s.groups<depth){
-      options(m,s,[&](Mask v){z=std::max(z,sum(one(v,x)));});
+      options(m,s,[&](Mask v){z=std::max(z,average(one(v,x),v^m,x));});
       p.next(m,s,p.piles,false,[&](Mask v,int){z=std::max(z,waiting(v,x));});
     }
     if(!p.stop)cache={m,x,0,z};
@@ -134,19 +156,19 @@ struct Cascade {
     Conditional r{};
     if(!p.room())return r;
     State s(p,m,None);
-    std::fill_n(r.begin(),types,reward(s)*mass);
+    std::fill_n(r.begin(),support,reward(s)*mass);
     if(s.groups<depth){
       for(int x=0;x<types&&!p.stop;++x)if(legal(s,x)){
-        int best=(m&chains)?sum(one(m,x)):waiting(m,x);
+        int best=(m&chains)?average(one(m,x),m&chains,x):waiting(m,x);
         r[x]=std::max(r[x],best);
       }
       options(m,s,[&](Mask v){
         auto grid=two(v);
-        for(int x=0;x<types;++x)r[x]=std::max(r[x],sum(grid[x]));
+        for(int x=0;x<support;++x)r[x]=std::max(r[x],average(grid[x],m^v,x));
       });
       p.next(m,s,p.piles,false,[&](Mask v,int){
         auto child=after(v);
-        for(int x=0;x<types;++x)r[x]=std::max(r[x],child[x]);
+        for(int x=0;x<support;++x)r[x]=std::max(r[x],child[x]);
       });
     }
     if(!p.stop)cache={m,0,0,r};
@@ -159,7 +181,7 @@ struct Cascade {
     State s(p,m,None);
     int z=reward(s)*mass*mass;
     if(s.groups<depth){
-      options(m,s,[&](Mask v){z=std::max(z,total(after(v)));});
+      options(m,s,[&](Mask v){z=std::max(z,average(after(v),v^m));});
       p.next(m,s,p.piles,false,[&](Mask v,int){z=std::max(z,before(v));});
     }
     if(!p.stop)cache={m,0,0,z};
@@ -171,7 +193,7 @@ struct Cascade {
       (p.g.occupied==6&&p.g.bar[p.g.suit[i]]!=2))throw std::logic_error("illegal cascade start");
     Mask m=F::bit(i);
     int guaranteed=ordinary(m,None,None);
-    int future=m&p.piles?total(after(m)):before(m);
+    int future=m&p.piles?average(after(m),m):before(m);
     if(!p.stop&&future<mass*mass*guaranteed)throw std::logic_error("lost visible line");
     return {guaranteed,future};
   }
@@ -192,7 +214,9 @@ struct SecondLook {
        prior<0||prior>2||guard<0||guard>3||gain<0||gain>500)
       throw std::runtime_error("bad two-reveal setting");
   }
-  void apply(const View& v,const Skyline& g,const std::vector<int>& legal,std::vector<float>& logits)const{
+  template<class Forecast>
+  void apply(const View& v,const Skyline& g,const std::vector<int>& legal,std::vector<float>& logits,
+             const Forecast& rates)const{
     if(!rule||!gain||g.q.slot<start||g.q.group>stock||g.n>Frontier::Capacity||legal.size()<2)return;
     Frontier f;
     if(!f.prepare(v,g,depth,0))return;
@@ -201,17 +225,24 @@ struct SecondLook {
       heads|=Frontier::bit(i);
       if(v.pile[i]>=2)chains|=Frontier::bit(i);
     }
-    if(!heads)return;
+    if(!heads&&(!rates.reader||!rates.center))return;
     int weights[K]{};
     for(int t=0;t<g.q.types;++t){
       int known=g.q.took[t]+g.q.free[t]+g.q.dim[t],floor=(3-known%3)%3;
       weights[t]=prior==1?std::max({1,floor,16-known}):prior==2?1+2*floor:1;
     }
-    auto c=std::make_unique<Cascade>(f,heads,chains,g.q.types,depth,credit,limit,weights,room,bonus);
     std::vector<int> rank(legal.size());
     std::iota(rank.begin(),rank.end(),0);
     std::stable_sort(rank.begin(),rank.end(),[&](int a,int b){return logits[a]>logits[b];});
     rank.resize(std::min(top,int(rank.size())));
+    Cascade::Law law;
+    if(rates.reader){
+      std::vector<int> order;
+      for(int j:rank)order.push_back(legal[j]);
+      if(!rates.freeze(v,g,order,heads,law))return;
+    }
+    auto c=std::make_unique<Cascade>(f,heads,chains,g.q.types,depth,credit,limit,weights,room,bonus,
+                                     rates.reader?&law:nullptr);
     std::array<Cascade::Forecast,64> stats;
     for(int j=0;j<int(rank.size());++j){
       stats[j]=c->choice(legal[rank[j]]);

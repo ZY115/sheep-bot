@@ -1,0 +1,127 @@
+{
+  "train": {
+    "games": 16384,
+    "positions": 193737,
+    "options": 723708,
+    "supported": 189330,
+    "mixed": 24941,
+    "source": "out/study/duals-train",
+    "seed": 3467194919,
+    "labels": "9f74bde2bfa4b8225c6a1ce9550d4fefced93c2e28c968dd639fbe88ba4f8fdf",
+    "features": {
+      "features-0": "c1e667cc2f95bffe13ad2f0d8cc7f55f731b1761d773b632fd6845f8e46e23b0",
+      "features-1": "a5bc17af86eeea0db22b2250de6eed4735808fb1bb1d2686a6f7c67f300ba340",
+      "features-2": "0fa80341e4b6e07ba80e3fe0730b5c4ff0526af44f9821307876f512da7a601a",
+      "features-3": "cfc3f83620a62fad14116f8cb26c79c543befbcf42120e05ac58e33f60b869e3",
+      "features-4": "51b50fffdac92616c459cd55e838e73eefe0d278901143f0888400d04180fa90"
+    },
+    "certificates": {
+      "out\\study\\band-a.bin": "92ae7fe897fd4477cdbb969c76b08538253720d08500f94ed2476d3916c6d444"
+    },
+    "targets": [
+      {
+        "cap": 6,
+        "groups": 6,
+        "classified": 723556,
+        "gains": 20325,
+        "losses": 60586,
+        "rescued_sites": 14093
+      },
+      {
+        "cap": 7,
+        "groups": 3,
+        "classified": 723708,
+        "gains": 478,
+        "losses": 18591,
+        "rescued_sites": 276
+      },
+      {
+        "cap": 7,
+        "groups": 9,
+        "classified": 722405,
+        "gains": 793,
+        "losses": 17528,
+        "rescued_sites": 402
+      },
+      {
+        "cap": 7,
+        "groups": 120,
+        "classified": 513970,
+        "gains": 324,
+        "losses": 9752,
+        "rescued_sites": 177
+      }
+    ]
+  },
+  "validation": {
+    "games": 4096,
+    "positions": 48210,
+    "options": 179912,
+    "supported": 47082,
+    "mixed": 6219,
+    "source": "out/study/duals-check",
+    "seed": 2926818081,
+    "labels": "5f474c24b2834d8f5c5d9c764a65af4944bbb2f394e9af602ed638eab1c180bf",
+    "features": {
+      "features": "2d7e9575626057fa7105aeb99f03603accd51f95d439c2eb26769928bdd2c918"
+    },
+    "certificates": {
+      "out\\study\\band-check.bin": "6fc1d79ff2c5649d0eed142baea64e395812467881fa48ada4cdf23ae1130b8b"
+    },
+    "targets": [
+      {
+        "cap": 6,
+        "groups": 6,
+        "classified": 179845,
+        "gains": 5023,
+        "losses": 15165,
+        "rescued_sites": 3468
+      },
+      {
+        "cap": 7,
+        "groups": 3,
+        "classified": 179912,
+        "gains": 100,
+        "losses": 4816,
+        "rescued_sites": 61
+      },
+      {
+        "cap": 7,
+        "groups": 9,
+        "classified": 179603,
+        "gains": 203,
+        "losses": 4532,
+        "rescued_sites": 101
+      },
+      {
+        "cap": 7,
+        "groups": 120,
+        "classified": 125766,
+        "gains": 95,
+        "losses": 2544,
+        "rescued_sites": 47
+      }
+    ]
+  },
+  "args": {
+    "out": "out\\study\\future1",
+    "shards": [
+      "out\\study\\band-a.bin"
+    ],
+    "train": "out\\study\\duals-train",
+    "test": "out\\study\\duals-check",
+    "valid": "out\\study\\band-check.bin",
+    "games": 16384,
+    "lr": 0.0015,
+    "epochs": 6,
+    "mode": 0,
+    "batch": 1024,
+    "seed": 99316849,
+    "boost": 6.0,
+    "join": 0.1,
+    "direction": 0.05,
+    "oracle": 1.0
+  },
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti"
+}

@@ -12,12 +12,13 @@ struct Review {
     from=get("STUDY_RECALL_FROM",3);
     allow=get("STUDY_RECALL_TO",6);
     after=get("STUDY_RECALL_AFTER",0);
-    if(rule<0||rule>12||from<0||from>6||allow<from||allow>6||after<0||after>600)
+    if(rule<0||rule>13||from<0||from>6||allow<from||allow>6||after<0||after>600)
       throw std::runtime_error("invalid review trigger");
   }
   bool request(const View& v,int kinds)const{
     if(!rule||int(v.past.size())<after||int(v.bar.size())<from||int(v.bar.size())>allow)return false;
     if(rule==12)return true;
+    if(rule==13)return false; // compare the nominated move after public ranking
     Skyline g;
     if(!g.read(v,kinds)||g.n>Frontier::Capacity)return false;
     if(rule==3)return !g.q.group;

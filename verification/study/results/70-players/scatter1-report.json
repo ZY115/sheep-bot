@@ -1,0 +1,30 @@
+[
+  {
+    "wins": 540,
+    "games": 2048,
+    "left": 69.8965,
+    "iteration": 0,
+    "seconds": 50.72
+  },
+  {
+    "wins": 573,
+    "games": 2048,
+    "left": 67.2202,
+    "iteration": 500,
+    "seconds": 490.23
+  },
+  {
+    "wins": 579,
+    "games": 2048,
+    "left": 66.8496,
+    "iteration": 1000,
+    "seconds": 921.92
+  },
+  {
+    "wins": 540,
+    "games": 2048,
+    "left": 68.8389,
+    "iteration": 1500,
+    "seconds": 1360.95
+  }
+]

@@ -208,13 +208,24 @@ def main(args):
         if args.reserve:raise ValueError('Reserve reads different tactical columns')
         net.shield.copy_(torch.tensor([args.shield,args.caution],device=DEVICE))
     elif args.shield or args.caution:raise ValueError('Capacity features required')
+    if args.mix_partner:
+        if not (args.init and args.capacity and args.sky and args.relaxed and args.height
+                and args.restore==1 and args.gain==1. and args.capture==0 and not args.coach):
+            raise ValueError('Mix requires a fixed public pair with matching inputs')
+        from mixer import Mix
+        secondary=Player(side=True).cuda()
+        secondary.load_state_dict(torch.load(args.mix_partner,weights_only=True,map_location='cuda'))
+        if not torch.equal(net.shield,params['shield']):
+            raise ValueError('Cannot override the fixed player protection')
+        net=Mix(net,secondary,args.mix_delta).cuda()
+    elif args.mix_delta:raise ValueError('Specify --mix-partner for an action correction')
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
     assert t*b%args.chunk==0 and args.check<=len(validation)
     if args.augment and (args.jitter or args.surface):raise ValueError('Use one geometry encoder')
     coach=None
-    params=list(net.parameters())
+    params=[p for p in net.parameters() if p.requires_grad]
     if args.coach:
         from coach import Coach
         coach=Coach(sim).cuda()
@@ -228,7 +239,11 @@ def main(args):
         metrics=validate(sim,net,validation,args.check)
         metrics.update(iteration=it,seconds=round(time.monotonic()-start,2))
         history.append(metrics)
-        torch.save(net.state_dict(),args.out/f'player-{it}.pt')
+        if args.mix_partner:
+            torch.save(net.router.state_dict(),args.out/f'mix-{it}.pt')
+            metrics['router']=net.router.save(args.out/f'mix-{it}.bin')
+        else:
+            torch.save(net.state_dict(),args.out/f'player-{it}.pt')
         (args.out/'report.json').write_text(json.dumps(history,indent=2))
         print('validation',metrics,flush=True)
     checkpoint(0)
@@ -352,6 +367,8 @@ if __name__=='__main__':
     p.add_argument('--gain',type=float,default=1.)
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
+    p.add_argument('--mix-partner',type=Path)
+    p.add_argument('--mix-delta',type=float,default=0.)
     p.add_argument('--batch',type=int,default=1024)
     p.add_argument('--steps',type=int,default=32)
     p.add_argument('--chunk',type=int,default=4096)

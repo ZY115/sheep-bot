@@ -13,37 +13,63 @@ from diagnose import check_path
 from reconstructed import start_at, play, parameters, Session, solver, sha
 
 
+def historical_actions(threshold):
+    """Reconstruct option numbers on the public 156-click prefix."""
+    game,v=start_at(0,threshold)
+    result=[]
+    for k in range(156):
+        ident,x,y,kind,_=game.left[0]
+        assert ident==k+1
+        visible=[j for j,t in enumerate(v.tiles)
+                 if t.lit and (t.x,t.y,t.kind)==(x,y,kind)]
+        assert len(visible)==1
+        option=visible[0]
+        assert game.take(v.tiles[option])==ident
+        result.append((k,k+1,option,ident))
+        v=game.observe()
+    return result
+
+
 def collect(exe, path, dest, kind):
     entries=list(csv.DictReader(path.open()))
     metadata=json.loads(path.with_suffix('.json').read_text())
     assert metadata['exe']==sha(exe) and metadata['csv']==sha(path)
-    assert all(int(r['offset'])==0 for r in entries)
+    assert all(int(r['offset']) in (0,156) for r in entries)
     unique={}
     for r in entries:
         if kind=='wins' and not int(r['win']):continue
-        unique.setdefault((r['arm'],r['path']),r)
+        unique.setdefault((r['arm'],r['offset'],r['path']),r)
     assert unique
     dest.mkdir(exist_ok=False)
     pending=[]
+    history={}
     index=[]
     for j,r in enumerate(unique.values()):
         cfg=parameters(r['arm'])
         assert cfg==metadata['params'][r['arm']]['cfg']
         for k,h in metadata['params'][r['arm']]['checksums'].items():
             assert sha(Path(cfg[k]))==h
+        offset=int(r['offset'])
         actions=[]
         with Session(exe,solver.NET,cfg) as s:
-            result=play(s,0,float(r['threshold']),int(r['seed']),int(r['most']),
+            result=play(s,offset,float(r['threshold']),int(r['seed']),int(r['most']),
                         permute=782711+j,actions=actions)
         assert all(str(v)==r[k] for k,v in result.items())
         # Only the judge sees this newly shuffled mapping.
         game,_=start_at(0,.4,permute=632713+j)
         deck=[(x,y,-z,t) for _,x,y,t,z in game.left]
         idx={c[0]:i for i,c in enumerate(game.left)}
+        # The supplied corrected puzzle includes actual taps 1..156.
+        # They belong to the judge's full trace, never to the player's
+        # suffix digest. Rebuild their indices without the judge's order.
+        if offset:
+            threshold=float(r['threshold'])
+            if threshold not in history:history[threshold]=historical_actions(threshold)
+            actions=history[threshold]+actions
         taps=[idx[t[3]] for t in actions]
         check_path(deck,taps,result['win'])
         assert len(taps)==result['steps'] and len(set(taps))==len(taps)
-        index.append(dict(case=j,arm=r['arm'],seed=r['seed'],path=r['path'],
+        index.append(dict(case=j,arm=r['arm'],offset=offset,seed=r['seed'],path=r['path'],
                           steps=result['steps'],win=result['win']))
         if not result['win']:
             pending.append(j)

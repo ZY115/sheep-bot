@@ -9,7 +9,10 @@
 #include "relief.hpp"
 #include "cushion.hpp"
 #include "cascade.hpp"
+#include "rates.hpp"
+#include "mixer.hpp"
 #include "review.hpp"
+#include "tight.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -25,6 +28,7 @@
 namespace lane {
 struct Flow {
   Player other{},third{};
+  std::shared_ptr<Router> router;
   bool pair=false,trio=false,correctAll=false;
   int merger=0;   // 0: log odds, 1: probability mixture, 2: clipped log odds
   int veto=0,begin=4;
@@ -46,7 +50,9 @@ struct Flow {
   AidPolicy aid;
   Cushion cushion;
   SecondLook cascade;
+  Rates rates;
   Review review;
+  TightRule tight;
   ExposurePolicy exposure;
   Pause pause;
   anticipate::Adviser advice;
@@ -68,6 +74,12 @@ struct Flow {
     }
     merger=option("STUDY_MERGE",0);ratio=option("STUDY_RATIO",100)*.01;
     correctAll=option("STUDY_CORRECT_ALL",0)!=0;
+    if(auto path=specified("STUDY_ROUTER")){
+      router=std::make_shared<Router>();
+      if(!pair||!correctAll||trio||merger||ratio!=.5||other.tactical||
+         !other.publicInputs||other.context||!router->load(path))
+        throw std::runtime_error("invalid routing pair");
+    }
     weight=option("STUDY_THIRD_WEIGHT",100)*.01;
     veto=option("STUDY_VETO",0);begin=option("STUDY_BEGIN",4);
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
@@ -109,11 +121,16 @@ struct Flow {
     aid.configure(option);
     cushion.configure(option);
     cascade.configure(option);
+    rates.load(option,specified);
+    if(rates.reader&&(!cascade.rule||cascade.prior))throw std::runtime_error("invalid spatial probe");
     review.configure(option);
+    tight.configure(option);
+    if((review.rule==13&&!tight.criterion)||(tight.criterion&&(chain||(review.rule&&review.rule!=13))))
+      throw std::runtime_error("saturated tray rule requires a single public action");
     exposure.load(option,specified);
     if(exposure.net&&(pair||risk||advice.reader||messages||veto||pace||alternative.model||chain||review.rule))
       throw std::runtime_error("exposure expects an unfiltered one-tap policy");
-    if(review.rule&&(chain||lens||pair||advice.reader||messages||risk))
+    if(review.rule&&(chain||lens||advice.reader||messages||risk))
       throw std::runtime_error("review expects an unfiltered one-step controller");
     if(cascade.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon||peek.rule))
       throw std::runtime_error("two reveals require a single public actor without a one-reveal bonus");
@@ -277,7 +294,11 @@ struct Flow {
     Links links;
     if(messages&&!links.build(v,graph,legal))return false;
     auto first=score(cfg.model,rows,messages.get(),&links,strength);
-    if(pair){
+    if(router){
+      if(!cfg.model.capacity||cfg.restore!=1||cfg.gain!=1||cfg.model.context)
+        throw std::logic_error("routing needs a depth-corrected capacity model");
+      router->blend(rows,first,secondary,cfg.temperature);
+    }else if(pair){
       scale(first,cfg.temperature,merger);scale(secondary,cfg.temperature,merger);
       if(trio)scale(tertiary,cfg.temperature,merger);
       for(size_t k=0;k<first.size();++k){
@@ -300,7 +321,7 @@ struct Flow {
     if(comparison.mode==2)raw=first;
     if(settle.rule)settle.apply(v,graph,legal,first);
     if(peek.rule)peek.apply(v,graph,legal,first);
-    if(cascade.rule)cascade.apply(v,graph,legal,first);
+    if(cascade.rule)cascade.apply(v,graph,legal,first,rates);
     if(aid.rule)aid.apply(v,graph,legal,raw,first);
     if(cushion.flags)cushion.apply(v,graph,legal,first);
     accelerate(q,v,legal,first,previous);
@@ -509,6 +530,15 @@ struct Flow {
               std::vector<Pause::Row>* examples=nullptr)const{
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
+    if(tight.criterion){
+      int proposed=tight.nominate(original,kinds,result.c);
+      if(proposed>=0){
+        if(review.rule==13){result.c.clear();return false;}
+        auto it=std::find_if(result.c.begin(),result.c.end(),[&](const auto& x){return x.tile==proposed;});
+        if(it==result.c.end())throw std::logic_error("missing request nominee");
+        std::rotate(result.c.begin(),it,it+1);
+      }
+    }
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;
     result.line={chosen};

@@ -29,6 +29,17 @@ def check(args):
     assert p['first.weight'].shape[1]==(224 if tactical else 192)
     player=Player(context='fuse.weight' in p,side=True,tactical=tactical,**flavor).cuda().eval()
     player.load_state_dict(p)
+    columns=player.first.in_features
+    extra=[]
+    if bool(args.partner)!=bool(args.router):raise ValueError('Provide both --partner and --router')
+    if args.partner:
+        from mixer import Mix
+        secondary=Player(side=True).cuda()
+        secondary.load_state_dict(torch.load(args.partner,weights_only=True,map_location='cuda'))
+        trained=torch.load(args.router,weights_only=True,map_location='cuda')
+        player=Mix(player,secondary,float(trained['limit'].item())).cuda().eval()
+        player.router.load_state_dict(trained)
+        extra=[f.with_suffix('.bin') for f in (args.partner,args.router)]
     sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=tactical,**flavor,
                   limit=args.games,quadrants=args.quadrants)
     assert len(sim.pool)==args.games
@@ -70,7 +81,7 @@ def check(args):
                 assert start==len(values)
                 reference.append(ref)
         assert stored>0 and ended.all() and not errors
-        subprocess.run([args.exe,args.player.with_suffix('.bin'),inputs,actual],check=True)
+        subprocess.run([args.exe,args.player.with_suffix('.bin'),inputs,actual,*extra],check=True)
         data=np.fromfile(actual,dtype='<f4')
         ref=np.concatenate(reference)
         assert len(data)==len(ref)==stored and np.isfinite(data).all() and np.isfinite(ref).all()
@@ -81,11 +92,12 @@ def check(args):
             gaps.append(float(a.max()-a[b.argmax()]))
             different+=int(a.argmax()!=b.argmax())
         stats=dict(games=args.games,sensor=args.quadrants,stride=args.stride,wins=int(wins),steps=int(steps),
-                   columns=player.first.in_features,**flavor,
+                   columns=columns,**flavor,
                    states=len(indexes),actions=stored,changed=different,max_gap=max(gaps),
                    max_error=float(delta.max()),p99_error=float(np.quantile(delta,.99)),
                    source=digest(inputs),weights=digest(args.player.with_suffix('.bin')),
                    decks=digest(args.decks),height=digest(args.height),exe=digest(args.exe))
+        if extra:stats.update(partner=digest(extra[0]),router=digest(extra[1]))
         print(json.dumps(stats),flush=True)
         assert max(gaps)<.0005 and delta.max()<.001
         if args.output:
@@ -95,6 +107,8 @@ def check(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('player',type=Path)
+    p.add_argument('--partner',type=Path)
+    p.add_argument('--router',type=Path)
     p.add_argument('--exe',type=Path,default=Path('out/study/space-score.exe'))
     p.add_argument('--decks',type=Path,default=Path('out/study/scope-data.bin'))
     p.add_argument('--height',type=Path,default=Path('out/study/hs1/height-24.pt'))

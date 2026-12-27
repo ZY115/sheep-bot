@@ -1,0 +1,54 @@
+{
+  "out/study/danger1/risk-1.bin": {
+    "file": "67-alarms/weights/danger1/risk-1.bin",
+    "sha256": "16a73e94b4fbddcf61cf66260ab5d6677084d362561314d49cc851f61e28bbbe"
+  },
+  "out/study/danger1/risk-2.bin": {
+    "file": "67-alarms/weights/danger1/risk-2.bin",
+    "sha256": "deb8387dca6f09b8ca6c6d2105851e786f04da0dac796972cbf7b847ba00e485"
+  },
+  "out/study/danger1/risk-9.bin": {
+    "file": "67-alarms/weights/danger1/risk-9.bin",
+    "sha256": "91dfc10921ae3d6cb3d9965b5d5a233d2c6739b80f1d982379600b706c077979"
+  },
+  "out/study/danger2/risk-9.bin": {
+    "file": "67-alarms/weights/danger2/risk-9.bin",
+    "sha256": "a36830d03fb4a5f7236fbd61efb59987b4e8b7b56695834f487181410c8d9cbb"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/room2/player-8500.bin": {
+    "file": "67-alarms/weights/room2/player-8500.bin",
+    "sha256": "b849c3c75611229d4248737976b17b2628e73de9a93d5dc50b7b7c4ea11f8a7d"
+  },
+  "out/study/room2/player-9000.bin": {
+    "file": "67-alarms/weights/room2/player-9000.bin",
+    "sha256": "6bb0da5111134a14304b32d322b3cb3f35b75ccee55f75987b09fa1693cd7964"
+  },
+  "out/study/room4/player-6000.bin": {
+    "file": "67-alarms/weights/room4/player-6000.bin",
+    "sha256": "f2f570eeaa504bcceb7823335b4d8c5146d7b20561a310347c6a514a43d0ce40"
+  },
+  "out/study/room5/player-1000.bin": {
+    "file": "67-alarms/weights/room5/player-1000.bin",
+    "sha256": "96b8c38c57d224e85acadd33c618d54596d3cb1d4b62ff80e70498120b1cbc45"
+  },
+  "out/study/room5/player-500.bin": {
+    "file": "67-alarms/weights/room5/player-500.bin",
+    "sha256": "490fffc9dd4040bf2ebc20046bb6f9ffd0c557ff7fa927a4538b2a84c544a2cf"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision6/links-9500.bin": {
+    "file": "67-alarms/weights/vision6/links-9500.bin",
+    "sha256": "2dcffccc7c51c8a6573b707432b5cb512e62a451f902b3a511130bfee7e5a77a"
+  },
+  "out/study/vision6/player-9500.bin": {
+    "file": "67-alarms/weights/vision6/player-9500.bin",
+    "sha256": "3ec2154d25b7cab0adc3d86c1758300d19309b7d2fa0117a9646b0a68c675224"
+  }
+}

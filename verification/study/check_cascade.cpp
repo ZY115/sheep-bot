@@ -14,6 +14,10 @@ struct Game {
   int types=0,n=0,cap=0,credit=0,room=0,end=0,mass=0;
   int bar[8]{},weight[8]{},symbol[14]{};
   Mask parent[14]{},visible=0,heads=0,deep=0;
+  // Optional slot-specific distribution. Row 0 for X, rows 1..k+1 for
+  // Y after any X, including the case where nothing appeared.
+  bool custom=false;
+  int rates[14][9][8]{};
   std::vector<int> memo;
   int stop()const{return 2*types+1;}
   // 0 unknown, 1..k available, k+1..2k used, 2k+1 disabled
@@ -37,15 +41,19 @@ struct Game {
   bool legal(const Tray& q,Mask m,int i)const{
     return (visible>>i&1)&&!(m>>i&1)&&!(parent[i]&~m)&&q.legal(symbol[i]);
   }
-  int reveal(Mask m,int x){
+  int reveal(Mask m,int x,int head){
     int z=0;
-    for(int t=0;t<types;++t)if(weight[t])
-      z+=weight[t]*(x?solve(m,x,t+1):solve(m,t+1,0));
+    int row=x==stop()?types+1:x>types?x-types:x;
+    for(int t=0;t<types+custom;++t){
+      int w=custom?rates[head][row][t]:weight[t];
+      int face=t==types?stop():t+1;
+      if(w)z+=w*(x?solve(m,x,face):solve(m,face,0));
+    }
     return z;
   }
   int action(Mask m,int x,int y,int i){
     m|=1u<<i;
-    if((heads>>i&1)&&!y)return reveal(m,x);
+    if((heads>>i&1)&&!y)return reveal(m,x,i);
     return solve(m,x,y);
   }
   int solve(Mask m,int x,int y){
@@ -58,7 +66,7 @@ struct Game {
     if(q.groups<cap){
       for(int i=0;i<n;++i)if(legal(q,m,i))ans=std::max(ans,action(m,x,y,i));
       if(x>0&&x<=types&&q.legal(x-1)){
-        int pick=(!y&&(m&deep))?reveal(m,x+types):solve(m,x+types,y);
+        int pick=(!y&&(m&deep))?reveal(m,x+types,std::countr_zero(m&deep)):solve(m,x+types,y);
         ans=std::max(ans,pick);
       }
       if(y>0&&y<=types&&q.legal(y-1))ans=std::max(ans,solve(m,x,y+types));
@@ -102,8 +110,21 @@ int main(int argc,char** argv){
     }
     if(!b.mass)++b.mass,++b.weight[0];
     b.memo.assign((1u<<b.n)*(b.stop()+1)*(b.stop()+1),-1);
-    auto engine=std::make_unique<Cascade>(f,b.heads,b.deep,b.types,b.cap,b.credit,500000,b.weight,b.room,b.end);
-    auto small=std::make_unique<Cascade>(f,b.heads,b.deep,b.types,b.cap,b.credit,1+int(gen()%41),b.weight,b.room,b.end);
+    Cascade::Law scenario;
+    b.custom=argc>2&&std::string(argv[2])=="conditional";
+    if(b.custom){
+      b.mass=scenario.mass=1+gen()%51;
+      for(int i=0;i<b.n;++i)if((b.heads>>i)&1){
+        scenario.data[i]=std::make_unique<Cascade::Law::Head>();
+        for(int r=0;r<=b.types+1;++r)for(int k=0;k<b.mass;++k){
+          int t=gen()%(b.types+1);
+          ++b.rates[i][r][t];++scenario.data[i]->value[r][t];
+        }
+      }
+    }
+    auto rates=b.custom?&scenario:nullptr;
+    auto engine=std::make_unique<Cascade>(f,b.heads,b.deep,b.types,b.cap,b.credit,500000,b.weight,b.room,b.end,rates);
+    auto small=std::make_unique<Cascade>(f,b.heads,b.deep,b.types,b.cap,b.credit,1+int(gen()%41),b.weight,b.room,b.end,rates);
     lane::Peek previous(f,b.heads,b.types,b.cap,b.credit,500000,b.weight);
     int old=-1,best=-1,chosen=-1;
     auto start=b.state(0,0,0);
@@ -120,7 +141,7 @@ int main(int argc,char** argv){
       }
       gain+=z.expected>kw*b.mass*b.mass;
       best=std::max(best,ex);
-      if(!b.room&&!b.end){
+      if(!b.custom&&!b.room&&!b.end){
         int prev=previous.choice(i).shared*b.mass;
         if(previous.stop||prev>ex)return 3;
         ++one;better+=ex>prev;

@@ -15,7 +15,7 @@ from record import ROOT, check_params
 MODELS={'STUDY_AGENT':'agent','STUDY_NET':'model','STUDY_VALUE':'value','STUDY_FACE':'face',
         'STUDY_HEIGHT':'height','STUDY_OTHER':'other','STUDY_THIRD':'third','STUDY_RISK':'risk','STUDY_LINKS':'links',
         'STUDY_READER':'reader','STUDY_SWITCH':'switch','STUDY_PAUSE':'pause','STUDY_CONTRAST':'contrast',
-        'STUDY_EXPOSURE':'exposure'}
+        'STUDY_EXPOSURE':'exposure','STUDY_SCOUT':'scout','STUDY_ROUTER':'router'}
 
 def weights():
     catalog={}

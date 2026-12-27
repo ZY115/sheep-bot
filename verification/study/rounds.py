@@ -550,6 +550,42 @@ for stem in ('slack6500','slack7500','slack8000','slack8500','slack9000',
                     OTHER=ARMS['vs16000n3']['AGENT'],CORRECT_ALL=1,MERGE=mode,RATIO=ratio,
                     SETTLE_BONUS=385,BONUS=2308)
 
+for tag,host in [('map','owe14w11s3p500'),('seek','slack6500'),('chart','slack6500j14p125')]:
+    for rule in (1,2):
+        for prior,center,dim,update in [(0,0,0,0),(0,0,0,100),(1,0,0,0),(2,0,0,0),
+              (0,2,0,0),(0,4,0,0),(0,4,30,0),(0,4,100,0),(0,4,30,100),(1,4,30,0),(2,4,30,0),
+              (3,0,0,0),(3,4,30,0),(4,0,0,0),(4,4,30,0),(5,0,0,0),(5,4,30,0),(6,0,0,0),(6,4,30,0)]:
+            for weight in (200,600,1200,2400,4800):
+                key=f'{tag}{rule}r{prior}b{center}d{dim}u{update}p{weight}'
+                ARMS[key]=with_flow(host,TWO=rule,TWO_DEPTH=3,TWO_PAID=1,TWO_ROOM=0,TWO_BONUS=0,
+                    TWO_PRIOR=0,TWO_GUARD=1,TWO_GAIN=weight,TWO_TOP=4,TWO_FROM=3,TWO_STOCK=2,TWO_WORK=3072,
+                    SCOUT='out/study/reader4/symbol-8.bin',SCOUT_MODE=prior,SCOUT_CENTER=center,
+                    SCOUT_DIM=dim,SCOUT_UPDATE=update,SCOUT_MIN=25)
+
+for series in range(1,7):
+    for step in range(0,16001,500):
+        actor=f'out/study/scatter{series}/player-{step}.bin'
+        for suffix,host in [('', 'slack6500'),('d','slack6500d'),('n3','slack6500n3'),('j','slack6500j14p125')]:
+            ARMS[f'mist{series}e{step}{suffix}']=with_flow(host,AGENT=actor)
+
+for series in ('test',*range(1,7)):
+    for step in (8,*range(0,16001,500)):
+        path=f'out/study/route{series}/mix-{step}.bin'
+        for suffix in ('','d'):
+            ARMS[f'blend{series}e{step}{suffix}']=with_flow('slack6500u50z0'+suffix,ROUTER=path)
+
+for series,host in [('due','slack6500u50z0d'),('need','slack6500u50z0'),('bill','owe14w11s3p500')]:
+    for trigger in (1,2,3,6,7,8,9,10,11):
+        for begin in (3,4):
+            ARMS[f'{series}r{trigger}b{begin}']=with_flow(host,RECALL=trigger,RECALL_FROM=begin)
+    for cost in range(1,6):
+        for flags in (0,1,2,3,4,5,8,9,10,11,13,16,17,25,33,37,41):
+            for minimum in (0,50,100):
+                base=with_flow(host,TIGHT=cost,TIGHT_FLAGS=flags,TIGHT_MARGIN=minimum)
+                root=f'{series}{cost}f{flags}m{minimum}'
+                ARMS[root]=base
+                ARMS[root+'r']=dict(base,RECALL=13)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

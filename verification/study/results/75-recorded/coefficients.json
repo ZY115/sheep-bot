@@ -1,0 +1,66 @@
+{
+  "out/study/danger1/risk-9.bin": {
+    "file": "67-alarms/weights/danger1/risk-9.bin",
+    "sha256": "91dfc10921ae3d6cb3d9965b5d5a233d2c6739b80f1d982379600b706c077979"
+  },
+  "out/study/danger2/risk-9.bin": {
+    "file": "67-alarms/weights/danger2/risk-9.bin",
+    "sha256": "a36830d03fb4a5f7236fbd61efb59987b4e8b7b56695834f487181410c8d9cbb"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/reader4/symbol-8.bin": {
+    "file": "32-forecasts/weights/reader4/symbol-8.bin",
+    "sha256": "e01c685b209f5782e518f30842ffc8824d99ab39d2a44c7996373d06a86b8537"
+  },
+  "out/study/room2/player-10000.bin": {
+    "file": "70-players/weights/room2/player-10000.bin",
+    "sha256": "71ecbeac4c8a1da946fd4ac22f720614ffb3beb03f0113b14357321a7bb9091d"
+  },
+  "out/study/room2/player-10500.bin": {
+    "file": "75-recorded/weights/room2/player-10500.bin",
+    "sha256": "6641e491056cdf9114872104c19c9bbcfbd271e8ac4ff9f33ff5ce7be67b6f91"
+  },
+  "out/study/room2/player-11000.bin": {
+    "file": "75-recorded/weights/room2/player-11000.bin",
+    "sha256": "9dc944c6f2f32eb3065482b3293e7990cf38ffa4e9153e87ae2368647cdd920b"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/room2/player-9500.bin": {
+    "file": "70-players/weights/room2/player-9500.bin",
+    "sha256": "33a949c895bf180c1af21e54eca6e83b7413912968706dde8e8e2335e275de52"
+  },
+  "out/study/room4/player-7500.bin": {
+    "file": "75-recorded/weights/room4/player-7500.bin",
+    "sha256": "436a0d684a256ca79da85c7c2e58107c588e7012eb387ca64c1c1fd034b9d94d"
+  },
+  "out/study/room5/player-3000.bin": {
+    "file": "75-recorded/weights/room5/player-3000.bin",
+    "sha256": "95b41a1e3dc91999c7cac982f62c2f9ed2f5698215ad73c9a2cc509116b52a4b"
+  },
+  "out/study/scatter1/player-1000.bin": {
+    "file": "75-recorded/weights/scatter1/player-1000.bin",
+    "sha256": "261eebb05c52b2cc3e279e1e3e61f76c3edf5495c33e61c90dad6fb474e7defc"
+  },
+  "out/study/scatter1/player-1500.bin": {
+    "file": "75-recorded/weights/scatter1/player-1500.bin",
+    "sha256": "81eb730a7bb9f556b5384bfabd65033a5c60692ed15bec793a161a835fe16d9b"
+  },
+  "out/study/scatter1/player-500.bin": {
+    "file": "70-players/weights/scatter1/player-500.bin",
+    "sha256": "0f652d86748f4510b1f16382fdbb682afe31a847091f78c7a37f8fc5eb5c768c"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision8/player-7000.bin": {
+    "file": "62-checkpoints/weights/vision8/player-7000.bin",
+    "sha256": "90d1263d3b4258dad96d6bb022482ebd0cc01011e8449e9c5f5abef1f0ea82aa"
+  }
+}

@@ -8,11 +8,15 @@
 using namespace sheep;
 
 int main(int argc,char** argv){
-  if((argc!=4&&argc!=5)||std::filesystem::exists(argv[3]))return 1;
+  if((argc<4||argc>6)||std::filesystem::exists(argv[3]))return 1;
   lane::Messages attention;
   if(argc==5&&!attention.load(argv[4]))return 6;
   lane::Player model{};
   if(!model.load(argv[1]))return 2;
+  lane::Player partner{};
+  lane::Router router{};
+  if(argc==6&&(!model.capacity||!partner.load(argv[4])||partner.tactical||
+               !partner.publicInputs||!router.load(argv[5])))return 8;
   std::ifstream in(argv[2],std::ios::binary);
   std::ofstream out(argv[3],std::ios::binary);
   const int dim=model.tactical?224:model.publicInputs?192:model.plus?128:80;
@@ -35,6 +39,7 @@ int main(int argc,char** argv){
     }
     if(!in)return 4;
     auto logits=lane::Flow::score(model,rows,argc==5?&attention:nullptr,&edges);
+    if(argc==6)router.blend(rows,logits,lane::Flow::score(partner,rows));
     out.write(reinterpret_cast<char*>(logits.data()),4*n);
     ++cases;total+=n;
   }

@@ -60,8 +60,26 @@ bool exportBoard(Game& out,const Level& l,bool surface=false){
   }
   return true;
 }
+// Curriculum for a specialist facing weak spatial correlations. Use a
+// range of symbol counts so that low-success boards have easier neighbours.
+// Neither the sampler identity nor the type count is supplied to the agent.
+Level scattered(Rng& r,bool uniform){
+  const int k=uniform||r.below(3)==0?15:11+r.below(6);
+  const int shape=r.below(16);
+  Level l=makeShape(r,k,shape<11?daily:shape<14?modern:classic);
+  const int group=uniform?0:r.below(16);
+  if(group<8)dealEven(l,r);
+  else if(group<11)dealOther(l,r,"noise",.25+.67*r.real());
+  else if(group<14)dealOther(l,r,"all",16.+57*r.real());
+  else if(group==14)dealOther(l,r,"seg",50.+112*r.real());
+  else dealMixed(l,r);
+  return l;
+}
+
 int main(int argc,char**argv){
-  const bool surface=argc==6 && std::string(argv[5])=="surface";
+  const bool uniform=argc==6&&std::string(argv[5])=="uniform";
+  const bool stress=uniform||(argc==6&&std::string(argv[5])=="scattered");
+  const bool surface=stress||(argc==6 && std::string(argv[5])=="surface");
   const bool rich=surface || (argc==6 && std::string(argv[5])=="rich");
   if((argc!=5&&!rich)||std::filesystem::exists(argv[1]))return 2;
   int count=std::stoi(argv[2]),workers=std::stoi(argv[4]);
@@ -74,7 +92,8 @@ int main(int argc,char**argv){
     std::vector<Game> games(n);
     share(workers,n,[&](int i){
       Rng r(seed+k+i);
-      while(!exportBoard(games[i],rich?practice::diversified(r):trainingBoard(r),surface))++retries;
+      while(!exportBoard(games[i],stress?scattered(r,uniform):
+                         rich?practice::diversified(r):trainingBoard(r),surface))++retries;
     });
     out.write(reinterpret_cast<const char*>(games.data()),games.size()*sizeof(Game));
     if(!out)return 4;
