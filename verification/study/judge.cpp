@@ -204,6 +204,7 @@ struct Trial {
   }
 };
 
+#ifndef CERTIFICATE_LIBRARY
 int main(int argc,char** argv){
   if(argc==3&&string(argv[1])=="--test"){test(stoi(argv[2]));return 0;}
   if(argc==5&&string(argv[1])=="--prefix"){
@@ -261,3 +262,4 @@ int main(int argc,char** argv){
   for(auto& t:pool)t.join();
   log.close();require(bool(log)&&done==int(ids.size()));
 }
+#endif
