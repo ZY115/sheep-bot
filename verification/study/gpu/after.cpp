@@ -57,6 +57,7 @@ struct World {
   std::vector<int> behavior;
   std::vector<Frame> sessions;
   World(const lane::PolicyInput& p,Rng& r):policy(p),real(practice::diversified(r)){display.b=real.b;}
+  World(const lane::PolicyInput& p,Level&& l):policy(p),real(std::move(l)){display.b=real.b;}
   void observe(PlayerState& a,Public& x){
     State& s=a.s;
     for(int i=0;i<real.b.n;++i)if(s.type[i]==UNKNOWN&&real.b.visible(i,s.gone)>=SEEN){
@@ -216,6 +217,7 @@ struct World {
 };
 } // namespace experiment
 
+#ifndef STUDY_CONTINUATION_ONLY
 int main(int argc,char** argv){
   using namespace experiment;
   if(argc!=9){std::cerr<<"directory games start jobs sample_percent horizon proof_nodes top_k\n";return 2;}
@@ -260,3 +262,4 @@ int main(int argc,char** argv){
   }
   csv.close();pos.close();data.close();return csv&&pos&&data?0:5;
 }
+#endif
