@@ -1,0 +1,4 @@
+arm,reference,wins,prior,gained,lost,delta_pp,p,paths_changed,low,high
+screen-ai/mirror1e600s,screen-af/glances,8615,8599,205,189,0.1,0.44987709709868484,13399,-0.143,0.343
+screen-ah/focus4v48r0,screen-ag/glimpse4v48r0,8560,8616,83,139,-0.35,0.00020787198607342174,3763,-0.532,-0.168
+screen-ah/resolve4v48r0,screen-ah/focus4v48r0,8532,8560,226,254,-0.175,0.21776747477431482,13647,-0.443,0.093

@@ -887,6 +887,52 @@ for mode,host in [('focus','focus4v48r0'),('resolve','resolve4v48r0'),('adapt','
                 ARMS[key+f'w{turns}']={**x,'PROLONG':turns}
 
 
+# Same-deal alternative returns applied to both player's nonlinear layers.
+for series in range(1,9):
+    for step in range(1,13):
+        src=f'out/study/tune{series}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('s','glances')]:
+            ARMS[f'tune{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                          OTHER=f'{src}/partner-{step}.bin')
+
+# Only the partner of this pair was updated. Test one component swap
+# under unchanged stopping rules, with and without the phase switch.
+for trained in ['duet2e4000d','duet2e500d','duet2e5000d']:
+    trained_pair=ARMS[trained]
+    for marker,base in [('g','glances'),('b','live7pc'),('t','live4p'),
+                       ('x','paths0d3b3f4p500'),('y','paths2d3b3f0p200'),
+                       ('a','array4v48r0'),('m','glimpse4v48r0'),
+                       ('f','focus4v48r0'),('v','resolve4v48r0'),
+                       ('u','adapt4v48r0'),('z','phased4v48r0'),
+                       ('i','pilotage4v48r0'),('l','splitfocus6'),('k','splitresolve6')]:
+        name=trained[:-1]+marker
+        assert name not in ARMS
+        ARMS[name]=with_flow(base,OTHER=trained_pair['OTHER'])
+
+
+# A matched variant with three or four sequential observations of
+# blind stacks, and an explicit second-clear objective.
+for stem,host in [('twice','late12500u50d'),('twiceD','duet2e4000d'),('twiceA','array4v48r0')]:
+    for depth in [2,3,4]:
+        for start in [3,4,5]:
+            for bonus in [0,50,100,200,400]:
+                for flags in [0,1,3,4,8,9,11]:
+                    for mode in range(5):
+                        key=f'{stem}{depth}s{start}b{bonus}f{flags}m{mode}'
+                        assert key not in ARMS
+                        ARMS[key]=with_flow(host,FUTURE=depth,FUTURE_FROM=start,FUTURE_BONUS=bonus,
+                                            FUTURE_FLAGS=flags,FUTURE_MODE=mode,FUTURE_WORK=100000)
+
+for n in range(1,4):
+    for it in range(0,5001,500):
+        src=f'out/study/partner{n}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('a','array4v48r0'),
+                            ('s','glances'),('q','safe7q')]:
+            tag=f'partner{n}e{it}{suffix}'
+            assert tag not in ARMS
+            ARMS[tag]=with_flow(host,OTHER=f'{src}/partner-{it}.bin')
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

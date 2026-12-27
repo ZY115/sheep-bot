@@ -16,6 +16,7 @@
 #include "tight.hpp"
 #include "trail.hpp"
 #include "lastdraw.hpp"
+#include "double_draw.hpp"
 #include "reserve.hpp"
 #include "substitute.hpp"
 #include "precedence.hpp"
@@ -65,6 +66,7 @@ struct Flow {
   Review review;
   TightRule tight;
   DrawPolicy draw;
+  DoublePolicy future;
   Reserve reserve;
   Substitute substitute;
   Precedence precedence;
@@ -151,6 +153,9 @@ struct Flow {
     review.configure(option);
     tight.configure(option);
     draw.configure(option);
+    future.configure(option);
+    if(future.depth&&(draw.mode||chain||risk||alternative.model||review.projected()||pace||veto))
+      throw std::invalid_argument("future draws require one new observation per tap");
     reserve.configure(option);
     substitute.configure(option);
     precedence.configure(option);
@@ -399,6 +404,7 @@ struct Flow {
     }
     if(routes.price)routes.apply(v,graph,legal,first);
     if(draw.mode)draw.apply(v,graph,legal,first);
+    if(future.depth)future.apply(v,graph,legal,first);
     if(risk&&!raw.empty()){
       RiskInputs inputs;
       if(inputs.collect(v,graph,legal,rows,raw)){
