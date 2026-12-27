@@ -94,7 +94,7 @@ def check_reveals(folder,catalog):
 
 def reproduce(folder,arm,build,out,catalog):
     info=json.loads((folder/'index.json').read_text())[arm]
-    if info['dataset'] not in ('dev','pilot','hold'):raise ValueError('exploratory sets only')
+    if info['dataset'] not in ('dev','pilot','hold','inspect','screen16'):raise ValueError('exploratory sets only')
     cfg=info['parameters'].copy()
     check_params(cfg)
     jobs=cfg.pop('JOBS')

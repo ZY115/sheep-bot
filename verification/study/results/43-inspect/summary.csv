@@ -1,0 +1,4 @@
+arm,n,wins,steps,median_ms,p95_ms,visits,interventions,gained,lost,delta_pp,p,paths_changed,lower,upper,illegal,reviews,changes,matched_wins,clear_by_3,no_next_clear
+pausetest/vs16000n3,12800,6746,199.98,44.866,66.514,0,0,0,0,0,1,0,0.0,0.0,0,0,0,6746,0,0
+pausetest/wait1e10d0c650a0,12800,6699,199.48,65.887,102.105,0,0,174,221,-0.367,0.02052290777605453,9603,-0.671,-0.063,0,0,0,6746,0,0
+pausetest/vs16000cn3,12800,6646,198.89,57.795,91.123,0,0,513,613,-0.781,0.0031573766642879336,12786,-1.295,-0.268,0,0,0,6746,0,0
