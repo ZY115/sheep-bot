@@ -21,8 +21,10 @@ def export(src,dst):
     with dst.open('xb') as f:
         context='fuse.weight' in p
         capacity='shield' in p
+        supply='supply' in p
+        if supply:assert tactical and not capacity and 'links.project.weight' not in p and int(p['supply'])==1
         if capacity:assert tactical and 'links.project.weight' not in p and p['shield'].shape==(2,)
-        f.write(b'LN%d%d'%(int(capacity),1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
+        f.write(b'LN%d%d'%(int(capacity)+2*int(supply),1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
         fields=['first.weight','first.bias','mid.weight','mid.bias','actor.weight','actor.bias',
                   'prior','critic.0.weight','critic.0.bias','critic.2.weight','critic.2.bias']
         if context:fields.append('fuse.weight')

@@ -83,11 +83,13 @@ def rotate_hidden(deck,states):
 def check(a):
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32=False
-    sim=Simulator(a.decks,a.games,limit=a.games,relaxed=True,sky=True,tactical=True,
-                  capacity=True,quadrants=a.quadrants)
-    lift(sim,a.height)
     p=torch.load(a.player,map_location='cuda',weights_only=True)
-    net=Player(side=True,tactical=True,capacity=True,context='fuse.weight' in p).cuda().eval()
+    flavor=dict(capacity='shield' in p,supply='supply' in p)
+    assert sum(flavor.values())==1
+    sim=Simulator(a.decks,a.games,limit=a.games,relaxed=True,sky=True,tactical=True,
+                  **flavor,quadrants=a.quadrants)
+    lift(sim,a.height)
+    net=Player(side=True,tactical=True,**flavor,context='fuse.weight' in p).cuda().eval()
     net.load_state_dict(p,strict=True)
     coach=Coach(sim).cuda().eval()
     cases=torch.arange(a.games,device='cuda',dtype=torch.int32)

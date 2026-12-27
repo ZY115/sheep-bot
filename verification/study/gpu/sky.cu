@@ -163,7 +163,9 @@ struct Roof {
     }
     a.load=load(a.h,a.n);
     describe(s,a,f);topo.encode(s,a,f);
-#ifdef LANE_TACTICAL
+#ifdef LANE_SUPPLY
+    Supply::describe(s,a,topo,f+192);
+#elif defined(LANE_TACTICAL)
     prospects(s,a,f+192);
 #endif
     float* z=f+128;

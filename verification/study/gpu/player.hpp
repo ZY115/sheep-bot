@@ -3,6 +3,7 @@
 #include "outlook.h"
 #include "core.hpp"
 #include "topology.h"
+#include "supply.h"
 #include <cstdio>
 #include <cstddef>
 
@@ -16,7 +17,7 @@ struct Player {
   float side[64][64];
   float proofs[ProofFeatures][64];
   float shield[2]{};
-  bool context=false,plus=false,publicInputs=false,tactical=false,capacity=false;
+  bool context=false,plus=false,publicInputs=false,tactical=false,capacity=false,supply=false;
   bool load(const char* path){
     FILE* f=std::fopen(path,"rb");if(!f)return false;
     char header[4]={};
@@ -26,9 +27,10 @@ struct Player {
     publicInputs=header[3]>='5';
     tactical=header[3]>='7';
     capacity=header[2]=='1'&&tactical;
+    supply=header[2]=='2'&&tactical;
     static_assert(offsetof(Player,fuse)==71240);
     const size_t bytes=offsetof(Player,fuse)+(context?sizeof(fuse):0);
-    bool ok=read && !std::memcmp(header,"LN",2) && (header[2]=='0'||capacity) && header[3]>='1' && header[3]<='8' &&
+    bool ok=read && !std::memcmp(header,"LN",2) && (header[2]=='0'||capacity||supply) && header[3]>='1' && header[3]<='8' &&
        std::fread(this,1,bytes,f)==bytes && (!plus||std::fread(extra,1,sizeof extra,f)==sizeof extra) &&
        (!publicInputs||std::fread(side,1,sizeof side,f)==sizeof side) &&
        (!tactical||std::fread(proofs,1,sizeof proofs,f)==sizeof proofs) &&

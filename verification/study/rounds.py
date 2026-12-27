@@ -403,6 +403,13 @@ for series,key in enumerate(('width','slack','allow','space','keep','flex'),1):
             ARMS[label]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/room{series}/player-{step}.bin',FRONT=0)
             ARMS[label+'n3']=with_flow(label,FRONT=3)
 
+for series,key in enumerate(('stores','local','ratio','stocked','depths','both'),1):
+    for step in (8,12,*range(0,24001,500)):
+        for suffix in ('','c'):
+            root=f'{key}{step}{suffix}'
+            ARMS[root]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/stock{series}/player-{step}.bin',FRONT=0)
+            ARMS[root+'n3']=with_flow(root,FRONT=3)
+
 for series in range(1,5):
     for step in (2,4,6,8,10,12,16):
         for target,cuts in [(0,(10,30,60,100,150,250,400,650,1000,2000,4000)),
@@ -415,6 +422,12 @@ for series in range(1,5):
                     arm=f'wait{series}e{step}d{target}c{cut}a{method}'
                     ARMS[arm]=with_flow(base,PAUSE=f'out/study/lag{series}/pause-{step}.bin',
                                         DIVERGE=target,CHANCE=cut,ACCUMULATE=method)
+
+for action,from_arm in (('six','stockroom1p0c0'),('narrow','stockroom1p0c3'),
+                        ('direct','vs16000n3'),('strict','space0')):
+    for stop in ('wait2e12d1c100a1','wait2e12d0c400a0','wait2e12d0c150a0'):
+        extra={k:ARMS[stop][k] for k in ('CHAIN','SPAN','PAUSE','DIVERGE','CHANCE','ACCUMULATE')}
+        ARMS[action+stop]=with_flow(from_arm,**extra)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

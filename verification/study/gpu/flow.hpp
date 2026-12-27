@@ -212,7 +212,13 @@ struct Flow {
     for(int i=0;i<graph.n;++i)projection.pos[i].z=-graph.depth[i];
     for(int i=graph.n;i<graph.m;++i)projection.past[i-graph.n].z=-graph.depth[i];
     if(!graph.extract(projection,legal,rows))return false;
-    if(cfg.model.capacity||other.capacity||third.capacity||capacityMode){
+    if(cfg.model.supply||other.supply||third.supply){
+      if((cfg.model.tactical&&!cfg.model.supply)||(other.tactical&&!other.supply)||
+         (third.tactical&&!third.supply)||capacityMode||risk||messages||alternative.model||!cfg.relaxed)
+        throw std::runtime_error("incompatible supply features");
+      for(size_t i=0;i<legal.size();++i)
+        Supply::describe(q,graph.option[legal[i]],graph.topo,rows[i].proof);
+    }else if(cfg.model.capacity||other.capacity||third.capacity||capacityMode){
       if((cfg.model.tactical&&!cfg.model.capacity)||(other.tactical&&!other.capacity)||
          (third.tactical&&!third.capacity)||risk||messages||alternative.model||!cfg.relaxed)
         throw std::runtime_error("incompatible capacity features");

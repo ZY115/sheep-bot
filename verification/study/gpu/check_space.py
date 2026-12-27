@@ -23,9 +23,11 @@ def check(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False
     p=torch.load(args.player,weights_only=True,map_location='cuda')
-    player=Player(context='fuse.weight' in p,side=True,tactical=True,capacity=True).cuda().eval()
+    flavor=dict(capacity='shield' in p,supply='supply' in p)
+    assert sum(flavor.values())==1
+    player=Player(context='fuse.weight' in p,side=True,tactical=True,**flavor).cuda().eval()
     player.load_state_dict(p)
-    sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=True,capacity=True,
+    sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=True,**flavor,
                   limit=args.games,quadrants=args.quadrants)
     assert len(sim.pool)==args.games
     lift(sim,args.height)
@@ -55,7 +57,7 @@ def check(args):
                 n=env.status[chosen,2].int().cpu().numpy()
                 keep=live&chosen[:,None]
                 values=env.obs[keep].cpu().numpy()
-                assert np.all((values[:,219]==1)|(values[:,219]==0))
+                if flavor['capacity']:assert np.all((values[:,219]==1)|(values[:,219]==0))
                 ref=logits[keep].cpu().numpy()
                 start=0
                 for size in n:
