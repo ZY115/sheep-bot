@@ -36,7 +36,7 @@ def include_models(name,runs=()):
     idx=json.loads((dest/'index.json').read_text())
     for m in idx.values():
         for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE','STUDY_HEIGHT','STUDY_OTHER',
-                    'STUDY_THIRD','STUDY_RISK','STUDY_LINKS','STUDY_READER','STUDY_SWITCH','STUDY_PAUSE','STUDY_CONTRAST',
+                    'STUDY_THIRD','STUDY_LATER','STUDY_RISK','STUDY_LINKS','STUDY_READER','STUDY_SWITCH','STUDY_PAUSE','STUDY_CONTRAST',
                     'STUDY_EXPOSURE','STUDY_SCOUT','STUDY_ROUTER','STUDY_PIVOT']:
             if key not in m['parameters']:continue
             src=Path(m['parameters'][key])
@@ -109,7 +109,7 @@ def archive(name,ref,arms):
         for key,opt,default in [('agent','STUDY_AGENT',None),('model','STUDY_NET','solver/blind.bin'),
                                 ('value','STUDY_VALUE',None),('face','STUDY_FACE',None),
                                 ('height','STUDY_HEIGHT',None),('other','STUDY_OTHER',None),
-                                ('third','STUDY_THIRD',None),('risk','STUDY_RISK',None),('links','STUDY_LINKS',None),
+                                ('third','STUDY_THIRD',None),('later','STUDY_LATER',None),('risk','STUDY_RISK',None),('links','STUDY_LINKS',None),
                                 ('reader','STUDY_READER',None),('switch','STUDY_SWITCH',None),
                                 ('pause','STUDY_PAUSE',None),('contrast','STUDY_CONTRAST',None),
                                 ('exposure','STUDY_EXPOSURE',None),('scout','STUDY_SCOUT',None),

@@ -1,5 +1,5 @@
 // Choose one of two compatible rankers from publicly observable features.
-// Both rankers share the same partner, normalization and capacity checks.
+// The partner may also change. Normalization and capacity checks stay fixed.
 // No deal number, hidden extent or reconstruction data enter this gate.
 #pragma once
 #include "skyline.hpp"

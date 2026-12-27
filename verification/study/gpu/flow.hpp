@@ -38,6 +38,7 @@
 namespace lane {
 struct Flow {
   Player other{},third{};
+  std::shared_ptr<Player> later;
   std::shared_ptr<Router> router;
   Pivot pivot;
   bool pair=false,trio=false,correctAll=false;
@@ -201,7 +202,13 @@ struct Flow {
     pause.load(option,specified);
     uncertainty.configure(option);stage.configure(option);
     if(stage.mode&&(!trio||!correctAll||merger||router||messages||!third.capacity))
-      throw std::invalid_argument("public gate expects two corrected capacity actors and a fixed partner");
+      throw std::invalid_argument("public gate expects two corrected capacity actors");
+    if(auto path=specified("STUDY_LATER")){
+      later=std::make_shared<Player>();
+      if(!stage.mode||!later->load(path)||!other.publicInputs||!later->publicInputs||
+         later->tactical||other.tactical||later->context||other.context)
+        throw std::invalid_argument("stage partner requires two plain public secondary actors");
+    }
     if(uncertainty.depth&&(review.rule||ordering||advice.reader||orientation||pace||risk||
                           (chain&&!batchCap)))
       throw std::invalid_argument("hidden order protection needs single or guarded taps");
@@ -354,12 +361,13 @@ struct Flow {
     if(pair&&!correctAll)secondary=score(other,rows);
     if(trio&&!correctAll)tertiary=score(third,rows);
     if(cfg.restore)cfg.estimator.correct(rows,cfg.restore,cfg.gain);
-    if(pair&&correctAll)secondary=score(other,rows);
+    const bool switched=stage.choose(v,graph);
+    if(pair&&correctAll)secondary=score(switched&&later?*later:other,rows);
     const bool combine=trio&&!stage.mode;
     if(combine&&correctAll)tertiary=score(third,rows);
     Links links;
     if(messages&&!links.build(v,graph,legal))return false;
-    const auto& primary=stage.choose(v,graph)?third:cfg.model;
+    const auto& primary=switched?third:cfg.model;
     auto first=score(primary,rows,messages.get(),&links,strength);
     if(router){
       if(!cfg.model.capacity||cfg.restore!=1||cfg.gain!=1||cfg.model.context)

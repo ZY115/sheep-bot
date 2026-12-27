@@ -934,6 +934,21 @@ for n in range(1,4):
             ARMS[tag]=with_flow(host,OTHER=f'{src}/partner-{it}.bin')
 
 
+# Change both public models together using the existing phase gate.
+# A threshold of 0 at mode 4 selects the second pair throughout. 500
+# leaves it dormant, covering both limits without inspecting a deal.
+for label,host in [('bothD','array4v48r0'),('bothR','resolve4v48r0'),('bothF','focus4v48r0'),
+                   ('bothP','phased4v48r0'),('bothM','glimpse4v48r0'),
+                   ('bothC','splitfocus6'),('bothB','splitresolve6'),('bothU','adapt4v48r0')]:
+    for n,end in [('d','duet2e4000d'),('w','duet1e3000d'),('k','credit3e4000d'),
+                  ('s','rfit5e12d'),('r','late12500u50d')]:
+        assert ARMS[host]['STAGE']==4 and ARMS[host]['STAGE_AT']==48
+        for level in (0,24,48,72,96,120,144,168,500):
+            key=f'{label}{n}{level}'
+            assert key not in ARMS
+            ARMS[key]=with_flow(host,THIRD=ARMS[end]['AGENT'],LATER=ARMS[end]['OTHER'],STAGE_AT=level)
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
