@@ -1,0 +1,184 @@
+{
+  "accepted": null,
+  "by_group": {
+    "drift": {
+      "candidate": 20,
+      "ci95_pp": [
+        7.399,
+        42.601
+      ],
+      "delta_pp": 25.0,
+      "gained": 9,
+      "lost": 1,
+      "p": 0.021484375,
+      "paths_changed": 32,
+      "stock": 12
+    },
+    "islands": {
+      "candidate": 6,
+      "ci95_pp": [
+        2.843,
+        28.407
+      ],
+      "delta_pp": 15.625,
+      "gained": 5,
+      "lost": 0,
+      "p": 0.0625,
+      "paths_changed": 32,
+      "stock": 1
+    },
+    "mixed": {
+      "candidate": 14,
+      "ci95_pp": [
+        -2.094,
+        27.094
+      ],
+      "delta_pp": 12.5,
+      "gained": 5,
+      "lost": 1,
+      "p": 0.21875,
+      "paths_changed": 32,
+      "stock": 10
+    },
+    "othermixed": {
+      "candidate": 21,
+      "ci95_pp": [
+        12.711,
+        49.789
+      ],
+      "delta_pp": 31.25,
+      "gained": 11,
+      "lost": 1,
+      "p": 0.00634765625,
+      "paths_changed": 32,
+      "stock": 11
+    },
+    "otherrandom": {
+      "candidate": 3,
+      "ci95_pp": [
+        -6.0,
+        18.5
+      ],
+      "delta_pp": 6.25,
+      "gained": 3,
+      "lost": 1,
+      "p": 0.625,
+      "paths_changed": 32,
+      "stock": 1
+    },
+    "patch": {
+      "candidate": 18,
+      "ci95_pp": [
+        16.397,
+        58.603
+      ],
+      "delta_pp": 37.5,
+      "gained": 14,
+      "lost": 2,
+      "p": 0.004180908203125,
+      "paths_changed": 32,
+      "stock": 6
+    },
+    "random": {
+      "candidate": 0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "delta_pp": 0,
+      "gained": 0,
+      "lost": 0,
+      "p": 1,
+      "paths_changed": 32,
+      "stock": 0
+    },
+    "regular": {
+      "candidate": 30,
+      "ci95_pp": [
+        -3.0,
+        9.25
+      ],
+      "delta_pp": 3.125,
+      "gained": 1,
+      "lost": 0,
+      "p": 1,
+      "paths_changed": 32,
+      "stock": 29
+    },
+    "split": {
+      "candidate": 32,
+      "ci95_pp": [
+        -0.886,
+        19.636
+      ],
+      "delta_pp": 9.375,
+      "gained": 3,
+      "lost": 0,
+      "p": 0.25,
+      "paths_changed": 32,
+      "stock": 29
+    },
+    "zones": {
+      "candidate": 28,
+      "ci95_pp": [
+        7.322,
+        36.428
+      ],
+      "delta_pp": 21.875,
+      "gained": 7,
+      "lost": 0,
+      "p": 0.015625,
+      "paths_changed": 32,
+      "stock": 21
+    }
+  },
+  "candidate": {
+    "interventions": 0,
+    "median_ms": 106.795,
+    "n": 320,
+    "p95_ms": 155.643,
+    "steps": 201.5,
+    "visits": 0,
+    "wins": 172
+  },
+  "dataset": "dev",
+  "invalid": 0,
+  "outcomes": {
+    "ci95_pp": [
+      11.678,
+      20.822
+    ],
+    "delta_pp": 16.25,
+    "gained": 58,
+    "lost": 6,
+    "p": 9.029018960445001e-12,
+    "paths_changed": 320
+  },
+  "p95_ratio": 0.012840416232522568,
+  "requests": {
+    "planf1e14p500r0": {
+      "games": 320,
+      "looks": 39584,
+      "per_100": 61.39053025015897,
+      "taps": 64479,
+      "wins": 172
+    },
+    "stock": {
+      "games": 320,
+      "looks": 42027,
+      "per_100": 70.07302921168467,
+      "taps": 59976,
+      "wins": 120
+    }
+  },
+  "selection": "be79c5b41ef4962326c8fb4958f7e4f63d5d166d1adff0c889cf0d7ee10561f8",
+  "stock": {
+    "interventions": 2000,
+    "median_ms": 6821.609,
+    "n": 320,
+    "p95_ms": 12121.359,
+    "steps": 187.43,
+    "visits": 288467,
+    "wins": 120
+  }
+}

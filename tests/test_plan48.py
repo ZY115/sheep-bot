@@ -78,6 +78,32 @@ class Plan48Tests(unittest.TestCase):
             self.assertIs(call.call_args.args[0], fixed)
             self.assertEqual(call.call_args.args[1:], (0, 240, 1))
 
+    def test_unrecognized_board_stops_without_navigation_or_item_use(self):
+        args = self.parse("--plan48")
+        phone = Mock(fast=False)
+        phone.clock.return_value = 1.0
+        session = Mock(fingerprint="test-binary")
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            stack.enter_context(patch.object(play, "OUT", Path(tmp)))
+            stack.enter_context(patch.object(play.subprocess, "Popen"))
+            stack.enter_context(patch.object(play, "stage", return_value=None))
+            guide = stack.enter_context(patch.object(play, "Guide")).return_value
+            trace = stack.enter_context(patch("matchlog.MatchLog")).return_value
+            trace.file = None
+            items = stack.enter_context(patch.object(play, "Helper"))
+            original = stack.enter_context(patch.object(play, "Player"))
+            blocked = stack.enter_context(patch.object(play.Plan48Player, "play", side_effect=play.NoBoard("stop")))
+            with self.assertRaises(play.NoBoard):
+                play.run(args, phone, None, Mock(), session)
+            blocked.assert_called_once()
+            trace.event.assert_called_once_with("policy", name=plan48.POLICY, selection=plan48.LOCK,
+                                                binary="test-binary", threads=1, area=1, review="off")
+            items.assert_not_called()
+            original.assert_not_called()
+            phone.click.assert_not_called()
+            guide.reach.assert_not_called()
+
     def test_pinned_inputs_and_isolated_process(self):
         files = plan48.sources()
         self.assertIn("gpu/observed.hpp", files)
