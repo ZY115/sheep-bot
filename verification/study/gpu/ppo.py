@@ -88,6 +88,7 @@ class Arena:
         self.net=net
         self.jitter=jitter
         self.choice_trace=None
+        self.temper=None
         self.prev=torch.zeros((sim.batch,),dtype=torch.int32,device=DEVICE)
         self.obs=device_empty(sim.batch,A,sim.dim)
         self.mask=device_empty(sim.batch,A)
@@ -122,6 +123,7 @@ class Arena:
             x.masked_fill_(~mask.unsqueeze(2),0)
         with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
             logits,val=self.net(self.obs,mask)
+        if self.temper is not None:logits=self.temper(logits)
         choose=(logits-torch.empty_like(logits).exponential_().log()).argmax(1)
         score=F.log_softmax(logits,1).gather(1,choose[:,None]).squeeze(1)
         self.prev.copy_(choose)
@@ -250,6 +252,9 @@ def main(args):
     elif args.aux:
         raise ValueError('Auxiliary predictions require --coach')
     env=Arena(sim,net,args.jitter,args.augment,coach)
+    if args.sharp_share:
+        from temper import Temper
+        env.temper=Temper(args.sharp_share,args.sharp_temp)
     table=None
     if args.residual_center or args.choice_trace:
         if args.coach or not .75<=args.trace<=1:
@@ -338,6 +343,7 @@ def main(args):
                     if coach is not None:logits,pred,z=net(xm,legal,True)
                     elif args.team:logits,pred,regularize=net(xm,legal,True)
                     else:logits,pred=net(xm,legal)
+                if env.temper is not None:logits=env.temper(logits)
                 lp=F.log_softmax(logits,1)
                 action=chosen.flatten()[idx]
                 logp=lp.gather(1,action[:,None]).squeeze(1)
@@ -413,6 +419,8 @@ if __name__=='__main__':
     p.add_argument('--residual-center',type=float,default=0.)
     p.add_argument('--team',choices=('primary','partner','both'))
     p.add_argument('--anchor-loss',type=float,default=0.)
+    p.add_argument('--sharp-share',type=float,default=0.)
+    p.add_argument('--sharp-temp',type=float,default=.30)
     p.add_argument('--mix-init',type=Path,help='Warm-start a router, with a new optimizer and trajectories')
     p.add_argument('--mix-delta',type=float,default=0.)
     p.add_argument('--batch',type=int,default=1024)

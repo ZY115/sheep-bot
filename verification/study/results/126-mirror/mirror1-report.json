@@ -1,0 +1,83 @@
+{
+  "calibration": 73230,
+  "identical": 256,
+  "checks": [
+    {
+      "iteration": 0,
+      "games": 2048,
+      "wins": 1010,
+      "gained": 0,
+      "lost": 0,
+      "left": 50.74805,
+      "rms": 0.0,
+      "error": 0.0,
+      "flipped": 0
+    },
+    {
+      "iteration": 100,
+      "games": 2048,
+      "wins": 1013,
+      "gained": 31,
+      "lost": 28,
+      "left": 50.33203,
+      "rms": 0.163637,
+      "error": 3.135204315185547e-05,
+      "flipped": 0
+    },
+    {
+      "iteration": 200,
+      "games": 2048,
+      "wins": 1004,
+      "gained": 48,
+      "lost": 54,
+      "left": 50.47412,
+      "rms": 0.216827,
+      "error": 4.7206878662109375e-05,
+      "flipped": 0
+    },
+    {
+      "iteration": 300,
+      "games": 2048,
+      "wins": 1009,
+      "gained": 41,
+      "lost": 42,
+      "left": 50.02441,
+      "rms": 0.196913,
+      "error": 5.194544792175293e-05,
+      "flipped": 0
+    },
+    {
+      "iteration": 400,
+      "games": 2048,
+      "wins": 1001,
+      "gained": 31,
+      "lost": 40,
+      "left": 50.47852,
+      "rms": 0.159037,
+      "error": 3.993511199951172e-05,
+      "flipped": 0
+    },
+    {
+      "iteration": 500,
+      "games": 2048,
+      "wins": 998,
+      "gained": 30,
+      "lost": 42,
+      "left": 50.73779,
+      "rms": 0.163196,
+      "error": 4.655122756958008e-05,
+      "flipped": 0
+    },
+    {
+      "iteration": 600,
+      "games": 2048,
+      "wins": 1008,
+      "gained": 46,
+      "lost": 48,
+      "left": 50.63525,
+      "rms": 0.232313,
+      "error": 3.844499588012695e-05,
+      "flipped": 0
+    }
+  ]
+}
