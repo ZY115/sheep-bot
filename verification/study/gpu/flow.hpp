@@ -26,6 +26,8 @@
 #include "messages.hpp"
 #include "timing.hpp"
 #include "pause.hpp"
+#include "ambiguity.hpp"
+#include "stage.hpp"
 #include "height.hpp"
 #include <stdexcept>
 #include <numeric>
@@ -64,6 +66,8 @@ struct Flow {
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
+  HiddenOrder uncertainty;
+  Stage stage;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
   float strength=1.f;
@@ -177,6 +181,12 @@ struct Flow {
         (comparison.mode==2&&(!settle.rule||horizon))||(comparison.mode==1&&settle.rule)))
       throw std::runtime_error("comparison requires one unmodified actor or a tray adjustment");
     pause.load(option,specified);
+    uncertainty.configure(option);stage.configure(option);
+    if(stage.mode&&(!trio||!correctAll||merger||router||messages||!third.capacity))
+      throw std::invalid_argument("public gate expects two corrected capacity actors and a fixed partner");
+    if(uncertainty.depth&&(review.rule||ordering||advice.reader||orientation||pace||risk||
+                          (chain&&!batchCap)))
+      throw std::invalid_argument("hidden order protection needs single or guarded taps");
     if(pause.net&&(!chain||ordering||advice.reader))
       throw std::runtime_error("the re-observation test requires an ordered public plan");
     if(alternative.model&&(pair||risk||advice.reader||messages||veto||pace||horizon!=3||kind!=1))
@@ -322,10 +332,12 @@ struct Flow {
     if(trio&&!correctAll)tertiary=score(third,rows);
     if(cfg.restore)cfg.estimator.correct(rows,cfg.restore,cfg.gain);
     if(pair&&correctAll)secondary=score(other,rows);
-    if(trio&&correctAll)tertiary=score(third,rows);
+    const bool combine=trio&&!stage.mode;
+    if(combine&&correctAll)tertiary=score(third,rows);
     Links links;
     if(messages&&!links.build(v,graph,legal))return false;
-    auto first=score(cfg.model,rows,messages.get(),&links,strength);
+    const auto& primary=stage.choose(v,graph)?third:cfg.model;
+    auto first=score(primary,rows,messages.get(),&links,strength);
     if(router){
       if(!cfg.model.capacity||cfg.restore!=1||cfg.gain!=1||cfg.model.context)
         throw std::logic_error("routing needs a depth-corrected capacity model");
@@ -337,10 +349,10 @@ struct Flow {
       auto a=pivot.model?first:std::vector<float>{};
       auto b=pivot.model?secondary:std::vector<float>{};
       scale(first,cfg.temperature,merger);scale(secondary,cfg.temperature,merger);
-      if(trio)scale(tertiary,cfg.temperature,merger);
+      if(combine)scale(tertiary,cfg.temperature,merger);
       for(size_t k=0;k<first.size();++k){
-        first[k]=float((first[k]+ratio*secondary[k]+(trio?weight*tertiary[k]:0.))/
-                       (1.+ratio+(trio?weight:0.)));
+        first[k]=float((first[k]+ratio*secondary[k]+(combine?weight*tertiary[k]:0.))/
+                       (1.+ratio+(combine?weight:0.)));
       }
       if(pivot.model)pivot.apply(v,graph,legal,rows,a,b,first);
     }
@@ -612,6 +624,9 @@ struct Flow {
       }
     }
     if(proposed<0&&reserve.horizon)proposed=reserve.nominate(original,kinds,result.c);
+    bool wait=false;
+    if(proposed<0&&!active&&uncertainty.depth)
+      proposed=uncertainty.nominate(original,result.c,wait);
     if(proposed>=0){
       auto it=std::find_if(result.c.begin(),result.c.end(),[&](const auto& x){return x.tile==proposed;});
       if(it==result.c.end())throw std::logic_error("missing request nominee");
@@ -620,7 +635,7 @@ struct Flow {
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;
     result.line={chosen};
-    if(!chain||bud.most<2||span<2)return true;
+    if(wait||!chain||bud.most<2||span<2)return true;
     // A live commitment must see the next observed board. Never start a
     // commitment on a projected board, even if the proposed tile matches.
     if(batchCap&&(active||proposed>=0||int(original.bar.size())>=batchCap))return true;
@@ -642,6 +657,10 @@ struct Flow {
         if(tight.criterion&&tight.nominate(v,kinds,next)>=0)break;
         if(!protectOrder.period&&protectOrder.flags&&protectOrder.next(v,next)>=0)break;
         if(reserve.horizon&&reserve.nominate(v,kinds,next)>=0)break;
+      }
+      if(uncertainty.depth){
+        bool observe=false;
+        if(uncertainty.nominate(v,next,observe)>=0||observe)break;
       }
       chosen=next.front().tile;
       int j=id[chosen];

@@ -208,6 +208,9 @@ def main(args):
         if args.reserve:raise ValueError('Reserve reads different tactical columns')
         net.shield.copy_(torch.tensor([args.shield,args.caution],device=DEVICE))
     elif args.shield or args.caution:raise ValueError('Capacity features required')
+    if args.team and (not args.mix_partner or args.mix_delta or args.mix_init):
+        raise ValueError('Pair fine-tuning needs a partner without a routing network')
+    if args.anchor_loss and not args.team:raise ValueError('Pair anchor requires --team')
     if args.mix_partner:
         if not (args.init and args.capacity and args.sky and args.relaxed and args.height
                 and args.restore==1 and args.gain==1. and args.capture==0 and not args.coach):
@@ -217,7 +220,10 @@ def main(args):
         secondary.load_state_dict(torch.load(args.mix_partner,weights_only=True,map_location='cuda'))
         if not torch.equal(net.shield,params['shield']):
             raise ValueError('Cannot override the fixed player protection')
-        net=Mix(net,secondary,args.mix_delta).cuda()
+        if args.team:
+            from partnership import Partnership
+            net=Partnership(net,secondary,args.team,args.anchor_loss).cuda()
+        else:net=Mix(net,secondary,args.mix_delta).cuda()
         if args.mix_init:
             router=torch.load(args.mix_init,weights_only=True,map_location='cuda')
             if not torch.equal(router['limit'],net.router.limit):
@@ -245,7 +251,8 @@ def main(args):
         metrics=validate(sim,net,validation,args.check)
         metrics.update(iteration=it,seconds=round(time.monotonic()-start,2))
         history.append(metrics)
-        if args.mix_partner:
+        if args.team:net.save(args.out,it)
+        elif args.mix_partner:
             torch.save(net.router.state_dict(),args.out/f'mix-{it}.pt')
             metrics['router']=net.router.save(args.out/f'mix-{it}.bin')
         else:
@@ -306,6 +313,7 @@ def main(args):
                 legal=mask.flatten(0,1)[idx]
                 with torch.autocast('cuda',dtype=torch.bfloat16):
                     if coach is not None:logits,pred,z=net(xm,legal,True)
+                    elif args.team:logits,pred,regularize=net(xm,legal,True)
                     else:logits,pred=net(xm,legal)
                 lp=F.log_softmax(logits,1)
                 action=chosen.flatten()[idx]
@@ -316,6 +324,7 @@ def main(args):
                 value=(pred-target.flatten()[idx]).square().mean()
                 entropy=-(lp.exp()*lp).sum(1).mean()
                 loss=policy+args.critic*value-args.entropy*entropy
+                if args.team:loss=loss+regularize
                 if coach is not None:
                     summary,hints=[data.flatten(0,1)[idx] for data in private]
                     privileged,forecast=coach.objectives(z,legal,pred,target.flatten()[idx],summary,hints,args.aux)
@@ -374,6 +383,8 @@ if __name__=='__main__':
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--mix-partner',type=Path)
+    p.add_argument('--team',choices=('primary','partner','both'))
+    p.add_argument('--anchor-loss',type=float,default=0.)
     p.add_argument('--mix-init',type=Path,help='Warm-start a router, with a new optimizer and trajectories')
     p.add_argument('--mix-delta',type=float,default=0.)
     p.add_argument('--batch',type=int,default=1024)

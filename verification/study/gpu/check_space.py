@@ -31,15 +31,20 @@ def check(args):
     player.load_state_dict(p)
     columns=player.first.in_features
     extra=[]
-    if bool(args.partner)!=bool(args.router):raise ValueError('Provide both --partner and --router')
+    if args.router and not args.partner:raise ValueError('Routing requires --partner')
     if args.partner:
         from mixer import Mix
         secondary=Player(side=True).cuda()
         secondary.load_state_dict(torch.load(args.partner,weights_only=True,map_location='cuda'))
-        trained=torch.load(args.router,weights_only=True,map_location='cuda')
-        player=Mix(player,secondary,float(trained['limit'].item())).cuda().eval()
-        player.router.load_state_dict(trained)
-        extra=[f.with_suffix('.bin') for f in (args.partner,args.router)]
+        if args.router:
+            trained=torch.load(args.router,weights_only=True,map_location='cuda')
+            player=Mix(player,secondary,float(trained['limit'].item())).cuda().eval()
+            player.router.load_state_dict(trained)
+            extra=[f.with_suffix('.bin') for f in (args.partner,args.router)]
+        else:
+            from partnership import Partnership
+            player=Partnership(player,secondary,'primary',0.).cuda().eval()
+            extra=[args.partner.with_suffix('.bin'),'--fixed']
     sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=tactical,**flavor,
                   limit=args.games,quadrants=args.quadrants)
     assert len(sim.pool)==args.games
@@ -97,7 +102,7 @@ def check(args):
                    max_error=float(delta.max()),p99_error=float(np.quantile(delta,.99)),
                    source=digest(inputs),weights=digest(args.player.with_suffix('.bin')),
                    decks=digest(args.decks),height=digest(args.height),exe=digest(args.exe))
-        if extra:stats.update(partner=digest(extra[0]),router=digest(extra[1]))
+        if extra:stats.update(partner=digest(extra[0]),router=digest(extra[1]) if args.router else 'fixed')
         print(json.dumps(stats),flush=True)
         assert max(gaps)<.0005 and delta.max()<.001
         if args.output:

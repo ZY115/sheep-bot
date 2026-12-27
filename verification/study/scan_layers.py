@@ -41,7 +41,7 @@ def init():
     cv2.setNumThreads(1)
 
 
-def render(job):
+def render(job,record=None):
     game,metadata,src,stride=job
     rng=random.Random(726489787+game)
     source=src/f'{game}.txt'
@@ -84,6 +84,11 @@ def render(job):
                 actual[x-dx,y-dy]=max(actual.get((x-dx,y-dy),-10000),z)
             symbols={(x,y)for x,y,z,k,p,b in rows if b}
             reference={(deck[i][0]-dx,deck[i][1]-dy)for i in lit}
+            if record is not None:
+                # Diagnostic sink for generated scenes only. No pixels or
+                # undisclosed faces leave this process.
+                record(step,rows,[(d.kind,d.seen)for d in dims],
+                       [actual.get((x,y)) for x,y,z,k,p,b in rows])
             metrics=differences(rows,actual,area=1)
             assert metrics['errors']+metrics['lost']==metrics['remaining']+metrics['gained']
             outcomes.append(dict(case=game,group=metadata['group'],after=step,free=len(lit),seen=len(frame.faces),

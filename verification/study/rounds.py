@@ -731,6 +731,50 @@ for marker,host in [('one','savepay50v1'),('few','safe7q'),('run','safe7p'),
                          THIRD_WEIGHT=round(100*x/(100-x)),RATIO=round(5000/(100-x)))
         ARMS[f'consensus{marker}{x}']=with_flow(host,**coeff)
 
+for series in range(0,7):
+    for step in (8,*range(0,10001,500)):
+        src=f'out/study/duet{series}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('q','safe7q'),('r','savepay50v1')]:
+            ARMS[f'duet{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                          OTHER=f'{src}/partner-{step}.bin')
+
+# Per-offer supervision recomputed with the later capacity player.
+for label,host in [('glance','stream'),('joint','live7'),('brief','safe7'),('ceil','live5')]:
+    for recipe in ('p','q','r','s','t','pc','pe'):
+        source=host+recipe if host!='stream' else 'live7'+recipe
+        base=dict(ARMS[source])
+        if host=='stream':
+            base.pop('BATCH_CAP')
+        ARMS[label+recipe]={**base,'PAUSE':'out/study/lag3/pause-14.bin'}
+    for head,cutoffs in ((0,(200,400,800)),(1,(150,350,600)),(2,(100,200,400)),(3,(2,5,10,20))):
+        for point in cutoffs:
+            for rolling in (0,1):
+                ARMS[f'{label}{head}c{point}a{rolling}']=with_flow(label+'p',DIVERGE=head,
+                                              CHANCE=point,ACCUMULATE=rolling)
+
+# Require a common legal continuation until observations distinguish
+# the possible orders. Optimistic variants solve each order separately.
+for label,host in [('agree','safe7q'),('could','live7p'),('robust','late12500u50d'),
+                   ('both','savepay50v1'),('waitboth','briefq')]:
+    for horizon in (1,2,3,4):
+        for flags in (0,1,2,3):
+            for trigger in (0,3,4):
+                ARMS[f'{label}{horizon}v{flags}s{trigger}']=with_flow(host,AMBIGUITY=horizon,
+                   AMBIG_EDGES=4,AMBIG_WORK=512,AMBIG_FROM=trigger,AMBIG_FLAGS=flags)
+
+OBSERVABLE={1:(6,8,10,12,14,16,18,22,26), 2:(1,2,3,4,5,6),
+            3:(12,16,20,24,28,32,40,48), 4:(0,24,48,72,96,120,144,168,192,216,500),
+            5:(1,2,3,4), 6:(1,4,8,12,16,20), 7:(4,8,12,16,20,24,32),
+            8:(1,2,3,4), 9:(1,2,3,4,5,6,8)}
+for label,host in [('adapt','safe7q'),('stance','savepay50v1'),('phased','live7p'),
+                   ('array','late12500u50d'),('duo','briefq')]:
+    for feature,levels in OBSERVABLE.items():
+        for level in levels:
+            for flip in (0,1):
+                ARMS[f'{label}{feature}v{level}r{flip}']=with_flow(host,
+                          AGENT=ARMS['slack6500']['AGENT'],THIRD=ARMS['late12500u50d']['AGENT'],
+                          STAGE=feature,STAGE_AT=level,STAGE_REVERSE=flip)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
