@@ -18,6 +18,7 @@
 #include "lastdraw.hpp"
 #include "reserve.hpp"
 #include "substitute.hpp"
+#include "precedence.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -65,6 +66,7 @@ struct Flow {
   DrawPolicy draw;
   Reserve reserve;
   Substitute substitute;
+  Precedence precedence;
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
@@ -149,6 +151,9 @@ struct Flow {
     draw.configure(option);
     reserve.configure(option);
     substitute.configure(option);
+    precedence.configure(option);
+    if(precedence.gain&&(unguarded||review.rule||orientation||lens||ordering))
+      throw std::invalid_argument("exchange preference needs an unfiltered decision");
     if(substitute.depth&&(unguarded||review.rule||orientation||lens||ordering))
       throw std::invalid_argument("substitution needs fresh observations");
     if(reserve.horizon&&unguarded)throw std::logic_error("reserve requires one-tap or guarded play");
@@ -637,6 +642,8 @@ struct Flow {
       }
     }
     if(proposed<0&&reserve.horizon)proposed=reserve.nominate(original,kinds,result.c);
+    if(proposed<0&&!active&&precedence.gain)
+      proposed=precedence.nominate(original,kinds,result.c);
     bool wait=false;
     if(proposed<0&&!active&&uncertainty.depth)
       proposed=uncertainty.nominate(original,result.c,wait);
@@ -672,6 +679,7 @@ struct Flow {
         if(reserve.horizon&&reserve.nominate(v,kinds,next)>=0)break;
         if(substitute.depth&&substitute.nominate(v,kinds,next)>=0)break;
       }
+      if(precedence.gain&&precedence.nominate(v,kinds,next)>=0)break;
       if(uncertainty.depth){
         bool observe=false;
         if(uncertainty.nominate(v,next,observe)>=0||observe)break;

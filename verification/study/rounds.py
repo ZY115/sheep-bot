@@ -822,6 +822,16 @@ for series in range(0,9):
                                                             OTHER=f'{src}/partner-{step}.bin')
 
 
+for label,host in [('ahead','late12500u50d'),('aheadLive','live7p'),('aheadSafe','safe7q'),
+                   ('aheadAdapt','adapt4v48r0'),('aheadClear','briefpe')]:
+    for gain in (1,2,3,5):
+        for flags in (0,1,2,3,4,5,6,7,8,9,16,17,32,33,34,35,64,66,128,129,130,131):
+            for odds in (0,100,500,900):
+                key=f'{label}{gain}f{flags}r{odds}'
+                assert key not in ARMS
+                ARMS[key]=with_flow(host,EXTRA_COVERS=gain,COVER_CONDITIONS=flags,COVER_RATIO=odds)
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

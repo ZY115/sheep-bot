@@ -1,0 +1,49 @@
+{
+  "arm": "pilot92/late12500u50d",
+  "exe": "c0c457fc2362b43cbd075c278ac99ccc152fad822caa2021ccffe20c88f765c0",
+  "groups": {
+    "otherrandom": {
+      "deps_lag": {
+        "lead": 46,
+        "median": 0.0,
+        "n": 136,
+        "ten": 4
+      },
+      "failed": 136,
+      "inventory": 6,
+      "lag": {
+        "lead": 10,
+        "median": 4,
+        "n": 11,
+        "ten": 4
+      },
+      "spare": 12.0,
+      "total": 160
+    },
+    "random": {
+      "deps_lag": {
+        "lead": 58,
+        "median": 0,
+        "n": 157,
+        "ten": 7
+      },
+      "failed": 157,
+      "inventory": 6,
+      "lag": {
+        "lead": 20,
+        "median": 8,
+        "n": 21,
+        "ten": 7
+      },
+      "spare": 9,
+      "total": 160
+    }
+  },
+  "ids": "7ecef0ac010a34dc8fff74a14008148f618c9024906c4a599965588b7513ab19",
+  "jobs": 1,
+  "ledger": "e2ccaef687f8f878bc8e988d00f4e8d85b9311bfb48ac726caf336cf95d72d27",
+  "limit": 2048,
+  "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+  "results": "2bb0924216a9a274becc6d13885b5a3883c71e7e470e61f895a56c39f6f27d95",
+  "script": "ec17bfeb85631b0a18e09ee158ed035895930a8d1eaeee8db2a2ee6260c8439c"
+}

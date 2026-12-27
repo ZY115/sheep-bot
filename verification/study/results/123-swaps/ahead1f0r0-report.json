@@ -1,0 +1,173 @@
+{
+  "exe": "612184cbf9791c3141935341487561686d79a4a7284decf2525d4057f67a12be",
+  "extra": [
+    {
+      "budget": 4000000,
+      "case": 690,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 1,
+      "values": [
+        117,
+        0,
+        209920,
+        209920,
+        1032102,
+        405828,
+        8009
+      ]
+    }
+  ],
+  "form": {
+    "arm": "pilot92/ahead1f0r0",
+    "base": "pilot92/late12500u50d",
+    "exe": "19556595466ae60690ca0136222bb81ae0036102f7c064e7b0e837c508d21f9c",
+    "jobs": 1,
+    "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "new": "13384ae4ed93df3c0713d130df9a153e24587a0899cadf27af9a0f28fa6d396e",
+    "old": "2bb0924216a9a274becc6d13885b5a3883c71e7e470e61f895a56c39f6f27d95",
+    "pairs": "2370eee4c1d0bc37305cf31af3ebff892bba2e6e153dda83bbc33399f4be6180",
+    "totals": {
+      "forward": 98,
+      "gain": {
+        "dominance": 1,
+        "n": 51,
+        "swappable": 45
+      },
+      "loss": {
+        "dominance": 1,
+        "n": 69,
+        "swappable": 62
+      },
+      "new_to_old": 766,
+      "old_to_new": 855,
+      "original": 1600,
+      "rejoined": 1442,
+      "reverse": 1,
+      "rows": 1594
+    }
+  },
+  "initial": {
+    "edge": 0,
+    "guide": 32,
+    "jobs": 1,
+    "judge": "b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e",
+    "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "proof": 100000,
+    "repairs": "cf09bec8c2ef09090bdbfa88b3c176310c7a73fc43b462a67322f94e8e6462d0",
+    "script": "10b3f87ea1d3cb3ddbfdefc7649ecc6d78f56a92987466cc5d897634e71bf373",
+    "table": "c0f75f8b9d5ef484ed1948511bf1ef6725fc271a34a57cac352e6393e89e467b",
+    "totals": {
+      "gain": {
+        "exact": 49,
+        "median_forced_tail": 10,
+        "median_range": [
+          135,
+          137
+        ],
+        "min_delay": 56,
+        "min_ten": 51,
+        "total": 51
+      },
+      "loss": {
+        "exact": 66,
+        "median_forced_tail": 7.0,
+        "median_range": [
+          155,
+          157
+        ],
+        "min_delay": 42,
+        "min_ten": 69,
+        "total": 69
+      }
+    }
+  },
+  "refine": [
+    {
+      "csv": "e22cb604bf4a501d27b31c7ac5a69e5f3da0b5491c14b9721cf13775176cf761",
+      "ids": "2e3062d9727676261529509052b269896d25a259bedcfb87b5f524182ac038ea",
+      "judge": "06d9b5523b1be408b85646d7f81dad292da6fd500d19e5ce6e61c19663a7a57f",
+      "params": [
+        768,
+        500000,
+        1,
+        16
+      ],
+      "run": "f1"
+    },
+    {
+      "csv": "d8a8dc80ff58ffcea4d8c97ed4c91f0c89ba0b88e91368c79b3c423581bc73ec",
+      "ids": "70052d24b97898f064b1c48e3e1dc02e0b0740a097e6c14609e95266e373637c",
+      "judge": "7b66f35c9b81254133cb2a3cb7df52a14cb490212fa98fcb618ace8dec170374",
+      "params": [
+        "250000",
+        "128"
+      ],
+      "run": "separate"
+    }
+  ],
+  "repaired": {
+    "pairs": "2370eee4c1d0bc37305cf31af3ebff892bba2e6e153dda83bbc33399f4be6180",
+    "repairs": "cf09bec8c2ef09090bdbfa88b3c176310c7a73fc43b462a67322f94e8e6462d0",
+    "replay": "f072b0d920577f525eb9b0634c09ed0cbef66a07076b73134ce2242c3cc8db5b",
+    "script": "d06b179e276a851a40f69aa6037e2927c7c639e80727828eb12f864862406429",
+    "totals": {
+      "gain": {
+        "count": 51,
+        "live": 51,
+        "methods": {
+          "swap": 45,
+          "window1": 4,
+          "window2": 2
+        },
+        "ten_more": 48
+      },
+      "loss": {
+        "count": 69,
+        "live": 69,
+        "methods": {
+          "swap": 62,
+          "window1": 2,
+          "window2": 4,
+          "window8": 1
+        },
+        "ten_more": 54
+      }
+    }
+  },
+  "script": "fd2883ec8f21f8adc7e4669495b1970b2d34b65713e0a40172dd7928c1ec97e6",
+  "table": "3f0e82bc686f23cb1b5fb8547d8aa55a4d263290a0fbca678954b20666eaeabd",
+  "totals": {
+    "gain": {
+      "available": 0,
+      "first_gap": 135,
+      "last_gap": 22,
+      "n": 51,
+      "same": 51,
+      "slots": {
+        "2": 1,
+        "3": 11,
+        "4": 22,
+        "5": 11,
+        "6": 6
+      },
+      "tail": 10,
+      "unknown": 0
+    },
+    "loss": {
+      "available": 2,
+      "first_gap": 155,
+      "last_gap": 28,
+      "n": 69,
+      "same": 64,
+      "slots": {
+        "2": 3,
+        "3": 12,
+        "4": 35,
+        "5": 17,
+        "6": 2
+      },
+      "tail": 7,
+      "unknown": 0
+    }
+  }
+}

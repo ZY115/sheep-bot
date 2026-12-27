@@ -1,0 +1,9 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,sample2p0/safe7q,safe7q,15,30.8,0.0,won,won,234,234,0,0,29,True,237,3,3586,153,2,eeb0b17429f0e1b79fb1e9fcb56960a31d2891e2ccae6646fcb970f079d28fcf,1,1,226 230,153,688,0,0,0,0,0,,sample2p0/safe7q,
+1,sample2p1/safe7q,safe7q,15,30.8,0.0,won,won,234,234,0,0,29,True,237,3,2643,153,2,eeb0b17429f0e1b79fb1e9fcb56960a31d2891e2ccae6646fcb970f079d28fcf,1,1,226 230,153,688,0,0,0,0,0,,sample2p0/safe7q,
+2,sample2p2/safe7q,safe7q,21,58.2,0.03,won,won,234,234,0,0,28,True,242,8,2764,155,2,c88b36a5a8073d3f5f4a4e6394b4162f93ab543c455732a672305a9e18b0a124,1,1,226 230,154,701,0,0,0,0,0,2,sample2p0/safe7q,2
+3,sample2p3/safe7q,safe7q,21,58.2,0.03,won,won,234,234,0,0,28,True,242,8,2224,156,2,c88b36a5a8073d3f5f4a4e6394b4162f93ab543c455732a672305a9e18b0a124,1,1,226 230,154,701,0,0,0,0,0,2,sample2p0/safe7q,2
+4,sample2p4/safe7q,safe7q,96,30.8,0.03,won,won,234,234,0,0,31,True,240,6,4342,151,3,3bf31fe6f1897bbb83de95d0d8cdf5cf325cf30493cc900bdd73996d03c85a08,1,1,226 230 233,151,691,0,0,0,0,0,2,sample2p0/safe7q,2
+5,sample2p5/safe7q,safe7q,96,30.8,0.03,won,won,234,234,0,0,31,True,240,6,3227,151,3,3bf31fe6f1897bbb83de95d0d8cdf5cf325cf30493cc900bdd73996d03c85a08,1,1,226 230 233,151,691,0,0,0,0,0,2,sample2p0/safe7q,2
+6,sample2p6/safe7q,safe7q,103,30.8,0.01,won,won,234,234,0,0,29,True,238,4,3206,156,2,0c8715db38a5e8762c076e4e34f629784a48b6995d92a9e377f7dbb4f91b690d,1,1,226 230,156,704,0,0,0,0,0,2,sample2p0/safe7q,2
+7,sample2p7/safe7q,safe7q,103,30.8,0.01,won,won,234,234,0,0,29,True,238,4,2307,156,2,0c8715db38a5e8762c076e4e34f629784a48b6995d92a9e377f7dbb4f91b690d,1,1,226 230,156,704,0,0,0,0,0,2,sample2p0/safe7q,2

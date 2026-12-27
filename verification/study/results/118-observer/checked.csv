@@ -1,0 +1,5 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,sample1m0p0/briefpe,briefpe,0,30.8,0.03,won,won,234,234,0,0,20,True,242,8,3278,160,2,ed84f26608954eca6d27cd7584461ffe115a9201de1a1a4df2d8f3f460513f90,1,1,228 230,159,686,0,0,0,0,0,,sample1m0p0/briefpe,
+1,sample1m1p0/briefpe,briefpe,0,30.8,0.03,won,won,234,234,0,0,20,True,242,8,2664,160,2,ed84f26608954eca6d27cd7584461ffe115a9201de1a1a4df2d8f3f460513f90,1,1,228 230,159,686,0,0,0,0,0,,sample1m0p0/briefpe,
+2,sample1m3p0/briefpe,briefpe,0,30.8,0.03,won,won,234,234,0,0,20,True,242,8,2378,160,2,ed84f26608954eca6d27cd7584461ffe115a9201de1a1a4df2d8f3f460513f90,1,1,228 230,159,686,0,0,0,0,0,,sample1m0p0/briefpe,
+3,sample1m2p0/briefpe,briefpe,0,30.8,0.03,won,won,234,234,0,0,20,True,242,8,2851,160,2,ed84f26608954eca6d27cd7584461ffe115a9201de1a1a4df2d8f3f460513f90,1,1,228 230,159,686,0,0,0,0,0,,sample1m0p0/briefpe,
