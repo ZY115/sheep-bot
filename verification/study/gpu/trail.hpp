@@ -3,11 +3,18 @@
 // public card counts only and expires on a restart or unrelated history.
 #pragma once
 #include "skyline.hpp"
+#include "orientation.hpp"
 #include <algorithm>
 #include <array>
 #include <stdexcept>
 namespace lane {
 struct Trail {
+  Orientation frame;
+  void drop(){
+    auto preserve=std::move(frame);
+    *this=Trail{};
+    frame=std::move(preserve);
+  }
   using Card=std::array<int,3>;
   std::vector<Card> prior;
   std::vector<Card> pending;
@@ -66,7 +73,7 @@ struct Trail {
         last=n;prior=std::move(now);awaiting=false;return true;
       }
     }
-    *this=Trail{};return false;
+    drop();return false;
   }
 };
 struct Protect {

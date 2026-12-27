@@ -20,11 +20,15 @@ struct LastDraw {
   const F& g;
   int n,colors;
   int weight[K]{},same=0,total=0;
+  int premium=0,base=1;
   Mass power[4]{1};
   State start;
   // A repeated symbol may get an extra, fixed mass on a given pile.
-  LastDraw(const F& graph,int kinds,int heads,const Top* list,const int* rates,int repeat=0):
+  LastDraw(const F& graph,int kinds,int heads,const Top* list,const int* rates,int repeat=0,int bonus=0):
               g(graph),n(heads),colors(kinds),same(repeat){
+    if(bonus<0||bonus>1000)throw std::logic_error("invalid space premium");
+    premium=bonus;
+    if(premium)base=100;
     if(n<1||n>MaxHeads||colors<=0||colors>K||repeat<0||g.occupied<3||g.occupied>5)
       throw std::logic_error("draw specification");
     for(int i=0;i<colors;++i){
@@ -34,6 +38,7 @@ struct LastDraw {
     }
     if(!total||same>10000)throw std::logic_error("draw mass");
     total+=same;
+    if((premium&&total>100000)||total>1000000)throw std::logic_error("draw overflow");
     for(int i=1;i<=3;++i)power[i]=power[i-1]*total;
     Bits marked=0;
     for(int j=0;j<n;++j){
@@ -62,14 +67,30 @@ struct LastDraw {
     }
     return false;
   }
-  Mass best(const State& s,int room)const{
+  // A previously available three-click finish may still fit after
+  // opening a second pile. Test that fallback independently of the
+  // freshly revealed face. No old hit in one click is possible here.
+  bool retained(const State& s)const{
+    for(int k=0;k<colors;++k){
+      if(!s.held[k])continue;
+      int count=s.held[k]+s.extra[k];
+      if(count>=3)return true;
+      for(Bits a=g.color[k]&~s.used;a;a&=a-1){
+        Bits z=g.closure[F::firstBit(a)]&~s.used;
+        if(F::count(z)==1){if(++count>=3)return true;}
+        else if(F::count(z)==2&&(s.held[k]==2||!(z&~g.color[k])))return true;
+      }
+    }
+    return false;
+  }
+  Mass best(const State& s,int room,bool slow=false)const{
     if(room<2)return 0;
     Mass opt=0;
     for(int j=0;j<n;++j)if(s.pile[j].left>0)
-      opt=std::max(opt,open(s,room,j));
+      opt=std::max(opt,open(s,room,j,slow));
     return opt;
   }
-  Mass open(State s,int room,int j)const{
+  Mass open(State s,int room,int j,bool slow=false)const{
     auto& h=s.pile[j];
     const int old=h.kind;
     if(h.left<=0||room<2||room>4||s.held[old]>=2)
@@ -77,16 +98,27 @@ struct LastDraw {
     if(h.tile>=0){s.used|=F::bit(h.tile);h.tile=-1;}
     else if(--s.extra[old]<0)throw std::logic_error("unobserved top");
     ++s.held[old];--h.left;
+    const bool fallback=slow&&retained(s);
     Mass value=0;
     for(int x=0;x<colors;++x){
       const int mass=weight[x]+(x==old?same:0);
       if(!mass)continue;
-      if(finishes(s,x,room-1))value+=mass*power[room-2];
-      else if(room>2){
+      bool done=fallback||finishes(s,x,room-1);
+      int length=room-1;
+      if(done&&premium){
+        // With at most three slots left, only a three-click finish
+        // can be improved by opening a further pile. An immediate or
+        // two-click finish dominates every unopened alternative.
+        if(s.held[x]==2)length=1;
+        else if(room==4&&finishes(s,x,2))length=2;
+      }
+      Mass result=done?(base+premium*(room-1-length))*power[room-2]:0;
+      if(room>2&&(!done||(premium&&length==3))){
         ++s.extra[x];h.kind=x;
-        value+=mass*best(s,room-1);
+        result=std::max(result,best(s,room-1,done));
         --s.extra[x];
       }
+      value+=mass*result;
     }
     return value;
   }
@@ -94,16 +126,18 @@ struct LastDraw {
   // uses a non-revealing move first, postpone it until the next draw.
   // A known solution was already excluded, so such a draw must exist.
   Mass score(int j)const{return open(start,7-g.occupied,j);}
-  Mass denominator()const{return power[6-g.occupied];}
+  Mass denominator()const{return base*power[6-g.occupied];}
 };
 
 struct DrawPolicy {
-  int mode=0,from=3,margin=0,flags=0;
+  int mode=0,from=3,margin=0,flags=0,premium=0;
   template<class Get>void configure(Get get){
     mode=get("STUDY_DRAW",0);
     from=get("STUDY_DRAW_FROM",3);
     margin=get("STUDY_DRAW_MARGIN",0);
     flags=get("STUDY_DRAW_FLAGS",0);
+    premium=get("STUDY_DRAW_BONUS",0);
+    if(premium<0||premium>1000)throw std::logic_error("draw bonus out of range");
     if(mode<0||mode>6||from<3||from>5||margin<0||margin>10000||flags<0||flags>31)
       throw std::logic_error("invalid last-draw policy");
   }
@@ -142,7 +176,7 @@ struct DrawPolicy {
            mode==6?std::max({2,need,18-seen}):1;
     }
     int repeat=mode==4?1:mode==5?3:mode==6?6:0;
-    D draw(graph,q.types,n,list,w,repeat);
+    D draw(graph,q.types,n,list,w,repeat,premium);
     D::Mass ref=0,best=-1;
     int target=-1;
     for(int j=0;j<n;++j){

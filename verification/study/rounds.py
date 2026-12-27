@@ -653,6 +653,38 @@ for stem in ('clean','finish','promise','follow','cover'):
                 ARMS[host+f'p{mode}']=with_flow(host,DRAW=mode,DRAW_FLAGS=0,
                                                DRAW_FROM=3,DRAW_MARGIN=0)
 
+for stem,host in [('reserve','clean16m7p1'),('spare','draw1f0m0b3'),
+                  ('save','slack6500u50z0d'),('float','late12500u50d')]:
+    for h in (1,2,3,4):
+        for flag in (0,1,3,7,15,16,17,19,23,31,48,49,51,55,63,127,144,147,159,176,179,191,255):
+            ARMS[f'{stem}{h}f{flag}']=with_flow(host,RESERVE=h,RESERVE_FLAGS=flag)
+
+for tag in ('reserve','spare','save','float'):
+    for horizon in (1,2):
+        for flag in (0,1,3,7,15):
+            host=f'{tag}{horizon}f{flag}'
+            for ready in (1,2,3,4,5,6,7):
+                ARMS[f'{host}b{ready}']=with_flow(host,RESERVE_READY=ready)
+
+for stem,host in [('budget','draw1f0m0b3'),('pair','draw1f16m0b3'),
+                  ('finishdraw','clean16m7p1'),('savepay','reserve1f15b7'),
+                  ('holdpay','reserve1f15b5'),('cost','draw1f1m0b3')]:
+    for bonus in (1,10,25,50,75,100,150,200,300,500,1000):
+        for mode in (1,2,3,4,5,6):
+            ARMS[f'{stem}{bonus}v{mode}']=with_flow(host,DRAW_BONUS=bonus,DRAW=mode)
+
+for stem,host in [('align','savepay50v1'),('posed','slack6500u50z0d'),
+                  ('turn','late12500u50d'),('cleanframe','clean16m7p1')]:
+    for rule in (0,1,2,3):
+        for lens in (0,1,2,3):
+            ARMS[f'{stem}{rule}t{lens}']=with_flow(host,ORIENTATION=rule,LENS=lens)
+for eight_series in (1,2):
+    for step in range(0,6501,500):
+        for suffix,host in [('', 'slack6500'),('b','slack6500u50z0d'),('d','slack6500d'),
+                            ('r','savepay50v1'),('o','align1t0')]:
+            ARMS[f'eight{eight_series}e{step}{suffix}']=with_flow(host,
+                  AGENT=f'out/study/eight{eight_series}/player-{step}.bin')
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

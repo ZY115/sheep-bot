@@ -16,6 +16,7 @@
 #include "tight.hpp"
 #include "trail.hpp"
 #include "lastdraw.hpp"
+#include "reserve.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -39,6 +40,7 @@ struct Flow {
   int chain=0,span=1,margin=0,stop=6;
   bool partial=true;
   int lens=0;
+  int orientation=0;
   int pace=0,only=0;
   double influence=0.;
   int ordering=0,burst=0,sense=0;
@@ -58,6 +60,7 @@ struct Flow {
   Review review;
   TightRule tight;
   DrawPolicy draw;
+  Reserve reserve;
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
@@ -91,6 +94,8 @@ struct Flow {
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
     partial=option("STUDY_PARTIAL",1)!=0;
     lens=option("STUDY_LENS",0);
+    orientation=option("STUDY_ORIENTATION",0);
+    if(orientation<0||orientation>3||(orientation&&chain))throw std::runtime_error("invalid orientation");
     if(lens<0||lens>3)throw std::runtime_error("invalid observation filter");
     pace=option("STUDY_PACE",0);only=option("STUDY_CONTINUE",0);
     influence=option("STUDY_FORCE",0)*.01;
@@ -132,6 +137,8 @@ struct Flow {
     review.configure(option);
     tight.configure(option);
     draw.configure(option);
+    reserve.configure(option);
+    if(reserve.horizon&&chain)throw std::logic_error("reserve requires one-tap play");
     if(draw.mode&&(chain||risk||alternative.model||review.projected()||pace||veto))
       throw std::invalid_argument("draw policy requires public one-click play");
     protectOrder.configure(option);
@@ -536,6 +543,22 @@ struct Flow {
   template<class Params,class Result>
   bool choose(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
               Trail* trail=nullptr)const{
+    if(!orientation)return oriented(original,kinds,bud,result,cfg,trail);
+    if(!trail)throw std::logic_error("orientation needs its own client");
+    View view;
+    std::vector<int> map;
+    if(!trail->frame.project(original,orientation,view,map))return false;
+    if(trail->frame.reset&&trail->until)trail->drop();
+    if(!oriented(view,kinds,bud,result,cfg,trail))return false;
+    for(auto& c:result.c)c.tile=map.at(c.tile);
+    for(int& j:result.line)j=map.at(j);
+    if(result.line.size()!=1)throw std::logic_error("unconfirmed orientation");
+    trail->frame.remember(original,result.line.front());
+    return true;
+  }
+  template<class Params,class Result>
+  bool oriented(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg,
+                Trail* trail)const{
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
@@ -544,7 +567,7 @@ struct Flow {
     if(protectOrder.period){
       if(!trail)throw std::logic_error("continuation needs a client");
       active=trail->resume(original);
-      if(active&&protectOrder.finished(original)){*trail=Trail{};active=false;}
+      if(active&&protectOrder.finished(original)){trail->drop();active=false;}
       if(active&&review.rule>=13)return false;
     }
     if(lens||(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end())){
@@ -582,6 +605,7 @@ struct Flow {
         proposed=protectOrder.next(original,result.c);
       }
     }
+    if(proposed<0&&reserve.horizon)proposed=reserve.nominate(original,kinds,result.c);
     if(proposed>=0){
       auto it=std::find_if(result.c.begin(),result.c.end(),[&](const auto& x){return x.tile==proposed;});
       if(it==result.c.end())throw std::logic_error("missing request nominee");

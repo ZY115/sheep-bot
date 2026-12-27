@@ -11,6 +11,7 @@ struct Small {
   int n=0,kinds=0,held[10]{},kind[16]{},more[16]{},mass[10]{},stay=0;
   unsigned prereq[16]{};
   M unit[4]{1};
+  int bonus=0;
   bool can(unsigned taken,int room){
     for(int i=0;i<n;++i){
       unsigned mask=1u<<i;
@@ -30,7 +31,7 @@ struct Small {
       unsigned mask=1u<<i;
       if((mask&used)||(prereq[i]&~used))continue;
       int t=kind[i];
-      if(held[t]==2)return unit[room-1];
+      if(held[t]==2)return unit[room-1]*(bonus?100+(room-1)*bonus:1);
       if(room==1)continue;
       ++held[t];
       M value=0;
@@ -46,7 +47,7 @@ struct Small {
       }
       --held[t];
       z=std::max(z,value);
-      if(z==unit[room-1])break;
+      if(!bonus&&z==unit[room-1])break;
     }
     return z;
   }
@@ -65,6 +66,16 @@ void example(){
   LastDraw draw(g,15,2,heads,mass);
   if(draw.denominator()!=225||draw.score(0)!=57||draw.score(1)!=45)
     throw std::logic_error("two-pile example");
+  // Same chance of a triple, different chance to keep one extra slot.
+  Frontier f;
+  f.size=3;f.occupied=4;
+  for(int t=0;t<4;++t)f.bar[t]=1;
+  f.add(0,2,0);f.add(1,4,0);f.add(2,3,0);
+  LastDraw::Top tops[2]={{0,2,1},{1,4,3}};
+  LastDraw equal(f,15,2,tops,mass),space(f,15,2,tops,mass,0,50);
+  if(equal.denominator()!=225||equal.score(0)!=43||equal.score(1)!=43||
+     space.denominator()!=22500||space.score(0)!=5050||space.score(1)!=4300)
+    throw std::logic_error("equal probability and unequal slack");
 }
 int main(int argc,char** argv){
   example();
@@ -113,6 +124,16 @@ int main(int argc,char** argv){
     if(s.solve(0,room)!=best||d.best(d.start,room)!=best)
       throw std::logic_error("free choice");
     unequal+=least!=best;
+    s.bonus=1+(c*137)%1000;
+    LastDraw p(g,s.kinds,heads,top,s.mass,s.stay,s.bonus);
+    M choice=0;
+    for(int i=0;i<heads;++i){
+      M value=s.solve(0,room,i);
+      if(value!=p.score(i))throw std::logic_error("rewarded pile");
+      choice=std::max(choice,value);
+    }
+    if(s.solve(0,room)!=choice||p.best(p.start,room)!=choice)
+      throw std::logic_error("rewarded free choice");
   }
   std::cout<<"tests "<<tests<<" enabled "<<cases<<" two "<<scenarios[0]<<" three "
            <<scenarios[1]<<" four "<<scenarios[2]<<" pile scores "<<decisions
