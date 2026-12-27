@@ -87,6 +87,7 @@ class Arena:
         self.transform=Kernel((HERE/'augment.cu').read_bytes(),b'transform') if augment else None
         self.net=net
         self.jitter=jitter
+        self.choice_trace=None
         self.prev=torch.zeros((sim.batch,),dtype=torch.int32,device=DEVICE)
         self.obs=device_empty(sim.batch,A,sim.dim)
         self.mask=device_empty(sim.batch,A)
@@ -124,6 +125,10 @@ class Arena:
         choose=(logits-torch.empty_like(logits).exponential_().log()).argmax(1)
         score=F.log_softmax(logits,1).gather(1,choose[:,None]).squeeze(1)
         self.prev.copy_(choose)
+        if self.choice_trace is not None:
+            from credit import continuation
+            carry=continuation(F.softmax(logits,1),self.choice_trace)
+            return self.obs.bfloat16(),mask,choose,score,val,carry,self.status
         if self.coach is not None:
             v,summary,hints=self.coach.observe(val)
             return self.obs.bfloat16(),mask,choose,score,v,summary,hints,self.status
@@ -245,6 +250,16 @@ def main(args):
     elif args.aux:
         raise ValueError('Auxiliary predictions require --coach')
     env=Arena(sim,net,args.jitter,args.augment,coach)
+    table=None
+    if args.residual_center or args.choice_trace:
+        if args.coach or not .75<=args.trace<=1:
+            raise ValueError('Credit experiment requires a public critic and trace in [.75,1]')
+        from credit import ResidualTable
+        if args.residual_center:
+            table=ResidualTable(len(sim.pool),args.residual_center)
+            cohort=device_empty(t,b,2,dtype=torch.int32)
+            variances=device_empty(2).zero_()
+        if args.choice_trace:env.choice_trace=args.trace
     opt=torch.optim.AdamW(params,lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
     history=[]
     def checkpoint(it):
@@ -283,6 +298,7 @@ def main(args):
     begin=time.monotonic()
     for it in range(1,args.iterations+1):
         for k in range(t):
+            if table is not None:cohort[k].copy_(sim.states[:,:2])
             for buf,cur in zip(stash[:-1],result[:-1]):
                 buf[k].copy_(cur)
             graph.replay()
@@ -299,11 +315,18 @@ def main(args):
             discount=args.gamma*(end[k]==0).float()
             reward=rewards[k]
             td=reward+discount*boot-values[k]
-            last=td+args.trace*discount*last
+            # Discount the next residual at its own decision state, not
+            # according to the probability of the move actually drawn.
+            coeff=private[0][k+1] if args.choice_trace and k+1<t else args.trace
+            last=td+coeff*discount*last
             adv[k]=last
             boot=values[k]
         target=values+adv
         valid=mask.sum(2)>1
+        if table is not None:
+            adjusted=table.adjust(adv,valid,cohort)
+            variances+=torch.stack(((adv.square()*valid).sum(),(adjusted.square()*valid).sum()))
+            adv=adjusted
         norm=(adv.square()*valid).sum()/valid.sum().clamp(min=1)
         adv=(adv/torch.sqrt(norm+1.e-6)).clamp(-6,6)*valid
         opt.param_groups[0]['lr']=args.lr*min(1.,it/25.)*(.15+.85*math.cos(.5*math.pi*it/args.iterations))
@@ -338,6 +361,9 @@ def main(args):
             acc+=torch.stack(((end>0).sum(),(end<0).sum(),status[:,:,1].sum(),status[:,:,3].sum(),
                               (status[:,:,2]>A).sum(),entropy,value,policy))
         if it%args.log==0 or it==args.iterations:
+            if table is not None:
+                print('batch baseline',it,round(float(variances[1]/variances[0].clamp(min=.000001)),6),flush=True)
+                variances.zero_()
             elapsed=time.monotonic()-begin
             w,l,left,err,overflow,ent,val,pol=acc.tolist()
             if err or overflow or not math.isfinite(ent+val+pol):
@@ -383,6 +409,8 @@ if __name__=='__main__':
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--mix-partner',type=Path)
+    p.add_argument('--choice-trace',action='store_true')
+    p.add_argument('--residual-center',type=float,default=0.)
     p.add_argument('--team',choices=('primary','partner','both'))
     p.add_argument('--anchor-loss',type=float,default=0.)
     p.add_argument('--mix-init',type=Path,help='Warm-start a router, with a new optimizer and trajectories')

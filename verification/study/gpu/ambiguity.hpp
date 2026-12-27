@@ -1,6 +1,7 @@
 // Blind decisions in a small set of indistinguishable contact graphs.
 // Only currently seen faces participate. After every turn the branching
-// variable is the set of newly lit positions, never a concealed symbol.
+// variable is the set of newly lit positions or the exact exposed cells
+// of still recognized faces, never a concealed symbol.
 #pragma once
 #include "frontier.hpp"
 #include <array>
@@ -26,7 +27,9 @@ struct Uncertain {
   struct Graph {Bits above[N]{};};
   std::array<Graph,W> g{};
   int n=0,worlds=0,edges=0,slots=0;
-  Bits all=0,lit=0,suits[K]{},hidden[N]{};
+  Bits all=0,lit=0,suits[K]{},hidden[N]{},vary=0;
+  Pos points[N]{};
+  bool surface=false;
   int held[K]{},kind[N]{};
   bool valid(const Graph& a,const View& v)const{
     Bits done=0;
@@ -59,6 +62,7 @@ struct Uncertain {
       if(t<0||t>=K)return false;
       suits[t]|=bit(i);
       if(v.lit[i])lit|=bit(i);
+      points[i]=v.pos[i];
       const auto& p=v.pos[i];
       for(int j=0;j<n;++j)if(i!=j&&Board::overlap(p,v.pos[j])){
         const auto& q=v.pos[j];
@@ -75,6 +79,7 @@ struct Uncertain {
       int i=first(x);
       if(square(v.pos[i],v.pos[j])&~hidden[i])continue;
       if(edges==maxEdges)return false;
+      vary|=bit(i)|bit(j);
       changes[edges++]={i,j};
     }
     if(!edges)return false;
@@ -97,6 +102,19 @@ struct Uncertain {
     }
     return free;
   }
+  Bits blocked(Bits used,int w,int i)const{
+    Bits cover=0;
+    for(Bits m=g[w].above[i]&~used;m;m&=m-1)
+      cover|=square(points[i],points[first(m)]);
+    return cover;
+  }
+  bool indistinguishable(Bits used,int a,int b)const{
+    for(Bits m=vary&~used;m;m&=m-1){
+      int k=first(m);
+      if(((g[a].above[k]^g[b].above[k])&~used)&&blocked(used,a,k)!=blocked(used,b,k))return false;
+    }
+    return true;
+  }
   struct Entry {Bits used;Worlds worlds;int goal;bool possible;};
   static constexpr int Cache=512;
   std::array<Entry,Cache> memo{};
@@ -115,9 +133,14 @@ struct Uncertain {
     if(hit.worlds==live&&hit.used==used&&hit.goal==goal)return hit.possible;
     --left;
     auto store=[&](bool answer){hit={used,live,goal,answer};return answer;};
-    Bits free=light(used,std::countr_zero(live));
+    int firstWorld=std::countr_zero(live);
+    Bits free=light(used,firstWorld);
     Worlds same=0;
-    for(auto s=live;s;s&=s-1)if(light(used,std::countr_zero(s))==free)same|=s&-s;
+    if(!(live&(live-1)))same=live;
+    else for(auto s=live;s;s&=s-1){
+      int w=std::countr_zero(s);
+      if(surface?indistinguishable(used,firstWorld,w):light(used,w)==free)same|=s&-s;
+    }
     if(same!=live){
       bool a=can(used,same,goal,tray,done);
       return store(a&&can(used,live^same,goal,tray,done));
@@ -159,25 +182,6 @@ struct Uncertain {
       if(ok)return c.tile==list.front().tile?-1:c.tile;
     }
     return -1;
-  }
-};
-struct HiddenOrder {
-  int depth=0,limit=3,work=256,from=3,flags=0;
-  template<class Get>void configure(Get get){
-    depth=get("STUDY_AMBIGUITY",0);
-    limit=get("STUDY_AMBIG_EDGES",3);
-    work=get("STUDY_AMBIG_WORK",256);
-    from=get("STUDY_AMBIG_FROM",3);
-    flags=get("STUDY_AMBIG_FLAGS",0);
-    if(depth<0||depth>4||limit<1||limit>4||work<1||work>100000||from<0||
-       from>6||flags<0||flags>3)throw std::invalid_argument("bad uncertain order settings");
-  }
-  template<class List>int nominate(const View& v,const List& actions,bool& wait)const{
-    if(!depth||int(v.bar.size())<from||actions.size()<2||v.pos.size()>64)return -1;
-    Uncertain game;
-    if(!game.prepare(v,limit))return -1;
-    wait=(flags&1)!=0;
-    return game.nominate(actions,depth,work,(flags&2)!=0);
   }
 };
 } // namespace lane

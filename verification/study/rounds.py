@@ -738,6 +738,13 @@ for series in range(0,7):
             ARMS[f'duet{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
                                                           OTHER=f'{src}/partner-{step}.bin')
 
+for series in range(0,5):
+    for step in (8,*range(0,6501,500)):
+        src=f'out/study/credit{series}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('q','safe7q')]:
+            ARMS[f'credit{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                            OTHER=f'{src}/partner-{step}.bin')
+
 # Per-offer supervision recomputed with the later capacity player.
 for label,host in [('glance','stream'),('joint','live7'),('brief','safe7'),('ceil','live5')]:
     for recipe in ('p','q','r','s','t','pc','pe'):
@@ -757,10 +764,20 @@ for label,host in [('glance','stream'),('joint','live7'),('brief','safe7'),('cei
 for label,host in [('agree','safe7q'),('could','live7p'),('robust','late12500u50d'),
                    ('both','savepay50v1'),('waitboth','briefq')]:
     for horizon in (1,2,3,4):
-        for flags in (0,1,2,3):
+        for flags in (0,1,2,3,4,5):
             for trigger in (0,3,4):
                 ARMS[f'{label}{horizon}v{flags}s{trigger}']=with_flow(host,AMBIGUITY=horizon,
                    AMBIG_EDGES=4,AMBIG_WORK=512,AMBIG_FROM=trigger,AMBIG_FLAGS=flags)
+
+for label,host in [('faces','safe7q'),('clearfaces','savepay50v1'),
+                   ('light','live7p'),('litorder','late12500u50d')]:
+    for d in (1,2,3,4):
+        for match in (1,2,4,8):
+            for flags in (0,1,4,5):
+                for margin in (0,10,25,50):
+                    ARMS[f'{label}{d}m{match}f{flags}t{margin}']=with_flow(host,AMBIGUITY=d,
+                        AMBIG_EDGES=4,AMBIG_WORK=1024,AMBIG_FROM=3,AMBIG_FLAGS=flags,
+                        AMBIG_MATCH=match,AMBIG_MARGIN=margin)
 
 OBSERVABLE={1:(6,8,10,12,14,16,18,22,26), 2:(1,2,3,4,5,6),
             3:(12,16,20,24,28,32,40,48), 4:(0,24,48,72,96,120,144,168,192,216,500),

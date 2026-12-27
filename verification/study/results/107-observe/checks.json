@@ -1,0 +1,29 @@
+{
+  "check-visibility-tree": {
+    "trials": 250000,
+    "orders": 202561650,
+    "ambiguous": 249374,
+    "multi": 47387,
+    "graphs": 611350,
+    "picks": 442986,
+    "horizon_checks": 1771944,
+    "positive": 245879,
+    "optimistic": 19,
+    "lifted": 18,
+    "unresolved": 1,
+    "states": 58854362,
+    "exe": "fdc012c45bda66ea4e498c56baa22fc02b130ad90dc3605aacd8dda5e27f98e1"
+  },
+  "check-cover-odds": {
+    "trials": 120000,
+    "eligible": 119694,
+    "permutations": 96007608,
+    "actions": 212603,
+    "tests": 425206,
+    "states": 28436649,
+    "clairvoyance_vs_lit": 23,
+    "vs_area": 2,
+    "area_improved": 21,
+    "exe": "3522fe5f71a2964bf57f1031b975fd23aaebf05fe98d874e16b4a90b545ba9f0"
+  }
+}

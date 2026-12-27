@@ -1,0 +1,104 @@
+{
+  "runs": {
+    "train-ref": {
+      "env": {
+        "STUDY_AGENT": "out/study/room2/player-12500.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/vision1/player-16000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "binaries": {
+        "STUDY_AGENT": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "STUDY_OTHER": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+      },
+      "name": "train-ref",
+      "exe": "e11fcd86a6535d7b78c661a9f59e7309bea4ab3cdf13b0e89a25cf85f971c7e6",
+      "params": {
+        "games": 16384,
+        "seed": 3690401091,
+        "rate": 0,
+        "verify": 0,
+        "jobs": 4
+      },
+      "cases": "500be92dcf52089a596aa024a062cbaa9a45e63b5e299ce26d9f0cebc6c00a19",
+      "offers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "train": {
+      "env": {
+        "STUDY_AGENT": "out/study/room2/player-12500.bin",
+        "STUDY_MODE": "1",
+        "STUDY_WEIGHT": "100",
+        "STUDY_TEMP": "130",
+        "STUDY_LIMIT": "1",
+        "STUDY_FREE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_RESTORE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_RULE": "1",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_PRESSURE": "0",
+        "STUDY_SETTLE": "14",
+        "STUDY_WINDOW": "11",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_OTHER": "out/study/vision1/player-16000.bin",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_MERGE": "0",
+        "STUDY_RATIO": "50"
+      },
+      "binaries": {
+        "STUDY_AGENT": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "STUDY_OTHER": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+      },
+      "name": "train",
+      "exe": "e11fcd86a6535d7b78c661a9f59e7309bea4ab3cdf13b0e89a25cf85f971c7e6",
+      "params": {
+        "games": 16384,
+        "seed": 3690401091,
+        "rate": 40,
+        "verify": 0,
+        "jobs": 4
+      },
+      "cases": "0793416769d3349b2f4e12d56273016013bb4e4aaf71deb54658093389c9d360",
+      "offers": "93f183fcf83ac5692b3a443bf2930d951c3ab9b8c12174df8621092dfad0b4ad"
+    }
+  },
+  "summary": {
+    "win": 8368,
+    "rows": 2011791,
+    "changed": 296904,
+    "rejoined": 249673,
+    "gain": 4043,
+    "cost": 4452
+  }
+}

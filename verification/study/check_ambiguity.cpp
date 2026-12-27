@@ -14,6 +14,7 @@ using BoardSet=std::vector<std::vector<int>>;
 void require(bool b){if(!b)throw std::runtime_error("failed hidden order crosscheck");}
 struct Test {
   int n,colors=5;
+  bool surface=false;
   View v;
   std::vector<std::vector<unsigned long long>> masks;
   long long orders=0,nodes=0;
@@ -74,14 +75,21 @@ struct Test {
   // one click. Equal sets must be given one common continuation.
   int play(int used,const BoardSet& boards,std::vector<int> hand,int left){
     ++nodes;
-    std::map<int,BoardSet> pieces;
+    std::map<std::pair<int,std::vector<unsigned long long>>,BoardSet> pieces;
     for(auto& b:boards){
       int bright=0;
       for(int i=0;i<n;++i)if(!(b[i]&~used)&&!(used&(1<<i)))bright|=1<<i;
-      pieces[bright].push_back(b);
+      std::vector<unsigned long long> view;
+      if(surface){
+        view.resize(n);
+        for(int i=0;i<n;++i)if(!(used&(1<<i)))
+          for(int j=0;j<n;++j)if(!(used&(1<<j))&&(b[i]&(1<<j)))view[i]|=masks[i][j];
+      }
+      pieces[{bright,view}].push_back(b);
     }
     int floor=left;
-    for(auto& [bright,where]:pieces){
+    for(auto& [info,where]:pieces){
+      int bright=info.first;
       int best=0;
       for(int i=0;i<n&&best<floor;++i)if(bright&(1<<i)){
         int h=take(i,used,where,hand,left);
@@ -102,11 +110,13 @@ struct Test {
   }
   std::vector<int> bar(){return {v.bar.begin(),v.bar.end()};}
 };
+#ifndef JUST_AMBIGUITY_TEST_DATA
 int main(int argc,char** argv){
   std::mt19937 r(581702839);
   int rounds=argc>1?std::stoi(argv[1]):12000;
   Test t;
   long long graphs=0,actions=0,tests=0,gaps=0,branched=0,cases=0,uncertain=0;
+  long long lifted=0,remaining=0;
   for(int q=0;q<rounds;++q){
     t.sample(r);
     BoardSet boards=t.generate();
@@ -123,15 +133,22 @@ int main(int argc,char** argv){
     std::sort(computed.begin(),computed.end());
     require(computed==boards);
     if(boards.size()>2)++uncertain;
-    u.left=1000000;
+    auto fine=u;
+    fine.surface=true;
+    u.left=fine.left=1000000;
     for(int i=0;i<t.n;++i)if(t.v.lit[i]){
       ++actions;
       const int value=t.take(i,0,boards,t.bar(),4);
+      t.surface=true;
+      const int area=t.take(i,0,boards,t.bar(),4);
+      t.surface=false;
       int separate=4;
       for(auto& b:boards)separate=std::min(separate,t.take(i,0,{b},t.bar(),4));
-      require(value<=separate);
-      if(value<separate&&gaps<3){
-        std::cout<<"example "<<q<<" first "<<i<<" conservative "<<value<<" separate "<<separate<<" hand";
+      require(value<=area&&area<=separate);
+      lifted+=area>value;
+      remaining+=area<separate;
+      if((value<separate&&gaps<1)||(area<separate&&remaining<=2)){
+        std::cout<<"example "<<q<<" first "<<i<<" conservative "<<value<<" surface "<<area<<" separate "<<separate<<" hand";
         for(int h:t.v.bar)std::cout<<' '<<h;
         std::cout<<"\n";
         for(int k=0;k<t.n;++k){
@@ -144,16 +161,18 @@ int main(int argc,char** argv){
       for(int d=1;d<=4;++d){
         bool pred=u.permits(i,(1u<<u.worlds)-1,d);
         require(pred==(value>=d));
+        require(fine.permits(i,(1u<<u.worlds)-1,d)==(area>=d));
         bool each=true;
         for(int j=0;j<u.worlds&&each;++j)each=u.permits(i,1u<<j,d);
         require(each==(separate>=d));
         ++tests;
       }
-      require(!u.exceeded);
+      require(!u.exceeded&&!fine.exceeded);
       if(value>=1)++branched;
     }
   }
   std::cout<<"trials "<<rounds<<" orders "<<t.orders<<" ambiguous "<<cases<<" multi "<<uncertain
            <<" graphs "<<graphs<<" picks "<<actions<<" horizon_checks "<<tests<<" positive "<<branched
-           <<" optimistic "<<gaps<<" states "<<t.nodes<<"\n";
+           <<" optimistic "<<gaps<<" lifted "<<lifted<<" unresolved "<<remaining<<" states "<<t.nodes<<"\n";
 }
+#endif

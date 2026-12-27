@@ -26,7 +26,7 @@
 #include "messages.hpp"
 #include "timing.hpp"
 #include "pause.hpp"
-#include "ambiguity.hpp"
+#include "cover_odds.hpp"
 #include "stage.hpp"
 #include "height.hpp"
 #include <stdexcept>

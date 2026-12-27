@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "out": "out\\study\\lag3",
+    "train": "out\\study\\late-data\\train",
+    "test": "out\\study\\late-data\\check",
+    "reference": "out\\study\\late-data\\train-ref",
+    "check": "out\\study\\late-data\\check-ref",
+    "games": null,
+    "eval_games": null,
+    "epochs": 14,
+    "seed": 19860226,
+    "batch": 4096,
+    "lr": 0.003
+  },
+  "train": {
+    "seed": 3690401091,
+    "rate": 40,
+    "deals": 16384,
+    "count": 2011791,
+    "verified": 0,
+    "path": "out/study/late-data/train",
+    "data": "93f183fcf83ac5692b3a443bf2930d951c3ab9b8c12174df8621092dfad0b4ad",
+    "outcomes": [
+      1714887,
+      123451,
+      126222,
+      38736,
+      4452,
+      4043
+    ],
+    "wins": 8368
+  },
+  "test": {
+    "seed": 3709939921,
+    "rate": 40,
+    "deals": 2048,
+    "count": 249649,
+    "verified": 0,
+    "path": "out/study/late-data/check",
+    "data": "2c1d17b08e27cf11fb5df6ae4bba7926504ceec4a6aa68ed892aa66237edac9c",
+    "outcomes": [
+      212833,
+      15350,
+      15477,
+      4988,
+      536,
+      465
+    ],
+    "wins": 1013
+  }
+}
