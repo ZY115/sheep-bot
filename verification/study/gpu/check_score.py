@@ -14,7 +14,7 @@ def main(a):
     params=torch.load(a.player,map_location='cpu',weights_only=True)
     d=params['first.weight'].shape[1]
     links='links.project.weight' in params
-    net=Player('fuse.weight' in params,d>=128,d>=192,d==224,links).eval()
+    net=Player('fuse.weight' in params,d>=128,d>=192,d==224,links,'shield' in params).eval()
     rng=np.random.default_rng(22061)
     net.load_state_dict(params)
     _,sizes,rows=load(a.data,a.limit,224 if a.tactical else 192)

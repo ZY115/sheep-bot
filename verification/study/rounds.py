@@ -373,7 +373,7 @@ for family,target,checkpoints in [
             root=f'{family}{step}{suffix}n3'
             ARMS[root]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/{target}/player-{step}.bin')
 
-for series in range(1,7):
+for series in range(1,11):
     for epoch in (1,2,4,6,8,10,12,16):
         for rule in range(5):
             for cut in (0,10,30,75,1000):
@@ -381,6 +381,18 @@ for series in range(1,7):
                     label=f'cx{series}e{epoch}r{rule}c{cut}g{guard}'
                     ARMS[label]=with_flow('vs16000n3',SWITCH=f'out/study/compare{series}/switch-{epoch}.bin',
                                           TARGET=rule,DEBT=guard,MARGIN_MIN=cut)
+
+for kind in (1,2,3,4,5):
+    for cut in (0,2,3,4):
+        for price in (0,10,30,75,150,300,1000):
+            key=f'stockroom{kind}p{price}c{cut}'
+            ARMS[key]=with_flow('vs16000n3',FRONT=0,CAPACITY=kind,SPARE=price,PRESSURE=cut)
+for series,key in enumerate(('width','slack','allow','space','keep','flex'),1):
+    for step in (8,12,*range(0,24001,500)):
+        for suffix in ('','c'):
+            label=f'{key}{step}{suffix}'
+            ARMS[label]=with_flow('vs16000'+suffix+'n3',AGENT=f'out/study/room{series}/player-{step}.bin',FRONT=0)
+            ARMS[label+'n3']=with_flow(label,FRONT=3)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

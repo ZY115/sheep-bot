@@ -33,6 +33,7 @@ __device__ __forceinline__ unsigned long long cover(int top,int low){
 }
 #endif
 // SKYLINE_DATATYPE
+// CAPACITY_DATATYPE
 extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     const int* reset,float* features,float* legal,float* status
 #ifdef LANE_ESTIMATE
@@ -46,6 +47,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
   __shared__ Stats s;
 #ifdef LANE_SKY
   __shared__ Roof roof;
+#endif
+#ifdef LANE_CAPACITY
+  __shared__ Workspace space;
 #endif
 #ifdef LANE_LINKS
   __shared__ int opener[A];
@@ -313,6 +317,10 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
 #endif
       }
     }
+#ifdef LANE_CAPACITY
+    __syncthreads();
+    space.render(roof,s,g.n,gone,active,visible,counts,available,moves,features);
+#endif
     return;
   }
 }

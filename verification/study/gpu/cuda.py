@@ -49,10 +49,11 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False,quadrants=0):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False,quadrants=0,capacity=False):
         self.batch=batch
         if tactical and not sky:raise ValueError('Public graph required')
         if links and not tactical:raise ValueError('Links require the tactical actor')
+        if capacity and (links or not tactical or not relaxed):raise ValueError('Capacity needs free public play')
         self.dim=288 if links else 224 if tactical else 192 if sky else 128 if plus else 80
         surface=surface or sky
         self.device=torch.device('cuda')
@@ -79,6 +80,9 @@ class Simulator(Kernel):
             if links:source+=b'#define LANE_LINKS\n'+(HERE/'relation.h').read_bytes()+b'\n'
             source+=b'#define LANE_SKY\n'+(HERE/'topology.h').read_bytes()+b'\n'
             body=body.replace(b'// SKYLINE_DATATYPE',(HERE/'sky.cu').read_bytes())
+            if capacity:
+                source+=b'#define LANE_CAPACITY\n'+(HERE/'capacity.h').read_bytes()+b'\n'
+                body=body.replace(b'// CAPACITY_DATATYPE',(HERE/'space.cu').read_bytes())
         source+=body
         super().__init__(source)
         self.pool=self.load(dataset,limit)

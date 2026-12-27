@@ -147,6 +147,7 @@ struct Study:World {
   }
 };
 } // namespace field
+#ifndef STUDY_TRACE_ONLY
 int main(int argc,char** argv){
   using namespace field;
   if(argc!=5&&argc!=7){std::cerr<<"dataset ids_or_pivots destination workers [trace width]\n";return 1;}
@@ -191,3 +192,4 @@ int main(int argc,char** argv){
   }
   log.close();return log?0:4;
 }
+#endif

@@ -141,7 +141,16 @@ def loss(model,sample,a):
     weighted=terms*(1.+(a.boost-1.)*swing)
     each=weighted[:,:,4]*a.outcome+weighted[:,:,:4].mean(2)
     each=each+a.join*F.binary_cross_entropy_with_logits(z[:,:,20],same.float(),reduction='none')
-    return (each*mask).sum()/mask.sum().clamp_min(1)
+    total=(each*mask).sum()/mask.sum().clamp_min(1)
+    if a.direction:
+        # E[alternative - anchor] = P(disagree) * (2 P(rescue|disagree)-1).
+        # Estimate the second factor directly, conditioning only on training
+        # labels in the objective. Keep the unconditional loss for scale.
+        selected=swing*mask.unsqueeze(2)
+        pair=F.binary_cross_entropy_with_logits(other[:,:,:,1]-other[:,:,:,2],(y==1).float(),reduction='none')
+        direction=(pair*selected).sum((0,1))/selected.sum((0,1)).clamp_min(1)
+        total=total+a.direction*(direction[4]+.5*direction[:4].mean())
+    return total
 
 def utility(z):
     p=z[:,:,:20].view(*z.shape[:2],5,4).softmax(-1)
@@ -240,4 +249,5 @@ if __name__=='__main__':
     p.add_argument('--join',default=.35,type=float)
     p.add_argument('--init',type=Path)
     p.add_argument('--ablate',action='store_true')
+    p.add_argument('--direction',type=float,default=0.)
     main(p.parse_args())

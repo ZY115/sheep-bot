@@ -132,7 +132,8 @@ int main(int argc,char** argv){
   auto p=std::make_unique<lane::PolicyInput>();p->load();
   auto& flow=p->flow;
   if(flow.horizon!=3||flow.pressure!=3||flow.kind!=1||flow.effort!=256||flow.bonus!=30||
-     flow.lens||flow.pair||flow.risk||flow.advice.reader||flow.chain||flow.messages||flow.pace||flow.veto)
+     flow.lens||flow.pair||flow.risk||flow.advice.reader||flow.chain||flow.messages||flow.pace||flow.veto||
+     flow.alternative.model||flow.capacityMode||p->model.capacity)
     throw std::runtime_error("expected the frozen three-triple teacher");
   if(n<=0||jobs<1||jobs>32||period<1||memo<0||memo>2||!fs::create_directories(dst))return 3;
   std::ofstream stamp(dst/"params.json"),data(dst/"sites",std::ios::binary),table(dst/"cases.csv");

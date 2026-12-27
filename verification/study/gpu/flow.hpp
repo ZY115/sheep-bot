@@ -3,6 +3,7 @@
 #pragma once
 #include "skyline.hpp"
 #include "frontier.hpp"
+#include "space.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
 #include "switch_model.hpp"
@@ -25,6 +26,8 @@ struct Flow {
   double influence=0.;
   int ordering=0,burst=0,sense=0;
   int horizon=0,kind=0,pressure=3,effort=256;
+  int capacityMode=0;
+  float sparePrice=0.f;
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
   Intervention alternative;
@@ -62,6 +65,10 @@ struct Flow {
     horizon=option("STUDY_FRONT",0);kind=option("STUDY_RULE",1);
     pressure=option("STUDY_PRESSURE",3);effort=option("STUDY_WORK",256);
     bonus=.01*option("STUDY_BONUS",100);
+    capacityMode=option("STUDY_CAPACITY",0);
+    sparePrice=.01f*option("STUDY_SPARE",0);
+    if(capacityMode<0||capacityMode>5||sparePrice<0||sparePrice>100)
+      throw std::runtime_error("invalid capacity preference");
     if(horizon<0||horizon>6||kind<1||kind>5||pressure<0||pressure>6||effort<1||
        effort>100000||bonus<0||bonus>100)throw std::runtime_error("invalid frontier");
     if(auto path=specified("STUDY_RISK")){
@@ -200,7 +207,14 @@ struct Flow {
     for(int i=0;i<graph.n;++i)projection.pos[i].z=-graph.depth[i];
     for(int i=graph.n;i<graph.m;++i)projection.past[i-graph.n].z=-graph.depth[i];
     if(!graph.extract(projection,legal,rows))return false;
-    if(cfg.model.tactical||other.tactical||third.tactical)
+    if(cfg.model.capacity||other.capacity||third.capacity||capacityMode){
+      if((cfg.model.tactical&&!cfg.model.capacity)||(other.tactical&&!other.capacity)||
+         (third.tactical&&!third.capacity)||risk||messages||alternative.model||!cfg.relaxed)
+        throw std::runtime_error("incompatible capacity features");
+      Space window{};
+      window.read(v,graph);
+      for(size_t i=0;i<legal.size();++i)window.describePick(legal[i],rows[i].proof);
+    }else if(cfg.model.tactical||other.tactical||third.tactical)
       for(size_t i=0;i<legal.size();++i)prospects(q,graph.option[legal[i]],rows[i].proof);
     std::vector<float> secondary,tertiary;
     // A calibrated policy can use corrected depth features while policies
@@ -223,6 +237,16 @@ struct Flow {
     }
     std::vector<float> raw;
     if(risk&&q.slot>=2)raw=first;
+    if(capacityMode&&q.slot>=pressure){
+      for(int j=0;j<int(rows.size());++j){
+        auto z=rows[j].proof;
+        float essential=z[18]+z[19]+z[20];
+        float one=z[21]+z[22]+z[23],two=z[24]+z[25]+z[26];
+        float price=capacityMode==1?one+two:capacityMode==2?one:capacityMode==3?two:
+                    capacityMode==4?z[23]+z[26]:z[21]+z[24];
+        first[j]-=float(bonus)*essential+sparePrice*price;
+      }
+    }
     accelerate(q,v,legal,first,previous);
     if(horizon){
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");

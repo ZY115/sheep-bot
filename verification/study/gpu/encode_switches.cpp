@@ -137,6 +137,8 @@ int main(int argc,char** argv){
     offset+=skip.observations;
   }
   auto pol=std::make_unique<lane::PolicyInput>();pol->load();
+  if(pol->flow.alternative.model||pol->flow.capacityMode||pol->model.capacity)
+    throw std::logic_error("use the original three-clear teacher");
   std::ofstream dest(out,std::ios::binary);
   int count=0,failed=0;
   for(int start=first;start<first+n;start+=64){

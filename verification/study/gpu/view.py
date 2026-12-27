@@ -8,13 +8,13 @@ from ppo import Arena, Simulator
 @torch.no_grad()
 def compare(args):
     torch.set_num_threads(2)
-    if args.links:args.tactical=True
+    if args.links or args.capacity:args.tactical=True
     if args.tactical:args.sky=True
     dim=288 if args.links else 224 if args.tactical else 192 if args.sky else 80
     rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,dim+1)
     batch=len(rec)
     sim=Simulator(args.decks,batch,surface=True,relaxed=args.sky,sky=args.sky,tactical=args.tactical,
-                  links=args.links,quadrants=args.quadrants)
+                  links=args.links,quadrants=args.quadrants,capacity=args.capacity)
     env=Arena(sim,None)
     index=torch.arange(batch,device='cuda')
     cases=index.int()
@@ -39,6 +39,12 @@ def compare(args):
         mismatch+=(delta>1e-5).sum(0)
         stats[2]+=(delta>1e-5).any(1).sum()
     print('status / active / mismatched frames',stats.tolist())
+    if args.capacity:
+        valid=slot>=0
+        z=fs[:,:,193:]
+        complete=(z[:,:,27]>0)&valid
+        constrained=(z[:,:,18:27]>0).any(2)&complete
+        print('evaluated / rejected / chosen displaced',int(complete.sum()),int(valid.sum()-complete.sum()),int(constrained.sum()))
     print('different columns',[(i,int(n),round(v,6)) for i,(n,v) in
           enumerate(zip(mismatch.tolist(),largest.tolist())) if n])
     sim.states[:,0]=-1
@@ -75,6 +81,7 @@ if __name__=='__main__':
     p.add_argument('--quadrants',type=int,default=0,choices=range(17))
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
+    p.add_argument('--capacity',action='store_true')
     p.add_argument('frames',type=Path)
     p.add_argument('decks',type=Path)
     compare(p.parse_args())

@@ -19,7 +19,7 @@ DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self,context=False,plus=False,side=False,tactical=False,links=False):
+    def __init__(self,context=False,plus=False,side=False,tactical=False,links=False,capacity=False):
         super().__init__()
         self.first=nn.Linear(224 if tactical else 192 if side else 128 if plus else D,64)
         self.mid=nn.Linear(64,64)
@@ -40,6 +40,10 @@ class Player(nn.Module):
                     71:.8,72:1.8,74:1.7,78:4.5,79:5.}.items():
             w[k]=v
         self.register_buffer('prior',w)
+        if capacity:
+            if not tactical or links:raise ValueError('Capacity requires 224 inputs without links')
+            self.register_buffer('shield',torch.zeros(2))
+        else:self.shield=None
         self.links=None
         if links:
             if not tactical:raise ValueError('Relative attention needs a tactical view')
@@ -60,6 +64,9 @@ class Player(nn.Module):
             gate=.25*self.fuse(context).tanh()
             raw=raw+(z*gate[:,None,:]).sum(-1)
         if self.links is not None:raw=raw.float()+self.links(z,edge,mask)
+        if self.shield is not None:
+            miss=x[:,:,210:219].float()
+            raw=raw.float()-self.shield[0]*(x[:,:,3]>=1.)*miss[:,:,:3].sum(2)-self.shield[1]*miss[:,:,3:].sum(2)
         logits=raw.float().masked_fill(~mask,-1.e8)
         return logits,self.critic[2](context).squeeze(1).float()
 
@@ -151,7 +158,8 @@ def main(args):
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
     sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,
-                  plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links,quadrants=args.quadrants)
+                  plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links,quadrants=args.quadrants,
+                  capacity=args.capacity)
     if args.height:
         if not args.sky:raise ValueError('Lift the visible graph only')
         # A frozen auxiliary model. Keep correction and policy separate so
@@ -170,10 +178,13 @@ def main(args):
             x.index_copy_(2,fields,updated*mask[:,:,None])
         sim.restore=restore
     validation=sim.load(args.test)
-    net=Player(args.context,args.plus,args.sky,args.tactical,args.links).cuda()
+    net=Player(args.context,args.plus,args.sky,args.tactical,args.links,args.capacity).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
         delta=net.first.in_features-params['first.weight'].size(1)
+        if args.capacity and 'shield' not in params:
+            if delta!=32:raise ValueError('Initialize capacity from public 192 inputs')
+            params['shield']=net.shield.detach().clone()
         if args.links and 'links.project.weight' not in params:
             params.update({'links.'+k:v for k,v in net.links.state_dict().items()})
         if delta>0:
@@ -181,6 +192,10 @@ def main(args):
         if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
         net.load_state_dict(params)
     if args.relaxed:net.prior[18]+=args.capture
+    if args.capacity:
+        if args.reserve:raise ValueError('Reserve reads different tactical columns')
+        net.shield.copy_(torch.tensor([args.shield,args.caution],device=DEVICE))
+    elif args.shield or args.caution:raise ValueError('Capacity features required')
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
@@ -296,6 +311,9 @@ if __name__=='__main__':
     p.add_argument('--quadrants',type=int,default=0,choices=range(17))
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
+    p.add_argument('--capacity',action='store_true')
+    p.add_argument('--shield',type=float,default=0.)
+    p.add_argument('--caution',type=float,default=0.)
     p.add_argument('--height',type=Path)
     p.add_argument('--restore',type=int,choices=(1,2,3),default=2)
     p.add_argument('--gain',type=float,default=1.)

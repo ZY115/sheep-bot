@@ -5,6 +5,7 @@
 #include "public.hpp"
 #include "skyline.hpp"
 #include "links.hpp"
+#include "space.hpp"
 #include "diverse.hpp"
 #include <filesystem>
 #include <fstream>
@@ -17,7 +18,8 @@ struct Frame {
 };
 int main(int argc,char**argv){
   const bool links=argc==5&&std::string(argv[4])=="--links";
-  const bool tactical=links||(argc==5&&std::string(argv[4])=="--tactical");
+  const bool capacity=argc==5&&std::string(argv[4])=="--capacity";
+  const bool tactical=links||capacity||(argc==5&&std::string(argv[4])=="--tactical");
   const bool sky=tactical||(argc==5&&std::string(argv[4])=="--sky");
   if((argc!=4&&!sky)||std::filesystem::exists(argv[1]))return 1;
   int count=std::stoi(argv[2]);uint64_t seed=std::stoull(argv[3]);
@@ -71,6 +73,11 @@ int main(int argc,char**argv){
         }
       }
       if(act<0)return 2;
+      if(capacity){
+        lane::Space space{};
+        space.read(v,cards);
+        space.describePick(act,f.x+lane::Features);
+      }
       if(links){
         std::vector<int> legal;
         for(int k=0;k<int(v.lit.size());++k)

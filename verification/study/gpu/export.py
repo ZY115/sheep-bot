@@ -20,10 +20,16 @@ def export(src,dst):
         p['prior']=p['prior'][:80]
     with dst.open('xb') as f:
         context='fuse.weight' in p
-        f.write(b'LN0%d'%(1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
+        capacity='shield' in p
+        if capacity:assert tactical and 'links.project.weight' not in p and p['shield'].shape==(2,)
+        f.write(b'LN%d%d'%(int(capacity),1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
         fields=['first.weight','first.bias','mid.weight','mid.bias','actor.weight','actor.bias',
                   'prior','critic.0.weight','critic.0.bias','critic.2.weight','critic.2.bias']
-        for k in fields+(['fuse.weight'] if context else [])+(['extra'] if plus else [])+(['side'] if side else []):
+        if context:fields.append('fuse.weight')
+        if plus:fields.append('extra')
+        if side:fields.append('side')
+        if capacity:fields.append('shield')
+        for k in fields:
             t=p[k].numpy()
             if t.ndim==2:t=t.T
             assert np.isfinite(t).all()
