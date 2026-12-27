@@ -112,6 +112,9 @@ def replay(args,case,policy):
     if args.poll:
         from schedule import Polled
         controller=Polled
+    if args.adaptive:
+        from schedule import Adaptive
+        controller=Adaptive
     player=controller(phone,seconds=0,rollouts=240,threads=1,say=trace,moves=0,undos=0,shuffles=0)
     player.review_mode='off'
     profile=defaultdict(lambda:[0,0,0.])
@@ -154,6 +157,7 @@ def replay(args,case,policy):
     row=dict(arm=policy,case=case,group=meta['group'],board=meta['sha256'],n=len(cards),
              solver=sha(args.exe),weights={k:sha(v) for k,v in settings.items() if v.endswith('.bin')},
              seed=args.seed,drop=args.drop,freeze=args.freeze,limit=args.steps,schedule=args.schedule,poll=args.poll,
+             adaptive=args.adaptive,
              result=result,device=phone.status,steps=player.steps,accepted=len(cards)-phone.left(),
              synchronized=correct,clicks=phone.clicks,wasted=phone.wasted,shots=phone.frames,
              peak=phone.crowd,rail=bool(player.eye.rail),requests=len(latency),
@@ -179,6 +183,7 @@ def main():
     group=p.add_mutually_exclusive_group()
     group.add_argument('--schedule',action='store_true')
     group.add_argument('--poll',action='store_true')
+    group.add_argument('--adaptive',action='store_true')
     p.add_argument('--keep',action='store_true',help='Local synthetic public decision requests only')
     a=p.parse_args()
     if os.name=='nt':windows_fonts()

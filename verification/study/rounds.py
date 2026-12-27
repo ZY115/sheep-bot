@@ -209,6 +209,42 @@ for family in ('vs','vt','vp','vr'):
             ARMS[name+suffix]=with_flow(name,CHAIN=3,SPAN=6,**options)
         for count in (3,4,5):
             ARMS[name+'p'+str(count)]=with_flow(name,CHAIN=3,SPAN=count)
+def with_frontier(base):
+    for depth in (1,2,3,4,5):
+        for mode in (1,2,3,4,5):
+            for bonus in (50,180,600,3000):
+                ARMS[f'{base}r{mode}d{depth}k{bonus}']=with_flow(base,FRONT=depth,RULE=mode,BONUS=bonus)
+
+for base in ('vs4500','vs4500a','vs4500c','vs4500f','vt2000','vs7000','vs7000c','pf2'):
+    with_frontier(base)
+
+def continuation(base):
+    for depth in (2,3,4,5,6):
+        ARMS[f'{base}n{depth}']=with_flow(base,FRONT=depth,RULE=1,BONUS=3000)
+        for start in (0,2,3,4,5):
+            ARMS[f'{base}n{depth}p{start}']=with_flow(base,FRONT=depth,RULE=1,BONUS=3000,PRESSURE=start,WORK=2048)
+    for bonus in (300,600,1000,1800,5000):
+        ARMS[f'{base}k{bonus}']=with_flow(base,FRONT=3,RULE=1,BONUS=bonus)
+for step in range(3000,18001,500):
+    for suffix in ('','a','c','e','f','g','j'):
+        continuation('vs'+str(step)+suffix)
+for base in ('vt2000','vt4500','st2','su2','sk6','pf2','pf4','pf6','pf2f3','tap3','zip3'):
+    continuation(base)
+def vision_variants(base):
+    for mask in range(1,4):ARMS[f'{base}l{mask}']=with_flow(base,LENS=mask)
+
+for base in ('step3','vs4500c','vs4500a','vs4500cn3','vs4500cn4p2','vs4500en4p2',
+             'vs4500cn5p0','vs4500cn5p3','vs4500fn3','vs4500n3','vs7000cn3'):
+    vision_variants(base)
+def rerank(base,series='risk1'):
+    for epoch in (1,2,4,6,8,10,12,14,16):
+        for criterion in (1,2,3):
+            for gain in (5,15,45,90,150):
+                label=f'{base}q{epoch}m{criterion}w{gain}'
+                ARMS[label]=with_flow(base,RISK=f'out/study/{series}/risk-{epoch}.bin',
+                                      CRITERION=criterion,PREFERENCE=gain*100)
+for base in ('vs4500cn3','vs4500cn3l3','vs4500an3','vs4500n3','vs4500en3','vs8000cn3'):
+    rerank(base)
 for base in ('tap3','step3','zip3','send3','st2','feed3','duet3','pack3','step3s5'):
     for order in (1,2):
         ARMS[f'{base}o{order}']=with_flow(base,ORDER=order)

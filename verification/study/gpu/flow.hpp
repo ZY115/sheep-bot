@@ -2,6 +2,9 @@
 // simulator, case id, sampled hidden cards, or the training environment.
 #pragma once
 #include "skyline.hpp"
+#include "frontier.hpp"
+#include "lens.hpp"
+#include "risk_net.hpp"
 #include "height.hpp"
 #include <stdexcept>
 #include <numeric>
@@ -13,7 +16,13 @@ struct Flow {
   int veto=0,begin=4;
   int chain=0,span=1,margin=0,stop=6;
   bool partial=true;
+  int lens=0;
   int ordering=0,burst=0,sense=0;
+  int horizon=0,kind=0,pressure=3,effort=256;
+  double bonus=1.;
+  std::shared_ptr<RiskNet> risk;
+  int riskMode=2;
+  double riskGain=0.;
   double ratio=1.,weight=1.;
   void configure(){
     auto specified=[](const char* name){auto p=std::getenv(name);return p&&*p?p:nullptr;};
@@ -31,9 +40,22 @@ struct Flow {
     veto=option("STUDY_VETO",0);begin=option("STUDY_BEGIN",4);
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
     partial=option("STUDY_PARTIAL",1)!=0;
+    lens=option("STUDY_LENS",0);
+    if(lens<0||lens>3)throw std::runtime_error("invalid observation filter");
     ordering=option("STUDY_ORDER",0);
     burst=option("STUDY_BURST",0);sense=option("STUDY_SENSE",0);
     if(burst<0||burst>3||sense<0||sense>5)throw std::runtime_error("invalid plan controls");
+    horizon=option("STUDY_FRONT",0);kind=option("STUDY_RULE",1);
+    pressure=option("STUDY_PRESSURE",3);effort=option("STUDY_WORK",256);
+    bonus=.01*option("STUDY_BONUS",100);
+    if(horizon<0||horizon>6||kind<1||kind>5||pressure<0||pressure>6||effort<1||
+       effort>100000||bonus<0||bonus>100)throw std::runtime_error("invalid frontier");
+    if(auto path=specified("STUDY_RISK")){
+      risk=std::make_shared<RiskNet>();
+      riskMode=option("STUDY_CRITERION",2);riskGain=.01*option("STUDY_PREFERENCE",1500);
+      if(pair||!risk->load(path)||riskGain<0||riskGain>500||riskMode<1||riskMode>3||horizon!=3||kind!=1)
+        throw std::runtime_error("invalid secondary ranking");
+    }
     if(ordering<0||ordering>2)throw std::runtime_error("invalid action ordering");
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
@@ -75,6 +97,37 @@ struct Flow {
     if(merge==1)for(auto& f:logits)f=float(f/total);
   }
 
+  // Prefer longer known continuations. Do not interpret running out
+  // of nodes as a loss. Skip the entire adjustment if any result is
+  // indeterminate. Normative scores express an ordering, not win odds.
+  void protect(const View& v,const Skyline& graph,const std::vector<int>& legal,
+               std::vector<float>& logits)const{
+    if(!horizon||graph.q.slot<pressure||graph.q.slot==6)return;
+    Frontier front;
+    if(!front.prepare(v,graph,horizon,effort,kind==5))return;
+    int old=int(std::max_element(logits.begin(),logits.end())-logits.begin());
+    const int ref=front.first(legal[old]);
+    if(!ref||((kind!=3&&kind!=4)&&ref/8==horizon))return;
+    std::vector<int> scores;
+    for(int i:legal){
+      int a=front.first(i);
+      if(!a)return;
+      scores.push_back(a);
+    }
+    auto gain=[&](int a){
+      double u=a/8;
+      if(kind==2&&u>0)u=1+.35*(u-1);
+      if(kind==3)u+=.12*(a%8);
+      if(kind==4)u+=.28*(a%8);
+      return u;
+    };
+    // A completed triple and a newly exposed unknown may provide value
+    // beyond the visible region. Apply a smaller correction in this case.
+    double scale=bonus;
+    if(kind==2&&(change(v,legal[old])>=2||graph.q.held[v.type[legal[old]]]==2))scale*=.35;
+    for(size_t i=0;i<scores.size();++i)logits[i]+=float(scale*(gain(scores[i])-gain(ref)));
+  }
+
   template<class Params>
   bool rank(const View& v,int kinds,const Params& cfg,std::vector<Candidate>& result)const{
     Skyline graph;
@@ -108,6 +161,23 @@ struct Flow {
       for(size_t k=0;k<first.size();++k){
         first[k]=float((first[k]+ratio*secondary[k]+(trio?weight*tertiary[k]:0.))/
                        (1.+ratio+(trio?weight:0.)));
+      }
+    }
+    std::vector<float> raw;
+    if(risk&&q.slot>=2)raw=first;
+    if(horizon){
+      if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
+      protect(v,graph,legal,first);
+    }
+    if(!raw.empty()){
+      RiskInputs inputs;
+      if(inputs.collect(v,graph,legal,rows,raw)){
+        auto pred=risk->predict(inputs.rows);
+        float base=RiskNet::benefit(pred[inputs.best],inputs.maximum,riskMode);
+        for(size_t j=0;j<legal.size();++j)if(inputs.known[j]/8==inputs.maximum){
+          float value=RiskNet::benefit(pred[j],inputs.maximum,riskMode);
+          first[j]+=float(riskGain*(value-base));
+        }
       }
     }
     std::vector<int> order(legal.size());std::iota(order.begin(),order.end(),0);
@@ -268,37 +338,20 @@ struct Flow {
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
-    if(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end()){
-      if(original.pos.size()!=original.type.size()||original.lit.size()!=original.type.size()||
-         original.pile.size()!=original.type.size())return false;
-      // An unidentified dim shape is evidence of occupancy, never of a
-      // particular suit. Transfer uncovered quarters to the uncertainty
-      // markers. Preserve the original client indices when returning.
-      View view=original;
+    if(lens||(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end())){
+      View view;
       std::vector<int> id;
-      view.pos.clear();view.lit.clear();view.type.clear();view.pile.clear();
-      for(int i=0;i<int(original.type.size());++i){
-        const auto& p=original.pos[i];
-        if(original.type[i]==UNKNOWN){
-          if(original.lit[i])return false;
-          for(int dx:{0,4})for(int dy:{0,4}){
-            int x=p.x+dx,y=p.y+dy;
-            bool covered=false;
-            for(auto u:original.pos)if(u.z>p.z&&u.x<x+4&&u.y<y+4&&x<u.x+8&&y<u.y+8){covered=true;break;}
-            std::array<int,2> f={x,y};
-            if(!covered&&std::find(view.fog.begin(),view.fog.end(),f)==view.fog.end())view.fog.push_back(f);
-          }
-          continue;
-        }
-        id.push_back(i);view.pos.push_back(p);view.type.push_back(original.type[i]);
-        view.pile.push_back(original.pile[i]);view.lit.push_back(original.lit[i]);
-      }
-      if(!choose(view,kinds,bud,result,cfg))return false;
+      if(!Lens::project(original,lens,partial,view,id)||!decide(view,kinds,bud,result,cfg))return false;
       for(auto& c:result.c)c.tile=id[c.tile];
       for(auto& j:result.line)j=id[j];
       result.left=std::max(double(result.left),double(original.pos.size()));
       return true;
     }
+    return decide(original,kinds,bud,result,cfg);
+  }
+
+  template<class Params,class Result>
+  bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg)const{
     if(!rank(original,kinds,cfg,result.c))return false;
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;

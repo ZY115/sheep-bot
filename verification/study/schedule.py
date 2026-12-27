@@ -56,3 +56,29 @@ class Polled(Scheduled):
             if start<=now<until:
                 args=(max(args[0],min(.18,until-now-self.frame_delay)),)
         return super().timed(stage,fn,*args,**kwargs)
+
+
+class Adaptive(Polled):
+    """Set a polling window from all still-pending clears. No early success."""
+    def watch(self,clicked,after=None,quick=False,*,final=False):
+        if (quick and not final and self.paced and not self.recalled and self.eye.bar
+                and not self.strange and not self.phone.gentle and self.clearing
+                and after is not None and self.lit(after) and not self.slow("一口气")
+                and all(f.sure and self.lit(f) and not loose for f,loose in clicked)):
+            now=self.phone.clock()
+            hold=self.slots.hold
+            pending=[(k,t) for k,t in self.clearing if hold is None or now-t<hold]
+            want=self.world.bar
+            for f,_ in clicked:want=solver.push(want,f.kind)
+            # Back off only until the earliest busy group might free space.
+            if pending and (any(k==after.kind for k,t in pending)
+                    or len(want)+3*len(pending)>=6+(want.count(after.kind)==2)):
+                end=min(t for k,t in pending)
+                delay=min(1.,self.early(self.clear_times,1.11)-.12)
+                if hold is not None:delay=min(delay,hold-.05)
+                begin=now+max(.28,self.early(self.response_times,.21)+.06)
+                if begin<end+delay:self.window=(begin,end+delay)
+        try:
+            return Player.watch(self,clicked,after,quick,final=final)
+        finally:
+            self.window=None
