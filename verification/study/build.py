@@ -80,6 +80,9 @@ def stage(folder, variant):
     if variant=='priors':
         from priors import setup
         setup(folder)
+    if variant=='course':
+        from course import setup
+        setup(folder)
     return src
 
 
@@ -103,8 +106,10 @@ def compile_study(zig, out, variant, extra=()):
         files.extend((HERE/'gpu').glob('*.h*'))
     if variant=='boardrate':
         files.extend([HERE/'pacebench.py',f/'gpu/flow.hpp'])
-    if variant in ('roots','priors'):
+    if variant in ('roots','priors','course'):
         files.append(HERE/'rootstudy.py')
+    if variant=='course':
+        files.append(HERE/'course.py')
     if variant=='priors':
         files.append(HERE/'priors.py')
     config = dict(variant=variant, compiler=subprocess.check_output([zig,'version'],text=True).strip(),
@@ -118,7 +123,7 @@ def compile_study(zig, out, variant, extra=()):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent','roots','boardrate','priors'])
+    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent','roots','boardrate','priors','course'])
     cli.add_argument('--out',type=Path,default=Path('out/study/build'))
     cli.add_argument('--zig',default=os.environ.get('ZIG','zig'))
     opts=cli.parse_args()
