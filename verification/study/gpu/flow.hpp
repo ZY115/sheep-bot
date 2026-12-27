@@ -17,6 +17,7 @@
 #include "trail.hpp"
 #include "lastdraw.hpp"
 #include "reserve.hpp"
+#include "substitute.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -63,6 +64,7 @@ struct Flow {
   TightRule tight;
   DrawPolicy draw;
   Reserve reserve;
+  Substitute substitute;
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
@@ -146,6 +148,9 @@ struct Flow {
     tight.configure(option);
     draw.configure(option);
     reserve.configure(option);
+    substitute.configure(option);
+    if(substitute.depth&&(unguarded||review.rule||orientation||lens||ordering))
+      throw std::invalid_argument("substitution needs fresh observations");
     if(reserve.horizon&&unguarded)throw std::logic_error("reserve requires one-tap or guarded play");
     if(draw.mode&&(unguarded||risk||alternative.model||review.projected()||pace||veto))
       throw std::invalid_argument("draw policy requires single or guarded public actions");
@@ -582,7 +587,7 @@ struct Flow {
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
     if(!review.projected()&&review.request(original,kinds))return false;
     bool active=false;
-    if(protectOrder.period){
+    if(protectOrder.period||substitute.depth){
       if(!trail)throw std::logic_error("continuation needs a client");
       active=trail->resume(original);
       if(active&&protectOrder.finished(original)){trail->drop();active=false;}
@@ -609,7 +614,7 @@ struct Flow {
     }
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
-    int proposed=active&&protectOrder.complete&&trail?trail->follow(original,result.c):-1;
+    int proposed=active&&(protectOrder.complete||substitute.depth)&&trail?trail->follow(original,result.c):-1;
     if(proposed<0){
       Frontier::Set plan=0;
       proposed=tight.criterion?tight.nominate(original,kinds,result.c,&plan):-1;
@@ -621,6 +626,14 @@ struct Flow {
         if(review.rule==13){result.c.clear();return false;}
       }else if(protectOrder.flags&&(active||!protectOrder.period)){
         proposed=protectOrder.next(original,result.c);
+      }
+    }
+    if(proposed<0&&!active&&substitute.depth&&trail){
+      Frontier::Set plan=0;
+      proposed=substitute.nominate(original,kinds,result.c,&plan);
+      if(proposed>=0){
+        trail->begin(original,2);
+        trail->commit(original,proposed,plan);
       }
     }
     if(proposed<0&&reserve.horizon)proposed=reserve.nominate(original,kinds,result.c);
@@ -657,6 +670,7 @@ struct Flow {
         if(tight.criterion&&tight.nominate(v,kinds,next)>=0)break;
         if(!protectOrder.period&&protectOrder.flags&&protectOrder.next(v,next)>=0)break;
         if(reserve.horizon&&reserve.nominate(v,kinds,next)>=0)break;
+        if(substitute.depth&&substitute.nominate(v,kinds,next)>=0)break;
       }
       if(uncertainty.depth){
         bool observe=false;

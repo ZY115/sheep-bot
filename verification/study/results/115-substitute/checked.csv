@@ -1,0 +1,8 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,pixel75d/subBrief1f1,subBrief1f1,0,30.8,0.0,playing,Lost,177,177,57,6,11,True,177,0,1539,116,0,9517799db3ea700a6ef8e513aaa4fecf7bb86a558c8096b460aced11d31e2b36,1,1,,116,403,0,0,0,0,0,,pixel75d/subBrief1f1,
+1,pixel75d/subHigh1f1,subHigh1f1,0,30.8,0.0,playing,Lost,168,168,66,6,15,True,168,0,1501,114,0,0de7d1afccb3e7978c78a6bf832207abeba55a10b96a4e891017e3e88e14089b,1,1,,113,602,0,0,0,0,0,7,pixel75d/subHigh1f1,
+2,pixel75d/subBrief1f0,subBrief1f0,0,30.8,0.0,playing,Lost,177,177,57,6,11,True,177,0,1539,116,0,9517799db3ea700a6ef8e513aaa4fecf7bb86a558c8096b460aced11d31e2b36,1,1,,116,403,0,0,0,0,0,,pixel75d/subBrief1f0,
+3,pixel75d/subHigh1f0,subHigh1f0,0,30.8,0.0,playing,Lost,183,183,51,6,21,True,183,0,1630,126,0,4c9234cfb69d0ae27485ff93ca1d84c8a34d2fe7cf7d831ab9a536122f322a0a,1,1,,125,648,0,0,0,0,0,7,pixel75d/subHigh1f0,
+4,pixel75d/subSafe1f1,subSafe1f1,0,30.8,0.0,playing,Lost,84,84,150,6,0,True,84,0,781,58,0,a596a80e97414b9c144ed291754a9c2f597347fa7b7d482dfc7541bb19cac24b,1,1,,58,271,0,0,0,0,0,7,pixel75d/subSafe1f1,
+5,pixel75d/subLive1f1,subLive1f1,0,30.8,0.0,playing,Lost,177,177,57,6,0,True,177,0,1523,100,0,669609ab0306f0fcc1a9cf0cf8f23b55e32bfb3f512a443e591fd300fa4de4d2,1,1,,100,467,0,0,0,0,0,1,pixel75d/subLive1f1,
+6,pixel75d/subAdapt1f1,subAdapt1f1,0,30.8,0.0,playing,Lost,93,93,141,6,0,True,93,0,838,60,0,aaf7dcfd4fa81f6d2b8395392d87fcb7d790d3b9202cd9f66db840b54d6bb2ce,1,1,,60,269,0,0,0,0,0,7,pixel75d/subAdapt1f1,

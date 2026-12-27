@@ -1,0 +1,50 @@
+[
+  {
+    "wins": 2047,
+    "games": 4096,
+    "left": 48.6577,
+    "iteration": 0,
+    "seconds": 58.5,
+    "router": "07dfefef29e53a4cf5a910bdb146b8e5a2b39a6c5209dea580803079f0af3688"
+  },
+  {
+    "wins": 2041,
+    "games": 4096,
+    "left": 49.1968,
+    "iteration": 500,
+    "seconds": 691.38,
+    "router": "245035683cc4e46b89e24a2870ad0e7bb1c443976ca5d045cb388035efea103d"
+  },
+  {
+    "wins": 2047,
+    "games": 4096,
+    "left": 48.7625,
+    "iteration": 1000,
+    "seconds": 1339.36,
+    "router": "3d42637c2d30e9895be056bcb49fd6c0bd578aa8bbc07b1ae5599658f7e4883b"
+  },
+  {
+    "wins": 2059,
+    "games": 4096,
+    "left": 48.2446,
+    "iteration": 1500,
+    "seconds": 2000.78,
+    "router": "d4f78e1de12128a66a11cdd3f17a538ad9e98075d51818fcf7f1e6fcb8b8a9ab"
+  },
+  {
+    "wins": 2022,
+    "games": 4096,
+    "left": 48.969,
+    "iteration": 2000,
+    "seconds": 2698.72,
+    "router": "c1a79f71216f4566a03b187f54ec9bd9a5ab7853a1001c2d8582410907f40d27"
+  },
+  {
+    "wins": 2041,
+    "games": 4096,
+    "left": 48.6196,
+    "iteration": 2500,
+    "seconds": 3396.16,
+    "router": "471d8b921e8d33472c5c708826f7306dcc623a81217cdde0033c350e4abd022d"
+  }
+]

@@ -792,6 +792,36 @@ for label,host in [('adapt','safe7q'),('stance','savepay50v1'),('phased','live7p
                           AGENT=ARMS['slack6500']['AGENT'],THIRD=ARMS['late12500u50d']['AGENT'],
                           STAGE=feature,STAGE_AT=level,STAGE_REVERSE=flip)
 
+# Compare stop-on-clear, lag and risk rules with matched ranking gates.
+for label,host in [('resolve','briefpe'),('hush','safe7pe'),('focus','briefs'),
+                   ('pilotage','jointpe'),('glimpse','glances')]:
+    for feature,levels in OBSERVABLE.items():
+        for level in levels:
+            for flip in (0,1):
+                ARMS[f'{label}{feature}v{level}r{flip}']=with_flow(host,
+                          AGENT=ARMS['slack6500']['AGENT'],THIRD=ARMS['late12500u50d']['AGENT'],
+                          STAGE=feature,STAGE_AT=level,STAGE_REVERSE=flip)
+
+
+for label,host in [('subLive','live7p'),('subBrief','briefp'),('subLate','late12500u50d'),
+                   ('subSafe','safe7q'),('subAdapt','adapt4v48r0'),('subRisk','joints'),
+                   ('subHigh','adapt8v1r0'),('subClear','briefpe')]:
+    for depth in (1,2,3,4):
+        for flags in (0,1,2,3,4,5,6,7,8,9,10,11,16,17,18,19,32,33,49,50,51,64,65,66,80,
+                      81,82,84,88,96,98,112,114,128,129,130,131,145,147,176,192,208,256,
+                      257,258,259,272,273,275,304,320,336,384,385,448):
+            assert f'{label}{depth}f{flags}' not in ARMS
+            ARMS[f'{label}{depth}f{flags}']=with_flow(host,SUBSTITUTE=depth,SUB_FLAGS=flags)
+
+
+for series in range(0,9):
+    for step in (3,*range(0,3001,100)):
+        src=f'out/study/mirror{series}'
+        for suffix,host in [('d','late12500u50d'),('l','live7p'),('q','safe7q'),('s','glances')]:
+            ARMS[f'mirror{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                            OTHER=f'{src}/partner-{step}.bin')
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
