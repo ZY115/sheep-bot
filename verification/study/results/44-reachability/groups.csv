@@ -1,0 +1,11 @@
+group,won,lost,interval,dead,solvable
+drift,61,97,2,0,160
+islands,55,105,0,0,160
+mixed,91,69,0,0,160
+othermixed,107,52,0,1,159
+otherrandom,21,122,9,8,152
+patch,75,85,0,0,160
+random,4,151,3,2,158
+regular,156,4,0,0,160
+split,160,0,0,0,160
+zones,136,23,0,1,159

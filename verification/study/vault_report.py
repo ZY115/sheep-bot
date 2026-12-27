@@ -15,10 +15,12 @@ def summarize(stages,dest):
           for i,r in initial.items() if r['status']=='unknown'}
     assert len(data)==129
     def status(stage):
-        resolved=sum(r['lo']+1==r['hi'] for r in data.values())
+        boundaries=sum(r['lo']+1==r['hi']>0 for r in data.values())
+        dead=sum(r['hi']==0 for r in data.values())
         unresolved=sum(r['lo']<0 for r in data.values() if r['hi']>0)
         slack=sum(r['hi']-r['lo']-1 for r in data.values())
-        print(stage,'resolved',resolved,'open',len(data)-resolved,'without witness',unresolved,
+        print(stage,'boundaries',boundaries,'dead',dead,'open',len(data)-boundaries-dead,
+              'start unknown',unresolved,
               'prefixes pending',slack,flush=True)
     status('start')
     history=[]
