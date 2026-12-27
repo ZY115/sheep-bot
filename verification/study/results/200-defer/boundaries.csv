@@ -1,0 +1,15 @@
+sample,case,arm,offset,steps,tray,last_live,first_dead,delay
+rep84a,4,deferp1,0,183,1,124,125,58
+rep84a,6,deferp2,0,177,5,152,153,24
+rep84a,8,deferp3,0,183,1,124,125,58
+rep84a,10,deferp5,0,183,1,124,125,58
+rep84a,12,deferp9,0,183,1,124,125,58
+rep84a,14,deferp13,0,183,1,124,125,58
+rep84b,4,defera1,0,183,1,124,125,58
+rep84b,6,defera2,0,177,5,152,153,24
+rep84b,8,defera3,0,183,1,124,125,58
+rep84b,16,deferb1,0,183,1,124,125,58
+rep84b,18,deferb2,0,177,5,152,153,24
+rep84b,20,deferb3,0,183,1,124,125,58
+rep84b,22,deferb29,0,87,5,86,87,0
+rep84b,26,deferb63,0,87,5,86,87,0

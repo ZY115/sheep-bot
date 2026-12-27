@@ -18,6 +18,7 @@
 #include "lastdraw.hpp"
 #include "double_draw.hpp"
 #include "reserve.hpp"
+#include "defer.hpp"
 #include "continuity.hpp"
 #include "substitute.hpp"
 #include "precedence.hpp"
@@ -71,6 +72,7 @@ struct Flow {
   DrawPolicy draw;
   DoublePolicy future;
   Reserve reserve;
+  Defer defer;
   KeepRoom keep;
   Substitute substitute;
   Precedence precedence;
@@ -177,6 +179,9 @@ struct Flow {
     if(batchCap&&(ordering||pace||veto||review.rule||horizon||lens||orientation))
       throw std::invalid_argument("a guarded batch must preserve public input and action order");
     protectOrder.configure(option);
+    defer.configure(option);
+    if(defer.flags&&(!protectOrder.complete||unguarded||review.rule||lens||ordering))
+      throw std::logic_error("deferred match needs a guarded fresh observation");
     pivot.configure(option,specified);
     if(pivot.model&&(!pair||!correctAll||trio||merger||ratio!=.5||router||!other.publicInputs||
                      other.tactical||other.context||review.rule||chain||tight.criterion||horizon||
@@ -659,6 +664,14 @@ struct Flow {
     if(!rank(original,kinds,cfg,result.c))return false;
     if(advice.reader)advice.adjust(original,kinds,result.c);
     int proposed=active&&(protectOrder.complete||substitute.depth)&&trail?trail->follow(original,result.c):-1;
+    if(proposed<0&&defer.flags&&trail){
+      Frontier::Set both=0;
+      proposed=defer.nominate(original,kinds,result.c,both);
+      if(proposed>=0&&both){
+        trail->begin(original,2);
+        trail->commit(original,proposed,both);
+      }
+    }
     if(proposed<0){
       Frontier::Set plan=0;
       proposed=tight.criterion?tight.nominate(original,kinds,result.c,&plan):-1;
@@ -714,6 +727,10 @@ struct Flow {
       std::vector<Candidate> next;
       if(!rank(v,kinds,cfg,next,prev))break;
       if(batchCap&&v.bar.size()>=3){
+        if(defer.flags){
+          Frontier::Set proposedGroup=0;
+          if(defer.nominate(v,kinds,next,proposedGroup)>=0)break;
+        }
         if(tight.criterion&&tight.nominate(v,kinds,next)>=0)break;
         if(!protectOrder.period&&protectOrder.flags&&protectOrder.next(v,next)>=0)break;
         if(reserve.horizon&&reserveIfSupported(v,kinds,next)>=0)break;

@@ -993,7 +993,7 @@ for label,host in [('r','bothRd48'),('f','bothFd48'),('h','savepay50v1'),
 
 
 # Specialize the late pair using states sampled from a fixed opening.
-for experiment in (1,2,3):
+for experiment in (1,2,3,4):
     source='out/study/relay3a' if experiment==3 else f'out/study/relay{experiment}'
     for iteration in range(0,3001,500):
         for letter,host in [('d','bothDd48'),('r','bothRd48'),('f','bothFd48'),('m','bothMd48'),
@@ -1031,6 +1031,17 @@ for letter,host in [('p','planf1e14p500r0'),('f','bothFd48'),('r','bothRd48'),
             key=f'exact{letter}{mask}b{trigger}'
             assert key not in ARMS
             ARMS[key]=dict(ARMS[host],RESERVE_DISTINCT=mask,DRAW_FROM=trigger)
+
+
+# Leave an immediate hit available while completing another held group.
+for ident,host in [('p','planf1e14p500r0'),('a','relay2e500p'),('b','relay3e3000p'),
+                   ('s','relay4e3000p'),('f','bothFd48')]:
+    assert ARMS[host]['COMPLETE']==1
+    for mask in range(64):
+        if mask and not (mask&3):continue
+        key=f'defer{ident}{mask}'
+        assert key not in ARMS
+        ARMS[key]=dict(ARMS[host],DEFER=mask)
 
 
 def by_group(dataset,data):

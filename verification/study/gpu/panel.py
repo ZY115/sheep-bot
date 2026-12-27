@@ -89,7 +89,8 @@ def run(a):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=False
     torch.manual_seed(4215692)
-    sim=Simulator(a.decks,a.batch,sky=True,relaxed=True,capacity=True,tactical=True,limit=a.count)
+    sim=Simulator(a.decks,a.batch,sky=True,relaxed=True,capacity=True,tactical=True,limit=a.count,
+                  quadrants=a.quadrants)
     assert len(sim.pool)==a.count
     lift(sim,a.height)
     net=Partnership(read(REF[0],True),read(REF[1],False),'both',0.).cuda().eval()
@@ -160,4 +161,5 @@ if __name__=='__main__':
     p.add_argument('--height',type=Path,default=ROOT/'hs1/height-24.pt')
     p.add_argument('--count',type=int,default=16384)
     p.add_argument('--phase',type=int,default=0)
+    p.add_argument('--quadrants',type=int,choices=range(16),default=0)
     run(p.parse_args())

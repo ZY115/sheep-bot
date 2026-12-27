@@ -1,0 +1,349 @@
+{
+  "exe": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+  "tracks": [
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 0,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 1,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 2,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 3,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 0,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 116,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 1,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 2,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 3,
+      "unresolved": 0
+    }
+  ]
+}

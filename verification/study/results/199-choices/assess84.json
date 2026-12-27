@@ -1,0 +1,589 @@
+{
+  "exe": "95378c4e2bf2a08d07d2497a38d79ba2151b39a5fa73333dee669b04ac3d2893",
+  "tracks": [
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferb2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 0,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferb2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 1,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferb2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 2,
+      "unresolved": 0
+    },
+    {
+      "actions": 12,
+      "dead": 10,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferb2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp1": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp2": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 123,
+      "earlier_copy": 127,
+      "held": 5,
+      "live": 2,
+      "match_in_tray": 2,
+      "original_turn": 202,
+      "rotated_overflow": 175,
+      "source": "relay2e500p",
+      "stop": 177,
+      "tight_turn": 174,
+      "trial": 3,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferb2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 0,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferb2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 116,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 1,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferb2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 2,
+      "unresolved": 0
+    },
+    {
+      "actions": 9,
+      "dead": 8,
+      "decisions": {
+        "bothFd48": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "defera1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferb2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp1": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "deferp2": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp3": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "deferp63": {
+          "outcome": 1,
+          "planned": 1,
+          "same": 0
+        },
+        "planf1e14p500r0": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay2e500p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "relay3e3000p": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 1
+        },
+        "stock": {
+          "outcome": 0,
+          "planned": 1,
+          "same": 0
+        }
+      },
+      "decisive": 112,
+      "earlier_copy": 113,
+      "held": 3,
+      "live": 1,
+      "match_in_tray": 0,
+      "original_turn": 117,
+      "rotated_overflow": 115,
+      "source": "relay3e3000p",
+      "stop": 114,
+      "tight_turn": 114,
+      "trial": 3,
+      "unresolved": 0
+    }
+  ]
+}

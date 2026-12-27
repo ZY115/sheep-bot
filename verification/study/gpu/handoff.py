@@ -93,8 +93,12 @@ def prefixes(sim,pool,policy,turn,resumer):
 
 @torch.no_grad()
 def attach(sim,validation,args):
+    # A fixed sensor keeps the same observations after the surviving games
+    # are renumbered. Sensor 16 depends on the original pool index.
+    if args.quadrants not in range(16):
+        raise ValueError('Handoff requires a constant view across reindexing')
     if not (args.team and args.opening and args.opening_partner and 1<=args.handoff<286
-            and sim.dim==224 and args.capacity and args.tactical and not args.quadrants
+            and sim.dim==224 and args.capacity and args.tactical
             and sim.summary is None and args.check>0):
         raise ValueError('Use two opening files, a positive boundary and a public capacity team')
     source=b'#define LANE_HANDOFF\n'+sim.source
@@ -108,6 +112,7 @@ def attach(sim,validation,args):
     data=dict(handoff=args.handoff,opening=sha(args.opening),partner=sha(args.opening_partner),
               height=sha(args.height),prefix_kernel=hashlib.sha256(sim.source).hexdigest(),
               resume_kernel=hashlib.sha256(source).hexdigest(),training=training,validation=testing)
+    if args.quadrants:data['quadrants']=int(args.quadrants)
     (args.out/'prefixes.json').write_text(json.dumps(data,indent=2)+'\n')
     print('prefixes',training,testing,flush=True)
     sim.pool=train
