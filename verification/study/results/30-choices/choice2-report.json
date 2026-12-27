@@ -1,0 +1,2232 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.3900323808193207,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10784,
+        "new": 2,
+        "lost": 6,
+        "dead": 14077,
+        "one": 23548,
+        "four": 18072,
+        "changed": 800
+      },
+      "gap@15": {
+        "win": 10786,
+        "new": 13,
+        "lost": 15,
+        "dead": 14066,
+        "one": 23574,
+        "four": 18099,
+        "changed": 2149
+      },
+      "gap@45": {
+        "win": 10794,
+        "new": 36,
+        "lost": 30,
+        "dead": 14061,
+        "one": 23587,
+        "four": 18098,
+        "changed": 4716
+      },
+      "gap@100": {
+        "win": 10793,
+        "new": 57,
+        "lost": 52,
+        "dead": 14056,
+        "one": 23601,
+        "four": 18117,
+        "changed": 7266
+      },
+      "gap@240": {
+        "win": 10784,
+        "new": 93,
+        "lost": 97,
+        "dead": 14040,
+        "one": 23612,
+        "four": 18126,
+        "changed": 10333
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10785,
+        "new": 2,
+        "lost": 5,
+        "dead": 14083,
+        "one": 23546,
+        "four": 18077,
+        "changed": 187
+      },
+      "win@15": {
+        "win": 10790,
+        "new": 10,
+        "lost": 8,
+        "dead": 14080,
+        "one": 23547,
+        "four": 18079,
+        "changed": 488
+      },
+      "win@45": {
+        "win": 10788,
+        "new": 21,
+        "lost": 21,
+        "dead": 14082,
+        "one": 23546,
+        "four": 18085,
+        "changed": 1277
+      },
+      "win@100": {
+        "win": 10784,
+        "new": 40,
+        "lost": 44,
+        "dead": 14079,
+        "one": 23543,
+        "four": 18080,
+        "changed": 2423
+      },
+      "win@240": {
+        "win": 10777,
+        "new": 84,
+        "lost": 95,
+        "dead": 14078,
+        "one": 23548,
+        "four": 18082,
+        "changed": 4619
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10785,
+        "new": 2,
+        "lost": 5,
+        "dead": 14078,
+        "one": 23549,
+        "four": 18078,
+        "changed": 290
+      },
+      "certificate@15": {
+        "win": 10786,
+        "new": 9,
+        "lost": 11,
+        "dead": 14076,
+        "one": 23550,
+        "four": 18087,
+        "changed": 757
+      },
+      "certificate@45": {
+        "win": 10780,
+        "new": 20,
+        "lost": 28,
+        "dead": 14064,
+        "one": 23567,
+        "four": 18085,
+        "changed": 1932
+      },
+      "certificate@100": {
+        "win": 10786,
+        "new": 49,
+        "lost": 51,
+        "dead": 14056,
+        "one": 23575,
+        "four": 18100,
+        "changed": 3651
+      },
+      "certificate@240": {
+        "win": 10770,
+        "new": 86,
+        "lost": 104,
+        "dead": 14054,
+        "one": 23605,
+        "four": 18118,
+        "changed": 6676
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10785,
+        "new": 11,
+        "lost": 14,
+        "dead": 14074,
+        "one": 23557,
+        "four": 18084,
+        "changed": 837
+      },
+      "blend@15": {
+        "win": 10786,
+        "new": 27,
+        "lost": 29,
+        "dead": 14065,
+        "one": 23573,
+        "four": 18092,
+        "changed": 2123
+      },
+      "blend@45": {
+        "win": 10785,
+        "new": 71,
+        "lost": 74,
+        "dead": 14068,
+        "one": 23585,
+        "four": 18110,
+        "changed": 5090
+      },
+      "blend@100": {
+        "win": 10766,
+        "new": 109,
+        "lost": 131,
+        "dead": 14075,
+        "one": 23608,
+        "four": 18105,
+        "changed": 8275
+      },
+      "blend@240": {
+        "win": 10754,
+        "new": 171,
+        "lost": 205,
+        "dead": 14085,
+        "one": 23632,
+        "four": 18122,
+        "changed": 12340
+      }
+    },
+    "sha": "cb71846044f106b35b885e0ace568cf6ab1dcc7184b7113b26ba4d164904fa27"
+  },
+  {
+    "epoch": 2,
+    "loss": 0.35613706707954407,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10783,
+        "new": 3,
+        "lost": 8,
+        "dead": 14073,
+        "one": 23557,
+        "four": 18076,
+        "changed": 803
+      },
+      "gap@15": {
+        "win": 10781,
+        "new": 8,
+        "lost": 15,
+        "dead": 14059,
+        "one": 23570,
+        "four": 18088,
+        "changed": 2050
+      },
+      "gap@45": {
+        "win": 10792,
+        "new": 34,
+        "lost": 30,
+        "dead": 14046,
+        "one": 23602,
+        "four": 18121,
+        "changed": 4424
+      },
+      "gap@100": {
+        "win": 10792,
+        "new": 56,
+        "lost": 52,
+        "dead": 14034,
+        "one": 23630,
+        "four": 18133,
+        "changed": 6702
+      },
+      "gap@240": {
+        "win": 10784,
+        "new": 96,
+        "lost": 100,
+        "dead": 14017,
+        "one": 23654,
+        "four": 18143,
+        "changed": 9681
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10790,
+        "new": 3,
+        "lost": 1,
+        "dead": 14082,
+        "one": 23546,
+        "four": 18078,
+        "changed": 133
+      },
+      "win@15": {
+        "win": 10786,
+        "new": 5,
+        "lost": 7,
+        "dead": 14080,
+        "one": 23546,
+        "four": 18077,
+        "changed": 307
+      },
+      "win@45": {
+        "win": 10787,
+        "new": 15,
+        "lost": 16,
+        "dead": 14079,
+        "one": 23551,
+        "four": 18083,
+        "changed": 803
+      },
+      "win@100": {
+        "win": 10784,
+        "new": 28,
+        "lost": 32,
+        "dead": 14083,
+        "one": 23554,
+        "four": 18079,
+        "changed": 1603
+      },
+      "win@240": {
+        "win": 10777,
+        "new": 60,
+        "lost": 71,
+        "dead": 14091,
+        "one": 23550,
+        "four": 18081,
+        "changed": 3065
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10786,
+        "new": 2,
+        "lost": 4,
+        "dead": 14078,
+        "one": 23548,
+        "four": 18077,
+        "changed": 229
+      },
+      "certificate@15": {
+        "win": 10782,
+        "new": 5,
+        "lost": 11,
+        "dead": 14073,
+        "one": 23555,
+        "four": 18086,
+        "changed": 600
+      },
+      "certificate@45": {
+        "win": 10785,
+        "new": 19,
+        "lost": 22,
+        "dead": 14062,
+        "one": 23567,
+        "four": 18092,
+        "changed": 1583
+      },
+      "certificate@100": {
+        "win": 10781,
+        "new": 39,
+        "lost": 46,
+        "dead": 14044,
+        "one": 23594,
+        "four": 18100,
+        "changed": 3110
+      },
+      "certificate@240": {
+        "win": 10757,
+        "new": 91,
+        "lost": 122,
+        "dead": 14011,
+        "one": 23632,
+        "four": 18117,
+        "changed": 6590
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10783,
+        "new": 6,
+        "lost": 11,
+        "dead": 14073,
+        "one": 23562,
+        "four": 18087,
+        "changed": 685
+      },
+      "blend@15": {
+        "win": 10788,
+        "new": 21,
+        "lost": 21,
+        "dead": 14065,
+        "one": 23579,
+        "four": 18093,
+        "changed": 1823
+      },
+      "blend@45": {
+        "win": 10787,
+        "new": 59,
+        "lost": 60,
+        "dead": 14040,
+        "one": 23632,
+        "four": 18125,
+        "changed": 4417
+      },
+      "blend@100": {
+        "win": 10779,
+        "new": 114,
+        "lost": 123,
+        "dead": 14043,
+        "one": 23659,
+        "four": 18145,
+        "changed": 7869
+      },
+      "blend@240": {
+        "win": 10768,
+        "new": 177,
+        "lost": 197,
+        "dead": 14019,
+        "one": 23700,
+        "four": 18162,
+        "changed": 12117
+      }
+    },
+    "sha": "8307c6a13351c8efb0198344c7002cf595a91fde74a58ebf8fd140e6cea79648"
+  },
+  {
+    "epoch": 3,
+    "loss": 0.35121628642082214,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10785,
+        "new": 3,
+        "lost": 6,
+        "dead": 14075,
+        "one": 23557,
+        "four": 18077,
+        "changed": 731
+      },
+      "gap@15": {
+        "win": 10779,
+        "new": 7,
+        "lost": 16,
+        "dead": 14072,
+        "one": 23573,
+        "four": 18084,
+        "changed": 1893
+      },
+      "gap@45": {
+        "win": 10785,
+        "new": 27,
+        "lost": 30,
+        "dead": 14060,
+        "one": 23603,
+        "four": 18110,
+        "changed": 4467
+      },
+      "gap@100": {
+        "win": 10796,
+        "new": 57,
+        "lost": 49,
+        "dead": 14053,
+        "one": 23619,
+        "four": 18131,
+        "changed": 7013
+      },
+      "gap@240": {
+        "win": 10796,
+        "new": 92,
+        "lost": 84,
+        "dead": 14044,
+        "one": 23661,
+        "four": 18151,
+        "changed": 10190
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 3,
+        "lost": 3,
+        "dead": 14084,
+        "one": 23544,
+        "four": 18077,
+        "changed": 142
+      },
+      "win@15": {
+        "win": 10786,
+        "new": 5,
+        "lost": 7,
+        "dead": 14083,
+        "one": 23546,
+        "four": 18079,
+        "changed": 318
+      },
+      "win@45": {
+        "win": 10781,
+        "new": 15,
+        "lost": 22,
+        "dead": 14085,
+        "one": 23545,
+        "four": 18080,
+        "changed": 841
+      },
+      "win@100": {
+        "win": 10786,
+        "new": 27,
+        "lost": 29,
+        "dead": 14095,
+        "one": 23549,
+        "four": 18076,
+        "changed": 1601
+      },
+      "win@240": {
+        "win": 10783,
+        "new": 73,
+        "lost": 78,
+        "dead": 14108,
+        "one": 23547,
+        "four": 18063,
+        "changed": 3293
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10786,
+        "new": 2,
+        "lost": 4,
+        "dead": 14078,
+        "one": 23545,
+        "four": 18076,
+        "changed": 259
+      },
+      "certificate@15": {
+        "win": 10780,
+        "new": 4,
+        "lost": 12,
+        "dead": 14075,
+        "one": 23553,
+        "four": 18077,
+        "changed": 683
+      },
+      "certificate@45": {
+        "win": 10786,
+        "new": 20,
+        "lost": 22,
+        "dead": 14063,
+        "one": 23567,
+        "four": 18083,
+        "changed": 1783
+      },
+      "certificate@100": {
+        "win": 10792,
+        "new": 44,
+        "lost": 40,
+        "dead": 14060,
+        "one": 23563,
+        "four": 18076,
+        "changed": 3475
+      },
+      "certificate@240": {
+        "win": 10789,
+        "new": 94,
+        "lost": 93,
+        "dead": 14037,
+        "one": 23589,
+        "four": 18095,
+        "changed": 7034
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10782,
+        "new": 6,
+        "lost": 12,
+        "dead": 14070,
+        "one": 23555,
+        "four": 18077,
+        "changed": 668
+      },
+      "blend@15": {
+        "win": 10779,
+        "new": 18,
+        "lost": 27,
+        "dead": 14074,
+        "one": 23568,
+        "four": 18079,
+        "changed": 1790
+      },
+      "blend@45": {
+        "win": 10794,
+        "new": 63,
+        "lost": 57,
+        "dead": 14067,
+        "one": 23590,
+        "four": 18092,
+        "changed": 4405
+      },
+      "blend@100": {
+        "win": 10791,
+        "new": 110,
+        "lost": 107,
+        "dead": 14076,
+        "one": 23626,
+        "four": 18122,
+        "changed": 7715
+      },
+      "blend@240": {
+        "win": 10766,
+        "new": 175,
+        "lost": 197,
+        "dead": 14065,
+        "one": 23660,
+        "four": 18138,
+        "changed": 12374
+      }
+    },
+    "sha": "d184cbcb259981fb5420587b85034ae5c533c4c95c03b374f43438e101577aaf"
+  },
+  {
+    "epoch": 4,
+    "loss": 0.3483889400959015,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10786,
+        "new": 5,
+        "lost": 7,
+        "dead": 14076,
+        "one": 23556,
+        "four": 18078,
+        "changed": 692
+      },
+      "gap@15": {
+        "win": 10782,
+        "new": 11,
+        "lost": 17,
+        "dead": 14071,
+        "one": 23564,
+        "four": 18088,
+        "changed": 1714
+      },
+      "gap@45": {
+        "win": 10796,
+        "new": 32,
+        "lost": 24,
+        "dead": 14056,
+        "one": 23596,
+        "four": 18108,
+        "changed": 4031
+      },
+      "gap@100": {
+        "win": 10809,
+        "new": 65,
+        "lost": 44,
+        "dead": 14032,
+        "one": 23627,
+        "four": 18142,
+        "changed": 6379
+      },
+      "gap@240": {
+        "win": 10786,
+        "new": 95,
+        "lost": 97,
+        "dead": 14022,
+        "one": 23638,
+        "four": 18146,
+        "changed": 9192
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 3,
+        "lost": 3,
+        "dead": 14084,
+        "one": 23544,
+        "four": 18078,
+        "changed": 171
+      },
+      "win@15": {
+        "win": 10782,
+        "new": 5,
+        "lost": 11,
+        "dead": 14084,
+        "one": 23544,
+        "four": 18081,
+        "changed": 405
+      },
+      "win@45": {
+        "win": 10782,
+        "new": 15,
+        "lost": 21,
+        "dead": 14082,
+        "one": 23549,
+        "four": 18079,
+        "changed": 1100
+      },
+      "win@100": {
+        "win": 10788,
+        "new": 34,
+        "lost": 34,
+        "dead": 14077,
+        "one": 23555,
+        "four": 18082,
+        "changed": 2163
+      },
+      "win@240": {
+        "win": 10788,
+        "new": 75,
+        "lost": 75,
+        "dead": 14093,
+        "one": 23553,
+        "four": 18066,
+        "changed": 4227
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10787,
+        "new": 2,
+        "lost": 3,
+        "dead": 14078,
+        "one": 23551,
+        "four": 18077,
+        "changed": 240
+      },
+      "certificate@15": {
+        "win": 10781,
+        "new": 4,
+        "lost": 11,
+        "dead": 14075,
+        "one": 23557,
+        "four": 18083,
+        "changed": 598
+      },
+      "certificate@45": {
+        "win": 10784,
+        "new": 17,
+        "lost": 21,
+        "dead": 14067,
+        "one": 23552,
+        "four": 18073,
+        "changed": 1517
+      },
+      "certificate@100": {
+        "win": 10790,
+        "new": 39,
+        "lost": 37,
+        "dead": 14047,
+        "one": 23566,
+        "four": 18081,
+        "changed": 3050
+      },
+      "certificate@240": {
+        "win": 10795,
+        "new": 78,
+        "lost": 71,
+        "dead": 14037,
+        "one": 23577,
+        "four": 18094,
+        "changed": 5887
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10779,
+        "new": 5,
+        "lost": 14,
+        "dead": 14072,
+        "one": 23561,
+        "four": 18077,
+        "changed": 610
+      },
+      "blend@15": {
+        "win": 10783,
+        "new": 19,
+        "lost": 24,
+        "dead": 14068,
+        "one": 23566,
+        "four": 18081,
+        "changed": 1590
+      },
+      "blend@45": {
+        "win": 10797,
+        "new": 54,
+        "lost": 45,
+        "dead": 14046,
+        "one": 23609,
+        "four": 18106,
+        "changed": 3906
+      },
+      "blend@100": {
+        "win": 10787,
+        "new": 90,
+        "lost": 91,
+        "dead": 14044,
+        "one": 23632,
+        "four": 18122,
+        "changed": 6725
+      },
+      "blend@240": {
+        "win": 10786,
+        "new": 146,
+        "lost": 148,
+        "dead": 14024,
+        "one": 23666,
+        "four": 18176,
+        "changed": 10590
+      }
+    },
+    "sha": "122bcd04a4e9de213ac1187df30bce9beb3a534a65f1b3080f7077bdbc298f00"
+  },
+  {
+    "epoch": 5,
+    "loss": 0.346497118473053,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10787,
+        "new": 5,
+        "lost": 6,
+        "dead": 14075,
+        "one": 23562,
+        "four": 18081,
+        "changed": 823
+      },
+      "gap@15": {
+        "win": 10784,
+        "new": 15,
+        "lost": 19,
+        "dead": 14071,
+        "one": 23566,
+        "four": 18087,
+        "changed": 2128
+      },
+      "gap@45": {
+        "win": 10802,
+        "new": 47,
+        "lost": 33,
+        "dead": 14060,
+        "one": 23616,
+        "four": 18122,
+        "changed": 5115
+      },
+      "gap@100": {
+        "win": 10803,
+        "new": 83,
+        "lost": 68,
+        "dead": 14039,
+        "one": 23645,
+        "four": 18143,
+        "changed": 8110
+      },
+      "gap@240": {
+        "win": 10792,
+        "new": 130,
+        "lost": 126,
+        "dead": 14023,
+        "one": 23689,
+        "four": 18162,
+        "changed": 11896
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 3,
+        "lost": 3,
+        "dead": 14084,
+        "one": 23548,
+        "four": 18078,
+        "changed": 155
+      },
+      "win@15": {
+        "win": 10785,
+        "new": 6,
+        "lost": 9,
+        "dead": 14082,
+        "one": 23547,
+        "four": 18081,
+        "changed": 346
+      },
+      "win@45": {
+        "win": 10783,
+        "new": 16,
+        "lost": 21,
+        "dead": 14088,
+        "one": 23558,
+        "four": 18083,
+        "changed": 988
+      },
+      "win@100": {
+        "win": 10793,
+        "new": 39,
+        "lost": 34,
+        "dead": 14089,
+        "one": 23564,
+        "four": 18086,
+        "changed": 1932
+      },
+      "win@240": {
+        "win": 10794,
+        "new": 81,
+        "lost": 75,
+        "dead": 14096,
+        "one": 23569,
+        "four": 18084,
+        "changed": 3633
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10786,
+        "new": 2,
+        "lost": 4,
+        "dead": 14079,
+        "one": 23552,
+        "four": 18080,
+        "changed": 264
+      },
+      "certificate@15": {
+        "win": 10780,
+        "new": 6,
+        "lost": 14,
+        "dead": 14073,
+        "one": 23553,
+        "four": 18081,
+        "changed": 670
+      },
+      "certificate@45": {
+        "win": 10790,
+        "new": 24,
+        "lost": 22,
+        "dead": 14063,
+        "one": 23559,
+        "four": 18082,
+        "changed": 1802
+      },
+      "certificate@100": {
+        "win": 10791,
+        "new": 48,
+        "lost": 45,
+        "dead": 14044,
+        "one": 23576,
+        "four": 18093,
+        "changed": 3517
+      },
+      "certificate@240": {
+        "win": 10790,
+        "new": 97,
+        "lost": 95,
+        "dead": 14010,
+        "one": 23600,
+        "four": 18118,
+        "changed": 6765
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10784,
+        "new": 8,
+        "lost": 12,
+        "dead": 14071,
+        "one": 23563,
+        "four": 18081,
+        "changed": 731
+      },
+      "blend@15": {
+        "win": 10787,
+        "new": 25,
+        "lost": 26,
+        "dead": 14071,
+        "one": 23583,
+        "four": 18094,
+        "changed": 1947
+      },
+      "blend@45": {
+        "win": 10802,
+        "new": 74,
+        "lost": 60,
+        "dead": 14049,
+        "one": 23623,
+        "four": 18116,
+        "changed": 4789
+      },
+      "blend@100": {
+        "win": 10796,
+        "new": 132,
+        "lost": 124,
+        "dead": 14056,
+        "one": 23650,
+        "four": 18142,
+        "changed": 8171
+      },
+      "blend@240": {
+        "win": 10769,
+        "new": 201,
+        "lost": 220,
+        "dead": 14045,
+        "one": 23701,
+        "four": 18168,
+        "changed": 12694
+      }
+    },
+    "sha": "20458f2b425c24540d8e294c06058a5738280b24a5775de3fee3aead26beb67e"
+  },
+  {
+    "epoch": 6,
+    "loss": 0.3444688022136688,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10783,
+        "new": 5,
+        "lost": 10,
+        "dead": 14076,
+        "one": 23561,
+        "four": 18080,
+        "changed": 775
+      },
+      "gap@15": {
+        "win": 10783,
+        "new": 13,
+        "lost": 18,
+        "dead": 14070,
+        "one": 23569,
+        "four": 18087,
+        "changed": 2025
+      },
+      "gap@45": {
+        "win": 10792,
+        "new": 36,
+        "lost": 32,
+        "dead": 14059,
+        "one": 23616,
+        "four": 18112,
+        "changed": 4921
+      },
+      "gap@100": {
+        "win": 10799,
+        "new": 72,
+        "lost": 61,
+        "dead": 14045,
+        "one": 23632,
+        "four": 18143,
+        "changed": 7924
+      },
+      "gap@240": {
+        "win": 10801,
+        "new": 114,
+        "lost": 101,
+        "dead": 14050,
+        "one": 23689,
+        "four": 18166,
+        "changed": 11620
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 3,
+        "lost": 3,
+        "dead": 14085,
+        "one": 23547,
+        "four": 18077,
+        "changed": 156
+      },
+      "win@15": {
+        "win": 10785,
+        "new": 7,
+        "lost": 10,
+        "dead": 14085,
+        "one": 23548,
+        "four": 18079,
+        "changed": 340
+      },
+      "win@45": {
+        "win": 10782,
+        "new": 14,
+        "lost": 20,
+        "dead": 14087,
+        "one": 23551,
+        "four": 18083,
+        "changed": 970
+      },
+      "win@100": {
+        "win": 10788,
+        "new": 34,
+        "lost": 34,
+        "dead": 14092,
+        "one": 23551,
+        "four": 18078,
+        "changed": 1875
+      },
+      "win@240": {
+        "win": 10790,
+        "new": 88,
+        "lost": 86,
+        "dead": 14104,
+        "one": 23553,
+        "four": 18075,
+        "changed": 3676
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10785,
+        "new": 2,
+        "lost": 5,
+        "dead": 14076,
+        "one": 23551,
+        "four": 18077,
+        "changed": 253
+      },
+      "certificate@15": {
+        "win": 10783,
+        "new": 6,
+        "lost": 11,
+        "dead": 14073,
+        "one": 23555,
+        "four": 18082,
+        "changed": 616
+      },
+      "certificate@45": {
+        "win": 10782,
+        "new": 19,
+        "lost": 25,
+        "dead": 14062,
+        "one": 23563,
+        "four": 18081,
+        "changed": 1628
+      },
+      "certificate@100": {
+        "win": 10780,
+        "new": 36,
+        "lost": 44,
+        "dead": 14049,
+        "one": 23574,
+        "four": 18086,
+        "changed": 3173
+      },
+      "certificate@240": {
+        "win": 10804,
+        "new": 84,
+        "lost": 68,
+        "dead": 14025,
+        "one": 23600,
+        "four": 18106,
+        "changed": 5898
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10780,
+        "new": 5,
+        "lost": 13,
+        "dead": 14071,
+        "one": 23563,
+        "four": 18077,
+        "changed": 686
+      },
+      "blend@15": {
+        "win": 10790,
+        "new": 23,
+        "lost": 21,
+        "dead": 14069,
+        "one": 23583,
+        "four": 18089,
+        "changed": 1797
+      },
+      "blend@45": {
+        "win": 10792,
+        "new": 59,
+        "lost": 55,
+        "dead": 14059,
+        "one": 23620,
+        "four": 18111,
+        "changed": 4337
+      },
+      "blend@100": {
+        "win": 10793,
+        "new": 104,
+        "lost": 99,
+        "dead": 14056,
+        "one": 23652,
+        "four": 18129,
+        "changed": 7261
+      },
+      "blend@240": {
+        "win": 10775,
+        "new": 180,
+        "lost": 193,
+        "dead": 14055,
+        "one": 23697,
+        "four": 18159,
+        "changed": 11269
+      }
+    },
+    "sha": "bb62d728ce6800edeb96dcef01a456df5e8a0d4d51e3757a4a4d631f2606d9f9"
+  },
+  {
+    "epoch": 7,
+    "loss": 0.34299010038375854,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10783,
+        "new": 5,
+        "lost": 10,
+        "dead": 14073,
+        "one": 23559,
+        "four": 18077,
+        "changed": 632
+      },
+      "gap@15": {
+        "win": 10783,
+        "new": 13,
+        "lost": 18,
+        "dead": 14066,
+        "one": 23574,
+        "four": 18093,
+        "changed": 1659
+      },
+      "gap@45": {
+        "win": 10792,
+        "new": 40,
+        "lost": 36,
+        "dead": 14051,
+        "one": 23610,
+        "four": 18117,
+        "changed": 4215
+      },
+      "gap@100": {
+        "win": 10798,
+        "new": 77,
+        "lost": 67,
+        "dead": 14023,
+        "one": 23647,
+        "four": 18151,
+        "changed": 7318
+      },
+      "gap@240": {
+        "win": 10793,
+        "new": 122,
+        "lost": 117,
+        "dead": 13996,
+        "one": 23697,
+        "four": 18163,
+        "changed": 11529
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10789,
+        "new": 4,
+        "lost": 3,
+        "dead": 14083,
+        "one": 23550,
+        "four": 18080,
+        "changed": 166
+      },
+      "win@15": {
+        "win": 10783,
+        "new": 6,
+        "lost": 11,
+        "dead": 14081,
+        "one": 23547,
+        "four": 18079,
+        "changed": 380
+      },
+      "win@45": {
+        "win": 10781,
+        "new": 14,
+        "lost": 21,
+        "dead": 14080,
+        "one": 23557,
+        "four": 18082,
+        "changed": 1063
+      },
+      "win@100": {
+        "win": 10792,
+        "new": 43,
+        "lost": 39,
+        "dead": 14078,
+        "one": 23562,
+        "four": 18089,
+        "changed": 2043
+      },
+      "win@240": {
+        "win": 10789,
+        "new": 87,
+        "lost": 86,
+        "dead": 14079,
+        "one": 23555,
+        "four": 18078,
+        "changed": 3940
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10784,
+        "new": 2,
+        "lost": 6,
+        "dead": 14078,
+        "one": 23551,
+        "four": 18079,
+        "changed": 275
+      },
+      "certificate@15": {
+        "win": 10782,
+        "new": 7,
+        "lost": 13,
+        "dead": 14073,
+        "one": 23554,
+        "four": 18082,
+        "changed": 701
+      },
+      "certificate@45": {
+        "win": 10784,
+        "new": 20,
+        "lost": 24,
+        "dead": 14063,
+        "one": 23557,
+        "four": 18085,
+        "changed": 1789
+      },
+      "certificate@100": {
+        "win": 10784,
+        "new": 45,
+        "lost": 49,
+        "dead": 14047,
+        "one": 23564,
+        "four": 18090,
+        "changed": 3538
+      },
+      "certificate@240": {
+        "win": 10784,
+        "new": 87,
+        "lost": 91,
+        "dead": 14011,
+        "one": 23592,
+        "four": 18109,
+        "changed": 6639
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10781,
+        "new": 7,
+        "lost": 14,
+        "dead": 14067,
+        "one": 23564,
+        "four": 18080,
+        "changed": 735
+      },
+      "blend@15": {
+        "win": 10792,
+        "new": 25,
+        "lost": 21,
+        "dead": 14059,
+        "one": 23586,
+        "four": 18099,
+        "changed": 1917
+      },
+      "blend@45": {
+        "win": 10794,
+        "new": 64,
+        "lost": 58,
+        "dead": 14041,
+        "one": 23626,
+        "four": 18122,
+        "changed": 4663
+      },
+      "blend@100": {
+        "win": 10789,
+        "new": 121,
+        "lost": 120,
+        "dead": 14034,
+        "one": 23672,
+        "four": 18146,
+        "changed": 8069
+      },
+      "blend@240": {
+        "win": 10754,
+        "new": 188,
+        "lost": 222,
+        "dead": 14010,
+        "one": 23696,
+        "four": 18162,
+        "changed": 12600
+      }
+    },
+    "sha": "c92efd2661b9b1564b8e7e0270534c7eb72640b0c4fadb2ba903237b95570ec7"
+  },
+  {
+    "epoch": 8,
+    "loss": 0.3415830433368683,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10785,
+        "new": 5,
+        "lost": 8,
+        "dead": 14077,
+        "one": 23558,
+        "four": 18080,
+        "changed": 579
+      },
+      "gap@15": {
+        "win": 10783,
+        "new": 13,
+        "lost": 18,
+        "dead": 14068,
+        "one": 23573,
+        "four": 18093,
+        "changed": 1547
+      },
+      "gap@45": {
+        "win": 10790,
+        "new": 33,
+        "lost": 31,
+        "dead": 14055,
+        "one": 23609,
+        "four": 18116,
+        "changed": 3863
+      },
+      "gap@100": {
+        "win": 10791,
+        "new": 65,
+        "lost": 62,
+        "dead": 14025,
+        "one": 23635,
+        "four": 18137,
+        "changed": 6660
+      },
+      "gap@240": {
+        "win": 10789,
+        "new": 103,
+        "lost": 102,
+        "dead": 14019,
+        "one": 23690,
+        "four": 18147,
+        "changed": 10310
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 4,
+        "lost": 4,
+        "dead": 14084,
+        "one": 23549,
+        "four": 18076,
+        "changed": 156
+      },
+      "win@15": {
+        "win": 10781,
+        "new": 6,
+        "lost": 13,
+        "dead": 14083,
+        "one": 23546,
+        "four": 18076,
+        "changed": 365
+      },
+      "win@45": {
+        "win": 10783,
+        "new": 16,
+        "lost": 21,
+        "dead": 14089,
+        "one": 23545,
+        "four": 18078,
+        "changed": 987
+      },
+      "win@100": {
+        "win": 10793,
+        "new": 39,
+        "lost": 34,
+        "dead": 14083,
+        "one": 23559,
+        "four": 18083,
+        "changed": 1943
+      },
+      "win@240": {
+        "win": 10793,
+        "new": 77,
+        "lost": 72,
+        "dead": 14087,
+        "one": 23548,
+        "four": 18083,
+        "changed": 3690
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10786,
+        "new": 2,
+        "lost": 4,
+        "dead": 14079,
+        "one": 23550,
+        "four": 18079,
+        "changed": 261
+      },
+      "certificate@15": {
+        "win": 10781,
+        "new": 5,
+        "lost": 12,
+        "dead": 14074,
+        "one": 23553,
+        "four": 18083,
+        "changed": 648
+      },
+      "certificate@45": {
+        "win": 10784,
+        "new": 19,
+        "lost": 23,
+        "dead": 14064,
+        "one": 23557,
+        "four": 18081,
+        "changed": 1694
+      },
+      "certificate@100": {
+        "win": 10786,
+        "new": 38,
+        "lost": 40,
+        "dead": 14044,
+        "one": 23560,
+        "four": 18087,
+        "changed": 3288
+      },
+      "certificate@240": {
+        "win": 10782,
+        "new": 67,
+        "lost": 73,
+        "dead": 14023,
+        "one": 23589,
+        "four": 18102,
+        "changed": 6067
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10780,
+        "new": 5,
+        "lost": 13,
+        "dead": 14069,
+        "one": 23562,
+        "four": 18079,
+        "changed": 671
+      },
+      "blend@15": {
+        "win": 10788,
+        "new": 24,
+        "lost": 24,
+        "dead": 14065,
+        "one": 23577,
+        "four": 18091,
+        "changed": 1813
+      },
+      "blend@45": {
+        "win": 10795,
+        "new": 57,
+        "lost": 50,
+        "dead": 14049,
+        "one": 23614,
+        "four": 18118,
+        "changed": 4340
+      },
+      "blend@100": {
+        "win": 10800,
+        "new": 107,
+        "lost": 95,
+        "dead": 14051,
+        "one": 23644,
+        "four": 18142,
+        "changed": 7309
+      },
+      "blend@240": {
+        "win": 10776,
+        "new": 162,
+        "lost": 174,
+        "dead": 14029,
+        "one": 23691,
+        "four": 18175,
+        "changed": 11218
+      }
+    },
+    "sha": "823df7a8744a502d39da8cb04938762fde11dd3cc5c2b18d1f502656c8b040d9"
+  },
+  {
+    "epoch": 9,
+    "loss": 0.3395647704601288,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10787,
+        "new": 5,
+        "lost": 6,
+        "dead": 14074,
+        "one": 23562,
+        "four": 18083,
+        "changed": 557
+      },
+      "gap@15": {
+        "win": 10784,
+        "new": 13,
+        "lost": 17,
+        "dead": 14068,
+        "one": 23569,
+        "four": 18091,
+        "changed": 1481
+      },
+      "gap@45": {
+        "win": 10798,
+        "new": 43,
+        "lost": 33,
+        "dead": 14048,
+        "one": 23618,
+        "four": 18123,
+        "changed": 3779
+      },
+      "gap@100": {
+        "win": 10798,
+        "new": 74,
+        "lost": 64,
+        "dead": 14020,
+        "one": 23654,
+        "four": 18140,
+        "changed": 6808
+      },
+      "gap@240": {
+        "win": 10772,
+        "new": 113,
+        "lost": 129,
+        "dead": 13988,
+        "one": 23695,
+        "four": 18141,
+        "changed": 11176
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10788,
+        "new": 4,
+        "lost": 4,
+        "dead": 14083,
+        "one": 23550,
+        "four": 18078,
+        "changed": 158
+      },
+      "win@15": {
+        "win": 10783,
+        "new": 7,
+        "lost": 12,
+        "dead": 14081,
+        "one": 23545,
+        "four": 18078,
+        "changed": 354
+      },
+      "win@45": {
+        "win": 10786,
+        "new": 19,
+        "lost": 21,
+        "dead": 14082,
+        "one": 23548,
+        "four": 18081,
+        "changed": 976
+      },
+      "win@100": {
+        "win": 10794,
+        "new": 40,
+        "lost": 34,
+        "dead": 14082,
+        "one": 23557,
+        "four": 18088,
+        "changed": 1913
+      },
+      "win@240": {
+        "win": 10789,
+        "new": 83,
+        "lost": 82,
+        "dead": 14085,
+        "one": 23569,
+        "four": 18094,
+        "changed": 3721
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10786,
+        "new": 2,
+        "lost": 4,
+        "dead": 14077,
+        "one": 23552,
+        "four": 18079,
+        "changed": 279
+      },
+      "certificate@15": {
+        "win": 10784,
+        "new": 6,
+        "lost": 10,
+        "dead": 14072,
+        "one": 23554,
+        "four": 18085,
+        "changed": 649
+      },
+      "certificate@45": {
+        "win": 10784,
+        "new": 19,
+        "lost": 23,
+        "dead": 14060,
+        "one": 23558,
+        "four": 18087,
+        "changed": 1664
+      },
+      "certificate@100": {
+        "win": 10788,
+        "new": 43,
+        "lost": 43,
+        "dead": 14039,
+        "one": 23581,
+        "four": 18113,
+        "changed": 3284
+      },
+      "certificate@240": {
+        "win": 10790,
+        "new": 80,
+        "lost": 78,
+        "dead": 14005,
+        "one": 23597,
+        "four": 18104,
+        "changed": 6323
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10781,
+        "new": 6,
+        "lost": 13,
+        "dead": 14071,
+        "one": 23560,
+        "four": 18079,
+        "changed": 695
+      },
+      "blend@15": {
+        "win": 10789,
+        "new": 21,
+        "lost": 20,
+        "dead": 14061,
+        "one": 23580,
+        "four": 18093,
+        "changed": 1802
+      },
+      "blend@45": {
+        "win": 10795,
+        "new": 61,
+        "lost": 54,
+        "dead": 14046,
+        "one": 23612,
+        "four": 18118,
+        "changed": 4457
+      },
+      "blend@100": {
+        "win": 10790,
+        "new": 115,
+        "lost": 113,
+        "dead": 14028,
+        "one": 23669,
+        "four": 18139,
+        "changed": 7847
+      },
+      "blend@240": {
+        "win": 10766,
+        "new": 188,
+        "lost": 210,
+        "dead": 13998,
+        "one": 23711,
+        "four": 18173,
+        "changed": 12411
+      }
+    },
+    "sha": "aafd5fd9b1b9531ee5c271477894dc953d100fe24449ce5b95b7f0dd5ac33627"
+  },
+  {
+    "epoch": 10,
+    "loss": 0.33891016244888306,
+    "scores": {
+      "gap@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "gap@5": {
+        "win": 10784,
+        "new": 7,
+        "lost": 11,
+        "dead": 14076,
+        "one": 23558,
+        "four": 18079,
+        "changed": 599
+      },
+      "gap@15": {
+        "win": 10783,
+        "new": 13,
+        "lost": 18,
+        "dead": 14068,
+        "one": 23572,
+        "four": 18090,
+        "changed": 1587
+      },
+      "gap@45": {
+        "win": 10788,
+        "new": 42,
+        "lost": 42,
+        "dead": 14051,
+        "one": 23619,
+        "four": 18116,
+        "changed": 4025
+      },
+      "gap@100": {
+        "win": 10786,
+        "new": 73,
+        "lost": 75,
+        "dead": 14022,
+        "one": 23650,
+        "four": 18133,
+        "changed": 7088
+      },
+      "gap@240": {
+        "win": 10777,
+        "new": 119,
+        "lost": 130,
+        "dead": 13992,
+        "one": 23705,
+        "four": 18151,
+        "changed": 11425
+      },
+      "win@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "win@5": {
+        "win": 10786,
+        "new": 4,
+        "lost": 6,
+        "dead": 14083,
+        "one": 23550,
+        "four": 18077,
+        "changed": 159
+      },
+      "win@15": {
+        "win": 10779,
+        "new": 6,
+        "lost": 15,
+        "dead": 14082,
+        "one": 23548,
+        "four": 18079,
+        "changed": 357
+      },
+      "win@45": {
+        "win": 10785,
+        "new": 19,
+        "lost": 22,
+        "dead": 14082,
+        "one": 23547,
+        "four": 18084,
+        "changed": 995
+      },
+      "win@100": {
+        "win": 10792,
+        "new": 40,
+        "lost": 36,
+        "dead": 14086,
+        "one": 23557,
+        "four": 18091,
+        "changed": 1939
+      },
+      "win@240": {
+        "win": 10801,
+        "new": 85,
+        "lost": 72,
+        "dead": 14078,
+        "one": 23572,
+        "four": 18102,
+        "changed": 3663
+      },
+      "certificate@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "certificate@5": {
+        "win": 10785,
+        "new": 2,
+        "lost": 5,
+        "dead": 14079,
+        "one": 23552,
+        "four": 18080,
+        "changed": 268
+      },
+      "certificate@15": {
+        "win": 10786,
+        "new": 9,
+        "lost": 11,
+        "dead": 14072,
+        "one": 23558,
+        "four": 18085,
+        "changed": 654
+      },
+      "certificate@45": {
+        "win": 10788,
+        "new": 22,
+        "lost": 22,
+        "dead": 14061,
+        "one": 23563,
+        "four": 18090,
+        "changed": 1705
+      },
+      "certificate@100": {
+        "win": 10787,
+        "new": 46,
+        "lost": 47,
+        "dead": 14043,
+        "one": 23571,
+        "four": 18103,
+        "changed": 3345
+      },
+      "certificate@240": {
+        "win": 10788,
+        "new": 87,
+        "lost": 87,
+        "dead": 14005,
+        "one": 23609,
+        "four": 18110,
+        "changed": 6385
+      },
+      "blend@0": {
+        "win": 10788,
+        "new": 0,
+        "lost": 0,
+        "dead": 14085,
+        "one": 23542,
+        "four": 18075,
+        "changed": 0
+      },
+      "blend@5": {
+        "win": 10780,
+        "new": 7,
+        "lost": 15,
+        "dead": 14072,
+        "one": 23560,
+        "four": 18082,
+        "changed": 700
+      },
+      "blend@15": {
+        "win": 10790,
+        "new": 24,
+        "lost": 22,
+        "dead": 14066,
+        "one": 23578,
+        "four": 18094,
+        "changed": 1848
+      },
+      "blend@45": {
+        "win": 10799,
+        "new": 69,
+        "lost": 58,
+        "dead": 14044,
+        "one": 23621,
+        "four": 18122,
+        "changed": 4535
+      },
+      "blend@100": {
+        "win": 10792,
+        "new": 122,
+        "lost": 118,
+        "dead": 14020,
+        "one": 23668,
+        "four": 18147,
+        "changed": 7956
+      },
+      "blend@240": {
+        "win": 10754,
+        "new": 178,
+        "lost": 212,
+        "dead": 14007,
+        "one": 23711,
+        "four": 18169,
+        "changed": 12539
+      }
+    },
+    "sha": "53df2f4f7d5c58c47ae71b781a19bc5937f7caba297cae8d4d1d704dac1e0552"
+  }
+]

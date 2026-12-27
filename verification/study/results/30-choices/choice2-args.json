@@ -1,0 +1,52 @@
+{
+  "args": {
+    "out": "out\\study\\choice2",
+    "train": "out\\study\\alt-train",
+    "test": "out\\study\\alt-val",
+    "games": 16384,
+    "check": 4096,
+    "epochs": 10,
+    "batch": 768,
+    "seed": 5725109,
+    "lr": 0.0018,
+    "proof": 0.6,
+    "terminal": 1.0,
+    "aux": 0.6,
+    "swing": 1.7,
+    "init": null
+  },
+  "train": {
+    "data": "out/study/alt-train",
+    "games": 16384,
+    "positions": 136615,
+    "actions": 1504743,
+    "trials": 978107,
+    "actual_repairable": 5648,
+    "actual_outside": 726,
+    "actual_games": 1510,
+    "distinct": 14338,
+    "complete": 121589,
+    "actual_different": 955,
+    "repairable": 5618,
+    "positions_sha": "e0bdda1c6036c2ffb1c2986e2a3f43e01f33644b1cd8ab06eca5ef82d28dd87b",
+    "choices_sha": "b6122a42789488ada8af234ea09a43a1cbb70fdcfe0dc483b452a4b5d6f0fe2d"
+  },
+  "test": {
+    "data": "out/study/alt-val",
+    "games": 4096,
+    "positions": 35154,
+    "actions": 386319,
+    "trials": 250379,
+    "actual_repairable": 1484,
+    "actual_outside": 165,
+    "actual_games": 376,
+    "distinct": 3826,
+    "complete": 31363,
+    "actual_different": 226,
+    "repairable": 1482,
+    "positions_sha": "944ba7c5d98f149042e409d72bfbb19e1ba8380e67df207d98fe4fb006e6037e",
+    "choices_sha": "9a241932670337c4617eb091479a28db7aac4c283f8a3205e2f4f5015d06a093"
+  },
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 5070 Ti"
+}

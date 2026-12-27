@@ -2,6 +2,7 @@
 // The reference gets only immediate blockers, never transitive closure.
 #include "screen.hpp"
 #include "gpu/frontier.hpp"
+#include "gpu/rescue.hpp"
 #include <iostream>
 #include <random>
 #include <stdexcept>
@@ -33,7 +34,7 @@ struct Board {
 }
 int main(){
   std::mt19937 gen(118234105);
-  int tested=0,stopped=0,flat=0;
+  int tested=0,stopped=0,flat=0,probes=0,improved=0;
   for(int k=0;k<16000;k++){
     Frontier q;
     lane::Closures<__uint128_t> wide;
@@ -70,6 +71,21 @@ int main(){
       bool hit=c==2;
       c=hit?0:c+1;
       int expected=8*hit+r.after(Set(1)<<i,n+1-3*hit,q.horizon-hit);
+      if(k<8000&&r.n<=11){
+        anticipate::Gain gain;
+        if(!anticipate::Gain::calculate(q,i,types,result,1000000,gain))
+          throw std::runtime_error("missing marginal");
+        for(int t=0;t<types;++t){
+          Board extra=r;
+          extra.parents[r.n]=Set(1)<<i;
+          extra.kind[r.n]=t;
+          extra.n=r.n+1;
+          extra.values.assign(1u<<extra.n,0);
+          int full=8*hit+extra.after(Set(1)<<i,n+1-3*hit,q.horizon-hit);
+          if(full/8-expected/8!=gain.extra[t])throw std::runtime_error("extra tile mismatch");
+          ++probes;improved+=full/8>expected/8;
+        }
+      }
       c=hit?2:c-1;
       if(result!=expected)throw std::runtime_error("closure mismatch "+std::to_string(k)+
                  " action "+std::to_string(i)+" scores "+std::to_string(result)+"/"+std::to_string(expected));
@@ -80,5 +96,6 @@ int main(){
   q.horizon=3;q.size=64;q.limit=1;
   for(int i=0;i<64;i++)q.add(i,i%2,0);
   if(q.first(63)||!q.exhausted)throw std::runtime_error("budget");
+  std::cout<<probes<<" marginal comparisons, "<<improved<<" beneficial bonuses\n";
   std::cout<<tested<<" legal first choices ("<<flat<<" flat), "<<stopped<<" illegal, 16000 DAGs, cutoff checked\n";
 }

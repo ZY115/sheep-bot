@@ -5,6 +5,7 @@
 #include "frontier.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
+#include "rescue.hpp"
 #include "messages.hpp"
 #include "timing.hpp"
 #include "height.hpp"
@@ -25,6 +26,7 @@ struct Flow {
   int horizon=0,kind=0,pressure=3,effort=256;
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
+  anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
   float strength=1.f;
   int riskMode=2;
@@ -73,6 +75,8 @@ struct Flow {
       if(!messages->load(path)||strength<0||strength>5||pair)
         throw std::runtime_error("invalid edge model");
     }
+    advice.load(option,specified);
+    if(advice.reader&&advice.turn&&chain)throw std::runtime_error("online forecasts require one step at a time");
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
        chain<0||chain>5||span<1||span>12||margin<0||margin>100||stop<1||stop>6)
@@ -414,6 +418,7 @@ struct Flow {
   template<class Params,class Result>
   bool decide(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg)const{
     if(!rank(original,kinds,cfg,result.c))return false;
+    if(advice.reader)advice.adjust(original,kinds,result.c);
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;
     result.line={chosen};

@@ -346,6 +346,17 @@ for base in ('vs16000n3','vs16000cn3'):
                     ARMS[key]=with_flow(base,RISK=f'out/study/choice{series}/risk-{stage}.bin',
                                         CRITERION=mode,PREFERENCE=scale*100)
 
+for version,stage in [(1,6),(2,8),(3,6),(3,10),(4,8),(5,10)]:
+    src=f'out/study/reader{version}/symbol-{stage}.bin'
+    for aim in range(1,7):
+        for weight in (0,3,10,30,80,1000):
+            for dim in (0,25):
+                base='vs16000n3'
+                arm=f'{base}b{version}h{stage}a{aim}g{weight}d{dim}'
+                ARMS[arm]=with_flow(base,READER=src,AIM=aim,BELIEVE=weight*100,UNLIT=dim)
+                ARMS[arm+'u']=with_flow(arm,DIARY=0)
+                ARMS[arm+'c']=with_flow('vs16000cn3',READER=src,AIM=aim,BELIEVE=weight*100,UNLIT=dim,DIARY=0)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

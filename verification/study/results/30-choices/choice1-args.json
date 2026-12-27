@@ -1,0 +1,46 @@
+{
+  "args": {
+    "out": "out\\study\\choice1",
+    "train": "out\\study\\alt-train",
+    "test": "out\\study\\alt-val",
+    "games": 4096,
+    "check": 4096,
+    "epochs": 6,
+    "batch": 512,
+    "seed": 79511227,
+    "lr": 0.0018,
+    "proof": 0.6,
+    "terminal": 1.0,
+    "aux": 0.6,
+    "swing": 1.7,
+    "init": null
+  },
+  "train": {
+    "data": "out/study/alt-train",
+    "games": 4096,
+    "positions": 33657,
+    "actions": 370325,
+    "trials": 239583,
+    "distinct": 3517,
+    "complete": 30009,
+    "actual_different": 236,
+    "repairable": 1360,
+    "positions_sha": "f5f68c8ff1e438d799a26da82a77e76ff4c0c40b09fed52f4c3525f5ab23fee7",
+    "choices_sha": "dfa423b4b382ed3fc2c5ff993bbcb08557ebe4d89af6043b6e30f9b5f07cc0e6"
+  },
+  "test": {
+    "data": "out/study/alt-val",
+    "games": 4096,
+    "positions": 35154,
+    "actions": 386319,
+    "trials": 250379,
+    "distinct": 3826,
+    "complete": 31363,
+    "actual_different": 226,
+    "repairable": 1482,
+    "positions_sha": "944ba7c5d98f149042e409d72bfbb19e1ba8380e67df207d98fe4fb006e6037e",
+    "choices_sha": "9a241932670337c4617eb091479a28db7aac4c283f8a3205e2f4f5015d06a093"
+  },
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 5070 Ti"
+}
