@@ -1,6 +1,6 @@
 # Sheep Bot · 盲打求解与离线研究
 
-**[后续开发计划和下一次 Windows 会话入口](DEVELOPMENT.md)** · [两台机器的基准数据](benchmark/README.md) · [实机复盘](隐藏牌与救场.md)
+**[Windows 开发计划](DEVELOPMENT.md)** · [问题与改进方向及盲打上限分析](问题与改进方向.md) · [两台机器的基准数据](benchmark/README.md) · [实机复盘](隐藏牌与救场.md)
 
 Windows 负责全部离线试验、训练和性能测试，Mac 负责实际游戏中的识别、决策和点击。两边用 Git 同步同一套 C++20 求解器和经过验证的模型。离线跑分不要求登录游戏。
 
