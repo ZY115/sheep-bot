@@ -12,6 +12,8 @@ struct Flow {
   int merger=0;   // 0: log odds, 1: probability mixture, 2: clipped log odds
   int veto=0,begin=4;
   int chain=0,span=1,margin=0,stop=6;
+  bool partial=true;
+  int ordering=0,burst=0,sense=0;
   double ratio=1.,weight=1.;
   void configure(){
     auto specified=[](const char* name){auto p=std::getenv(name);return p&&*p?p:nullptr;};
@@ -28,6 +30,11 @@ struct Flow {
     weight=option("STUDY_THIRD_WEIGHT",100)*.01;
     veto=option("STUDY_VETO",0);begin=option("STUDY_BEGIN",4);
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
+    partial=option("STUDY_PARTIAL",1)!=0;
+    ordering=option("STUDY_ORDER",0);
+    burst=option("STUDY_BURST",0);sense=option("STUDY_SENSE",0);
+    if(burst<0||burst>3||sense<0||sense>5)throw std::runtime_error("invalid plan controls");
+    if(ordering<0||ordering>2)throw std::runtime_error("invalid action ordering");
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
        chain<0||chain>5||span<1||span>12||margin<0||margin>100||stop<1||stop>6)
@@ -51,7 +58,8 @@ struct Flow {
     float pool[128]={};
     for(int i=0;i<n;++i){
       const auto* x=rows[i].sum;const auto* z=model.publicInputs?x+Whole:nullptr;
-      result[i]=model.context?model.evaluate(x,pool,local.data()+64*i,z):model.evaluate(x,nullptr,nullptr,z);
+      result[i]=model.context?model.evaluate(x,pool,local.data()+64*i,z,rows[i].proof):
+                              model.evaluate(x,nullptr,nullptr,z,rows[i].proof);
     }
     model.rescore(pool,local.data(),result.data(),n);
     return result;
@@ -85,6 +93,8 @@ struct Flow {
     for(int i=0;i<graph.n;++i)projection.pos[i].z=-graph.depth[i];
     for(int i=graph.n;i<graph.m;++i)projection.past[i-graph.n].z=-graph.depth[i];
     if(!graph.extract(projection,legal,rows))return false;
+    if(cfg.model.tactical||other.tactical||third.tactical)
+      for(size_t i=0;i<legal.size();++i)prospects(q,graph.option[legal[i]],rows[i].proof);
     std::vector<float> secondary,tertiary;
     // A calibrated policy can use corrected depth features while policies
     // trained directly on observations consume the original, unmodified rows.
@@ -144,6 +154,40 @@ struct Flow {
     return worst<CAP;
   }
 
+  // Conservative bound on the prefix the client could press without
+  // waiting for a triple to disappear, starting from a *settled* tray.
+  // It is a scheduling hint. Actual acceptance and animation checks
+  // remain exclusively with Player, which may send a shorter prefix.
+  static bool fits(const View& v,const std::vector<int>& line,int add){
+    const int t=v.type[add],held=int(std::count(v.bar.begin(),v.bar.end(),t));
+    int count=0;
+    for(int i:line)count+=v.type[i]==t;
+    if(held+count>=3)return false;
+    const int used=int(v.bar.size()+line.size());
+    if(used<CAP-1)return true;
+    if(used>=CAP)return false;
+    return held==2||(held+count==2&&count==int(line.size()));
+  }
+
+  // Test how much fresh evidence the last tap could bring. Do not infer
+  // the type or exact footprint of an unobserved tile.
+  static int change(const View& v,int i){
+    if(v.pile[i]>0)return 3;
+    if(v.pile[i]==-1)return 0;
+    auto p=v.pos[i];
+    int score=0;
+    for(const auto& f:v.fog)
+      if(std::abs(f[0]-p.x-2)<8&&std::abs(f[1]-p.y-2)<8)return 3;
+    for(int j=0;j<int(v.pos.size());++j)if(!v.lit[j]&&Board::overlap(p,v.pos[j])){
+      bool opens=true;
+      for(int k=0;k<int(v.pos.size());++k)
+        if(k!=i&&v.pos[k].z>v.pos[j].z&&Board::overlap(v.pos[k],v.pos[j])){opens=false;break;}
+      if(opens)return 2;
+      score=1;
+    }
+    return score;
+  }
+
   // Project one public turn. We never rely on the identity of newly exposed
   // cards. An originally dim card can stop the sequence, never join it.
   bool advance(View& v,int i)const{
@@ -175,11 +219,86 @@ struct Flow {
     return !v.pos.empty();
   }
 
+  // An already certified set of bright targets can be taken in any
+  // order. Grouping triples starts their animation sooner while preserving
+  // the set removed, remaining multiset and next observation in the judge.
+  template<class Result>
+  void schedule(const View& v,Result& result)const{
+    if(!ordering||result.line.size()<2)return;
+    auto& line=result.line;
+    int have[K]={},count[K]={},index[K];
+    std::fill_n(index,K,100);
+    for(int t:v.bar)++have[t];
+    for(int j=0;j<int(line.size());++j){
+      int t=v.type[line[j]];++count[t];index[t]=std::min(index[t],j);
+    }
+    const int first=line.front();
+    // Reorder a whole group, or keep the selected first action fixed.
+    std::vector<int> ordered;
+    const int begin=ordering==2;
+    if(begin){ordered.push_back(first);int t=v.type[first];have[t]=(have[t]+1)%3;--count[t];}
+    while(true){
+      int k=-1;
+      for(int t=0;t<K;++t){
+        if(count[t]+have[t]<3)continue;
+        if(k<0||have[t]>have[k]||(have[t]==have[k]&&index[t]<index[k]))k=t;
+      }
+      if(k<0)break;
+      for(int j=begin;j<int(line.size())&&have[k]<3;++j){
+        int i=line[j];
+        if(v.type[i]!=k||std::find(ordered.begin(),ordered.end(),i)!=ordered.end())continue;
+        ordered.push_back(i);++have[k];--count[k];
+      }
+      if(have[k]!=3)throw std::logic_error("inconsistent schedule");
+      have[k]=0;
+    }
+    for(int i:line)if(std::find(ordered.begin(),ordered.end(),i)==ordered.end())ordered.push_back(i);
+    if(ordered.size()!=line.size())throw std::logic_error("schedule length");
+    if(first!=ordered.front()){
+      auto& c=result.c;
+      auto chosen=std::find_if(c.begin(),c.end(),[&](const auto& x){return x.tile==ordered.front();});
+      if(chosen==c.end())return; // At six slots only an immediate hit is legal.
+      std::rotate(c.begin(),chosen,chosen+1);
+    }
+    line=std::move(ordered);
+  }
+
   template<class Params,class Result>
   bool choose(const View& original,int kinds,const Budget& bud,Result& result,const Params& cfg)const{
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
+    if(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end()){
+      if(original.pos.size()!=original.type.size()||original.lit.size()!=original.type.size()||
+         original.pile.size()!=original.type.size())return false;
+      // An unidentified dim shape is evidence of occupancy, never of a
+      // particular suit. Transfer uncovered quarters to the uncertainty
+      // markers. Preserve the original client indices when returning.
+      View view=original;
+      std::vector<int> id;
+      view.pos.clear();view.lit.clear();view.type.clear();view.pile.clear();
+      for(int i=0;i<int(original.type.size());++i){
+        const auto& p=original.pos[i];
+        if(original.type[i]==UNKNOWN){
+          if(original.lit[i])return false;
+          for(int dx:{0,4})for(int dy:{0,4}){
+            int x=p.x+dx,y=p.y+dy;
+            bool covered=false;
+            for(auto u:original.pos)if(u.z>p.z&&u.x<x+4&&u.y<y+4&&x<u.x+8&&y<u.y+8){covered=true;break;}
+            std::array<int,2> f={x,y};
+            if(!covered&&std::find(view.fog.begin(),view.fog.end(),f)==view.fog.end())view.fog.push_back(f);
+          }
+          continue;
+        }
+        id.push_back(i);view.pos.push_back(p);view.type.push_back(original.type[i]);
+        view.pile.push_back(original.pile[i]);view.lit.push_back(original.lit[i]);
+      }
+      if(!choose(view,kinds,bud,result,cfg))return false;
+      for(auto& c:result.c)c.tile=id[c.tile];
+      for(auto& j:result.line)j=id[j];
+      result.left=std::max(double(result.left),double(original.pos.size()));
+      return true;
+    }
     if(!rank(original,kinds,cfg,result.c))return false;
     result.left=std::max(int(original.pos.size()),240-int(original.past.size()));
     int chosen=result.c.front().tile;
@@ -189,17 +308,28 @@ struct Flow {
     std::vector<int> id(v.pos.size());std::iota(id.begin(),id.end(),0);
     const int limit=std::min(span,bud.most);
     while(int(result.line.size())<limit){
+      const size_t before=v.bar.size();
+      const int risk=sense?change(v,chosen):0;
       if(!advance(v,chosen))break;
+      if(burst==3&&v.bar.size()<before)break;
       id.erase(id.begin()+chosen);
       std::vector<Candidate> next;
       if(!rank(v,kinds,cfg,next))break;
       chosen=next.front().tile;
       int j=id[chosen];
       if(!original.lit[j]||!robust(original,result.line,j))break;
+      if(burst&&!fits(original,result.line,j))break;
+      if(burst==2&&original.bar.size()+result.line.size()>=CAP-1)break;
+      const int held=int(std::count(v.bar.begin(),v.bar.end(),v.type[chosen]));
+      if(held!=2){
+        if((sense==1&&risk==3)||(sense==2&&risk>=2)||(sense==3&&risk&&v.bar.size()>=4)||
+           (sense==4&&v.bar.size()>=4)||(sense==5&&v.bar.size()>=3&&held==0))break;
+      }
       if(next.size()>1&&next[0].prior-next[1].prior<margin*.01f)break;
       if(chain==5&&original.type[j]!=original.type[result.line.back()])break;
       result.line.push_back(j);
     }
+    schedule(original,result);
     return true;
   }
 };

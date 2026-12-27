@@ -8,6 +8,7 @@ constexpr int Side=64,Features=Whole+Side;
 struct Moments {
   enum { Variances=24 };
   float sum[Features]{},square[Variances]{};
+  float proof[ProofFeatures]{};
   int count=0;
   static constexpr int index[Variances]={0,12,40,41,42,43,44,45,46,48,49,50,
       51,57,64,65,68,88,93,96,112,114,116,121};

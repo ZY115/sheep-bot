@@ -148,9 +148,13 @@ for checkpoint in (1500,3000,4500,7500,9000,12000):
 for checkpoint in range(0,17,2):
     ARMS['sk'+str(checkpoint)]=visible(f'out/study/student2/player-{checkpoint}.bin')
     ARMS['st'+str(checkpoint)]=visible(f'out/study/student3/player-{checkpoint}.bin')
+for checkpoint in range(0,21,2):
+    ARMS['su'+str(checkpoint)]=visible(f'out/study/student4/player-{checkpoint}.bin',HEIGHT=HS2,RESTORE=1)
+    ARMS['pf'+str(checkpoint)]=visible(f'out/study/student5/player-{checkpoint}.bin',FLOW=1)
 for checkpoint in range(0,18001,500):
     ARMS['vs'+str(checkpoint)]=visible(f'out/study/vision1/player-{checkpoint}.bin',HEIGHT=HS1,RESTORE=1)
     ARMS['vt'+str(checkpoint)]=visible(f'out/study/vision2/player-{checkpoint}.bin')
+    ARMS['vp'+str(checkpoint)]=visible(f'out/study/vision3/player-{checkpoint}.bin',FLOW=1)
 
 def with_flow(name,**opts):
     return {**ARMS[name],'FLOW':1,**opts}
@@ -174,12 +178,43 @@ flow_variants('sk6','tap')
 flow_variants('sk12','clip')
 flow_variants('st16','pack')
 flow_variants('st8','send')
+flow_variants('st2','zip')
+flow_variants('st10','feed')
+flow_variants('vs3000','go')
+flow_variants('vt2000','set')
 for i,leader in enumerate(('sky4','hz9000','ha3000','sk16','hz7500','ha9000')):
     for j,alternate in enumerate(('sky6','sk16')):
         for method in range(3):
             ARMS[f'mix{i}{j}{method}']=with_flow(leader,OTHER=ARMS[alternate]['AGENT'],MERGE=method)
     for method in range(3):
         ARMS[f'mix{i}2{method}']=with_flow(leader,OTHER=SK1,THIRD=ARMS['sk16']['AGENT'],MERGE=method)
+
+flow_variants('mix301','duet')
+for base in ('tap3','step3','zip3','set3','go3','send3','feed3','duet3','pack3'):
+    for burst in (0,1,2,3):
+        for sense in range(6):
+            ARMS[f'{base}b{burst}e{sense}']=with_flow(base,BURST=burst,SENSE=sense)
+for base in ('pf2','pf4','pf6','pf8','su2','su4'):
+    flow_variants(base,base+'f')
+for family in ('vs','vt','vp','vr'):
+    for step in range(0,20001,500):
+        name=family+str(step)
+        if family=='vr':
+            ARMS[name]=visible(f'out/study/vision4/player-{step}.bin',HEIGHT=HS1,RESTORE=1,FLOW=1)
+        if name not in ARMS:continue
+        for suffix,options in [
+                ('a',{}),('b',dict(STOP=5)),('c',dict(SENSE=3)),('d',dict(SENSE=1)),
+                ('e',dict(BURST=1)),('f',dict(SENSE=4)),('g',dict(BURST=1,SENSE=3)),
+                ('h',dict(MARGIN=45)),('i',dict(MARGIN=70)),('j',dict(SENSE=5))]:
+            ARMS[name+suffix]=with_flow(name,CHAIN=3,SPAN=6,**options)
+        for count in (3,4,5):
+            ARMS[name+'p'+str(count)]=with_flow(name,CHAIN=3,SPAN=count)
+for base in ('tap3','step3','zip3','send3','st2','feed3','duet3','pack3','step3s5'):
+    for order in (1,2):
+        ARMS[f'{base}o{order}']=with_flow(base,ORDER=order)
+for base in ('st2','st8','sk16','sk6','st10','vs3000','vt2000'):
+    for count in (3,4,5,8,10):
+        ARMS[f'{base}x{count}']=with_flow(base,CHAIN=3,SPAN=count,ORDER=1)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

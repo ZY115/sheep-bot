@@ -46,6 +46,7 @@ struct Config {
     project=get("STUDY_PROJECT",0);
     quick=get("STUDY_QUICK",0);
     streamlined=get("STUDY_FLOW",0)!=0;
+    if(model.tactical&&!streamlined)throw std::runtime_error("tactical model needs Flow");
     if(streamlined){
       if(!quick)throw std::runtime_error("flow requires a public projection");
       flow.configure();

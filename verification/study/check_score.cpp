@@ -1,0 +1,34 @@
+// Verify the exported CPU actor on ragged candidate lists from training.
+// Invoke with gpu/check_score.py. No board truth or student targets are read.
+#include "screen.hpp"
+#include "gpu/flow.hpp"
+#include <fstream>
+#include <iostream>
+#include <filesystem>
+using namespace sheep;
+
+int main(int argc,char** argv){
+  if(argc!=4||std::filesystem::exists(argv[3]))return 1;
+  lane::Player model{};
+  if(!model.load(argv[1]))return 2;
+  std::ifstream in(argv[2],std::ios::binary);
+  std::ofstream out(argv[3],std::ios::binary);
+  const int dim=model.tactical?224:model.publicInputs?192:model.plus?128:80;
+  int n=0,cases=0,total=0;
+  while(in.peek()!=EOF){
+    in.read(reinterpret_cast<char*>(&n),4);
+    if(!in||n<1||n>64)return 3;
+    std::vector<lane::Moments> rows(n);
+    for(auto& row:rows){
+      in.read(reinterpret_cast<char*>(row.sum),std::min(dim,192)*4);
+      if(dim>192)in.read(reinterpret_cast<char*>(row.proof),sizeof row.proof);
+    }
+    if(!in)return 4;
+    auto logits=lane::Flow::score(model,rows);
+    out.write(reinterpret_cast<char*>(logits.data()),4*n);
+    ++cases;total+=n;
+  }
+  out.close();
+  std::cout<<dim<<" columns, "<<cases<<" states, "<<total<<" logits\n";
+  return cases&&out?0:5;
+}

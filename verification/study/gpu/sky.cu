@@ -163,6 +163,9 @@ struct Roof {
     }
     a.load=load(a.h,a.n);
     describe(s,a,f);topo.encode(s,a,f);
+#ifdef LANE_TACTICAL
+    prospects(s,a,f+192);
+#endif
     float* z=f+128;
     z[0]=c.size/120.f;z[1]=c.gone/120.f;z[2]=c.open/20.f;
     z[3]=c.level/24.f;z[4]=c.slope*.1f;z[5]=c.repeat*.005f;

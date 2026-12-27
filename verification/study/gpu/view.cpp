@@ -11,10 +11,11 @@
 using namespace sheep;
 struct Frame {
   int tile=-1;
-  float x[lane::Features];
+  float x[lane::Features+lane::ProofFeatures];
 };
 int main(int argc,char**argv){
-  const bool sky=argc==5&&std::string(argv[4])=="--sky";
+  const bool tactical=argc==5&&std::string(argv[4])=="--tactical";
+  const bool sky=tactical||(argc==5&&std::string(argv[4])=="--sky");
   if((argc!=4&&!sky)||std::filesystem::exists(argv[1]))return 1;
   int count=std::stoi(argv[2]);uint64_t seed=std::stoull(argv[3]);
   std::ofstream out(argv[1],std::ios::binary);
@@ -47,12 +48,13 @@ int main(int argc,char**argv){
       float best=-1.e20f;
       int act=-1;
       for(size_t k=0;k<v.lit.size();++k){
-        float x[lane::Features]={};
+        float x[lane::Features+lane::ProofFeatures]={};
         if(!q.features(int(k),x,sky))continue;
         if(sky){
           std::vector<lane::Moments> rows;
           if(!cards.extract(v,{int(k)},rows))return 5;
-          std::memcpy(x,rows[0].sum,sizeof x);
+          std::memcpy(x,rows[0].sum,sizeof rows[0].sum);
+          if(tactical)lane::prospects(cards.q,cards.option[k],x+lane::Features);
         }
         const float score=x[27]+x[68]+4*x[54]+1.5f*x[72]+2*x[40]+x[17]+r.real();
         if(score>best){
@@ -71,7 +73,7 @@ int main(int argc,char**argv){
       ++n;
     }
     total+=n;
-    for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),sky?sizeof(Frame):(lane::D+1)*4);
+    for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),tactical?sizeof(Frame):((sky?lane::Features:lane::D)+1)*4);
   }
   out.close();
   std::cout<<count<<" public projections, "<<total<<" active frames\n";

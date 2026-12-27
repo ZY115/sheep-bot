@@ -8,12 +8,16 @@ import numpy as np
 import torch
 from ppo import Player
 
-def load(prefix,limit=0):
+def load(prefix,limit=0,width=192):
+    if width not in (192,224):raise ValueError('Unexpected public observation width')
     states=np.memmap(str(prefix)+'.states',mode='r',dtype='<i4').reshape(-1,4)
+    path=Path(str(prefix)+'.options')
+    if path.stat().st_size!=int(states[:,2].sum(dtype=np.int64))*2*(width+128):
+        raise ValueError('Incomplete corpus or feature width mismatch')
     if limit:states=states[:limit]
     sizes=states[:,2].astype(np.int64)
     assert 2<=sizes.min() and sizes.max()<=64
-    rows=np.memmap(str(prefix)+'.options',mode='c',dtype='<f2',shape=(int(sizes.sum()),320))
+    rows=np.memmap(path,mode='c',dtype='<f2',shape=(int(sizes.sum()),width+128))
     return states,sizes,rows
 
 @torch.no_grad()

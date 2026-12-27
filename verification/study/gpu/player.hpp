@@ -1,5 +1,6 @@
 #pragma once
 #include "features.h"
+#include "outlook.h"
 #include "core.hpp"
 #include "topology.h"
 #include <cstdio>
@@ -13,19 +14,22 @@ struct Player {
   float fuse[64][64];
   float extra[Whole-D][64];
   float side[64][64];
-  bool context=false,plus=false,publicInputs=false;
+  float proofs[ProofFeatures][64];
+  bool context=false,plus=false,publicInputs=false,tactical=false;
   bool load(const char* path){
     FILE* f=std::fopen(path,"rb");if(!f)return false;
     char header[4]={};
     const bool read=std::fread(header,1,4,f)==4;
-    context=header[3]=='2'||header[3]=='4'||header[3]=='6';
+    context=header[3]=='2'||header[3]=='4'||header[3]=='6'||header[3]=='8';
     plus=header[3]>='3';
     publicInputs=header[3]>='5';
+    tactical=header[3]>='7';
     static_assert(offsetof(Player,fuse)==71240);
     const size_t bytes=offsetof(Player,fuse)+(context?sizeof(fuse):0);
-    bool ok=read && !std::memcmp(header,"LN0",3) && header[3]>='1' && header[3]<='6' &&
+    bool ok=read && !std::memcmp(header,"LN0",3) && header[3]>='1' && header[3]<='8' &&
        std::fread(this,1,bytes,f)==bytes && (!plus||std::fread(extra,1,sizeof extra,f)==sizeof extra) &&
        (!publicInputs||std::fread(side,1,sizeof side,f)==sizeof side) &&
+       (!tactical||std::fread(proofs,1,sizeof proofs,f)==sizeof proofs) &&
        std::fgetc(f)==EOF;
     std::fclose(f);
     return ok;
@@ -45,11 +49,13 @@ struct Player {
     std::memcpy(y,add,64*sizeof(float));
     accumulate(x,weights,y);activate(y);
   }
-  float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr,const float* publicData=nullptr) const {
+  float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr,const float* publicData=nullptr,
+                 const float* proof=nullptr) const {
     float h[64],z[64];
     std::memcpy(h,b,sizeof h);
     accumulate(x,w,h);if(plus)accumulate(x+D,extra,h);
     if(publicInputs&&publicData)accumulate(publicData,side,h);
+    if(tactical&&proof)accumulate(proof,proofs,h);
     activate(h);layer(h,u,d,z);
     float out=bias;
     for(int i=0;i<D;i++)out+=x[i]*prior[i];

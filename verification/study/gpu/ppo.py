@@ -19,9 +19,9 @@ DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self,context=False,plus=False,side=False):
+    def __init__(self,context=False,plus=False,side=False,tactical=False):
         super().__init__()
-        self.first=nn.Linear(192 if side else 128 if plus else D,64)
+        self.first=nn.Linear(224 if tactical else 192 if side else 128 if plus else D,64)
         self.mid=nn.Linear(64,64)
         self.actor=nn.Linear(64,1)
         self.critic=nn.Sequential(nn.Linear(128,64),nn.SiLU(),nn.Linear(64,1))
@@ -141,7 +141,8 @@ def main(args):
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
-    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,plus=args.plus,sky=args.sky)
+    sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,
+                  plus=args.plus,sky=args.sky,tactical=args.tactical)
     if args.height:
         if not args.sky:raise ValueError('Lift the visible graph only')
         # A frozen auxiliary model. Keep correction and policy separate so
@@ -154,13 +155,13 @@ def main(args):
         fields=torch.tensor(chosen,device='cuda')
         keep=torch.tensor([FIELDS.index(i) for i in chosen],device='cuda')
         def restore(x,mask):
-            pred=height(x,mask,True).index_select(2,keep)
+            pred=height(x[:,:,:192],mask,True).index_select(2,keep)
             values=x.index_select(2,fields)
             updated=values+args.gain*(pred-values)
             x.index_copy_(2,fields,updated*mask[:,:,None])
         sim.restore=restore
     validation=sim.load(args.test)
-    net=Player(args.context,args.plus,args.sky).cuda()
+    net=Player(args.context,args.plus,args.sky,args.tactical).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
         delta=sim.dim-params['first.weight'].size(1)
@@ -274,6 +275,7 @@ if __name__=='__main__':
     p.add_argument('--context',action='store_true')
     p.add_argument('--plus',action='store_true')
     p.add_argument('--sky',action='store_true')
+    p.add_argument('--tactical',action='store_true')
     p.add_argument('--height',type=Path)
     p.add_argument('--restore',type=int,choices=(1,2,3),default=2)
     p.add_argument('--gain',type=float,default=1.)

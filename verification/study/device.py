@@ -13,6 +13,7 @@ import statistics
 import sys
 import math
 from dataclasses import replace
+from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 from run import BASE, indexed, sha
@@ -73,6 +74,7 @@ class Session(Pipe):
         self.durations=[]
         self.search=0
         self.length=[]
+        self.records=[]
     def request(self,text,timeout):
         with self.lock:
             t=time.perf_counter()
@@ -81,6 +83,7 @@ class Session(Pipe):
             rows=answer.splitlines()
             self.search+=int(any(r and r[0].isdecimal() and int(r.split()[3])>0 for r in rows))
             self.length.extend(len(r.split())-1 for r in rows if r.startswith('line '))
+            self.records.append((text,answer))
             return answer
 
 
@@ -102,12 +105,36 @@ def replay(args,case,policy):
     if args.freeze:phone.freeze=tuple(args.freeze)
     def trace(text):
         if args.verbose:print(round(phone.now,3),text,flush=True)
-    player=Player(phone,seconds=0,rollouts=240,threads=1,say=trace,moves=0,undos=0,shuffles=0)
+    controller=Player
+    if args.schedule:
+        from schedule import Scheduled
+        controller=Scheduled
+    if args.poll:
+        from schedule import Polled
+        controller=Polled
+    player=controller(phone,seconds=0,rollouts=240,threads=1,say=trace,moves=0,undos=0,shuffles=0)
     player.review_mode='off'
+    profile=defaultdict(lambda:[0,0,0.])
+    def count(name):
+        method=getattr(player,name)
+        def measure(*a,**kw):
+            before=phone.now
+            frames=phone.frames
+            result=method(*a,**kw)
+            key=name
+            if name=='watch':
+                key+='-'+result[0]+('-more' if len(a)>1 and a[1] else '-last')
+            if name=='press':key+='-'+str(len(result))
+            if name=='confirm':key+='-brief' if kw.get('brief') else '-full'
+            totals=profile[key]
+            totals[0]+=1;totals[1]+=phone.frames-frames;totals[2]+=phone.now-before
+            return result
+        setattr(player,name,measure)
+    for key in ('watch','press','confirm'):count(key)
     settings=parameters(policy)
     with Session(args.exe,solver.NET,settings) as session:
         solver.warm(session)
-        session.durations.clear();session.search=0;session.length.clear()
+        session.durations.clear();session.search=0;session.length.clear();session.records.clear()
         player.session=session
         start=time.perf_counter()
         note=''
@@ -116,20 +143,24 @@ def replay(args,case,policy):
             result=type(err).__name__
             note=str(err)[:140]
         wall=time.perf_counter()-start
+    if args.keep:
+        path=args.out.parent/(args.out.stem+'-'+policy+'-'+str(case)+'.frames')
+        with path.open('x',encoding='utf8') as f:
+            for record in session.records:print(json.dumps(record),file=f)
     latency=sorted(session.durations)
     p95=latency[math.ceil(.95*len(latency))-1] if latency else 0
     correct=player.steps+phone.left()==len(cards)
     assert not phone.sent and not player.used and not player.revived
     row=dict(arm=policy,case=case,group=meta['group'],board=meta['sha256'],n=len(cards),
              solver=sha(args.exe),weights={k:sha(v) for k,v in settings.items() if v.endswith('.bin')},
-             seed=args.seed,drop=args.drop,freeze=args.freeze,limit=args.steps,
+             seed=args.seed,drop=args.drop,freeze=args.freeze,limit=args.steps,schedule=args.schedule,poll=args.poll,
              result=result,device=phone.status,steps=player.steps,accepted=len(cards)-phone.left(),
              synchronized=correct,clicks=phone.clicks,wasted=phone.wasted,shots=phone.frames,
              peak=phone.crowd,rail=bool(player.eye.rail),requests=len(latency),
              searches=session.search,plans=len(session.length),offered=sum(session.length),
              device_s=round(phone.now,3),wall_s=round(wall,3),
              median_ms=round(statistics.median(latency),3) if latency else None,p95_ms=round(p95,3),
-             stopped=note)
+             profile={k:[n,m,round(t,3)] for k,(n,m,t) in profile.items()},stopped=note)
     print(json.dumps(row,ensure_ascii=False),flush=True)
     return row
 
@@ -145,6 +176,10 @@ def main():
     p.add_argument('--drop',type=float,default=0.)
     p.add_argument('--freeze',nargs=2,type=float)
     p.add_argument('--verbose',action='store_true')
+    group=p.add_mutually_exclusive_group()
+    group.add_argument('--schedule',action='store_true')
+    group.add_argument('--poll',action='store_true')
+    p.add_argument('--keep',action='store_true',help='Local synthetic public decision requests only')
     a=p.parse_args()
     if os.name=='nt':windows_fonts()
     cv2.setNumThreads(1)

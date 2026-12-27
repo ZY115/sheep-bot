@@ -1,6 +1,8 @@
 // NVRTC translation unit. One CTA per game. features.h is prepended by cuda.py.
 using namespace lane;
-#ifdef LANE_SKY
+#ifdef LANE_TACTICAL
+constexpr int Columns=224;
+#elif defined(LANE_SKY)
 constexpr int Columns=192;
 #elif defined(LANE_PLUS)
 constexpr int Columns=Whole;

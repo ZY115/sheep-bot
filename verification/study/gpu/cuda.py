@@ -49,9 +49,10 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False):
         self.batch=batch
-        self.dim=192 if sky else 128 if plus else 80
+        if tactical and not sky:raise ValueError('Public graph required')
+        self.dim=224 if tactical else 192 if sky else 128 if plus else 80
         surface=surface or sky
         self.device=torch.device('cuda')
         self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
@@ -70,6 +71,7 @@ class Simulator(Kernel):
             self.summary=torch.empty((batch,192),device=self.device,dtype=torch.int32)
         body=(HERE/'lanes.cu').read_bytes()
         if sky:
+            if tactical:source+=b'#define LANE_TACTICAL\n'+(HERE/'outlook.h').read_bytes()+b'\n'
             source+=b'#define LANE_SKY\n'+(HERE/'topology.h').read_bytes()+b'\n'
             body=body.replace(b'// SKYLINE_DATATYPE',(HERE/'sky.cu').read_bytes())
         source+=body

@@ -9,10 +9,15 @@
 #include <iostream>
 using namespace sheep;
 namespace {
+#ifdef LANE_TACTICAL
+constexpr int columns=lane::Features+lane::ProofFeatures;
+#else
+constexpr int columns=lane::Features;
+#endif
 struct Item {
-  _Float16 X[lane::Features],Y[lane::Whole];
+  _Float16 X[columns],Y[lane::Whole];
 };
-static_assert(sizeof(Item)==640);
+static_assert(sizeof(Item)==2*(columns+lane::Whole));
 struct Record {
   int game,step,actions,worlds;
 };
@@ -68,7 +73,12 @@ void game(Corpus& pack,const lane::Player& policy,int id,uint64_t seed,int spaci
         auto observe=[&]{
           if(!many){
             lane::Skyline cards;
-            return cards.read(v,types)&&cards.extract(v,options,rows);
+            if(!cards.read(v,types)||!cards.extract(v,options,rows))return false;
+            if constexpr(columns>lane::Features){
+              for(size_t j=0;j<options.size();++j)
+                lane::prospects(cards.q,cards.option[options[j]],rows[j].proof);
+            }
+            return true;
           }
           Muse estimate(v,step+1,1,&memory);
           return lane::collect(estimate(many),v,types,options,many,rows);
@@ -87,6 +97,7 @@ void game(Corpus& pack,const lane::Player& policy,int id,uint64_t seed,int spaci
             for(int k=16;k<=26;++k)if(std::abs(x[k]-obs[k])>.0001){++pack.bad;break;}
             auto& rec=pack.options.emplace_back();
             for(int k=0;k<lane::Features;++k)rec.X[k]=_Float16(obs[k]);
+            for(int k=lane::Features;k<columns;++k)rec.X[k]=_Float16(rows[j].proof[k-lane::Features]);
             for(int k=0;k<lane::Whole;++k)rec.Y[k]=_Float16(x[k]);
             if(drive){
               float score=policy.evaluate(obs);
@@ -115,6 +126,7 @@ int main(int argc,char**argv){
       many=std::stoi(argv[6]),drive=std::stoi(argv[7]);
   uint64_t seed=std::stoull(argv[3]);
   lane::Player actor{};
+  if(columns>lane::Features&&many)return 2;
   if(n<1||jobs<1||jobs>32||spacing<1||many<0||many>32||drive<0||drive>100||
      !actor.load(argv[8])||actor.context||std::filesystem::exists(base+".states")||
      std::filesystem::exists(base+".options"))return 2;

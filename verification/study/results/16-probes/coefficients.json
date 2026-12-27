@@ -1,0 +1,42 @@
+{
+  "out/study/compact1/value-448.bin": {
+    "file": "03-exploration/weights/compact1/value-448.bin",
+    "sha256": "e6b14e02270ea2801958addbe7e7ab5528ce0d60fcb3da2fce7fc8dc50b4192a"
+  },
+  "out/study/compact2/value-640.bin": {
+    "file": "16-probes/weights/compact2/value-640.bin",
+    "sha256": "1a1757fa76c8fa26c819fe8da94d65bd086be94a0a4bcbf1ec5e8c0382c995c2"
+  },
+  "out/study/density1/face-10.bin": {
+    "file": "04-density/weights/density1/face-10.bin",
+    "sha256": "b6ffc936cf7224321acc7275fa0f55c9fd6803cd5d6c2009519780ebaea5239a"
+  },
+  "out/study/fork1/player-500.bin": {
+    "file": "16-probes/weights/fork1/player-500.bin",
+    "sha256": "dd09401cc5dbd3ca04f2ca6701a467b18ad70c19939121710ed3f703f39624d2"
+  },
+  "out/study/free1/player-0.bin": {
+    "file": "16-probes/weights/free1/player-0.bin",
+    "sha256": "2a3b5bc400a2ba309caf0db4cb003d51d899bedb63609d0e35ff5a9c123006c3"
+  },
+  "out/study/free1/player-1000.bin": {
+    "file": "07-branches/weights/free1/player-1000.bin",
+    "sha256": "40e85b939319ed69603cdc5c2fddfce9c44b3a7a018891ae3877b3248eb5a5ff"
+  },
+  "out/study/h1/height-36.bin": {
+    "file": "16-probes/weights/h1/height-36.bin",
+    "sha256": "97ae95b6635aed76696507098f18bc392543f98d4f5859f7246289eb3ff8117e"
+  },
+  "out/study/plus1/player-1500.bin": {
+    "file": "08-observation/weights/plus1/player-1500.bin",
+    "sha256": "dbe54db8c10dafde11968191743fdf410d68e4567cb31fa1a935ac092e29b971"
+  },
+  "out/study/plus1/player-3000.bin": {
+    "file": "08-observation/weights/plus1/player-3000.bin",
+    "sha256": "f7b7d45ec836a71968ffcdd932e53f5b3627330c22726c6263bfc96fc0f716f7"
+  },
+  "out/study/ppo1/player-4000.bin": {
+    "file": "03-exploration/weights/ppo1/player-4000.bin",
+    "sha256": "3eb812c3f51b78d00275c6e1663c24aea8f8f990320c2f8f15dde1045198eec1"
+  }
+}
