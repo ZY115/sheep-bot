@@ -1,0 +1,4 @@
+sample,case,arm,offset,steps,tray,last_live,first_dead,delay
+rep82i,2,relay4e500p,0,210,3,204,205,5
+rep82i,4,relay4e1000p,0,177,5,152,153,24
+rep82i,8,relay4e2000p,0,210,4,202,203,7

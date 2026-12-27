@@ -1,0 +1,76 @@
+{
+  "args": {
+    "out": "out\\study\\panel7",
+    "checkpoints": [
+      "duet2/4000",
+      "relay3a/3000",
+      "relay4/3000",
+      "relay4/0"
+    ],
+    "batch": 512,
+    "decks": "out\\study\\handoff-test.bin",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "count": 32768,
+    "phase": 48,
+    "quadrants": 15
+  },
+  "sources": {
+    "reference": [
+      "out\\study\\room2\\player-12500.pt",
+      "out\\study\\vision1\\player-16000.pt"
+    ],
+    "duet2/4000": [
+      "out\\study\\duet2\\player-4000.pt",
+      "out\\study\\duet2\\partner-4000.pt"
+    ],
+    "relay3a/3000": [
+      "out\\study\\relay3a\\player-3000.pt",
+      "out\\study\\relay3a\\partner-3000.pt"
+    ],
+    "relay4/3000": [
+      "out\\study\\relay4\\player-3000.pt",
+      "out\\study\\relay4\\partner-3000.pt"
+    ],
+    "relay4/0": [
+      "out\\study\\relay4\\player-0.pt",
+      "out\\study\\relay4\\partner-0.pt"
+    ],
+    "opening": [
+      "out\\study\\room2\\player-6500.pt",
+      "out\\study\\vision1\\player-16000.pt"
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "hashes": {
+    "out\\study\\handoff-test.bin": "901be0d984188e927af7205c4e27ead8ec91640c4a7e178342f5610ecdbe7db7",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+    "out\\study\\room2\\player-12500.pt": "ffb9b0860e22de191cedb79388ca1173f08923604421161d747f00b439411ac5",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\duet2\\player-4000.pt": "110e2e41a45229f1972cd7f903b01ae3dee6ab6784e4dc462978bee99db87325",
+    "out\\study\\duet2\\partner-4000.pt": "7f7234f8b0e65e509ca2548105da9d93d432ead5ed6b784492d365fbaf407aa6",
+    "out\\study\\relay3a\\player-3000.pt": "e27fd1c8915b846818eca316b37cfe4d9781136b3f5d4b8d8dae7545f7a41d6e",
+    "out\\study\\relay3a\\partner-3000.pt": "6148745b5ad4a85f15ff90835b70d3d6c2716b9cf9f9b9b11d0163532f6200d1",
+    "out\\study\\relay4\\player-3000.pt": "52c2450876d5dda8eb81c377e7741a2bf32ceb0c476c6757acb8a5904331e2d1",
+    "out\\study\\relay4\\partner-3000.pt": "95226e9682df29eb5a47b114b73535a3ab36535bcef741941ae22bf88d73d378",
+    "out\\study\\relay4\\player-0.pt": "2527c74faa9e794cea692c7f4a5b69326e4799ab53d56b4abcedc284f2a43f0c",
+    "out\\study\\relay4\\partner-0.pt": "bce60ab92bc71c5502bad4cd836f6439526c6d5943768dc2722d3cc4989f5cef",
+    "out\\study\\room2\\player-6500.pt": "398b9c174407cf5399ff8f8a57ea070a7586ced618e2fb38332c2e780d912b0c"
+  },
+  "code": {
+    "panel.py": "7273eddf7b06fc0418989ac2b1c3dc0dd769aa476924a34a9ff043488a00b528",
+    "ppo.py": "16d5cf1ca836321515a7c021a40baa92577df5a4064218f515da6925c72b0976",
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "cuda.py": "20c87a679d2eb223c5366018be105881baa803cb2f73b349019ea519fdbd2180",
+    "paired_returns.py": "a1fe59b5050e2b0b2a429b5b0971ef616273e4a90dd6924f06de0037ebacdf49",
+    "partnership.py": "24c9ee43984b955b7e59166b71e7779d15c0781798702cbc50e713b989446327",
+    "height.py": "f0284d1f2f16ca8f1f236bb5437b763e6dae4f0c39d97dd127b2468761798b32",
+    "lanes.cu": "cf5f6a0c82f9fe5d958a557c8dceee9413a139c72921fcd93a9931b95881c7d5",
+    "sky.cu": "203080f4c22e56c635b0c10bf6c7243fd69eac885d1decdbb1bafabb27bd94b8",
+    "space.cu": "8077efc554947f30d2fb15b4fc1564cf82b662fb0a78893131fec3cef9375331",
+    "capacity.h": "3a18251f79aa6c5f22f7e8b1d4db84ac66a8c433e7c09cd010f7ede78d772d19",
+    "topology.h": "892c95c84f1eab0e4966a299a2ece349087b186bece19a12af6d8df261e1bc9a",
+    "features.h": "0ed6b49d3797591590d3ffa94e4e060634f77829beb4bdf6d74d618fda05cef1",
+    "surface.h": "5db297f037530befe12f4a3a149ea10ec25c40aa4d86b80d508df6a7bf5940a5",
+    "outlook.h": "96b5f396b5ace7a3c6aed3a976c67a46de2a30d56d8cc48cce8585606797fd11"
+  }
+}

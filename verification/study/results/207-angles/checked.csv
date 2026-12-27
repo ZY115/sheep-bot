@@ -1,0 +1,4 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,pixel82j/relay4e1500p,relay4e1500p,0,30.8,0.0,playing,Lost,177,177,57,6,0,True,177,0,1488,135,0,5003c1e809da080941e5451643ad5beb5b56fb382f4e9ea715376fd255a750e5,1,1,,133,535,0,0,0,0,0,,pixel82j/relay4e1500p,
+1,pixel82j/relay4e2500p,relay4e2500p,0,30.8,0.0,playing,Lost,210,210,24,6,17,True,210,0,1958,158,0,847afbd66cabd3c2b6b10d08fbdca5a156260b9e758480865e469b7c465a9272,1,1,,157,746,0,0,0,0,0,56,pixel82j/relay4e2500p,
+2,pixel82j/relay4e3000p,relay4e3000p,0,30.8,0.0,won,won,234,234,0,0,22,True,234,0,2145,171,3,dfd1020ec9587bc4c3b13de33a62f56b95201ad504e964667ec7ef0ca9928295,1,1,225 227 230,169,784,0,0,0,0,0,56,pixel82j/relay4e3000p,
