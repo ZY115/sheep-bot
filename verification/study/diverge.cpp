@@ -62,6 +62,7 @@ std::string examine(int id,Level level,const lane::PolicyInput& p,const lane::Po
       std::vector<Candidate> raw;
       auto plain=p.flow;
       plain.horizon=0;
+      plain.capacityMode=0;
       if(!plain.rank(v,state.kinds,p,raw))throw std::logic_error("missing ranks");
       int chosen=raw[0].tile;
       auto rank=[&](int k){
@@ -86,11 +87,23 @@ std::string examine(int id,Level level,const lane::PolicyInput& p,const lane::Po
           ++confirmed;
         }
       }
+      Frontier closure;
+      lane::Clearance joint{};
+      bool paid=closure.prepare(v,sky,3,0)&&joint.compute(closure,11-sky.q.slot,768);
       auto describe=[&](int k){
         int score=bright?lit.first(k):0;
         out<<','<<state.ids[k]<<','<<rank(k)<<','<<v.type[k]<<','<<sky.q.held[v.type[k]]
            <<','<<v.pile[k]<<','<<sky.height[k]<<','<<lane::Flow::change(v,k)
            <<','<<(score?score/8:-1)<<','<<groups(table,k,0)<<','<<groups(table,k,1)<<','<<groups(table,k,2);
+        auto& label=sky.option[k];
+        int opens=0,hidden=0;
+        for(int d=0;d<label.n;++d)if(label.blockers[d]==1){
+          ++opens;hidden+=!label.visible[d];
+        }
+        out<<','<<opens<<','<<hidden<<','<<raw[rank(k)-1].prior
+           <<','<<(paid?joint.oldBy(k):-1)<<','<<(paid?joint.paidBy(k):-1)
+           <<','<<(paid?int(joint.reward(k,3)):-1)<<','<<(paid?int(joint.reward(k,4)):-1)
+           <<','<<(paid?joint.hitsBy(k):-1);
       };
       out<<a.used<<','<<sky.n<<','<<sky.q.slot<<','<<sky.q.open<<','<<sky.q.group<<','<<sky.q.hit
          <<','<<tight<<','<<int(enough)<<','<<confirmed<<','<<state.ids[chosen];
@@ -121,8 +134,11 @@ int main(int argc,char** argv){
   if(!p->model.load(argv[5])||!p->estimator.load(argv[6])||jobs<1||jobs>32)return 3;
   p->restore=1;
   p->flow.horizon=3;p->flow.kind=1;p->flow.bonus=30.;
+  if(std::string(argv[7])=="space"){
+    p->flow.horizon=0;p->flow.pressure=0;p->flow.capacityMode=1;
+  }else if(std::string(argv[7])!="public")return 6;
   q->load();
-  if(q->flow.chain||q->flow.advice.reader||q->flow.lens||std::string(argv[7])!="public")
+  if(q->flow.chain||q->flow.advice.reader||q->flow.lens)
     throw std::logic_error("single-step public control required");
   std::vector<int> ids;
   std::ifstream input(argv[2]);
@@ -132,7 +148,8 @@ int main(int argc,char** argv){
   std::ofstream dest(target);
   dest<<"case,n,after,known,tray,open,groups,hit,limit,supported,verified,raw";
   for(auto tag:{"old","new"})for(auto column:{"tile","rank","suit","held","pile","height","change",
-                                                 "bright","seven","six","five"})dest<<','<<tag<<'_'<<column;
+                                                 "bright","seven","six","five","opens","hidden","prior",
+                                                 "release","paid","targets","variety","hits"})dest<<','<<tag<<'_'<<column;
   dest<<",first_only,later_only,base,trial,basepath,trialpath\n";
   for(int k=0;k<int(ids.size());k+=32){
     int count=std::min(32,int(ids.size())-k);

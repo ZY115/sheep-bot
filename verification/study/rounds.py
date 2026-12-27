@@ -429,13 +429,55 @@ for action,from_arm in (('six','stockroom1p0c0'),('narrow','stockroom1p0c3'),
         extra={k:ARMS[stop][k] for k in ('CHAIN','SPAN','PAUSE','DIVERGE','CHANCE','ACCUMULATE')}
         ARMS[action+stop]=with_flow(from_arm,**extra)
 
-for rule in range(1,13):
+for rule in range(1,21):
     for window in (7,8,10,11,13):
         for start in (0,2,3,4,5):
             for price in (25,60,120,250,500,1000,2800):
                 key=f'owe{rule}w{window}s{start}p{price}'
                 ARMS[key]=with_flow('stockroom1p0c0',SETTLE=rule,WINDOW=window,SETTLE_FROM=start,
                                     SETTLE_BONUS=price,SETTLE_NODES=768)
+
+for rule in (2,3,4,13,17,18,19,20):
+    for price in (120,250,500,1000):
+        for guard in (0,1,2,4,5,6,8,9,16,32,33):
+            for rank in (0,3):
+                key=f'keep{rule}p{price}g{guard}r{rank}'
+                ARMS[key]=with_flow(f'owe{rule}w11s3p{price}',SETTLE_GUARD=guard,SETTLE_RANK=rank)
+
+for name,control in (('up','vs16000n3'),('judge','stockroom1p0c0'),('trim','owe3w11s3p500'),
+                     ('trimlow','owe3w11s3p250'),('trimmax','owe2w11s0p500'),('trimmenu','owe14w11s3p500')):
+    mode=1 if name in ('up','judge') else 2
+    for guard in (0,1,3):
+        for width in (2,4):
+            for level in (100,200,300,350,400,450,475,500,525,550,575,600):
+                key=f'{name}g{guard}w{width}p{level}'
+                ARMS[key]=with_flow(control,CONTRAST='out/study/sign-test/direction-4.bin',
+                                    CONTEST=mode,RIVALS=width,PROTECT=guard,ODD_MIN=level)
+
+for prefix,base in [('menu','owe14w11s3p500'),('debts','owe3w11s3p500')]:
+    for stop in ('wait2e12d1c100a1','wait2e12d0c150a0','wait2e12d0c400a0'):
+        opts={k:ARMS[stop][k] for k in ('CHAIN','SPAN','PAUSE','DIVERGE','CHANCE','ACCUMULATE')}
+        ARMS[prefix+stop]=with_flow(base,**opts)
+
+for stem,base in [('tip','stockroom1p0c0'),('flip','owe14w11s3p500'),('peek','owe3w11s3p500')]:
+    for rule in range(1,6):
+        for depth,paid in [(2,0),(2,1),(3,0),(3,1),(3,4),(3,8),(4,1)]:
+            for prior in (0,1,2):
+                for gain in (100,300,600,1200,2400,6000):
+                    label=f'{stem}{rule}h{depth}c{paid}d{prior}p{gain}'
+                    ARMS[label]=with_flow(base,PEEK=rule,PEEK_DEPTH=depth,PEEK_PAID=paid,
+                                          PEEK_PRIOR=prior,PEEK_GAIN=gain,PEEK_GUARD=1,
+                                          PEEK_TOP=4,PEEK_FROM=3,PEEK_STOCK=2,PEEK_WORK=1536)
+
+for stem,base in [('aid','owe14w11s3p500'),('dry','flip2h3c1d0p2400')]:
+    for rule in range(1,7):
+        for depth in (2,3,4):
+            for guard in (0,1,2,3,4):
+                for price in (0,50,100,200,400):
+                    for gain in (100,300,600,1200,3000,6000,12000):
+                        key=f'{stem}{rule}h{depth}g{guard}k{price}p{gain}'
+                        ARMS[key]=with_flow(base,AID=rule,AID_DEPTH=depth,AID_GUARD=guard,AID_PRICE=price,
+                                            AID_GAIN=gain,AID_STOCK=1,AID_FROM=3,AID_WORK=1024)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')

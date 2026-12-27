@@ -1,0 +1,11 @@
+{
+  "base": "screen-a/stockroom1p0c0",
+  "challenger": "screen-e/owe3w11s3p250",
+  "source": "957d9093c29c66472fcc09ef06546a83ffd1389244cab85ac0e3ddef19fc1900",
+  "test": "73e8037aca6ec71fc56d170c7a0960127ea52ad626bc066845bee02996e611a0",
+  "inputs": "d40a2af09d7a56da505fae6b8163e7bf67179afe4ea3d48a4e5d68481065233e",
+  "exe": "09e3ab79cbaf20bb0155760ccbbe54230e6a65fa356782ed7bf5dc8d44eb48f1",
+  "changed": 4087,
+  "comparison": "path",
+  "data": "da7ea3e6a4ea05f75e42473e443f93cce1f92cff789ab00ffbb1fa6a90df9463"
+}

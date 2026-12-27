@@ -5,9 +5,12 @@
 #include "frontier.hpp"
 #include "space.hpp"
 #include "clearance.hpp"
+#include "peek.hpp"
+#include "relief.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
 #include "switch_model.hpp"
+#include "contrast.hpp"
 #include "rescue.hpp"
 #include "messages.hpp"
 #include "timing.hpp"
@@ -33,7 +36,10 @@ struct Flow {
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
   Intervention alternative;
+  Comparison comparison;
   ClearPolicy settle;
+  PeekPolicy peek;
+  AidPolicy aid;
   Pause pause;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
@@ -91,6 +97,16 @@ struct Flow {
     advice.load(option,specified);
     alternative.load(option,specified);
     settle.configure(option);
+    peek.configure(option);
+    aid.configure(option);
+    if(aid.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon))
+      throw std::runtime_error("relief expects a single capacity-based actor");
+    if(peek.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon))
+      throw std::runtime_error("peek expects the capacity-based public policy");
+    comparison.load(option,specified);
+    if(comparison.model&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||aid.rule||
+        (comparison.mode==2&&(!settle.rule||horizon))||(comparison.mode==1&&settle.rule)))
+      throw std::runtime_error("comparison requires one unmodified actor or a tray adjustment");
     pause.load(option,specified);
     if(pause.net&&(!chain||ordering||advice.reader))
       throw std::runtime_error("the re-observation test requires an ordered public plan");
@@ -250,7 +266,7 @@ struct Flow {
       }
     }
     std::vector<float> raw;
-    if(risk&&q.slot>=2)raw=first;
+    if((risk&&q.slot>=2)||aid.enabled(graph))raw=first;
     if(capacityMode&&q.slot>=pressure){
       for(int j=0;j<int(rows.size());++j){
         auto z=rows[j].proof;
@@ -261,13 +277,16 @@ struct Flow {
         first[j]-=float(bonus)*essential+sparePrice*price;
       }
     }
+    if(comparison.mode==2)raw=first;
     if(settle.rule)settle.apply(v,graph,legal,first);
+    if(peek.rule)peek.apply(v,graph,legal,first);
+    if(aid.rule)aid.apply(v,graph,legal,raw,first);
     accelerate(q,v,legal,first,previous);
     if(horizon){
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
       protect(v,graph,legal,first);
     }
-    if(!raw.empty()){
+    if(risk&&!raw.empty()){
       RiskInputs inputs;
       if(inputs.collect(v,graph,legal,rows,raw)){
         auto pred=risk->predict(inputs.rows);
@@ -288,6 +307,7 @@ struct Flow {
     }
     for(auto& c:result)c.prior=float(c.prior/total);
     if(alternative.model)alternative.apply(v,graph,legal,rows,result);
+    if(comparison.model)comparison.intervene(v,graph,legal,rows,result,raw,cfg.temperature);
     if(veto&&q.slot>=begin){
       auto safe=[&](const Candidate& c){
         int t=v.type[c.tile];

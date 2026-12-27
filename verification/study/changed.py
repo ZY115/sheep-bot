@@ -13,8 +13,10 @@ from record import ROOT,readset,write
 
 
 def analyze(dst,a,b,games1,games2,cases):
-    boundary={int(r['case']):int(r['boundary']) for r in rows(ROOT/'35-boundaries'/'boundary.csv')
-              if r['status']=='lost'}
+    boundary={}
+    if a=='pilot24/vs16000n3':
+        boundary={int(r['case']):int(r['hi']) for r in rows(ROOT/'44-reachability'/'ledger.csv')
+                  if r['result']=='lost'}
     data=[];groups={}
     for i,r in sorted(cases.items()):
         s,t=games1[i],games2[i]
@@ -49,14 +51,16 @@ def analyze(dst,a,b,games1,games2,cases):
 
 
 def main(a):
-    left='pilot24/vs16000n3'
+    left={'space':'screen-a/stockroom1p0c0','public':'screen-a/vs16000n3',
+          None:'pilot24/vs16000n3'}[a.screen]
     _,base,games=readset(left)
     _,other,trial=readset(a.arm)
     assert base['manifest']==other['manifest'] and games.keys()==trial.keys()
-    assert base['dataset']=='pilot'
+    assert base['dataset']==('screen16' if a.screen else 'pilot')
     dest=a.dest
     dest.mkdir(parents=True,exist_ok=False)
-    ids=sorted(i for i,r in games.items() if r['path']!=trial[i]['path'])
+    comparison='win' if a.flips_only else 'path'
+    ids=sorted(i for i,r in games.items() if r[comparison]!=trial[i][comparison])
     assert ids
     (dest/'ids').write_text(''.join(f'{i}\n' for i in ids))
     env={k:v for k,v in os.environ.items() if not k.startswith('STUDY_')}
@@ -65,13 +69,13 @@ def main(a):
     for entry in (base,other):
         for opt,field in [('STUDY_HEIGHT','height'),('STUDY_AGENT','agent'),('STUDY_SWITCH','switch')]:
             if opt in entry['parameters']:assert entry[field]==sha(entry['parameters'][opt])
-    subprocess.run([a.exe,BASE/'pilot',dest/'ids',dest/'raw.csv',str(a.jobs),
-                    ref['STUDY_AGENT'],ref['STUDY_HEIGHT'],'public'],env=env,check=True)
+    subprocess.run([a.exe,BASE/base['dataset'],dest/'ids',dest/'raw.csv',str(a.jobs),
+                    ref['STUDY_AGENT'],ref['STUDY_HEIGHT'],a.screen or 'public'],env=env,check=True)
     cases={int(r['case']):r for r in rows(dest/'raw.csv')}
     assert list(cases)==ids
     analyze(dest,left,a.arm,games,trial,cases)
     report=dict(base=left,challenger=a.arm,source=base['results'],test=other['results'],
-                inputs=base['manifest'],exe=sha(a.exe),changed=len(ids),data=sha(dest/'first.csv'))
+                inputs=base['manifest'],exe=sha(a.exe),changed=len(ids),comparison=comparison,data=sha(dest/'first.csv'))
     (dest/'divergence.json').write_text(json.dumps(report,indent=2)+'\n')
 
 
@@ -81,4 +85,6 @@ if __name__=='__main__':
     p.add_argument('dest',type=Path)
     p.add_argument('--jobs',type=int,default=4)
     p.add_argument('--exe',type=Path,default=BASE/'diverge.exe')
+    p.add_argument('--screen',choices=['space','public'])
+    p.add_argument('--flips-only',action='store_true')
     main(p.parse_args())
