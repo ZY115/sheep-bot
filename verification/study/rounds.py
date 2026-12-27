@@ -155,6 +155,7 @@ for checkpoint in range(0,18001,500):
     ARMS['vs'+str(checkpoint)]=visible(f'out/study/vision1/player-{checkpoint}.bin',HEIGHT=HS1,RESTORE=1)
     ARMS['vt'+str(checkpoint)]=visible(f'out/study/vision2/player-{checkpoint}.bin')
     ARMS['vp'+str(checkpoint)]=visible(f'out/study/vision3/player-{checkpoint}.bin',FLOW=1)
+    ARMS['speed'+str(checkpoint)]=visible(f'out/study/vision5/player-{checkpoint}.bin',HEIGHT=HS1,RESTORE=1,FLOW=1)
 
 def with_flow(name,**opts):
     return {**ARMS[name],'FLOW':1,**opts}
@@ -196,7 +197,7 @@ for base in ('tap3','step3','zip3','set3','go3','send3','feed3','duet3','pack3')
             ARMS[f'{base}b{burst}e{sense}']=with_flow(base,BURST=burst,SENSE=sense)
 for base in ('pf2','pf4','pf6','pf8','su2','su4'):
     flow_variants(base,base+'f')
-for family in ('vs','vt','vp','vr'):
+for family in ('vs','vt','vp','vr','speed'):
     for step in range(0,20001,500):
         name=family+str(step)
         if family=='vr':
@@ -228,6 +229,11 @@ def continuation(base):
 for step in range(3000,18001,500):
     for suffix in ('','a','c','e','f','g','j'):
         continuation('vs'+str(step)+suffix)
+for step in range(0,18001,500):
+    for family in ('speed','vr','vp'):
+        for suffix in ('','a','c','e','g'):
+            name=family+str(step)+suffix
+            ARMS[name+'n3']=with_flow(name,FRONT=3,RULE=1,BONUS=3000)
 for base in ('vt2000','vt4500','st2','su2','sk6','pf2','pf4','pf6','pf2f3','tap3','zip3'):
     continuation(base)
 def vision_variants(base):
@@ -245,6 +251,22 @@ def rerank(base,series='risk1'):
                                       CRITERION=criterion,PREFERENCE=gain*100)
 for base in ('vs4500cn3','vs4500cn3l3','vs4500an3','vs4500n3','vs4500en3','vs8000cn3'):
     rerank(base)
+def pace_variants(base):
+    for rule in range(1,7):
+        for strength in (50,100,200,400,800,1500,3000):
+            for tail in (0,1):
+                ARMS[f'{base}t{rule}w{strength}x{tail}']=with_flow(base,PACE=rule,FORCE=strength,CONTINUE=tail)
+for base in ('vs4500cn3','vs4500an3','vs4500en3','vs4500cn3l3','vs4500fn3','vs8000cn3'):
+    pace_variants(base)
+for base in ('vs4500cn3','vs4500an3','vs4500en3','vs4500cn3l3'):
+    for rule in range(1,7):
+        for strength in (800,1500,3000):
+            for tail in (0,1):
+                origin=f'{base}t{rule}w{strength}x{tail}'
+                for order in (3,4):
+                    ARMS[f'{origin}o{order}']=with_flow(origin,ORDER=order)
+    for order in (3,4):
+        ARMS[f'{base}o{order}']=with_flow(base,ORDER=order)
 for base in ('tap3','step3','zip3','send3','st2','feed3','duet3','pack3','step3s5'):
     for order in (1,2):
         ARMS[f'{base}o{order}']=with_flow(base,ORDER=order)

@@ -193,6 +193,7 @@ std::string audit(const Level& l,int id,const Path& path){
   throw std::logic_error("nonterminal recorded path");
 }
 }
+#ifndef STUDY_PATH_ONLY
 int main(int argc,char** argv){
   if(argc!=5||fs::exists(argv[3]))return 1;
   auto params=std::make_unique<PolicyInput>();
@@ -220,3 +221,4 @@ int main(int argc,char** argv){
   std::cout<<list.size()<<" paths checked\n";
   return log?0:3;
 }
+#endif

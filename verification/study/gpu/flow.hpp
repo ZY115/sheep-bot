@@ -5,6 +5,7 @@
 #include "frontier.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
+#include "timing.hpp"
 #include "height.hpp"
 #include <stdexcept>
 #include <numeric>
@@ -17,6 +18,8 @@ struct Flow {
   int chain=0,span=1,margin=0,stop=6;
   bool partial=true;
   int lens=0;
+  int pace=0,only=0;
+  double influence=0.;
   int ordering=0,burst=0,sense=0;
   int horizon=0,kind=0,pressure=3,effort=256;
   double bonus=1.;
@@ -42,6 +45,9 @@ struct Flow {
     partial=option("STUDY_PARTIAL",1)!=0;
     lens=option("STUDY_LENS",0);
     if(lens<0||lens>3)throw std::runtime_error("invalid observation filter");
+    pace=option("STUDY_PACE",0);only=option("STUDY_CONTINUE",0);
+    influence=option("STUDY_FORCE",0)*.01;
+    if(pace<0||pace>6||only<0||only>2||influence<0||influence>80)throw std::runtime_error("bad pace settings");
     ordering=option("STUDY_ORDER",0);
     burst=option("STUDY_BURST",0);sense=option("STUDY_SENSE",0);
     if(burst<0||burst>3||sense<0||sense>5)throw std::runtime_error("invalid plan controls");
@@ -56,7 +62,7 @@ struct Flow {
       if(pair||!risk->load(path)||riskGain<0||riskGain>500||riskMode<1||riskMode>3||horizon!=3||kind!=1)
         throw std::runtime_error("invalid secondary ranking");
     }
-    if(ordering<0||ordering>2)throw std::runtime_error("invalid action ordering");
+    if(ordering<0||ordering>4)throw std::runtime_error("invalid action ordering");
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
        chain<0||chain>5||span<1||span>12||margin<0||margin>100||stop<1||stop>6)
@@ -128,8 +134,32 @@ struct Flow {
     for(size_t i=0;i<scores.size();++i)logits[i]+=float(scale*(gain(scores[i])-gain(ref)));
   }
 
+  // Try to leave physical room for the next burst. A bonus may prefer
+  // consecutive equal cards, immediate hits or a fully exposed group.
+  // Never assume that an animation has completed, nor skip the risk gate.
+  void accelerate(const Stats& q,const View& v,const std::vector<int>& legal,
+                  std::vector<float>& logits,int previous)const{
+    if(!pace||!influence||(only==1&&previous<0)||(only==2&&previous>=0))return;
+    bool busy=q.slot>=3;
+    for(size_t i=0;i<legal.size();++i){
+      int t=v.type[legal[i]],c=q.held[t],f=q.free[t];
+      bool complete=c+f>=3&&3-c<=CAP-q.slot;
+      bool follow=previous==t;
+      double merit=0;
+      if(pace==1)merit=complete?(c==2?1.:c==1?.68:.22):0.;
+      if(pace==2)merit=complete&&c>0?1.:0.;
+      if(pace==3)merit=complete&&follow?1.:0.;
+      if(pace==4)merit=complete?(follow?1.1:c==2?.82:c?.61:.35):0.;
+      if(pace==5)merit=complete?(c==2?1.:c?.84:.64):0.;
+      if(pace==6)merit=complete?(follow?1.:c==2?.8:c?.62:.25):0.;
+      double confidence=pace==6?std::clamp((q.open-6.)*.08,0.,1.):
+                        pace==4&&busy?.5:1.;
+      logits[i]+=float(influence*merit*confidence);
+    }
+  }
+
   template<class Params>
-  bool rank(const View& v,int kinds,const Params& cfg,std::vector<Candidate>& result)const{
+  bool rank(const View& v,int kinds,const Params& cfg,std::vector<Candidate>& result,int previous=-1)const{
     Skyline graph;
     if(!graph.read(v,kinds))return false;
     const auto& q=graph.q;
@@ -165,6 +195,7 @@ struct Flow {
     }
     std::vector<float> raw;
     if(risk&&q.slot>=2)raw=first;
+    accelerate(q,v,legal,first,previous);
     if(horizon){
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
       protect(v,graph,legal,first);
@@ -296,6 +327,17 @@ struct Flow {
   void schedule(const View& v,Result& result)const{
     if(!ordering||result.line.size()<2)return;
     auto& line=result.line;
+    if(ordering>=3){
+      auto ordered=Timing::arrange(v,line,ordering==4);
+      if(ordered.front()!=line.front()){
+        auto& c=result.c;
+        auto chosen=std::find_if(c.begin(),c.end(),[&](const auto& x){return x.tile==ordered.front();});
+        if(chosen==c.end())return;
+        std::rotate(c.begin(),chosen,chosen+1);
+      }
+      line=std::move(ordered);
+      return;
+    }
     int have[K]={},count[K]={},index[K];
     std::fill_n(index,K,100);
     for(int t:v.bar)++have[t];
@@ -362,12 +404,13 @@ struct Flow {
     const int limit=std::min(span,bud.most);
     while(int(result.line.size())<limit){
       const size_t before=v.bar.size();
+      const int prev=v.type[chosen];
       const int risk=sense?change(v,chosen):0;
       if(!advance(v,chosen))break;
       if(burst==3&&v.bar.size()<before)break;
       id.erase(id.begin()+chosen);
       std::vector<Candidate> next;
-      if(!rank(v,kinds,cfg,next))break;
+      if(!rank(v,kinds,cfg,next,prev))break;
       chosen=next.front().tile;
       int j=id[chosen];
       if(!original.lit[j]||!robust(original,result.line,j))break;

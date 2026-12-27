@@ -201,6 +201,10 @@ def main(args):
     stash=[device_empty(t,*z.shape,dtype=z.dtype) for z in result]
     x,mask,chosen,old,values,status=stash
     acc=torch.zeros(8,device=DEVICE)
+    if args.tempo or args.reserve:
+        from cadence import Cadence,unsupported
+        pricing=Cadence(b,DEVICE)
+    if args.reserve and not args.tactical:raise ValueError('Reserve shaping needs tactical inputs')
     begin=time.monotonic()
     for it in range(1,args.iterations+1):
         for k in range(t):
@@ -210,12 +214,15 @@ def main(args):
             status[k].copy_(result[-1])
         # Status refers to the last action, including the action causing a reset.
         end=status[:,:,0]
+        rewards=end+args.alive
+        if args.tempo:rewards+=args.tempo*(.70-pricing.price(x,chosen,end))
+        if args.reserve:rewards-=args.reserve*unsupported(x,mask,chosen)
         boot=result[4]
         adv=torch.empty_like(values)
         last=0
         for k in reversed(range(t)):
             discount=args.gamma*(end[k]==0).float()
-            reward=end[k]+args.alive
+            reward=rewards[k]
             td=reward+discount*boot-values[k]
             last=td+args.trace*discount*last
             adv[k]=last
@@ -296,4 +303,6 @@ if __name__=='__main__':
     p.add_argument('--gamma',type=float,default=.996)
     p.add_argument('--trace',type=float,default=.95)
     p.add_argument('--alive',type=float,default=.002)
+    p.add_argument('--tempo',type=float,default=0.)
+    p.add_argument('--reserve',type=float,default=0.)
     main(p.parse_args())
