@@ -1,0 +1,33 @@
+{
+  "options": {
+    "out": "out\\study\\cohort1",
+    "init": "out\\study\\vision1\\player-16000.pt",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "decks": "out\\study\\surf-train.bin",
+    "test": "out\\study\\surf-test.bin",
+    "batch": 512,
+    "group": 4,
+    "chunk": 1024,
+    "epochs": 2,
+    "check": 4096,
+    "limit": 32768,
+    "iterations": 3000,
+    "seed": 81437541,
+    "span": 144,
+    "save": 200,
+    "log": 20,
+    "lr": 8e-05,
+    "temperature": 1.0,
+    "entropy": 0.0018,
+    "anchor": 0.035,
+    "critic": 0.12,
+    "progress": 0.0,
+    "gamma": 0.996,
+    "critic_mix": 0.0,
+    "initial": 0.2
+  },
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "weights": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+  "height": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8"
+}
