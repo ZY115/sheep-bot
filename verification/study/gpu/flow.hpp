@@ -37,7 +37,7 @@ struct Flow {
   bool pair=false,trio=false,correctAll=false;
   int merger=0;   // 0: log odds, 1: probability mixture, 2: clipped log odds
   int veto=0,begin=4;
-  int chain=0,span=1,margin=0,stop=6;
+  int chain=0,span=1,margin=0,stop=6,batchCap=0;
   bool partial=true;
   int lens=0;
   int orientation=0;
@@ -92,6 +92,10 @@ struct Flow {
     weight=option("STUDY_THIRD_WEIGHT",100)*.01;
     veto=option("STUDY_VETO",0);begin=option("STUDY_BEGIN",4);
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
+    batchCap=option("STUDY_BATCH_CAP",0);
+    if(batchCap<0||batchCap>7||(batchCap&&chain!=3))
+      throw std::runtime_error("invalid guarded batch");
+    const bool unguarded=chain&&!batchCap;
     partial=option("STUDY_PARTIAL",1)!=0;
     lens=option("STUDY_LENS",0);
     orientation=option("STUDY_ORIENTATION",0);
@@ -138,9 +142,11 @@ struct Flow {
     tight.configure(option);
     draw.configure(option);
     reserve.configure(option);
-    if(reserve.horizon&&chain)throw std::logic_error("reserve requires one-tap play");
-    if(draw.mode&&(chain||risk||alternative.model||review.projected()||pace||veto))
-      throw std::invalid_argument("draw policy requires public one-click play");
+    if(reserve.horizon&&unguarded)throw std::logic_error("reserve requires one-tap or guarded play");
+    if(draw.mode&&(unguarded||risk||alternative.model||review.projected()||pace||veto))
+      throw std::invalid_argument("draw policy requires single or guarded public actions");
+    if(batchCap&&(ordering||pace||veto||review.rule||horizon||lens||orientation))
+      throw std::invalid_argument("a guarded batch must preserve public input and action order");
     protectOrder.configure(option);
     pivot.configure(option,specified);
     if(pivot.model&&(!pair||!correctAll||trio||merger||ratio!=.5||router||!other.publicInputs||
@@ -148,11 +154,11 @@ struct Flow {
                      lens||advice.reader||veto||pace||settle.rule||capacityMode))
       throw std::runtime_error("invalid disagreement pair");
     if((protectOrder.period&&((!tight.criterion&&!review.projected())||protectOrder.period<2))||
-       ((protectOrder.flags||protectOrder.complete)&&(chain||review.rule))||
+       ((protectOrder.flags||protectOrder.complete)&&(unguarded||review.rule))||
        (protectOrder.period&&!protectOrder.flags&&!protectOrder.complete&&review.rule<13))
       throw std::runtime_error("invalid continuation option");
-    if((review.rule==13&&!tight.criterion)||(tight.criterion&&(chain||(review.rule&&review.rule!=13))))
-      throw std::runtime_error("saturated tray rule requires a single public action");
+    if((review.rule==13&&!tight.criterion)||(tight.criterion&&(unguarded||(review.rule&&review.rule!=13))))
+      throw std::runtime_error("saturated tray rule requires a single or guarded public action");
     exposure.load(option,specified);
     if(exposure.net&&(pair||risk||advice.reader||messages||veto||pace||alternative.model||chain||review.rule))
       throw std::runtime_error("exposure expects an unfiltered one-tap policy");
@@ -615,6 +621,9 @@ struct Flow {
     int chosen=result.c.front().tile;
     result.line={chosen};
     if(!chain||bud.most<2||span<2)return true;
+    // A live commitment must see the next observed board. Never start a
+    // commitment on a projected board, even if the proposed tile matches.
+    if(batchCap&&(active||proposed>=0||int(original.bar.size())>=batchCap))return true;
     View v=original;
     std::vector<int> id(v.pos.size());std::iota(id.begin(),id.end(),0);
     const int limit=std::min(span,bud.most);
@@ -624,10 +633,16 @@ struct Flow {
       const int prev=v.type[chosen];
       const int risk=sense?change(v,chosen):0;
       if(!advance(v,chosen))break;
+      if(batchCap&&int(v.bar.size())>=batchCap)break;
       if(burst==3&&v.bar.size()<before)break;
       id.erase(id.begin()+chosen);
       std::vector<Candidate> next;
       if(!rank(v,kinds,cfg,next,prev))break;
+      if(batchCap&&v.bar.size()>=3){
+        if(tight.criterion&&tight.nominate(v,kinds,next)>=0)break;
+        if(!protectOrder.period&&protectOrder.flags&&protectOrder.next(v,next)>=0)break;
+        if(reserve.horizon&&reserve.nominate(v,kinds,next)>=0)break;
+      }
       chosen=next.front().tile;
       int j=id[chosen];
       if(!original.lit[j]||!robust(original,result.line,j))break;

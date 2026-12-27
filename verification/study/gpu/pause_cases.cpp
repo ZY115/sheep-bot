@@ -99,14 +99,22 @@ int main(int argc,char** argv){
   fs::path dst=argv[1];
   int n=std::stoi(argv[2]),jobs=std::stoi(argv[4]),rate=std::stoi(argv[5]),verify=std::stoi(argv[6]);
   uint64_t base=std::stoull(argv[3]);
-  if(n<=0||jobs<1||jobs>32||rate<1||rate>100||verify<0||verify>1)return 2;
+  if(n<=0||jobs<1||jobs>32||rate<0||rate>100||verify<0||verify>1)return 2;
   auto p=std::make_unique<lane::PolicyInput>();p->load();
   auto& f=p->flow;
-  if(f.horizon!=3||f.pressure!=3||f.kind!=1||f.effort!=256||f.bonus!=30||
-     f.lens||f.pair||f.risk||f.advice.reader||f.chain||f.messages||f.pace||f.veto||
-     f.pause.net||f.sense||f.burst||f.margin||f.ordering||f.alternative.model||f.capacityMode||p->model.capacity)
-    throw std::runtime_error("three-clear teacher required");
-  f.chain=3;f.span=6;
+  const bool early=f.horizon==3&&f.pressure==3&&f.kind==1&&f.effort==256&&f.bonus==30&&
+                   !f.pair&&!f.capacityMode&&!p->model.capacity;
+  const bool late=!f.horizon&&f.pressure==0&&f.pair&&f.correctAll&&!f.trio&&
+                  f.capacityMode==1&&p->model.capacity&&f.settle.rule==14&&
+                  f.ratio==.5&&f.merger==0&&p->restore==1;
+  if((!early&&!late)||f.lens||f.risk||f.advice.reader||f.chain||f.messages||f.pace||f.veto||
+     f.pause.net||f.sense||f.burst||f.margin||f.ordering||f.alternative.model||
+     f.tight.criterion||f.protectOrder.period||f.reserve.horizon||f.draw.mode||
+     f.router||f.review.rule||f.orientation)
+    throw std::runtime_error("unsupported teacher");
+  // A zero sampling rate takes a teacher-only pass. Compare its game
+  // digests with the run that also makes independent, speculative plans.
+  if(rate){f.chain=3;f.span=6;}
   if(!fs::create_directories(dst))return 3;
   std::ofstream stamp(dst/"params.json"),data(dst/"records",std::ios::binary),grid(dst/"cases.csv");
   stamp<<"{\"games\":"<<n<<",\"seed\":"<<base<<",\"rate\":"<<rate<<",\"verify\":"<<verify

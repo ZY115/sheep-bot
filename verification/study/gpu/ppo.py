@@ -218,7 +218,13 @@ def main(args):
         if not torch.equal(net.shield,params['shield']):
             raise ValueError('Cannot override the fixed player protection')
         net=Mix(net,secondary,args.mix_delta).cuda()
-    elif args.mix_delta:raise ValueError('Specify --mix-partner for an action correction')
+        if args.mix_init:
+            router=torch.load(args.mix_init,weights_only=True,map_location='cuda')
+            if not torch.equal(router['limit'],net.router.limit):
+                raise ValueError('Action correction limit does not match the router')
+            net.router.load_state_dict(router)
+    elif args.mix_delta or args.mix_init:
+        raise ValueError('Specify --mix-partner for an action correction or router')
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
@@ -368,6 +374,7 @@ if __name__=='__main__':
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--mix-partner',type=Path)
+    p.add_argument('--mix-init',type=Path,help='Warm-start a router, with a new optimizer and trajectories')
     p.add_argument('--mix-delta',type=float,default=0.)
     p.add_argument('--batch',type=int,default=1024)
     p.add_argument('--steps',type=int,default=32)

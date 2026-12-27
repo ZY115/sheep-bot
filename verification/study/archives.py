@@ -128,5 +128,8 @@ if __name__=='__main__':
                 from estimates import verify as verify_estimates
                 verify_estimates(folder)
             if (folder/'reveals.csv.gz').is_file():check_reveals(folder,catalog)
+            if (folder/'pixel.json').is_file():
+                from pixel_results import verify as verify_pixels
+                verify_pixels(folder,catalog)
             if (folder/'index.json').is_file() and (folder/'summary.csv').is_file():
                 verify(folder,catalog)

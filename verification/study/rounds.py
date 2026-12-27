@@ -678,12 +678,58 @@ for stem,host in [('align','savepay50v1'),('posed','slack6500u50z0d'),
     for rule in (0,1,2,3):
         for lens in (0,1,2,3):
             ARMS[f'{stem}{rule}t{lens}']=with_flow(host,ORIENTATION=rule,LENS=lens)
-for eight_series in (1,2):
+for eight_series in (1,2,3,4):
     for step in range(0,6501,500):
         for suffix,host in [('', 'slack6500'),('b','slack6500u50z0d'),('d','slack6500d'),
                             ('r','savepay50v1'),('o','align1t0')]:
             ARMS[f'eight{eight_series}e{step}{suffix}']=with_flow(host,
                   AGENT=f'out/study/eight{eight_series}/player-{step}.bin')
+
+# Screen requests are counted along complete trajectories. A pause
+# score can truncate an existing plan, never add a hidden action.
+for tag,host in (('screened','slack6500u50z0d'),('stream','late12500u50d'),
+                 ('average','mean4v0d'),('steady','slack6500u50z0')):
+    ARMS[tag+'0']=with_flow(host,CHAIN=3,SPAN=6)
+    for head,cutoffs in ((0,(150,250,400,550,750,1000,1600)),
+                         (1,(50,100,150,200,350,500,750)),
+                         (2,(20,50,100,150,200)),(3,(3,5,10,20))):
+        for point in cutoffs:
+            for rolling in (0,1):
+                ARMS[f'{tag}{head}c{point}a{rolling}']=with_flow(host,CHAIN=3,SPAN=6,
+                         PAUSE='out/study/lag2/pause-12.bin',DIVERGE=head,
+                         CHANCE=point,ACCUMULATE=rolling)
+
+for prefix,host in [('safe','savepay50v1'),('slow','clean16m7p1'),
+                    ('live','late12500u50d'),('early','slack6500u50z0d')]:
+    for cap in range(2,8):
+        for label,source in [('p','stream2c200a1'),('q','stream1c350a1'),('r','stream0c400a0'),
+                             ('s','stream3c5a0'),('t','stream0c150a0'),('u','stream0')]:
+            extra={k:v for k,v in ARMS[source].items()
+                   if k in ('PAUSE','CHANCE','DIVERGE','ACCUMULATE','CHAIN','SPAN')}
+            key=f'{prefix}{cap}{label}'
+            ARMS[key]=with_flow(host,BATCH_CAP=cap,**extra)
+            for modifier,opts in [('a',dict(BURST=1)),('b',dict(SENSE=3)),('c',dict(SPAN=2)),
+                                  ('d',dict(SENSE=2)),('e',dict(BURST=3)),('f',dict(MARGIN=10))]:
+                ARMS[key+modifier]={**ARMS[key],**opts}
+
+for step in range(0,6501,500):
+    for style,host in [('b','late12500u50d'),('p','stream2c200a1'),('r','savepay50v1')]:
+        ARMS[f'fused{step}{style}']=with_flow(host,AGENT=f'out/study/room6/player-{step}.bin')
+    if step<=5000:
+        for suffix in ('','a','n3','an3'):
+            ARMS[f'links{step}{suffix}']=with_flow('graph500'+suffix,
+                 AGENT=f'out/study/vision9/player-{step}.bin',LINKS=f'out/study/vision9/links-{step}.bin')
+
+# Compare snapshots with the total relative weight of the generic player fixed.
+# The arena supplies only the public board, never a type or case identifier.
+for marker,host in [('one','savepay50v1'),('few','safe7q'),('run','safe7p'),
+                    ('mixstage','late12500u50d'),('pausemix','stream2c200a1')]:
+    for x in [0,10,20,30,40,50,60,70,80,90,100]:
+        coeff={'AGENT':ARMS['slack6500' if x<100 else 'late12500u50d']['AGENT']}
+        if 0<x<100:
+            coeff.update(THIRD=ARMS['late12500u50d']['AGENT'],
+                         THIRD_WEIGHT=round(100*x/(100-x)),RATIO=round(5000/(100-x)))
+        ARMS[f'consensus{marker}{x}']=with_flow(host,**coeff)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
