@@ -243,6 +243,9 @@ def main(args):
         raise ValueError('Specify --mix-partner for an action correction or router')
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
+    if args.handoff or args.opening or args.opening_partner:
+        from handoff import attach
+        validation=attach(sim,validation,args)
     b,t=args.batch,args.steps
     assert t*b%args.chunk==0 and args.check<=len(validation)
     if args.augment and (args.jitter or args.surface):raise ValueError('Use one geometry encoder')
@@ -423,6 +426,9 @@ if __name__=='__main__':
     p.add_argument('--residual-center',type=float,default=0.)
     p.add_argument('--team',choices=('primary','partner','both'))
     p.add_argument('--anchor-loss',type=float,default=0.)
+    p.add_argument('--handoff',type=int,default=0)
+    p.add_argument('--opening',type=Path)
+    p.add_argument('--opening-partner',type=Path)
     p.add_argument('--sharp-share',type=float,default=0.)
     p.add_argument('--sharp-temp',type=float,default=.30)
     p.add_argument('--mix-init',type=Path,help='Warm-start a router, with a new optimizer and trajectories')

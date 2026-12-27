@@ -38,6 +38,9 @@ __device__ __forceinline__ unsigned long long cover(int top,int low){
 // CAPACITY_DATATYPE
 extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     const int* reset,float* features,float* legal,float* status
+#ifdef LANE_HANDOFF
+    ,const int* starting
+#endif
 #ifdef LANE_ESTIMATE
     ,int* aggregate
 #endif
@@ -78,9 +81,14 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
   __syncthreads();
   for(int repeat=0;repeat<2;++repeat){
     if(resetting){
+#ifdef LANE_HANDOFF
+      // The public view, action map and features are recomputed on every reset.
+      if(i<320)state[i]=starting[320LL*reset[id]+i];
+#else
       if(i<288)gone[i]=0;
       if(i<K)took[i]=0;
       if(i==0){state[0]=reset[id];state[1]=pool[state[0]].n;}
+#endif
     }
     if(i<sizeof(Stats)/sizeof(int))((int*)&s)[i]=0;
 #ifdef LANE_PLUS

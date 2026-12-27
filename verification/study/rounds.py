@@ -992,6 +992,35 @@ for label,host in [('r','bothRd48'),('f','bothFd48'),('h','savepay50v1'),
                                    ROOM_SCOPE=scope,ROOM_NODES=4096)
 
 
+# Specialize the late pair using states sampled from a fixed opening.
+for experiment in (1,2,3):
+    source='out/study/relay3a' if experiment==3 else f'out/study/relay{experiment}'
+    for iteration in range(0,3001,500):
+        for letter,host in [('d','bothDd48'),('r','bothRd48'),('f','bothFd48'),('m','bothMd48'),
+                            ('p','planf1e14p500r0'),('q','planf1e14p800r0'),('v','planr1e14p1500r0')]:
+            prefix=f'relay{experiment}e{iteration}{letter}'
+            assert prefix not in ARMS and ARMS[host]['STAGE']==4 and ARMS[host]['STAGE_AT']==48
+            ARMS[prefix]=dict(ARMS[host],THIRD=f'{source}/player-{iteration}.bin',
+                              LATER=f'{source}/partner-{iteration}.bin')
+
+
+# Test whether using a blind pile ahead of a sole available match needs
+# to be extended to cases with an extra ready triple or to a full tray.
+for letter,host in [('p','planf1e14p500r0'),('q','planf1e14p800r0'),('f','bothFd48'),
+                    ('r','bothRd48'),('w','planr1e14p1500r0')]:
+    for ready in (0,7):
+        for flags in (15,79):
+            for trigger in (3,4,5):
+                for tight in (0,1):
+                    key=f'only{letter}{ready}f{flags}b{trigger}t{tight}'
+                    assert key not in ARMS
+                    x=dict(ARMS[host],RESERVE_READY=ready,RESERVE_FLAGS=flags,DRAW_FROM=trigger)
+                    if not tight:
+                        for field in 'TIGHT TIGHT_FLAGS TIGHT_MARGIN COMPLETE MAINTAIN PROLONG'.split():
+                            x.pop(field)
+                    ARMS[key]=x
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

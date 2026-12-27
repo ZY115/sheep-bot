@@ -89,6 +89,8 @@ class Simulator(Kernel):
                 source+=b'#define LANE_CAPACITY\n'+(HERE/'capacity.h').read_bytes()+b'\n'
                 body=body.replace(b'// CAPACITY_DATATYPE',(HERE/'space.cu').read_bytes())
         source+=body
+        self.source=source
+        self.starting=None
         super().__init__(source)
         self.pool=self.load(dataset,limit)
         # A surface deck reserves the high bits of the load field for public
@@ -109,6 +111,7 @@ class Simulator(Kernel):
         assert all(x.dtype==torch.int32 for x in args[:4])
         assert all(x.dtype==torch.float32 for x in args[4:])
         assert [x.numel() for x in args[2:]]==[self.batch*k for k in (1,1,64*self.dim,64,4)]
+        if self.starting is not None:args=(*args,self.starting[self.pool.data_ptr()])
         if self.summary is not None:args=(*args,self.summary)
         self.launch(self.batch,320,*args)
 
