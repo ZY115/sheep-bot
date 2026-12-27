@@ -429,6 +429,14 @@ for action,from_arm in (('six','stockroom1p0c0'),('narrow','stockroom1p0c3'),
         extra={k:ARMS[stop][k] for k in ('CHAIN','SPAN','PAUSE','DIVERGE','CHANCE','ACCUMULATE')}
         ARMS[action+stop]=with_flow(from_arm,**extra)
 
+for rule in range(1,13):
+    for window in (7,8,10,11,13):
+        for start in (0,2,3,4,5):
+            for price in (25,60,120,250,500,1000,2800):
+                key=f'owe{rule}w{window}s{start}p{price}'
+                ARMS[key]=with_flow('stockroom1p0c0',SETTLE=rule,WINDOW=window,SETTLE_FROM=start,
+                                    SETTLE_BONUS=price,SETTLE_NODES=768)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

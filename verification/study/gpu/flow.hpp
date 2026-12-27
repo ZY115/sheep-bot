@@ -4,6 +4,7 @@
 #include "skyline.hpp"
 #include "frontier.hpp"
 #include "space.hpp"
+#include "clearance.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
 #include "switch_model.hpp"
@@ -32,6 +33,7 @@ struct Flow {
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
   Intervention alternative;
+  ClearPolicy settle;
   Pause pause;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
@@ -88,6 +90,7 @@ struct Flow {
     }
     advice.load(option,specified);
     alternative.load(option,specified);
+    settle.configure(option);
     pause.load(option,specified);
     if(pause.net&&(!chain||ordering||advice.reader))
       throw std::runtime_error("the re-observation test requires an ordered public plan");
@@ -258,6 +261,7 @@ struct Flow {
         first[j]-=float(bonus)*essential+sparePrice*price;
       }
     }
+    if(settle.rule)settle.apply(v,graph,legal,first);
     accelerate(q,v,legal,first,previous);
     if(horizon){
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
