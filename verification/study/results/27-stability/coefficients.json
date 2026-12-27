@@ -1,0 +1,50 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/smooth1/player-1.bin": {
+    "file": "26-blend/weights/smooth1/player-1.bin",
+    "sha256": "66c49a8e568e041d95463fd2b91ffa57bca2bdbf3e6c6c16c47ec97e191dcb44"
+  },
+  "out/study/smooth1/player-11.bin": {
+    "file": "26-blend/weights/smooth1/player-11.bin",
+    "sha256": "365ee91b2bd36c1e6f2405f2c1c9dace4944f34d74d70c83a266bd427486fa02"
+  },
+  "out/study/smooth1/player-2.bin": {
+    "file": "26-blend/weights/smooth1/player-2.bin",
+    "sha256": "a873ad8bae65d23c1587105665ec489a5765218a5934b10f300da528ac9b673a"
+  },
+  "out/study/smooth1/player-4.bin": {
+    "file": "26-blend/weights/smooth1/player-4.bin",
+    "sha256": "849fb12e8efddedde7eab85bdbd6b8397ad6d1f9045f38ec6d2c00815b9dd623"
+  },
+  "out/study/smooth1/player-5.bin": {
+    "file": "26-blend/weights/smooth1/player-5.bin",
+    "sha256": "1526b0fcb3c50846a49e6114349dfd3b5f2b645f99877552ef55298bc8458fe8"
+  },
+  "out/study/smooth1/player-6.bin": {
+    "file": "26-blend/weights/smooth1/player-6.bin",
+    "sha256": "47ab131f8d43972d4d58a4e20af1dfcf7a8d4f61b87b13b9e6548498f15310e1"
+  },
+  "out/study/smooth1/player-7.bin": {
+    "file": "26-blend/weights/smooth1/player-7.bin",
+    "sha256": "40ceee6614c9e16b00a09210526718c2fefd09b687bd5d5c0476b9600a9dd6b1"
+  },
+  "out/study/smooth1/player-9.bin": {
+    "file": "26-blend/weights/smooth1/player-9.bin",
+    "sha256": "0131f1e2f573958acdc05c1a1a0d4530d425bdc58217aca539285dac91bd9a71"
+  },
+  "out/study/vision1/player-10500.bin": {
+    "file": "22-tempo/weights/vision1/player-10500.bin",
+    "sha256": "4307e8957aa9fa26d3bbd97e8c263edc6140a8957d8630cf323b107d846683c4"
+  },
+  "out/study/vision1/player-4500.bin": {
+    "file": "17-limits/weights/vision1/player-4500.bin",
+    "sha256": "57170bec821f25431a58a6dbbc85bcacd4e538f34f668e67c58ef6b5fc9ec1f3"
+  },
+  "out/study/vision2/player-4500.bin": {
+    "file": "20-closures/weights/vision2/player-4500.bin",
+    "sha256": "0a65e8b203a9f682e29c2d9324ae5d5d19791728142a76c9546183a11305dc28"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "wins": 36,
+    "games": 64,
+    "left": 44.1562,
+    "iteration": 0,
+    "seconds": 24.44
+  },
+  {
+    "wins": 36,
+    "games": 64,
+    "left": 44.1094,
+    "iteration": 6,
+    "seconds": 31.08
+  },
+  {
+    "wins": 38,
+    "games": 64,
+    "left": 43.2188,
+    "iteration": 12,
+    "seconds": 36.66
+  }
+]
