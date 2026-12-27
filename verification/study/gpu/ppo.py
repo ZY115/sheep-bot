@@ -50,7 +50,7 @@ class Player(nn.Module):
             from messages import Messages
             self.links=Messages()
 
-    def forward(self,x,mask):
+    def forward(self,x,mask,latent=False):
         if self.links is not None:
             edge=x[:,:,224:]
             x=x[:,:,:224]
@@ -68,7 +68,8 @@ class Player(nn.Module):
             miss=x[:,:,210:219].float()
             raw=raw.float()-self.shield[0]*(x[:,:,3]>=1.)*miss[:,:,:3].sum(2)-self.shield[1]*miss[:,:,3:].sum(2)
         logits=raw.float().masked_fill(~mask,-1.e8)
-        return logits,self.critic[2](context).squeeze(1).float()
+        value=self.critic[2](context).squeeze(1).float()
+        return (logits,value,z) if latent else (logits,value)
 
 
 def device_empty(*dims,dtype=torch.float32):
@@ -76,8 +77,9 @@ def device_empty(*dims,dtype=torch.float32):
 
 
 class Arena:
-    def __init__(self,sim,net,jitter=0.,augment=False):
+    def __init__(self,sim,net,jitter=0.,augment=False,coach=None):
         self.sim=sim
+        self.coach=coach
         if augment and sim.dim!=80:raise ValueError('Augmentation needs an 80-input actor')
         self.transform=Kernel((HERE/'augment.cu').read_bytes(),b'transform') if augment else None
         self.net=net
@@ -119,6 +121,9 @@ class Arena:
         choose=(logits-torch.empty_like(logits).exponential_().log()).argmax(1)
         score=F.log_softmax(logits,1).gather(1,choose[:,None]).squeeze(1)
         self.prev.copy_(choose)
+        if self.coach is not None:
+            v,summary,hints=self.coach.observe(val)
+            return self.obs.bfloat16(),mask,choose,score,v,summary,hints,self.status
         return self.obs.bfloat16(),mask,choose,score,val,self.status
 
 
@@ -201,8 +206,16 @@ def main(args):
     b,t=args.batch,args.steps
     assert t*b%args.chunk==0 and args.check<=len(validation)
     if args.augment and (args.jitter or args.surface):raise ValueError('Use one geometry encoder')
-    env=Arena(sim,net,args.jitter,args.augment)
-    opt=torch.optim.AdamW(net.parameters(),lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
+    coach=None
+    params=list(net.parameters())
+    if args.coach:
+        from coach import Coach
+        coach=Coach(sim).cuda()
+        params.extend(coach.parameters())
+    elif args.aux:
+        raise ValueError('Auxiliary predictions require --coach')
+    env=Arena(sim,net,args.jitter,args.augment,coach)
+    opt=torch.optim.AdamW(params,lr=args.lr,eps=1e-5,weight_decay=.001,fused=True)
     history=[]
     def checkpoint(it):
         metrics=validate(sim,net,validation,args.check)
@@ -225,8 +238,9 @@ def main(args):
     sim.states[:,0]=-1
     graph.replay()
     stash=[device_empty(t,*z.shape,dtype=z.dtype) for z in result]
-    x,mask,chosen,old,values,status=stash
+    x,mask,chosen,old,values,*private,status=stash
     acc=torch.zeros(8,device=DEVICE)
+    if coach is not None:training=torch.zeros(2,device=DEVICE)
     if args.tempo or args.reserve:
         from cadence import Cadence,unsupported
         pricing=Cadence(b,DEVICE)
@@ -263,7 +277,8 @@ def main(args):
                 xm=x.flatten(0,1)[idx]
                 legal=mask.flatten(0,1)[idx]
                 with torch.autocast('cuda',dtype=torch.bfloat16):
-                    logits,pred=net(xm,legal)
+                    if coach is not None:logits,pred,z=net(xm,legal,True)
+                    else:logits,pred=net(xm,legal)
                 lp=F.log_softmax(logits,1)
                 action=chosen.flatten()[idx]
                 logp=lp.gather(1,action[:,None]).squeeze(1)
@@ -273,11 +288,16 @@ def main(args):
                 value=(pred-target.flatten()[idx]).square().mean()
                 entropy=-(lp.exp()*lp).sum(1).mean()
                 loss=policy+args.critic*value-args.entropy*entropy
+                if coach is not None:
+                    summary,hints=[data.flatten(0,1)[idx] for data in private]
+                    privileged,forecast=coach.objectives(z,legal,pred,target.flatten()[idx],summary,hints,args.aux)
+                    loss=loss+args.critic*privileged+args.aux*forecast
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
-                nn.utils.clip_grad_norm_(net.parameters(),1.)
+                nn.utils.clip_grad_norm_(params,1.)
                 opt.step()
         with torch.no_grad():
+            if coach is not None:training+=torch.stack([privileged,forecast])
             acc+=torch.stack(((end>0).sum(),(end<0).sum(),status[:,:,1].sum(),status[:,:,3].sum(),
                               (status[:,:,2]>A).sum(),entropy,value,policy))
         if it%args.log==0 or it==args.iterations:
@@ -285,6 +305,11 @@ def main(args):
             w,l,left,err,overflow,ent,val,pol=acc.tolist()
             if err or overflow or not math.isfinite(ent+val+pol):
                 raise RuntimeError(acc)
+            if coach is not None:
+                report=(training/((it-1)%args.log+1)).tolist()
+                if not math.isfinite(sum(report)):raise RuntimeError(report)
+                print('coach',it,'privileged_mse',round(report[0],6),'aux_bce',round(report[1],6),flush=True)
+                training.zero_()
             print('train',it,'episodes',int(w+l),'win',round(w/max(1,w+l),4),'left',
                   round(left/max(1,w+l),2),'entropy',round(ent/args.log,4),'v_loss',round(val/args.log,4),
                   'steps/s',int(b*t*args.log/elapsed),'memory_MB',torch.cuda.max_memory_allocated()//2**20,flush=True)
@@ -330,6 +355,8 @@ if __name__=='__main__':
     p.add_argument('--seed',type=int,default=8420049)
     p.add_argument('--lr',type=float,default=.0015)
     p.add_argument('--critic',type=float,default=1.)
+    p.add_argument('--coach',action='store_true')
+    p.add_argument('--aux',type=float,default=0.)
     p.add_argument('--entropy',type=float,default=.006)
     p.add_argument('--gamma',type=float,default=.996)
     p.add_argument('--trace',type=float,default=.95)
