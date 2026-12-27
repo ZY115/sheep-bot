@@ -13,7 +13,7 @@ import re
 import numpy as np
 import torch
 from mirror import Greedy,read,sha
-from paired_returns import lift
+from paired_returns import lift,graph,T
 from partnership import Partnership
 from ppo import Simulator
 
@@ -22,8 +22,10 @@ REF=(ROOT/'room2/player-12500.pt',ROOT/'vision1/player-16000.pt')
 
 
 class Play(Greedy):
-    def __init__(self,sim,net):
+    def __init__(self,sim,net,opening=None,phase=0):
         super().__init__(sim,net,0)
+        self.opening=opening
+        self.phase=phase
         self.path=torch.zeros(sim.batch,dtype=torch.long,device='cuda')
 
     def start(self,ids):
@@ -40,10 +42,28 @@ class Play(Greedy):
         self.path.copy_(torch.where(self.left<0,self.path*1000003+taken.long()+1,self.path))
 
 
+    def play(self,ids,delta):
+        if self.opening is None:return super().play(ids,delta)
+        # Replay both phases, including games lost during the opening.
+        # Each graph captures pointers to one fixed pair of scoring layers.
+        if not hasattr(self,'early'):
+            late=self.net
+            self.net=self.opening
+            self.early,_=graph(self.step)
+            self.net=late
+            self.late,_=graph(self.step)
+        self.start(ids)
+        for _ in range(self.phase):self.early.replay()
+        for _ in range(T-self.phase):self.late.replay()
+        if self.error.item()!=0 or self.left.min().item()<0:
+            raise RuntimeError('Bad transition or unfinished deal')
+        return self.left.clone()
+
+
 def files(label):
     if label=='reference':return REF
     prefix,idx=label.split('/')
-    assert re.fullmatch(r'[a-z]+[0-9]+',prefix)and idx.isdigit()
+    assert re.fullmatch(r'[a-z]+[0-9]+[a-z]?',prefix)and idx.isdigit()
     return tuple(ROOT/prefix/f'{k}-{idx}.pt'for k in ('player','partner'))
 
 
@@ -74,7 +94,13 @@ def run(a):
     lift(sim,a.height)
     net=Partnership(read(REF[0],True),read(REF[1],False),'both',0.).cuda().eval()
     net.requires_grad_(False)
-    player=Play(sim,net)
+    early=None
+    if a.phase:
+        if not 1<=a.phase<T:raise ValueError('Bad transition step')
+        sources['opening']=(ROOT/'room2/player-6500.pt',ROOT/'vision1/player-16000.pt')
+        x,y=sources['opening']
+        early=Partnership(read(x,True),read(y,False),'both',0.).cuda().eval().requires_grad_(False)
+    player=Play(sim,net,early,a.phase)
     zero=torch.zeros_like(player.delta)
     ids=torch.arange(a.batch,device='cuda',dtype=torch.int32)
     info=dict(args=vars(a),sources=sources,torch=torch.__version__,
@@ -133,4 +159,5 @@ if __name__=='__main__':
     p.add_argument('--decks',type=Path,default=ROOT/'rival-general.bin')
     p.add_argument('--height',type=Path,default=ROOT/'hs1/height-24.pt')
     p.add_argument('--count',type=int,default=16384)
+    p.add_argument('--phase',type=int,default=0)
     run(p.parse_args())

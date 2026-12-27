@@ -1,0 +1,35 @@
+{
+  "args": {
+    "out": "out\\study\\audit96b.json",
+    "count": 65536,
+    "repeat": 8,
+    "turn": 96,
+    "seed": 972620249,
+    "batch": 256,
+    "decks": "out\\study\\rival-large.bin",
+    "opening": "out\\study\\room2\\player-6500.pt",
+    "partner": "out\\study\\vision1\\player-16000.pt",
+    "height": "out\\study\\hs1\\height-24.pt"
+  },
+  "comparisons": {
+    "live": 495616,
+    "masks": 0,
+    "states": 0,
+    "status": 0,
+    "raw": 0,
+    "lifted": 0,
+    "moves": 0,
+    "errors": 0
+  },
+  "raw": {},
+  "lifted": {},
+  "kernel": "eb281ffcc3b4313d3ed5705c06c41ecff6e87c555ae5d457d1f8066af2a50bba",
+  "audit": "a2693b75be1f738b71f29d78bf1437658e081c9c2e495129510fa0be6b056b0c",
+  "torch": "2.8.0+cu128",
+  "inputs": {
+    "out\\study\\rival-large.bin": "5ce467883147b93068975939eb170746251a602c59079fefafe0cd1a705ecc90",
+    "out\\study\\room2\\player-6500.pt": "398b9c174407cf5399ff8f8a57ea070a7586ced618e2fb38332c2e780d912b0c",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8"
+  }
+}

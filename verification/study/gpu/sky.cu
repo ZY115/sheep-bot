@@ -25,7 +25,7 @@ struct Roof {
   }
   SC static bool overlaps(Surface a,Surface b){return abs(a.x-b.x)<8&&abs(a.y-b.y)<8;}
   SC void project(const Game& g,int* gone,int* active,int* seen,int* footprint,
-                  int* exposed,int* shade,int& dimmer,Stats& s){
+                  int* exposed,int* shade,int& dimmer,Stats& s,int* counts){
     int i=threadIdx.x;
     if(i==0)fogs=mist=peak=groups=piles=known=types=changes[0]=0;
     if(i<288){
@@ -59,6 +59,7 @@ struct Roof {
     __syncthreads();
     int count=0,rep=0,slope=0,line=0,diagonal=0,same=0,blocked=0,dim=0;
     int deepest=0;
+    bool accessible=false;
     if(met){
       for(int j=0;j<g.n;++j)if(tag[j]>=0&&j!=i){
         const Surface a=Surface::unpack(piece[j]);
@@ -75,7 +76,7 @@ struct Roof {
         const int t=tag[i];atomicAdd(&s.dim[t],1);atomicAdd(&s.known,1);
         if(!dim&&blocked){
           if(blocked==1)atomicAdd(&s.near[t],1);
-          shade[i]=blocked;exposed[atomicAdd(&dimmer,1)]=i;
+          shade[i]=blocked;accessible=true;
         }
       }
       // All upper layers of a past or bright card have been observed.
@@ -83,6 +84,17 @@ struct Roof {
       links[i]=1+deepest;
       if(showing&&dim)atomicExch(changes,1);
     }
+    // Emit visible children in simulator row order. An atomic append here
+    // changes the summation order in feature 49, and in a capped list it
+    // could even change which six children are retained. Reuse the ten warp
+    // counters before the action list is built. Each block has 320 lanes.
+    const unsigned ready=__ballot_sync(~0u,accessible);
+    if((i&31)==0)counts[i>>5]=__popc(ready);
+    __syncthreads();
+    int slot=__popc(ready&((1u<<(i&31))-1u));
+    for(int j=0;j<i/32;++j)slot+=counts[j];
+    if(accessible)exposed[slot]=i;
+    if(i==319)dimmer=slot;
     __syncthreads();
     // A dim parent can itself have an unrecognized ancestor. Recompute
     // depths on the observed graph until unchanged. The original rank of

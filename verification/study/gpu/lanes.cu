@@ -151,7 +151,7 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     }
     __syncthreads();
 #ifdef LANE_SKY
-    roof.project(g,gone,active,seenFace,footprint,exposed,shade,dimmer,s);
+    roof.project(g,gone,active,seenFace,footprint,exposed,shade,dimmer,s,counts);
 #else
     if(live&&mask&&seenFace[i]){
       int parents=0;
