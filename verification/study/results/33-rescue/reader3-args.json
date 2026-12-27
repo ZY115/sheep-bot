@@ -1,0 +1,35 @@
+{
+  "args": {
+    "out": "out\\study\\reader3",
+    "train": "out\\study\\symbol-train",
+    "test": "out\\study\\symbol-val",
+    "games": 16384,
+    "check": 2048,
+    "direct": 1.7,
+    "seed": 17321821,
+    "epochs": 10,
+    "batch": 4096,
+    "lr": 0.002,
+    "init": null
+  },
+  "train": {
+    "source": "out/study/symbol-train",
+    "games": 16384,
+    "seed": 1216951041,
+    "samples": 2188686,
+    "symbols": 33396251,
+    "index": "c6f18b2085079f917efe9fba473a9a66bb6e22b553c8aa48db74dcc69d3806b4",
+    "rows": "2b0411b5e21684f385dd18ce314c432a0c8bce333d2a4ffde5fdbc4644b17e64"
+  },
+  "test": {
+    "source": "out/study/symbol-val",
+    "games": 2048,
+    "seed": 4165292917,
+    "samples": 403623,
+    "symbols": 6160726,
+    "index": "38c82660092df0b220593788da56f89e005bccf2b488053e0ad872a03f8f5d1a",
+    "rows": "9b6b49661f67e9c76686db83a254d201c4cf50214b22c30c89abd41a4d92e3c5"
+  },
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti"
+}
