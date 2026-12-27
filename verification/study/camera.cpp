@@ -19,7 +19,10 @@ struct Answer {
 Cell at(const Pos& p){return {p.x,p.y};}
 Order act(const View& v,int types,const lane::PolicyInput& cfg){
   Answer answer;Budget b;b.blindMode=true;b.most=12;b.threads=1;
-  if(!cfg.flow.choose(v,types,b,answer,cfg))return {};
+  // This is a comparison of individual decisions. A fresh history
+  // intentionally excludes stateful commitments from previous requests.
+  lane::Trail empty;
+  if(!cfg.flow.choose(v,types,b,answer,cfg,&empty))return {};
   Order order;
   for(int i:answer.line)order.push_back(at(v.pos[i]));
   return order;
@@ -37,7 +40,7 @@ int main(int argc,char** argv){
   std::cout<<"case,index,past,bright,miss_bright,extra_bright,dim,miss_dim,extra_dim,unknown_dim,"
              "fog_diff,changed_pile,order_violations,unmapped,conflict,bar_diff,invalid_history,"
              "ideal_active,camera_active,altered,plan,ablate_fog,ablate_layer,ablate_pile,ablate_dim,ablate_order,"
-             "with_offset,offset_changes,shifted\n";
+             "with_offset,offset_changes,shifted,x_only,aligned_area,raw_area,aligned_area_active\n";
   while(std::cin>>id>>index>>types>>m>>n>>h>>f>>dx>>dy){
     auto& l=levels[id];
     if(l.type.empty()){
@@ -151,6 +154,22 @@ int main(int argc,char** argv){
     for(auto& p:raw.fog){p[0]-=dx;p[1]-=dy;}
     Order current=act(raw,types,*policy);
     for(auto& c:current){c.first+=dx;c.second+=dy;}
+    auto sensor=[&](int x,int y,bool filter){
+      auto v=raw;
+      lane::Lens::translate(v,x,y);
+      if(filter){
+        View projected;
+        std::vector<int> ids;
+        if(!lane::Lens::project(v,2,true,projected,ids))return Order{};
+        v=std::move(projected);
+      }
+      auto line=act(v,types,*policy);
+      for(auto& c:line){c.first+=dx-x;c.second+=dy-y;}
+      return line;
+    };
+    auto horizontal=sensor(dx,0,false);
+    auto filtered=sensor(dx,dy,true);
+    auto limited=sensor(0,0,true);
     auto change=[&](const View& v){return different(original,act(v,kinds,*policy));};
     std::cout<<id<<','<<index<<','<<h<<','<<lit.size()<<','<<missed<<','<<extra<<','
              <<shade.size()<<','<<missedDim<<','<<extraDim<<','<<unknown<<','<<fogDiff<<','
@@ -158,6 +177,8 @@ int main(int argc,char** argv){
              <<!original.empty()<<','<<!observed.empty()<<','<<different(original,observed)<<','
              <<(original!=observed)<<','<<change(fog)<<','<<change(z)<<','<<change(piles)<<','
              <<change(drop)<<','<<change(canonical)<<','<<different(original,current)<<','
-             <<different(current,observed)<<','<<(dx!=0||dy!=0)<<'\n';
+             <<different(current,observed)<<','<<(dx!=0||dy!=0)<<','
+             <<different(original,horizontal)<<','<<different(original,filtered)<<','
+             <<different(original,limited)<<','<<!filtered.empty()<<'\n';
   }
 }
