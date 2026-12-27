@@ -860,6 +860,33 @@ for label,host in [('paths','late12500u50d'),('opens','focus4v48r0'),('trails','
                                         ROUTE_FROM=begin,ROUTE_FLAGS=flags,ROUTE_WORK=8192)
 
 
+# Small head corrections learned only from pairs of public observations.
+for series in range(0,7):
+    src=f'out/study/rfit{series}'
+    for step in range(1,25):
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('s','glances')]:
+            ARMS[f'rfit{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                          OTHER=f'{src}/partner-{step}.bin')
+
+# Matched interventions. Bit 0 controls the full saturated-tray rule and
+# its continuation, bit 1 the last draw, bit 2 the reserve; keep the exact
+# same phase switch, pause and burst settings for all eight cells.
+for mode,host in [('focus','focus4v48r0'),('resolve','resolve4v48r0'),('adapt','adapt4v48r0')]:
+    for bits in range(8):
+        key=f'split{mode}{bits}'
+        assert key not in ARMS
+        x=dict(ARMS[host])
+        for bit,keys in [(1,'TIGHT TIGHT_FLAGS TIGHT_MARGIN COMPLETE MAINTAIN PROLONG'),
+                         (2,'DRAW DRAW_FLAGS DRAW_FROM DRAW_MARGIN DRAW_BONUS'),
+                         (4,'RESERVE RESERVE_FLAGS RESERVE_READY')]:
+            if not bits&bit:
+                for name in keys.split():x.pop(name)
+        ARMS[key]=x
+        if bits&1:
+            for turns in (2,4,6,8,10,12,14,18,20,24):
+                ARMS[key+f'w{turns}']={**x,'PROLONG':turns}
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
