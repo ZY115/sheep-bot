@@ -949,6 +949,17 @@ for label,host in [('bothD','array4v48r0'),('bothR','resolve4v48r0'),('bothF','f
             ARMS[key]=with_flow(host,THIRD=ARMS[end]['AGENT'],LATER=ARMS[end]['OTHER'],STAGE_AT=level)
 
 
+# Logistic contrast restricted to interventions that change the ending.
+for dataset in (1,2):
+    folder=f'out/study/odds{dataset}'
+    for trial in range(1,25):
+        for suffix,host in [('d','late12500u50d'),('g','glances'),('p','stream2c200a1')]:
+            key=f'odds{dataset}e{trial}{suffix}'
+            assert key not in ARMS
+            ARMS[key]=with_flow(host,AGENT=f'{folder}/player-{trial}.bin',
+                                OTHER=f'{folder}/partner-{trial}.bin')
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

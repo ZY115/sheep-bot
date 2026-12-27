@@ -1,0 +1,138 @@
+{
+  "out/study/credit3/partner-4500.bin": {
+    "file": "152-switches/weights/credit3/partner-4500.bin",
+    "sha256": "a0c27a3136e356c4c4c7e7062af2cb989fc898ac4d015879c0389737b58f0c2d"
+  },
+  "out/study/credit3/player-4500.bin": {
+    "file": "152-switches/weights/credit3/player-4500.bin",
+    "sha256": "3f5af288ac4fcf2c5c1d37500b013f412883453b992a544b6d34787fa6ab8552"
+  },
+  "out/study/credit4/partner-3000.bin": {
+    "file": "152-switches/weights/credit4/partner-3000.bin",
+    "sha256": "1e8df627e3c8771975692651e536d3e026c53ecda5c302bd62d2ed94fcbeef70"
+  },
+  "out/study/credit4/player-3000.bin": {
+    "file": "152-switches/weights/credit4/player-3000.bin",
+    "sha256": "e7c90201e522bef5a4ddac469488612553810a40cc3d071771ab01fe26f9d609"
+  },
+  "out/study/district1/partner-1500.bin": {
+    "file": "152-switches/weights/district1/partner-1500.bin",
+    "sha256": "d5270ad176b7559e01c6d8c32c121fbac8448cbbdaf605dedca27269cf84eb81"
+  },
+  "out/study/district1/player-1500.bin": {
+    "file": "152-switches/weights/district1/player-1500.bin",
+    "sha256": "9fa16f22c6b5c787d04ba4904281676f106233805a5f785028ef174b03cb6968"
+  },
+  "out/study/duet2/partner-4000.bin": {
+    "file": "136-fits/weights/duet2/partner-4000.bin",
+    "sha256": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+  },
+  "out/study/duet2/player-4000.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/lag2/pause-12.bin": {
+    "file": "42-pauses/weights/lag2/pause-12.bin",
+    "sha256": "b91be6be9bbc94d9b6efd080226a58df8c86de8ec0f13ecf174812453f5bb8f5"
+  },
+  "out/study/lag3/pause-14.bin": {
+    "file": "108-pause/weights/lag3/pause-14.bin",
+    "sha256": "3abaf23fbc309cc9f717ea6294af8cb6875f8aa79c45f8c84d6ad132c8e8ced6"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/sharp1/partner-2000.bin": {
+    "file": "152-switches/weights/sharp1/partner-2000.bin",
+    "sha256": "ee749f1e862d8cd98c11bead56b1a7a0884db3967b56f38445ad1ce0d61d2f25"
+  },
+  "out/study/sharp1/player-2000.bin": {
+    "file": "152-switches/weights/sharp1/player-2000.bin",
+    "sha256": "fe83c24f67bc27980a5faa2ee1a1dcdbfc19af1503746b0398dba2f75c4125eb"
+  },
+  "out/study/sharp2/partner-1500.bin": {
+    "file": "152-switches/weights/sharp2/partner-1500.bin",
+    "sha256": "a0021936837dc6031daa717bb7860fedb0b90140ee382b2a0c192e7f3999e588"
+  },
+  "out/study/sharp2/player-1500.bin": {
+    "file": "152-switches/weights/sharp2/player-1500.bin",
+    "sha256": "a795da25f568af35f4d4d335c26b041e5b584ad07d95214392453cbe38e5e45b"
+  },
+  "out/study/tune1/partner-1.bin": {
+    "file": "152-switches/weights/tune1/partner-1.bin",
+    "sha256": "294fdabb16ba047ba22a6bb0ccba97dd8b6252e8f493bcea88e008fc08086a80"
+  },
+  "out/study/tune1/partner-3.bin": {
+    "file": "152-switches/weights/tune1/partner-3.bin",
+    "sha256": "1fa5af317d06da999448691da4c71324af0f2bc051e93ee22692b5cbf2d6af9e"
+  },
+  "out/study/tune1/partner-6.bin": {
+    "file": "145-roots/weights/tune1/partner-6.bin",
+    "sha256": "44343a9ddc1e7ee011fc0be3558e30b5e2873e1d9a2f8b2abaa610c8ba46e72a"
+  },
+  "out/study/tune1/partner-8.bin": {
+    "file": "152-switches/weights/tune1/partner-8.bin",
+    "sha256": "b8dd3204ff9fe199f3b260de28ecccd94f69789202d1f6dc158d570f82fd9c47"
+  },
+  "out/study/tune1/player-1.bin": {
+    "file": "152-switches/weights/tune1/player-1.bin",
+    "sha256": "95a0773bf9176d7242b352df0d98d89da7b155fe3929275a796248fc1f9ba328"
+  },
+  "out/study/tune1/player-3.bin": {
+    "file": "152-switches/weights/tune1/player-3.bin",
+    "sha256": "8a09d670cbd47d274a25c6cf15a2aecaa7e5c94e94b7475ea1d2e2b9f872eb4b"
+  },
+  "out/study/tune1/player-6.bin": {
+    "file": "145-roots/weights/tune1/player-6.bin",
+    "sha256": "48204ab3078bfb3ec74ed9a5cc85b755dd4d6b9edfa963553c66d57a2ba03e87"
+  },
+  "out/study/tune1/player-8.bin": {
+    "file": "152-switches/weights/tune1/player-8.bin",
+    "sha256": "8044dfeb203511e22de0457b38a4bc62b1d2ea789b3c26d2cd9c7db634eeb5c9"
+  },
+  "out/study/tune2/partner-1.bin": {
+    "file": "152-switches/weights/tune2/partner-1.bin",
+    "sha256": "edb520fdf4ef0dc97cfbba218443dd86be143538d56c19ea929f3d396bd354c0"
+  },
+  "out/study/tune2/partner-4.bin": {
+    "file": "152-switches/weights/tune2/partner-4.bin",
+    "sha256": "1f1069cf91f09ab78e84bffc284fb619771f3e88bad149d13ca87f01a13304f5"
+  },
+  "out/study/tune2/partner-6.bin": {
+    "file": "145-roots/weights/tune2/partner-6.bin",
+    "sha256": "ba09115ae6261b6cda3f5d4dd73a6f6dab0eae6437aa1841ebbee10d27c48883"
+  },
+  "out/study/tune2/partner-8.bin": {
+    "file": "152-switches/weights/tune2/partner-8.bin",
+    "sha256": "67b37e43d9b32f9250b2c24196b66095e1738e61c9bfe0e8bd3d3e072129d843"
+  },
+  "out/study/tune2/player-1.bin": {
+    "file": "152-switches/weights/tune2/player-1.bin",
+    "sha256": "c5b21dfdd0ca3f4f942ff5be8fc15c55eec6ec8892b5d6db97a07e34fde447a1"
+  },
+  "out/study/tune2/player-4.bin": {
+    "file": "152-switches/weights/tune2/player-4.bin",
+    "sha256": "d5d44ad9af8269dcdce90f3cc3f32c58cfc429c8d8260dc523ed199173895ebf"
+  },
+  "out/study/tune2/player-6.bin": {
+    "file": "145-roots/weights/tune2/player-6.bin",
+    "sha256": "65ef7a29cabb4453e122770be2eb34ae9fc5a7ac22023bcd1084b53ebe5f86fc"
+  },
+  "out/study/tune2/player-8.bin": {
+    "file": "152-switches/weights/tune2/player-8.bin",
+    "sha256": "fc7f5b189bfe9f911d129acc8e08138874031e1edc01b97c1aac06a13fc671bd"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}
