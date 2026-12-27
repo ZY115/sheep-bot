@@ -1,0 +1,23 @@
+{
+  "out": "out\\study\\ppo3",
+  "decks": "out\\study\\rich.bin",
+  "limit": 131072,
+  "jitter": 0.27,
+  "test": "out\\study\\control.bin",
+  "init": "out\\study\\ppo2\\player-2500.pt",
+  "batch": 1024,
+  "steps": 32,
+  "chunk": 4096,
+  "check": 4096,
+  "iterations": 4800,
+  "save": 400,
+  "log": 100,
+  "epochs": 2,
+  "seed": 934167,
+  "lr": 0.00065,
+  "critic": 1.0,
+  "entropy": 0.003,
+  "gamma": 0.998,
+  "trace": 0.965,
+  "alive": 0.0005
+}

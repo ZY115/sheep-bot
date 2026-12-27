@@ -84,6 +84,7 @@ def run(name,dataset='dev',variant='base',ids=None,build='build',jobs=16,**opts)
     value=sha(env['STUDY_VALUE']) if env.get('STUDY_VALUE') else None
     face=sha(env['STUDY_FACE']) if env.get('STUDY_FACE') else None
     height=sha(env['STUDY_HEIGHT']) if env.get('STUDY_HEIGHT') else None
+    extra={k:sha(env['STUDY_'+k.upper()]) for k in ('other','third') if env.get('STUDY_'+k.upper())}
     print('run',name,variant,dataset,opts,flush=True)
     subprocess.run([exe,src,id_file,dest],check=True,env=env)
     info=dict(build=sha(config),dataset=dataset,manifest=sha(src/'manifest.csv'),ids=sha(id_file),
@@ -91,6 +92,8 @@ def run(name,dataset='dev',variant='base',ids=None,build='build',jobs=16,**opts)
     info.update(exe=sha(exe),model=model,agent=agent,value=value,face=face,height=height,
                 settings={k:env[k] for k in sorted(env) if k.startswith('STUDY_') or
                           k in ('GUARD','LATE','SIMS','HARD','MILLIS','MOST','DETAILS','PROFILE','JOBS')})
+    info.update(extra)
+    for key,digest in extra.items():assert sha(env['STUDY_'+key.upper()])==digest
     assert model==sha(env['STUDY_NET'] or 'solver/blind.bin')
     if agent:assert agent==sha(env['STUDY_AGENT'])
     if value:assert value==sha(env['STUDY_VALUE'])

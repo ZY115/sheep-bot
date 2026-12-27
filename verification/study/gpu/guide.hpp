@@ -6,9 +6,12 @@
 #include "belief.hpp"
 #include "height.hpp"
 #include "skyline.hpp"
+#include "flow.hpp"
 namespace lane {
 using namespace sheep;
 struct Config {
+  Flow flow{};
+  bool streamlined=false;
   Player model{};
   Height estimator{};
   int restore=0;
@@ -42,6 +45,11 @@ struct Config {
     relaxed=get("STUDY_FREE",0)!=0;
     project=get("STUDY_PROJECT",0);
     quick=get("STUDY_QUICK",0);
+    streamlined=get("STUDY_FLOW",0)!=0;
+    if(streamlined){
+      if(!quick)throw std::runtime_error("flow requires a public projection");
+      flow.configure();
+    }
     if(const char* source=std::getenv("STUDY_HEIGHT");source&&*source){
       restore=get("STUDY_RESTORE",2);gain=.01f*get("STUDY_GAIN",100);
       if(!estimator.load(source)||(project!=1&&project!=3)||restore<1||restore>3||gain<0||gain>1)
@@ -192,6 +200,7 @@ inline bool direct(const std::vector<Guess>& gs,int kinds,const Policy& p,const 
 // Optional fast path when inference requires only the observed contact graph.
 // A rejected observation or a terminal position falls back to the normal solver.
 template<class Result> inline bool quickChoice(const View& v,int kinds,const Budget& bud,Result& result){
+  if(config.streamlined)return config.flow.choose(v,kinds,bud,result,config);
   if(!config.quick||!bud.blindMode||v.mixed||v.moves||v.shuffles||v.undos||v.held>=0||
      int(v.past.size())>=config.quick||v.type.size()!=v.lit.size()||v.type.size()!=v.pos.size()||
      v.pos.empty()||v.bar.size()>=CAP||kinds<1||kinds>K||

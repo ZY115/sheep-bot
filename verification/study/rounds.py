@@ -147,9 +147,39 @@ for checkpoint in (1500,3000,4500,7500,9000,12000):
         ARMS[geometry+str(checkpoint)]=visible(f'out/study/plus1/player-{checkpoint}.bin',**knobs)
 for checkpoint in range(0,17,2):
     ARMS['sk'+str(checkpoint)]=visible(f'out/study/student2/player-{checkpoint}.bin')
+    ARMS['st'+str(checkpoint)]=visible(f'out/study/student3/player-{checkpoint}.bin')
 for checkpoint in range(0,18001,500):
     ARMS['vs'+str(checkpoint)]=visible(f'out/study/vision1/player-{checkpoint}.bin',HEIGHT=HS1,RESTORE=1)
     ARMS['vt'+str(checkpoint)]=visible(f'out/study/vision2/player-{checkpoint}.bin')
+
+def with_flow(name,**opts):
+    return {**ARMS[name],'FLOW':1,**opts}
+
+def flow_variants(name,prefix):
+    for mode in range(6):
+        ARMS[prefix+str(mode)]=with_flow(name,CHAIN=mode,SPAN=6)
+    for mode in (3,4):
+        for gap in (0,20,45,70):
+            ARMS[f'{prefix}{mode}g{gap}']=with_flow(name,CHAIN=mode,MARGIN=gap,SPAN=4)
+        for end in (4,5):
+            ARMS[f'{prefix}{mode}s{end}']=with_flow(name,CHAIN=mode,STOP=end,SPAN=6)
+    for mode in (1,2,3):
+        for start in (3,4,5):
+            ARMS[f'{prefix}v{mode}b{start}']=with_flow(name,VETO=mode,BEGIN=start)
+
+flow_variants('sky6','batch')
+flow_variants('hz9000','roll')
+flow_variants('sk16','step')
+flow_variants('sk6','tap')
+flow_variants('sk12','clip')
+flow_variants('st16','pack')
+flow_variants('st8','send')
+for i,leader in enumerate(('sky4','hz9000','ha3000','sk16','hz7500','ha9000')):
+    for j,alternate in enumerate(('sky6','sk16')):
+        for method in range(3):
+            ARMS[f'mix{i}{j}{method}']=with_flow(leader,OTHER=ARMS[alternate]['AGENT'],MERGE=method)
+    for method in range(3):
+        ARMS[f'mix{i}2{method}']=with_flow(leader,OTHER=SK1,THIRD=ARMS['sk16']['AGENT'],MERGE=method)
 
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
