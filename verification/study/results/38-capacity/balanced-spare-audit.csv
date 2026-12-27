@@ -1,0 +1,11 @@
+group,cases,same_type,gain,cost,first_gain,first_cost,later_gain,later_cost,deeper,more_bright,at_boundary,comparisons
+all,70,24,8,3,8,3,1,0,70,0,9,686
+early,47,4,4,2,4,2,1,0,47,0,4,597
+tray2,39,4,4,2,4,2,0,0,39,0,4,487
+more,70,24,8,3,8,3,1,0,70,0,9,686
+six,21,20,4,0,4,0,0,0,21,0,5,48
+tray6,21,20,4,0,4,0,0,0,21,0,5,48
+tray1,5,0,0,0,0,0,1,0,5,0,0,67
+tray0,3,0,0,0,0,0,0,0,3,0,0,43
+budget,2,0,0,1,0,1,0,0,2,0,0,41
+tray3,2,0,0,1,0,1,0,0,2,0,0,41

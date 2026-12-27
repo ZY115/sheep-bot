@@ -117,6 +117,9 @@ if __name__=='__main__':
     if a.replay:reproduce(ROOT/a.replay[0],a.replay[1],a.build,a.out,catalog)
     else:
         for folder in sorted(ROOT.iterdir()):
+            if folder.name=='39-eligibility' and (folder/'settings.json').is_file():
+                from threshold import verify as verify_threshold
+                verify_threshold(folder)
             if (folder/'phone.csv').is_file():
                 from screens import verify as verify_screens
                 verify_screens(folder)

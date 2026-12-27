@@ -382,6 +382,15 @@ for series in range(1,11):
                     ARMS[label]=with_flow('vs16000n3',SWITCH=f'out/study/compare{series}/switch-{epoch}.bin',
                                           TARGET=rule,DEBT=guard,MARGIN_MIN=cut)
 
+for series in (4,5,6,7,8):
+    for epoch in (2,4,6,8,10,12):
+        for width in (2,4):
+            for cut in (10,30,75,125,200):
+                for start in (0,3,5,6):
+                    label=f'gate{series}e{epoch}w{width}c{cut}s{start}'
+                    ARMS[label]=with_flow('vs16000n3',SWITCH=f'out/study/compare{series}/switch-{epoch}.bin',
+                                          TARGET=4,DEBT=3,COMPARE=width,MARGIN_MIN=cut,FROM=start)
+
 for kind in (1,2,3,4,5):
     for cut in (0,2,3,4):
         for price in (0,10,30,75,150,300,1000):
