@@ -30,6 +30,7 @@
 #include "messages.hpp"
 #include "timing.hpp"
 #include "pause.hpp"
+#include "batch.hpp"
 #include "cover_odds.hpp"
 #include "stage.hpp"
 #include "height.hpp"
@@ -75,6 +76,7 @@ struct Flow {
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
+  BatchPlanner batch;
   HiddenOrder uncertainty;
   Stage stage;
   anticipate::Adviser advice;
@@ -200,6 +202,9 @@ struct Flow {
         (comparison.mode==2&&(!settle.rule||horizon))||(comparison.mode==1&&settle.rule)))
       throw std::runtime_error("comparison requires one unmodified actor or a tray adjustment");
     pause.load(option,specified);
+    batch.load(option,specified);
+    if(batch.net&&(chain!=3||span>6||span<2||pause.net||ordering||advice.reader))
+      throw std::invalid_argument("batch planner expects ordered, guarded proposals of up to six taps");
     uncertainty.configure(option);stage.configure(option);
     if(stage.mode&&(!trio||!correctAll||merger||router||messages||!third.capacity))
       throw std::invalid_argument("public gate expects two corrected capacity actors");
@@ -686,6 +691,7 @@ struct Flow {
     std::vector<int> id(v.pos.size());std::iota(id.begin(),id.end(),0);
     const int limit=std::min(span,bud.most);
     float running=0;
+    BatchPlanner::Best best;
     while(int(result.line.size())<limit){
       const size_t before=v.bar.size();
       const int prev=v.type[chosen];
@@ -719,12 +725,17 @@ struct Flow {
       }
       if(next.size()>1&&next[0].prior-next[1].prior<margin*.01f)break;
       if(chain==5&&original.type[j]!=original.type[result.line.back()])break;
-      if(pause.net||examples){
+      if(pause.net||examples||batch.net){
         auto row=Pause::encode(original,result.c,result.line,v,id,next);
         if(examples)examples->push_back(row);
         if(pause.net&&pause.stop(row,running))break;
+        if(batch.net)batch.observe(best,int(result.line.size())+1,row);
       }
       result.line.push_back(j);
+    }
+    if(batch.net){
+      if(best.selected>int(result.line.size()))throw std::logic_error("invalid batch prefix");
+      result.line.resize(best.selected);
     }
     schedule(original,result);
     return true;

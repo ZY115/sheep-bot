@@ -960,6 +960,23 @@ for dataset in (1,2):
                                 OTHER=f'{folder}/partner-{trial}.bin')
 
 
+# Expected end result for each entire prefix of the current tap plan.
+for letter,host in [('d','duet2e4000g'),('l','glances'),('r','bothRd48'),('f','bothFd48'),
+                    ('v','bothUd48'),('c','bothBd48'),('m','bothMd48')]:
+    template=dict(ARMS[host])
+    for prop in ('PAUSE','CHANCE','DIVERGE','ACCUMULATE'):
+        template.pop(prop)
+    assert template['CHAIN']==3 and template['SPAN']==6
+    for series in range(4):
+        for epoch in (2,6,10,14):
+            binary=f'out/study/buttons{series}/batch-{epoch}.bin'
+            for credit in (50,100,200,350,500,800,1500,2500,5000,10000,1000000):
+                for rebate in (0,50,100):
+                    key=f'plan{letter}{series}e{epoch}p{credit}r{rebate}'
+                    assert key not in ARMS
+                    ARMS[key]=dict(template,BATCH_PLAN=binary,BATCH_PRICE=credit,BATCH_REBATE=rebate)
+
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)
