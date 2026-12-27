@@ -41,6 +41,14 @@ struct RiskNet {
   }
   static float benefit(const Logits& z,int horizon,int mode){
     if(mode==2)return z[4];
+    if(mode>=4){
+      // Counterfactual heads 0..3 give survival, longer survival, a policy
+      // win and the hidden-information upper bound. 8 pools their logits
+      // after calibration. The contrast head at index 4 is still mode 2.
+      auto p=[&](int i){return 1.f/(1.f+std::exp(std::min(80.f,-z[i])));};
+      if(mode==8)return p(0)+p(1)+p(2)+p(3);
+      return p(mode-4);
+    }
     float valuable=0,weight=1;
     for(int t=0;t<4;++t){
       float chance=1.f/(1.f+std::exp(std::min(80.f,-z[t])));

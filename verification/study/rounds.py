@@ -331,6 +331,21 @@ for step in (12,*range(0,18001,500)):
             label=root+'n3'+('' if gain==100 else 'w'+str(gain))
             ARMS[label]=with_flow(root,FRONT=3,RULE=1,BONUS=3000,ATTENTION=gain)
 
+for step in range(500,18001,500):
+    for suffix in ('','c'):
+        base=f'vt{step}{suffix}'
+        if base in ARMS:
+            ARMS[base+'n3']=with_flow(base,FRONT=3,RULE=1,BONUS=3000)
+for base in ('vs16000n3','vs16000cn3'):
+    rerank(base)
+    for series in range(1,6):
+        for stage in (1,2,4,6,8,10,12,16):
+            for mode in (2,4,5,6,7,8):
+                for scale in (5,15,45,100,240):
+                    key=f'{base}v{series}d{stage}r{mode}w{scale}'
+                    ARMS[key]=with_flow(base,RISK=f'out/study/choice{series}/risk-{stage}.bin',
+                                        CRITERION=mode,PREFERENCE=scale*100)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

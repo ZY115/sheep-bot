@@ -46,7 +46,7 @@ static_assert(sizeof(Row)==524);
 struct Output {
   std::vector<Example> events;
   std::vector<Row> rows;
-  int win=0,decisions=0,uncertain=0,alternatives=0,forced=0,regret=0,recovery=0;
+  int win=0,decisions=0,uncertain=0,alternatives=0,forced=0,regret=0,recovery=0,actualRecovery=0;
   int live=0,dead=0,unknown=0,fully=0;
   int64_t labels=0,nodes=0;
 };
@@ -205,7 +205,10 @@ struct World {
       }
       const Row& best=output.rows[output.rows.size()-size+info.best];
       output.regret+=better>0&&best.feasible==0;
+      // "flips" in earlier files uses the public tiebreaker. The actual
+      // behavior can differ after additional policy checks. Keep both.
       output.recovery+=recover&&best.won==0;
+      output.actualRecovery+=recover&&!output.win;
       output.fully+=all;
     }
     output.nodes=q.nodes+q.expanded;output.labels=q.verified;
@@ -229,7 +232,7 @@ int main(int argc,char** argv){
     throw std::runtime_error("expected single 192-column unmodified frontier actor");
   if(!std::filesystem::create_directories(dir))return 4;
   std::ofstream pos(dir/"positions",std::ios::binary),data(dir/"choices",std::ios::binary),csv(dir/"cases.csv");
-  csv<<"case,win,steps,questions,actions,branches,live,dead,unknown,complete,regret,flips,states,proofs\n";
+  csv<<"case,win,steps,questions,actions,branches,live,dead,unknown,complete,regret,flips,states,proofs,actual_flips\n";
   int64_t steps=0,events=0,branches=0,full=0,regret=0,changed=0,win=0,nodes=0;
   for(int i=0;i<n;i+=64){
     int m=std::min(n-i,64);
@@ -244,9 +247,9 @@ int main(int argc,char** argv){
       data.write(reinterpret_cast<const char*>(a.rows.data()),a.rows.size()*sizeof(Row));
       csv<<i+j<<','<<a.win<<','<<a.decisions<<','<<a.uncertain<<','<<a.alternatives<<','
          <<a.forced<<','<<a.live<<','<<a.dead<<','<<a.unknown<<','<<a.fully<<','<<a.regret<<','
-         <<a.recovery<<','<<a.nodes<<','<<a.labels<<'\n';
+         <<a.recovery<<','<<a.nodes<<','<<a.labels<<','<<a.actualRecovery<<'\n';
       win+=a.win;steps+=a.decisions;events+=a.uncertain;branches+=a.forced;full+=a.fully;
-      regret+=a.regret;changed+=a.recovery;nodes+=a.nodes;
+      regret+=a.regret;changed+=a.actualRecovery;nodes+=a.nodes;
     }
     if(i==0||(i+m)%512==0||i+m==n){
       csv.flush();pos.flush();data.flush();

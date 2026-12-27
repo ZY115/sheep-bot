@@ -63,7 +63,7 @@ struct Flow {
     if(auto path=specified("STUDY_RISK")){
       risk=std::make_shared<RiskNet>();
       riskMode=option("STUDY_CRITERION",2);riskGain=.01*option("STUDY_PREFERENCE",1500);
-      if(pair||!risk->load(path)||riskGain<0||riskGain>500||riskMode<1||riskMode>3||horizon!=3||kind!=1)
+      if(pair||!risk->load(path)||riskGain<0||riskGain>500||riskMode<1||riskMode>8||horizon!=3||kind!=1)
         throw std::runtime_error("invalid secondary ranking");
     }
     if(ordering<0||ordering>4)throw std::runtime_error("invalid action ordering");
