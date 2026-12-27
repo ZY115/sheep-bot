@@ -1,0 +1,1682 @@
+[
+  {
+    "epoch": 1,
+    "fit": 1.9182774,
+    "scores": {
+      "loss": 0.6398911,
+      "terminal-0": {
+        "switched": 41191,
+        "help": 592,
+        "harm": 578,
+        "net": 14,
+        "unique_help": 337,
+        "unique_harm": 360
+      },
+      "terminal-0.01": {
+        "switched": 14567,
+        "help": 367,
+        "harm": 351,
+        "net": 16,
+        "unique_help": 240,
+        "unique_harm": 242
+      },
+      "terminal-0.03": {
+        "switched": 436,
+        "help": 27,
+        "harm": 19,
+        "net": 8,
+        "unique_help": 25,
+        "unique_harm": 16
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 2270,
+        "help": 1,
+        "harm": 0,
+        "net": 1,
+        "unique_help": 1,
+        "unique_harm": 0
+      },
+      "short-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 39982,
+        "help": 565,
+        "harm": 560,
+        "net": 5,
+        "unique_help": 326,
+        "unique_harm": 346
+      },
+      "long-0.01": {
+        "switched": 3772,
+        "help": 129,
+        "harm": 120,
+        "net": 9,
+        "unique_help": 94,
+        "unique_harm": 96
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 40438,
+        "help": 559,
+        "harm": 569,
+        "net": -10,
+        "unique_help": 316,
+        "unique_harm": 359
+      },
+      "blend-0.01": {
+        "switched": 4221,
+        "help": 137,
+        "harm": 137,
+        "net": 0,
+        "unique_help": 103,
+        "unique_harm": 113
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 41191,
+        "help": 525,
+        "harm": 515,
+        "net": 10,
+        "unique_help": 313,
+        "unique_harm": 316
+      },
+      "odds-0.01": {
+        "switched": 40585,
+        "help": 509,
+        "harm": 496,
+        "net": 13,
+        "unique_help": 305,
+        "unique_harm": 308
+      },
+      "odds-0.03": {
+        "switched": 38554,
+        "help": 446,
+        "harm": 433,
+        "net": 13,
+        "unique_help": 284,
+        "unique_harm": 282
+      },
+      "odds-0.075": {
+        "switched": 22845,
+        "help": 171,
+        "harm": 163,
+        "net": 8,
+        "unique_help": 134,
+        "unique_harm": 129
+      }
+    },
+    "sha": "2644b87f1f6acc8f98599c69103cfcffed29ee9a5615b5833fd8ff8bf11e26b6"
+  },
+  {
+    "epoch": 2,
+    "fit": 1.5000545,
+    "scores": {
+      "loss": 0.6269273,
+      "terminal-0": {
+        "switched": 5285,
+        "help": 48,
+        "harm": 50,
+        "net": -2,
+        "unique_help": 45,
+        "unique_harm": 47
+      },
+      "terminal-0.01": {
+        "switched": 69,
+        "help": 3,
+        "harm": 3,
+        "net": 0,
+        "unique_help": 3,
+        "unique_harm": 3
+      },
+      "terminal-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 21596,
+        "help": 162,
+        "harm": 183,
+        "net": -21,
+        "unique_help": 121,
+        "unique_harm": 152
+      },
+      "short-0.01": {
+        "switched": 167,
+        "help": 0,
+        "harm": 3,
+        "net": -3,
+        "unique_help": 0,
+        "unique_harm": 3
+      },
+      "short-0.03": {
+        "switched": 1,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 20691,
+        "help": 267,
+        "harm": 320,
+        "net": -53,
+        "unique_help": 194,
+        "unique_harm": 234
+      },
+      "long-0.01": {
+        "switched": 3541,
+        "help": 70,
+        "harm": 91,
+        "net": -21,
+        "unique_help": 65,
+        "unique_harm": 83
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 13693,
+        "help": 117,
+        "harm": 140,
+        "net": -23,
+        "unique_help": 100,
+        "unique_harm": 121
+      },
+      "blend-0.01": {
+        "switched": 238,
+        "help": 5,
+        "harm": 3,
+        "net": 2,
+        "unique_help": 5,
+        "unique_harm": 3
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 5285,
+        "help": 46,
+        "harm": 48,
+        "net": -2,
+        "unique_help": 43,
+        "unique_harm": 45
+      },
+      "odds-0.01": {
+        "switched": 2880,
+        "help": 25,
+        "harm": 22,
+        "net": 3,
+        "unique_help": 25,
+        "unique_harm": 21
+      },
+      "odds-0.03": {
+        "switched": 672,
+        "help": 2,
+        "harm": 2,
+        "net": 0,
+        "unique_help": 2,
+        "unique_harm": 2
+      },
+      "odds-0.075": {
+        "switched": 11,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      }
+    },
+    "sha": "481ffe3c6ae9962173c391ff2f3003580e382da83da628121764c40dd72ea37d"
+  },
+  {
+    "epoch": 3,
+    "fit": 1.4644284,
+    "scores": {
+      "loss": 0.6260383,
+      "terminal-0": {
+        "switched": 57,
+        "help": 3,
+        "harm": 2,
+        "net": 1,
+        "unique_help": 3,
+        "unique_harm": 2
+      },
+      "terminal-0.01": {
+        "switched": 4,
+        "help": 0,
+        "harm": 1,
+        "net": -1,
+        "unique_help": 0,
+        "unique_harm": 1
+      },
+      "terminal-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 15655,
+        "help": 71,
+        "harm": 54,
+        "net": 17,
+        "unique_help": 63,
+        "unique_harm": 52
+      },
+      "short-0.01": {
+        "switched": 3,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 2225,
+        "help": 57,
+        "harm": 57,
+        "net": 0,
+        "unique_help": 46,
+        "unique_harm": 50
+      },
+      "long-0.01": {
+        "switched": 2,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 190,
+        "help": 6,
+        "harm": 5,
+        "net": 1,
+        "unique_help": 6,
+        "unique_harm": 5
+      },
+      "blend-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 57,
+        "help": 3,
+        "harm": 2,
+        "net": 1,
+        "unique_help": 3,
+        "unique_harm": 2
+      },
+      "odds-0.01": {
+        "switched": 11,
+        "help": 0,
+        "harm": 1,
+        "net": -1,
+        "unique_help": 0,
+        "unique_harm": 1
+      },
+      "odds-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      }
+    },
+    "sha": "bec2af71e82596113facca590595353fd249b0dcecc5df209d14593be54d7b1f"
+  },
+  {
+    "epoch": 4,
+    "fit": 1.4324247,
+    "scores": {
+      "loss": 0.6044081,
+      "terminal-0": {
+        "switched": 25910,
+        "help": 345,
+        "harm": 350,
+        "net": -5,
+        "unique_help": 243,
+        "unique_harm": 235
+      },
+      "terminal-0.01": {
+        "switched": 2817,
+        "help": 107,
+        "harm": 102,
+        "net": 5,
+        "unique_help": 92,
+        "unique_harm": 84
+      },
+      "terminal-0.03": {
+        "switched": 49,
+        "help": 1,
+        "harm": 4,
+        "net": -3,
+        "unique_help": 1,
+        "unique_harm": 3
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 16714,
+        "help": 119,
+        "harm": 112,
+        "net": 7,
+        "unique_help": 96,
+        "unique_harm": 98
+      },
+      "short-0.01": {
+        "switched": 8,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 25369,
+        "help": 425,
+        "harm": 453,
+        "net": -28,
+        "unique_help": 275,
+        "unique_harm": 293
+      },
+      "long-0.01": {
+        "switched": 353,
+        "help": 20,
+        "harm": 35,
+        "net": -15,
+        "unique_help": 19,
+        "unique_harm": 30
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 26334,
+        "help": 377,
+        "harm": 381,
+        "net": -4,
+        "unique_help": 256,
+        "unique_harm": 253
+      },
+      "blend-0.01": {
+        "switched": 427,
+        "help": 26,
+        "harm": 29,
+        "net": -3,
+        "unique_help": 26,
+        "unique_harm": 25
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 25910,
+        "help": 298,
+        "harm": 310,
+        "net": -12,
+        "unique_help": 214,
+        "unique_harm": 215
+      },
+      "odds-0.01": {
+        "switched": 22869,
+        "help": 239,
+        "harm": 244,
+        "net": -5,
+        "unique_help": 182,
+        "unique_harm": 177
+      },
+      "odds-0.03": {
+        "switched": 16080,
+        "help": 141,
+        "harm": 140,
+        "net": 1,
+        "unique_help": 119,
+        "unique_harm": 112
+      },
+      "odds-0.075": {
+        "switched": 1200,
+        "help": 4,
+        "harm": 4,
+        "net": 0,
+        "unique_help": 4,
+        "unique_harm": 4
+      }
+    },
+    "sha": "a577894786eadfdec18414a88457b8db3c3fa08fa9d87e37f5f65714d1ac86a4"
+  },
+  {
+    "epoch": 5,
+    "fit": 1.4114728,
+    "scores": {
+      "loss": 0.6194099,
+      "terminal-0": {
+        "switched": 36810,
+        "help": 684,
+        "harm": 688,
+        "net": -4,
+        "unique_help": 362,
+        "unique_harm": 364
+      },
+      "terminal-0.01": {
+        "switched": 15415,
+        "help": 558,
+        "harm": 560,
+        "net": -2,
+        "unique_help": 308,
+        "unique_harm": 299
+      },
+      "terminal-0.03": {
+        "switched": 5607,
+        "help": 339,
+        "harm": 335,
+        "net": 4,
+        "unique_help": 197,
+        "unique_harm": 186
+      },
+      "terminal-0.075": {
+        "switched": 905,
+        "help": 67,
+        "harm": 74,
+        "net": -7,
+        "unique_help": 53,
+        "unique_harm": 54
+      },
+      "short-0": {
+        "switched": 17712,
+        "help": 161,
+        "harm": 138,
+        "net": 23,
+        "unique_help": 124,
+        "unique_harm": 115
+      },
+      "short-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 33326,
+        "help": 666,
+        "harm": 662,
+        "net": 4,
+        "unique_help": 348,
+        "unique_harm": 359
+      },
+      "long-0.01": {
+        "switched": 7412,
+        "help": 390,
+        "harm": 395,
+        "net": -5,
+        "unique_help": 219,
+        "unique_harm": 212
+      },
+      "long-0.03": {
+        "switched": 719,
+        "help": 56,
+        "harm": 60,
+        "net": -4,
+        "unique_help": 45,
+        "unique_harm": 47
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 35928,
+        "help": 678,
+        "harm": 672,
+        "net": 6,
+        "unique_help": 357,
+        "unique_harm": 360
+      },
+      "blend-0.01": {
+        "switched": 9473,
+        "help": 446,
+        "harm": 458,
+        "net": -12,
+        "unique_help": 248,
+        "unique_harm": 252
+      },
+      "blend-0.03": {
+        "switched": 1846,
+        "help": 149,
+        "harm": 142,
+        "net": 7,
+        "unique_help": 99,
+        "unique_harm": 88
+      },
+      "blend-0.075": {
+        "switched": 3,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 36810,
+        "help": 562,
+        "harm": 553,
+        "net": 9,
+        "unique_help": 329,
+        "unique_harm": 313
+      },
+      "odds-0.01": {
+        "switched": 35026,
+        "help": 547,
+        "harm": 533,
+        "net": 14,
+        "unique_help": 322,
+        "unique_harm": 305
+      },
+      "odds-0.03": {
+        "switched": 31003,
+        "help": 495,
+        "harm": 485,
+        "net": 10,
+        "unique_help": 297,
+        "unique_harm": 286
+      },
+      "odds-0.075": {
+        "switched": 17422,
+        "help": 259,
+        "harm": 263,
+        "net": -4,
+        "unique_help": 184,
+        "unique_harm": 177
+      }
+    },
+    "sha": "63c65d27436f62ad23e91910f859c90d836d20f9ade032f9fb263e533ff04a33"
+  },
+  {
+    "epoch": 6,
+    "fit": 1.3973709,
+    "scores": {
+      "loss": 0.5928823,
+      "terminal-0": {
+        "switched": 18436,
+        "help": 159,
+        "harm": 141,
+        "net": 18,
+        "unique_help": 124,
+        "unique_harm": 120
+      },
+      "terminal-0.01": {
+        "switched": 131,
+        "help": 1,
+        "harm": 10,
+        "net": -9,
+        "unique_help": 1,
+        "unique_harm": 8
+      },
+      "terminal-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 16602,
+        "help": 169,
+        "harm": 179,
+        "net": -10,
+        "unique_help": 130,
+        "unique_harm": 146
+      },
+      "short-0.01": {
+        "switched": 36,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 9389,
+        "help": 100,
+        "harm": 112,
+        "net": -12,
+        "unique_help": 85,
+        "unique_harm": 97
+      },
+      "long-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 14940,
+        "help": 119,
+        "harm": 120,
+        "net": -1,
+        "unique_help": 96,
+        "unique_harm": 101
+      },
+      "blend-0.01": {
+        "switched": 5,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 18436,
+        "help": 144,
+        "harm": 123,
+        "net": 21,
+        "unique_help": 114,
+        "unique_harm": 105
+      },
+      "odds-0.01": {
+        "switched": 14269,
+        "help": 63,
+        "harm": 70,
+        "net": -7,
+        "unique_help": 55,
+        "unique_harm": 63
+      },
+      "odds-0.03": {
+        "switched": 8371,
+        "help": 29,
+        "harm": 25,
+        "net": 4,
+        "unique_help": 26,
+        "unique_harm": 24
+      },
+      "odds-0.075": {
+        "switched": 1314,
+        "help": 0,
+        "harm": 3,
+        "net": -3,
+        "unique_help": 0,
+        "unique_harm": 3
+      }
+    },
+    "sha": "06192d53d2004ae07c9e4c2f81d02783371da179d466c1d615f32e820c19f54f"
+  },
+  {
+    "epoch": 7,
+    "fit": 1.3873885,
+    "scores": {
+      "loss": 0.6083041,
+      "terminal-0": {
+        "switched": 12823,
+        "help": 84,
+        "harm": 75,
+        "net": 9,
+        "unique_help": 73,
+        "unique_harm": 59
+      },
+      "terminal-0.01": {
+        "switched": 18,
+        "help": 0,
+        "harm": 3,
+        "net": -3,
+        "unique_help": 0,
+        "unique_harm": 3
+      },
+      "terminal-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 14404,
+        "help": 229,
+        "harm": 218,
+        "net": 11,
+        "unique_help": 153,
+        "unique_harm": 160
+      },
+      "short-0.01": {
+        "switched": 8,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 14378,
+        "help": 127,
+        "harm": 126,
+        "net": 1,
+        "unique_help": 107,
+        "unique_harm": 108
+      },
+      "long-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 13484,
+        "help": 85,
+        "harm": 80,
+        "net": 5,
+        "unique_help": 73,
+        "unique_harm": 69
+      },
+      "blend-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 12823,
+        "help": 81,
+        "harm": 71,
+        "net": 10,
+        "unique_help": 69,
+        "unique_harm": 58
+      },
+      "odds-0.01": {
+        "switched": 8663,
+        "help": 49,
+        "harm": 42,
+        "net": 7,
+        "unique_help": 44,
+        "unique_harm": 36
+      },
+      "odds-0.03": {
+        "switched": 3135,
+        "help": 4,
+        "harm": 9,
+        "net": -5,
+        "unique_help": 4,
+        "unique_harm": 9
+      },
+      "odds-0.075": {
+        "switched": 115,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      }
+    },
+    "sha": "848ff0d072dc4eafccab65b09588090844f94ab7bae320f4d9c55bd30474b93f"
+  },
+  {
+    "epoch": 8,
+    "fit": 1.3757777,
+    "scores": {
+      "loss": 0.5856771,
+      "terminal-0": {
+        "switched": 3486,
+        "help": 5,
+        "harm": 18,
+        "net": -13,
+        "unique_help": 5,
+        "unique_harm": 16
+      },
+      "terminal-0.01": {
+        "switched": 7,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 24766,
+        "help": 479,
+        "harm": 456,
+        "net": 23,
+        "unique_help": 279,
+        "unique_harm": 287
+      },
+      "short-0.01": {
+        "switched": 27,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 3373,
+        "help": 13,
+        "harm": 13,
+        "net": 0,
+        "unique_help": 13,
+        "unique_harm": 12
+      },
+      "long-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 3319,
+        "help": 5,
+        "harm": 16,
+        "net": -11,
+        "unique_help": 5,
+        "unique_harm": 15
+      },
+      "blend-0.01": {
+        "switched": 1,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 3486,
+        "help": 5,
+        "harm": 18,
+        "net": -13,
+        "unique_help": 5,
+        "unique_harm": 16
+      },
+      "odds-0.01": {
+        "switched": 2193,
+        "help": 3,
+        "harm": 3,
+        "net": 0,
+        "unique_help": 3,
+        "unique_harm": 3
+      },
+      "odds-0.03": {
+        "switched": 736,
+        "help": 0,
+        "harm": 1,
+        "net": -1,
+        "unique_help": 0,
+        "unique_harm": 1
+      },
+      "odds-0.075": {
+        "switched": 32,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      }
+    },
+    "sha": "38a86bbc4e8e7a3113de8ed013398da046d54caa2a9f534fb92f990def1a8fbe"
+  },
+  {
+    "epoch": 9,
+    "fit": 1.3715917,
+    "scores": {
+      "loss": 0.5844346,
+      "terminal-0": {
+        "switched": 33489,
+        "help": 598,
+        "harm": 628,
+        "net": -30,
+        "unique_help": 335,
+        "unique_harm": 351
+      },
+      "terminal-0.01": {
+        "switched": 4338,
+        "help": 279,
+        "harm": 280,
+        "net": -1,
+        "unique_help": 167,
+        "unique_harm": 167
+      },
+      "terminal-0.03": {
+        "switched": 840,
+        "help": 69,
+        "harm": 75,
+        "net": -6,
+        "unique_help": 52,
+        "unique_harm": 54
+      },
+      "terminal-0.075": {
+        "switched": 5,
+        "help": 0,
+        "harm": 1,
+        "net": -1,
+        "unique_help": 0,
+        "unique_harm": 1
+      },
+      "short-0": {
+        "switched": 34059,
+        "help": 633,
+        "harm": 687,
+        "net": -54,
+        "unique_help": 329,
+        "unique_harm": 379
+      },
+      "short-0.01": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 31790,
+        "help": 588,
+        "harm": 619,
+        "net": -31,
+        "unique_help": 327,
+        "unique_harm": 348
+      },
+      "long-0.01": {
+        "switched": 943,
+        "help": 73,
+        "harm": 77,
+        "net": -4,
+        "unique_help": 55,
+        "unique_harm": 59
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 33048,
+        "help": 589,
+        "harm": 629,
+        "net": -40,
+        "unique_help": 331,
+        "unique_harm": 352
+      },
+      "blend-0.01": {
+        "switched": 1820,
+        "help": 143,
+        "harm": 146,
+        "net": -3,
+        "unique_help": 94,
+        "unique_harm": 96
+      },
+      "blend-0.03": {
+        "switched": 59,
+        "help": 2,
+        "harm": 9,
+        "net": -7,
+        "unique_help": 2,
+        "unique_harm": 8
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 33489,
+        "help": 509,
+        "harm": 509,
+        "net": 0,
+        "unique_help": 298,
+        "unique_harm": 295
+      },
+      "odds-0.01": {
+        "switched": 30705,
+        "help": 454,
+        "harm": 459,
+        "net": -5,
+        "unique_help": 277,
+        "unique_harm": 270
+      },
+      "odds-0.03": {
+        "switched": 22959,
+        "help": 284,
+        "harm": 270,
+        "net": 14,
+        "unique_help": 204,
+        "unique_harm": 186
+      },
+      "odds-0.075": {
+        "switched": 5239,
+        "help": 8,
+        "harm": 14,
+        "net": -6,
+        "unique_help": 8,
+        "unique_harm": 13
+      }
+    },
+    "sha": "6b039630b8a48a012919e5275a8ff090fc6c115debd8e759f0abba5e882e59b6"
+  },
+  {
+    "epoch": 10,
+    "fit": 1.3669811,
+    "scores": {
+      "loss": 0.594395,
+      "terminal-0": {
+        "switched": 14421,
+        "help": 101,
+        "harm": 132,
+        "net": -31,
+        "unique_help": 84,
+        "unique_harm": 110
+      },
+      "terminal-0.01": {
+        "switched": 449,
+        "help": 12,
+        "harm": 16,
+        "net": -4,
+        "unique_help": 11,
+        "unique_harm": 15
+      },
+      "terminal-0.03": {
+        "switched": 10,
+        "help": 0,
+        "harm": 1,
+        "net": -1,
+        "unique_help": 0,
+        "unique_harm": 1
+      },
+      "terminal-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0": {
+        "switched": 27393,
+        "help": 520,
+        "harm": 516,
+        "net": 4,
+        "unique_help": 297,
+        "unique_harm": 312
+      },
+      "short-0.01": {
+        "switched": 21,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.03": {
+        "switched": 1,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "short-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0": {
+        "switched": 19083,
+        "help": 188,
+        "harm": 228,
+        "net": -40,
+        "unique_help": 139,
+        "unique_harm": 172
+      },
+      "long-0.01": {
+        "switched": 76,
+        "help": 2,
+        "harm": 4,
+        "net": -2,
+        "unique_help": 2,
+        "unique_harm": 4
+      },
+      "long-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "long-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0": {
+        "switched": 15829,
+        "help": 117,
+        "harm": 149,
+        "net": -32,
+        "unique_help": 93,
+        "unique_harm": 121
+      },
+      "blend-0.01": {
+        "switched": 80,
+        "help": 4,
+        "harm": 5,
+        "net": -1,
+        "unique_help": 4,
+        "unique_harm": 4
+      },
+      "blend-0.03": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "blend-0.075": {
+        "switched": 0,
+        "help": 0,
+        "harm": 0,
+        "net": 0,
+        "unique_help": 0,
+        "unique_harm": 0
+      },
+      "odds-0": {
+        "switched": 14421,
+        "help": 97,
+        "harm": 123,
+        "net": -26,
+        "unique_help": 80,
+        "unique_harm": 103
+      },
+      "odds-0.01": {
+        "switched": 11271,
+        "help": 54,
+        "harm": 66,
+        "net": -12,
+        "unique_help": 47,
+        "unique_harm": 59
+      },
+      "odds-0.03": {
+        "switched": 6735,
+        "help": 16,
+        "harm": 23,
+        "net": -7,
+        "unique_help": 16,
+        "unique_harm": 23
+      },
+      "odds-0.075": {
+        "switched": 1336,
+        "help": 1,
+        "harm": 2,
+        "net": -1,
+        "unique_help": 1,
+        "unique_harm": 2
+      }
+    },
+    "sha": "5258fd0f66fc62b4ee0e3be79fb5f13b6f8e4b6f25f66f807b4d97dabee654b8"
+  }
+]
