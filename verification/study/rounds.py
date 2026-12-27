@@ -913,6 +913,7 @@ for trained in ['duet2e4000d','duet2e500d','duet2e5000d']:
 # A matched variant with three or four sequential observations of
 # blind stacks, and an explicit second-clear objective.
 for stem,host in [('twice','late12500u50d'),('twiceD','duet2e4000d'),('twiceA','array4v48r0')]:
+    ARMS[stem+'First']=with_flow(host,DRAW=1,DRAW_FLAGS=0,DRAW_FROM=3,DRAW_MARGIN=0)
     for depth in [2,3,4]:
         for start in [3,4,5]:
             for bonus in [0,50,100,200,400]:
