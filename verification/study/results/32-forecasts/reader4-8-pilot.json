@@ -1,0 +1,7 @@
+{
+  "dataset": "pilot",
+  "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+  "table": "528ce4633f3c90c5dc8f6737b631d86b325aff97ee48cb661261d564efefbf68",
+  "reference": "pilot24/vs16000n3",
+  "reference_sha": "eeb946187a4290146d6b2d5b66544b7136e2d3f7f4723d58e44aa69577436bf9"
+}
