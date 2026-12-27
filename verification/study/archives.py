@@ -102,7 +102,8 @@ def reproduce(folder,arm,build,out,catalog):
     before={int(g['case']):g for g in data(folder,info,'games')}
     dataset=info['dataset']
     if sha(BASE/dataset/'manifest.csv')!=info['manifest']:raise ValueError('unexpected inputs')
-    now=run(out,dataset,'agent',sorted(before),build=build,jobs=jobs,**cfg)
+    variant=json.loads((folder/info['build_file']).read_text())['variant']
+    now=run(out,dataset,variant,sorted(before),build=build,jobs=jobs,**cfg)
     print('vs archived',pair(before,now))
 
 if __name__=='__main__':

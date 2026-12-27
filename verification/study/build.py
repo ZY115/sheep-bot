@@ -65,12 +65,21 @@ def stage(folder, variant):
     if variant == 'ties':
         edit(tree, 'return x.first > y.first;',
              'return x.first!=y.first ? x.first>y.first : x.second<y.second;')
-    if variant in ('trial','agent'):
+    if variant in ('trial','agent','boardrate'):
         from experiments import tune
         tune(folder)
-    if variant=='agent':
+    if variant in ('agent','boardrate'):
         from experiments import guided
         guided(folder)
+    if variant=='boardrate':
+        from pacebench import setup
+        setup(folder)
+    if variant=='roots':
+        from rootstudy import setup
+        setup(folder)
+    if variant=='priors':
+        from priors import setup
+        setup(folder)
     return src
 
 
@@ -88,21 +97,28 @@ def compile_study(zig, out, variant, extra=()):
     print(' '.join(map(str,args)), flush=True)
     subprocess.run(args,check=True)
     files = [*f.glob('*.*'),*HERE.glob('*.hpp'),HERE/'build.py',SOLVER/'net.bin',SOLVER/'blind.bin']
-    if variant in ('trial','agent'):
+    if variant in ('trial','agent','boardrate'):
         files.append(HERE/'experiments.py')
-    if variant=='agent':
+    if variant in ('agent','boardrate'):
         files.extend((HERE/'gpu').glob('*.h*'))
+    if variant=='boardrate':
+        files.extend([HERE/'pacebench.py',f/'gpu/flow.hpp'])
+    if variant in ('roots','priors'):
+        files.append(HERE/'rootstudy.py')
+    if variant=='priors':
+        files.append(HERE/'priors.py')
     config = dict(variant=variant, compiler=subprocess.check_output([zig,'version'],text=True).strip(),
                   flags=[*TARGET,*flags,'-DSTATION',*extra], exe=sha(exe),
                   sha256={i.name:sha(i) for i in files}, git=subprocess.check_output(
                       ['git','rev-parse','HEAD'],text=True).strip())
+    config['staged']={i.relative_to(f).as_posix():sha(i) for i in sorted(f.rglob('*')) if i.is_file()}
     (out/(variant+'.json')).write_text(json.dumps(config,indent=2)+'\n')
     return exe
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent'])
+    cli.add_argument('variants',nargs='+',choices=['base','strict','contract','ltr','rtl','ties','trial','agent','roots','boardrate','priors'])
     cli.add_argument('--out',type=Path,default=Path('out/study/build'))
     cli.add_argument('--zig',default=os.environ.get('ZIG','zig'))
     opts=cli.parse_args()
