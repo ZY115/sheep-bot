@@ -1,0 +1,51 @@
+[
+  {
+    "wins": 1967,
+    "games": 4096,
+    "left": 50.1562,
+    "iteration": 0,
+    "seconds": 33.03
+  },
+  {
+    "wins": 1916,
+    "games": 4096,
+    "left": 51.7463,
+    "iteration": 500,
+    "seconds": 432.69
+  },
+  {
+    "wins": 1977,
+    "games": 4096,
+    "left": 51.5112,
+    "iteration": 1000,
+    "seconds": 891.02
+  },
+  {
+    "wins": 1987,
+    "games": 4096,
+    "left": 50.5745,
+    "iteration": 1500,
+    "seconds": 1345.94
+  },
+  {
+    "wins": 1995,
+    "games": 4096,
+    "left": 50.2244,
+    "iteration": 2000,
+    "seconds": 1805.86
+  },
+  {
+    "wins": 1974,
+    "games": 4096,
+    "left": 50.7004,
+    "iteration": 2500,
+    "seconds": 2261.64
+  },
+  {
+    "wins": 2001,
+    "games": 4096,
+    "left": 50.1313,
+    "iteration": 3000,
+    "seconds": 2718.98
+  }
+]
