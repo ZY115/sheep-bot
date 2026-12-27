@@ -22,6 +22,10 @@ F0='out/study/fork1/player-500.bin'
 def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
     return dict(AGENT=actor,MODE=mode,WEIGHT=mix,TEMP=temp,LIMIT=count,**kw)
 
+def paired(actor=R1,value=V1,worlds=12,plies=5,temp=190,maps=6,fan=3,**kw):
+    return model(actor,100,temp,5,1,FREE=1,PLAN=worlds,PLIES=plies,MAPS=maps,FAN=fan,
+                 VALUE=value,LEAF=0,GUARD=0,**kw)
+
 ARMS={
  'stock':{},
  'guide1':model(),
@@ -65,6 +69,11 @@ ARMS={
  'guidedbank':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,BANK=7),
  'greedy0':model(R0,100,100,5,1,FREE=1,GUARD=0),
  'greedy1':model(R1,100,100,5,1,FREE=1,GUARD=0),
+ 'plainagent':model(P3,100,100,5,1,GUARD=0),
+ 'pair0':paired(FACE=D1),
+ 'pair1':paired(),
+ 'pair2':paired(worlds=24,plies=10,fan=4,maps=12,FACE=D1,DEGREE=2,ERROR=15,PENALTY=11),
+ 'pair3':paired(worlds=18,plies=4,temp=320,fan=5,FACE=D1,ERROR=0,PENALTY=8),
  'fork0':model(F0,28,150,2,3,QUOTA=4,SURVIVAL=0),
  'c2':model(C1,38,420,3,3,QUOTA=4,SURVIVAL=0,PROBE=0),
  'p3fast':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,PROBE=0,VALUE=V1,LEAF=3,HEAD=3),

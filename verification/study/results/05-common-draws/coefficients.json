@@ -1,0 +1,14 @@
+{
+  "out/study/compact1/value-448.bin": {
+    "file": "03-exploration/weights/compact1/value-448.bin",
+    "sha256": "e6b14e02270ea2801958addbe7e7ab5528ce0d60fcb3da2fce7fc8dc50b4192a"
+  },
+  "out/study/ppo1/player-4000.bin": {
+    "file": "03-exploration/weights/ppo1/player-4000.bin",
+    "sha256": "3eb812c3f51b78d00275c6e1663c24aea8f8f990320c2f8f15dde1045198eec1"
+  },
+  "out/study/ppo2/player-2500.bin": {
+    "file": "03-exploration/weights/ppo2/player-2500.bin",
+    "sha256": "5ed317ab9b5b930dd098cff2e1e5d13a19941c44dd57184bc48e038ae50ca845"
+  }
+}

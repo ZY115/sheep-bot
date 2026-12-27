@@ -1,0 +1,78 @@
+{
+  "pilot1/precise": {
+    "agent": "3eb812c3f51b78d00275c6e1663c24aea8f8f990320c2f8f15dde1045198eec1",
+    "build": "96175385d0555b993e13a5baeab714a6d22204532621e48f64815ecf00794478",
+    "build_file": "v8-agent.json",
+    "dataset": "pilot",
+    "events_file": "pilot1_precise-events.csv.gz",
+    "events_sha256": "8356975003a957bacd0a278f2547d0cb4d750c36ae77a88004bfc0ff8f190ca6",
+    "exe": "674998ef1ee8a57e5c26238c76f2b7c509b17d79aafdb19264149b0677a9ed51",
+    "games_file": "pilot1_precise-games.csv.gz",
+    "games_sha256": "3a7fd83e7b32316d5062525038025ab764c652f216729166b641bcc90a169d0d",
+    "ids": "d4bad27d7c79d6fde579f2ed60d80ea05b4706799667d2b13599b480e582df0c",
+    "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "parameters": {
+      "JOBS": 16,
+      "STUDY_AGENT": "out/study/ppo1/player-4000.bin",
+      "STUDY_LIMIT": 2,
+      "STUDY_MODE": 3,
+      "STUDY_QUOTA": 4,
+      "STUDY_SURVIVAL": 0,
+      "STUDY_TEMP": 150,
+      "STUDY_WEIGHT": 28
+    },
+    "results": "3a7fd83e7b32316d5062525038025ab764c652f216729166b641bcc90a169d0d",
+    "settings": {
+      "DETAILS": "0",
+      "GUARD": "4",
+      "HARD": "10",
+      "JOBS": "16",
+      "LATE": "0",
+      "MILLIS": "0",
+      "MOST": "12",
+      "PROFILE": "0",
+      "SIMS": "240",
+      "STUDY_AGENT": "out/study/ppo1/player-4000.bin",
+      "STUDY_LIMIT": "2",
+      "STUDY_MODE": "3",
+      "STUDY_NET": "",
+      "STUDY_QUOTA": "4",
+      "STUDY_SURVIVAL": "0",
+      "STUDY_TEMP": "150",
+      "STUDY_WEIGHT": "28"
+    },
+    "value": null
+  },
+  "pilot1/stock": {
+    "agent": null,
+    "build": "96175385d0555b993e13a5baeab714a6d22204532621e48f64815ecf00794478",
+    "build_file": "v8-agent.json",
+    "dataset": "pilot",
+    "events_file": "pilot1_stock-events.csv.gz",
+    "events_sha256": "e0aec91c6b3fae516e0cd41361d088c1a2f634936728240187eb4ac9068ab539",
+    "exe": "674998ef1ee8a57e5c26238c76f2b7c509b17d79aafdb19264149b0677a9ed51",
+    "games_file": "pilot1_stock-games.csv.gz",
+    "games_sha256": "b8d1fe201e38fd4f8c3adfe91a6fe0f7df2d8aaf017b192a44b2962ab04baea3",
+    "ids": "d4bad27d7c79d6fde579f2ed60d80ea05b4706799667d2b13599b480e582df0c",
+    "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "parameters": {
+      "JOBS": 16
+    },
+    "results": "b8d1fe201e38fd4f8c3adfe91a6fe0f7df2d8aaf017b192a44b2962ab04baea3",
+    "settings": {
+      "DETAILS": "0",
+      "GUARD": "4",
+      "HARD": "10",
+      "JOBS": "16",
+      "LATE": "0",
+      "MILLIS": "0",
+      "MOST": "12",
+      "PROFILE": "0",
+      "SIMS": "240",
+      "STUDY_NET": ""
+    },
+    "value": null
+  }
+}

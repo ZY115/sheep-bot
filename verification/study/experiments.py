@@ -52,6 +52,7 @@ def guided(folder):
     edit(tree,'#include "halving.hpp"','#include "halving.hpp"\n#include "gpu/reweight.hpp"')
     edit(tree,'#include "gpu/reweight.hpp"','#include "gpu/reweight.hpp"\n#include "postpone.hpp"')
     edit(tree,'#include "postpone.hpp"','#include "postpone.hpp"\n#include "reserve.hpp"')
+    edit(tree,'#include "reserve.hpp"','#include "reserve.hpp"\n#include "gpu/paired.hpp"')
     edit(tree,'  if (c.size() == 1 && !rate) return c;',
          '''  if(!clear&&reserve::reduce(gs,bud,types,p,road!=nullptr,c))road->observe=true;
   if (c.size() == 1 && !rate) return c;''')
@@ -126,6 +127,7 @@ def guided(folder):
          '''  const Policy p = policyFor(bud);
   if(lane::config.mode==1 && std::any_of(gs.front().s.type.begin(),gs.front().s.type.end(),
         [](int t){return t==UNKNOWN;}) && lane::direct(gs,types,p,bud,a.c,lane::config)){
+    lane::compare.plan(gs,types,p,bud,a.c);
     a.line={a.c.front().tile};
     return a;
   }
@@ -135,4 +137,4 @@ def guided(folder):
   if(!clear)lane::look.apply(table,p,bud,c);
   if(!clear)branch::risk.apply(table,p,bud,c);
   std::stable_sort(c.begin(), c.end(), [](auto& x, auto& y) { return x.prior > y.prior; }); if (int(c.size())''')
-    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),lane::look.read(),branch::risk.read(),face::update.read(),true); }\n#include "driver.hpp"')
+    edit(folder/'race.cpp','#include "driver.hpp"','namespace { const bool loaded=(lane::config.configure(),lane::look.read(),branch::risk.read(),face::update.read(),lane::compare.load(),true); }\n#include "driver.hpp"')

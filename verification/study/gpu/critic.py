@@ -115,8 +115,8 @@ def main(args):
     config=dict(args=vars(args),player=hashlib.sha256(args.player.read_bytes()).hexdigest(),
                 torch=torch.__version__,gpu=torch.cuda.get_device_name())
     print(config,flush=True)
-    sim=Simulator(args.decks,args.batch,aggregate=True,limit=args.limit)
-    check=Simulator(args.test,args.batch,aggregate=True)
+    sim=Simulator(args.decks,args.batch,aggregate=True,limit=args.limit,relaxed=args.relaxed)
+    check=Simulator(args.test,args.batch,aggregate=True,relaxed=args.relaxed)
     assert args.check<=len(check.pool)
     weights=torch.load(args.player,map_location='cuda',weights_only=True)
     actor=Player('fuse.weight' in weights).cuda().eval()
@@ -168,6 +168,7 @@ if __name__=='__main__':
     p.add_argument('--decks',type=Path,default=Path('out/study/rich.bin'))
     p.add_argument('--test',type=Path,default=Path('out/study/control.bin'))
     p.add_argument('--init',type=Path)
+    p.add_argument('--relaxed',action='store_true')
     p.add_argument('--batch',type=int,default=1024)
     p.add_argument('--limit',type=int)
     p.add_argument('--check',type=int,default=4096)

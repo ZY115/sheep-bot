@@ -28,6 +28,31 @@ def check_params(opts):
         if k.replace('_','').isalnum() and str(v).lstrip('-').isdigit():continue
         raise ValueError((k,v))
 
+def include_models(name,runs=()):
+    """Keep each exported coefficient file once. Never load PyTorch pickles."""
+    dest=ROOT/name
+    catalog={sha(p):p for p in sorted(ROOT.glob('*/weights/**/*.bin'))}
+    refs={}
+    idx=json.loads((dest/'index.json').read_text())
+    for m in idx.values():
+        for key in ['STUDY_AGENT','STUDY_VALUE','STUDY_NET','STUDY_FACE']:
+            if key not in m['parameters']:continue
+            src=Path(m['parameters'][key])
+            if not src.is_file() or src.suffix!='.bin':raise ValueError(src)
+            digest=sha(src)
+            if digest not in catalog:
+                target=dest/'weights'/src.relative_to(BASE)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(src,target)
+                assert sha(target)==digest
+                catalog[digest]=target
+            refs[src.as_posix()]={'file':catalog[digest].relative_to(ROOT).as_posix(),'sha256':digest}
+    (dest/'coefficients.json').write_text(json.dumps(refs,sort_keys=True,indent=2)+'\n')
+    for run in runs:
+        for which in ('args','report'):
+            p=BASE/run/(which+'.json')
+            if p.is_file():shutil.copyfile(p,dest/(run+'-'+which+'.json'))
+
 def readset(name):
     f=BASE/name
     m=json.loads((f/'meta.json').read_text())
