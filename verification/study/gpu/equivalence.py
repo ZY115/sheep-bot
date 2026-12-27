@@ -16,8 +16,9 @@ def compare(args):
     batch=len(rec)
     sim=Simulator(args.decks,batch,aggregate=True)
     def get(what,path):
-        net=what().cuda().eval()
-        net.load_state_dict(torch.load(path,weights_only=True,map_location='cuda'))
+        state=torch.load(path,weights_only=True,map_location='cuda')
+        net=(what('fuse.weight' in state) if what==Player else what()).cuda().eval()
+        net.load_state_dict(state)
         return net
     player=get(Player,args.player)
     estimator=get(Predictor,args.value)

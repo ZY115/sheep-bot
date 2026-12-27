@@ -19,7 +19,7 @@ DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self):
+    def __init__(self,context=False):
         super().__init__()
         self.first=nn.Linear(D,64)
         self.mid=nn.Linear(64,64)
@@ -27,6 +27,12 @@ class Player(nn.Module):
         self.critic=nn.Sequential(nn.Linear(128,64),nn.SiLU(),nn.Linear(64,1))
         self.actor.weight.data.zero_()
         self.actor.bias.data.zero_()
+        self.fuse=None
+        if context:
+            # Use the whole set of options to choose which local features
+            # matter most. A zero matrix initially preserves the old actor.
+            self.fuse=nn.Linear(64,64,bias=False)
+            self.fuse.weight.data.zero_()
         # Simple height, congestion and immediate-triplet policy at initialization.
         w=torch.zeros(D)
         for k,v in {17:1.6,27:3.4,28:.1,31:.8,32:.6,34:-.4,40:5.4,42:.5,43:-.3,
@@ -39,10 +45,14 @@ class Player(nn.Module):
         h=F.silu(self.first(x))
         z=F.silu(self.mid(h))
         raw=self.actor(z).squeeze(-1)+F.linear(x,self.prior[None]).squeeze(-1)
-        logits=raw.float().masked_fill(~mask,-1.e8)
         feat=z*mask.unsqueeze(2)
         pooled=torch.cat((feat.sum(1)*.0625,feat.amax(1)),1)
-        return logits,self.critic(pooled).squeeze(1).float()
+        context=F.silu(self.critic[0](pooled))
+        if self.fuse is not None:
+            gate=.25*self.fuse(context).tanh()
+            raw=raw+(z*gate[:,None,:]).sum(-1)
+        logits=raw.float().masked_fill(~mask,-1.e8)
+        return logits,self.critic[2](context).squeeze(1).float()
 
 
 def device_empty(*dims,dtype=torch.float32):
@@ -126,9 +136,11 @@ def main(args):
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
     sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface)
     validation=sim.load(args.test)
-    net=Player().cuda()
+    net=Player(args.context).cuda()
     if args.init:
-        net.load_state_dict(torch.load(args.init,weights_only=True,map_location='cuda'))
+        params=torch.load(args.init,weights_only=True,map_location='cuda')
+        if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
+        net.load_state_dict(params)
     args.out.mkdir(exist_ok=False,parents=True)
     (args.out/'args.json').write_text(json.dumps(vars(args),default=str,indent=2))
     b,t=args.batch,args.steps
@@ -227,6 +239,7 @@ if __name__=='__main__':
     p.add_argument('--limit',type=int)
     p.add_argument('--jitter',type=float,default=0.)
     p.add_argument('--surface',action='store_true')
+    p.add_argument('--context',action='store_true')
     p.add_argument('--test',type=Path,default=Path('out/study/check.bin'))
     p.add_argument('--init',type=Path)
     p.add_argument('--batch',type=int,default=1024)

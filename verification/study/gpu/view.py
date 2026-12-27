@@ -54,7 +54,7 @@ def compare(args):
     sim.step(env.prev,cases,env.obs,env.mask,env.status)
     assert torch.equal(env.obs,saved) and torch.equal(env.mask,legal)
     print('Invariant to changing',int(shadows.sum().item()),'hidden estimates, faces and pile lengths')
-    assert stats[0].item()==0
+    assert stats[0].item()==0 and stats[2].item()==0
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

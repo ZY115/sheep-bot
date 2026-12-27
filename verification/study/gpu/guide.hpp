@@ -91,14 +91,22 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
   }
   if(options.empty())return options;
   if(options.size()==1){options[0].prob=1;options[0].n=1;return options;}
+  std::vector<float> score(options.size()),vectors(cfg.model.context?64*options.size():0);
+  auto infer=[&](const auto& feature){
+    float pool[128]={};
+    for(size_t j=0;j<options.size();++j){
+      float x[D];
+      if(!feature(options[j].tile,x))return false;
+      score[j]=cfg.model.context?cfg.model.evaluate(x,pool,vectors.data()+64*j):cfg.model.evaluate(x);
+    }
+    cfg.model.rescore(pool,vectors.data(),score.data(),int(options.size()));
+    return true;
+  };
   if(cfg.surface){
     if(!available||scene.options.size()!=base.lit.size()||
        std::any_of(base.s.gone.begin(),base.s.gone.begin()+base.lit.size(),[](auto c){return c!=0;}))return {};
-    for(auto& o:options){
-      float x[D];
-      if(!scene.features(o.tile,x))return {};
-      o.n=1;o.score=cfg.model.evaluate(x);
-    }
+    if(!infer([&](int i,float* x){return scene.features(i,x);}))return {};
+    for(size_t i=0;i<options.size();++i){options[i].n=1;options[i].score=score[i];}
     std::stable_sort(options.begin(),options.end(),[](auto& a,auto& b){return a.score>b.score;});
     double sum=0;
     for(auto& o:options)sum+=o.prob=std::exp((o.score-options.front().score)/cfg.temperature);
@@ -106,7 +114,6 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
     return options;
   }
   const int count=std::min(cfg.limit,int(gs.size()));
-  std::vector<float> score(options.size());
   int valid=0;
   for(int w=0;w<count;w++){
     const auto& g=gs[w*gs.size()/count];
@@ -114,14 +121,8 @@ inline std::vector<Vote> rank(const std::vector<Guess>& gs,int kinds,const Polic
     Rng r(bud.seed+40387+w);table.deal(sim,r);
     Input view;
     if(!view.prepare(sim))continue;
-    float best=-1e30f;
-    bool ok=true;
-    for(size_t j=0;j<options.size();++j){
-      float x[D];
-      if(!view.features(sim,options[j].tile,x)){ok=false;break;}
-      best=std::max(best,score[j]=cfg.model.evaluate(x));
-    }
-    if(!ok)continue;
+    if(!infer([&](int i,float* x){return view.features(sim,i,x);}))continue;
+    const float best=*std::max_element(score.begin(),score.end());
     ++valid;
     double total=0;
     for(float s:score)total+=std::exp((s-best)/cfg.temperature);

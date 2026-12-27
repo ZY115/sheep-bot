@@ -4,7 +4,11 @@
 
 [羊了个羊回溯算法](https://gist.github.com/wxy1343/224dad8c4ba395b1a366a7c2c1ac91f2) 和 [SheepSolver](https://github.com/duule/SheepSolver) 展示了回溯和并行求解。后者要求提供地图文件。[ylgy-recognition](https://github.com/JeffersonQin/ylgy-recognition) 做截图识别和匹配。这些项目可以帮助区分识别、已知地图搜索和隐藏信息决策。没有找到能和本项目同一组盲打输入、同一规则直接比较的整局统计。
 
+[yangzhu-solver](https://github.com/lele2321/yangzhu-solver) 使用已知牌面的深度优先搜索、等价状态与记忆化。[OpenDILab 的 DI-sheep](https://github.com/opendilab/DI-sheep) 用 PPO 训练，综合整组牌和槽位评分。其[环境的观测构造](https://github.com/opendilab/DI-sheep/blob/master/service/sheep_env.py#L181-L214)保留未显示图案的牌的坐标。这里部分牌位也被遮住，必须推断。我们的集合模型将所有可点候选表示的和与逐维最大值拼接起来，决定本次每个特征的权重。
+
 纸牌接龙的 [Bjarnason、Fern 与 Tadepalli 的研究](https://cdn.aaai.org/ojs/13363/13363-40-16880-1-2-20201228.pdf) 对比了多种在暗牌下抽样规划的方法。[POMCP](https://proceedings.neurips.cc/paper_files/paper/2010/hash/edfbe1afcf9246bb0d40eb4d8027d90f-Abstract.html) 以模拟器和抽样来规划未知状态下的行动。[DESPOT](https://arxiv.org/abs/1609.03250) 让一组抽样场景共享策略树，在不同观测下分叉。桥牌 [αμ](https://arxiv.org/abs/1911.07960) 研究了将互相冲突的完美信息策略拼在一起的偏差，按不同牌局记录结果向量。这些论文提供方法依据，其他游戏的胜率不能套用。
+
+[SHOT](https://www.lamsade.dauphine.fr/~cazenave/papers/shot.pdf) 和 [Gumbel AlphaZero](https://openreview.net/pdf?id=bERaNdoegnO) 都用到了逐轮减半的方法。我们的实现只将一部分根节点访问次数分给该策略，每轮给幸存首步分配同样多的抽样，使用估值、成功次数与正则化后的先验排名，随后继续树搜索。与此独立的试验把不同首步放到同一副猜测地图上，各自向前走几步，再比较紧凑网络给出的长期形势，校正首步先验。
 
 ## 本项目的短程搜索
 

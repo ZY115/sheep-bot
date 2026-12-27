@@ -2,22 +2,31 @@
 #include "features.h"
 #include "core.hpp"
 #include <cstdio>
+#include <cstddef>
 
 namespace lane {
 using namespace sheep;
 struct Player {
   float w[D][64],b[64],u[64][64],d[64],policy[64],bias,prior[D];
   float v[128][64],vb[64],finish[64],end;
+  float fuse[64][64];
+  bool context=false;
   bool load(const char* path){
     FILE* f=std::fopen(path,"rb");if(!f)return false;
-    char header[4];
-    bool ok=std::fread(header,1,4,f)==4 && !std::memcmp(header,"LN01",4) &&
-       std::fread(this,1,sizeof(Player),f)==sizeof(Player) && std::fgetc(f)==EOF;
+    char header[4]={};
+    const bool read=std::fread(header,1,4,f)==4;
+    context=read&&!std::memcmp(header,"LN02",4);
+    static_assert(offsetof(Player,fuse)==71240);
+    const size_t bytes=offsetof(Player,fuse)+(context?sizeof(fuse):0);
+    bool ok=read && (context||!std::memcmp(header,"LN01",4)) &&
+       std::fread(this,1,bytes,f)==bytes && std::fgetc(f)==EOF;
     std::fclose(f);
     return ok;
   }
   static void activate(float* h){
-    for(int i=0;i<64;++i)h[i]=h[i]/(1.f+std::exp(-h[i]));
+    // With fast reciprocals, exp(>88.7f) can turn a valid SiLU tail into
+    // NaN. The context layer can have much larger logits than the actor.
+    for(int i=0;i<64;++i)h[i]=h[i]/(1.f+std::exp(std::min(80.f,-h[i])));
   }
   template<int Size> static void layer(const float* x,const float (&weights)[Size][64],const float* add,float* y){
     std::memcpy(y,add,64*sizeof(float));
@@ -27,7 +36,7 @@ struct Player {
     }
     activate(y);
   }
-  float evaluate(const float* x,float* pool=nullptr) const {
+  float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr) const {
     float h[64],z[64];layer(x,w,b,h);layer(h,u,d,z);
     float out=bias;
     for(int i=0;i<D;i++)out+=x[i]*prior[i];
@@ -35,12 +44,27 @@ struct Player {
     if(pool)for(int i=0;i<64;i++){
       pool[i]+=z[i]*.0625f;pool[64+i]=std::max(pool[64+i],z[i]);
     }
+    if(embedding)std::memcpy(embedding,z,sizeof z);
     return out;
   }
   float value(const float* pool)const{
     float h[64];layer(pool,v,vb,h);float a=end;
     for(int i=0;i<64;i++)a+=finish[i]*h[i];
     return a;
+  }
+  // Candidates interact through a permutation-invariant summary. The same
+  // weight is applied to a feature for all actions at this observation.
+  void rescore(const float* pool,const float* z,float* score,int n)const{
+    if(!context||!n)return;
+    float h[64],adjust[64]={};
+    layer(pool,v,vb,h);
+    for(int i=0;i<64;++i)for(int k=0;k<64;++k)adjust[k]+=h[i]*fuse[i][k];
+    for(float& a:adjust)a=.25f*std::tanh(a);
+    for(int i=0;i<n;++i){
+      float add=0;
+      for(int k=0;k<64;++k)add+=adjust[k]*z[64*i+k];
+      score[i]+=add;
+    }
   }
 };
 
@@ -85,9 +109,24 @@ struct Input {
     return true;
   }
 };
-inline int greedy(const Player& model,const Sim& s){
+inline int greedy(const Player& model,const Sim& s,float* selected=nullptr){
   Input f;
   if(!f.prepare(s))return -1;
+  if(model.context){
+    float pooled[128]={},saved[A*64],score[A];int candidates[A],n=0;
+    for(int k=0;k<s.d.nopen;++k){
+      int i=s.d.open[k];float x[D];
+      if(!f.features(s,i,x))continue;
+      if(n==A)return -1;
+      candidates[n]=i;score[n]=model.evaluate(x,pooled,saved+n*64);++n;
+    }
+    if(!n)return -1;
+    model.rescore(pooled,saved,score,n);
+    int j=0;
+    for(int i=1;i<n;++i)if(score[i]>score[j]||(score[i]==score[j]&&candidates[i]<candidates[j]))j=i;
+    if(selected)*selected=score[j];
+    return candidates[j];
+  }
   float top=-1e30f;int best=-1;
   for(int k=0;k<s.d.nopen;++k){
     const int i=s.d.open[k];float x[D];
@@ -95,6 +134,7 @@ inline int greedy(const Player& model,const Sim& s){
     const float score=model.evaluate(x);
     if(score>top||(score==top&&i<best))top=score,best=i;
   }
+  if(selected)*selected=top;
   return best;
 }
 } // namespace lane

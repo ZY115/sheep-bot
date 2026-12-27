@@ -42,6 +42,24 @@ def guided(folder):
     tree=folder/'tree.hpp'
     edit(folder/'race.cpp','study::begin(v,budget,round);','study::begin(v,budget,round);lane::bind(v);')
     edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/options.hpp"\n#include "branch.hpp"')
+    edit(tree,'#include "branch.hpp"','#include "branch.hpp"\n#include "outcomes.hpp"')
+    edit(tree,'#include "outcomes.hpp"','#include "outcomes.hpp"\n#include "halving.hpp"')
+    edit(tree,'  auto once = [&](int id, int k) {',
+         '''  halving::Pool halve(int(c.size()),bud.rollouts,paired&&nt==1&&!clear&&bud.blindMode);
+  auto once = [&](int id, int k) {''')
+    edit(tree,'    int a=-1;\n    if(variations::quota && paired',
+         '''    int a=halve.next(tree,c,wins[size_t(id)]);
+    if(a<0 && variations::quota && paired''')
+    edit(tree,'      if(dry)sim.dryStep(pick);else sim.step(pick);',
+         '''      const int openStart=sim.d.nopen-1;
+      if(dry)sim.dryStep(pick);else sim.step(pick);
+      if(outcomes::mode && enableEstimate && dry && pick>=0 && depth<=outcomes::layers &&
+         openStart>=0 && sim.d.nopen>openStart && at->n.load(lax)>=outcomes::warm){
+        if(uint64_t obs=outcomes::event(sim,openStart)){
+          uint64_t tag=h+obs;
+          if(tag)if(auto node=tb.make(tag)){enter(path,node);at=node;h=tag;}
+        }
+      }''')
     edit(tree,'  Tree tree(bud, c);','  Tree tree(bud, c); tree.enableEstimate=!clear;')
     edit(tree,'  struct Trail {','  bool enableEstimate=false;\n  struct Trail {')
     edit(tree,'    auto finish = [&](int i) {', '''    const bool guidedLeaf=enableEstimate && dry && lane::useLeaf(sim,bud,eye!=nullptr);

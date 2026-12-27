@@ -9,9 +9,11 @@ import torch
 def export(src,dst):
     p=torch.load(src,map_location='cpu',weights_only=True)
     with dst.open('xb') as f:
-        f.write(b'LN01')
-        for k in ['first.weight','first.bias','mid.weight','mid.bias','actor.weight','actor.bias',
-                  'prior','critic.0.weight','critic.0.bias','critic.2.weight','critic.2.bias']:
+        context='fuse.weight' in p
+        f.write(b'LN02' if context else b'LN01')
+        fields=['first.weight','first.bias','mid.weight','mid.bias','actor.weight','actor.bias',
+                  'prior','critic.0.weight','critic.0.bias','critic.2.weight','critic.2.bias']
+        for k in fields+(['fuse.weight'] if context else []):
             t=p[k].numpy()
             if t.ndim==2:t=t.T
             assert np.isfinite(t).all()

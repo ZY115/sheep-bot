@@ -34,13 +34,12 @@ int main(int argc,char**argv){
     int n=0;
     while(!sim.done()){
       auto& rec=frames[n];
-      int act=lane::greedy(model,sim);
+      int act=lane::greedy(model,sim,&rec.logit);
       if(act<0)break;
       rec.tile=act;
       lane::Input input;
       if(!input.prepare(sim)||!input.features(sim,act,rec.x)||
          !critic.inventory(sim,rec.features))return 3;
-      rec.logit=model.evaluate(rec.x);
       rec.pred=critic.evaluate(rec.features);
       if(!sim.dryStep(act))return 4;
       ++n;

@@ -8,6 +8,10 @@ from run import BASE, indexed, pair, run, summary, sha
 
 P1='out/study/ppo1/player-4000.bin'
 P2='out/study/ppo2/player-2500.bin'
+P3='out/study/ppo2/player-12000.bin'
+P4='out/study/ppo3/player-2800.bin'
+S1='out/study/surface1/player-9000.bin'
+C1='out/study/context1/player-500.bin'
 V1='out/study/compact1/value-448.bin'
 
 def model(actor=P1,mix=65,temp=235,count=4,mode=2,**kw):
@@ -20,6 +24,22 @@ ARMS={
  'chance':dict(WORLDS=48,PRESSURE=14,SLOT=3),
  'belief':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,WORLDS=48,PRESSURE=14,SLOT=3),
  'belief2':model(P2,65,340,4,WORLDS=64,PRESSURE=28,SLOT=3,FOLD=80,GAP=20),
+ 'obs':dict(OBS=2),
+ 'split1':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,OBS=1,OBS_DEPTH=6),
+ 'split2':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,OBS=2),
+ 'split3':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,OBS=3,OBS_DEPTH=2,OBS_WARM=10),
+ 'half':dict(HALVE=80,REG=18),
+ 'half2':model(P1,28,150,2,3,SURVIVAL=0,HALVE=80,REG=12),
+ 'half3':model(P2,46,290,4,SURVIVAL=22,OBS=1,HALVE=45,REG=7,SUCCESS=45),
+ 'fresh':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,MOST=1),
+ 'p3':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0),
+ 'p4':model(P4,28,150,2,3,QUOTA=4,SURVIVAL=0),
+ 'c1':model(C1,28,150,2,3,QUOTA=4,SURVIVAL=0),
+ 's1':model(S1,28,150,2,3,QUOTA=4,SURVIVAL=0,SURFACE=1),
+ 'c2':model(C1,38,420,3,3,QUOTA=4,SURVIVAL=0,PROBE=0),
+ 'p3fast':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,PROBE=0,VALUE=V1,LEAF=3,HEAD=3),
+ 'q4':model(P3,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=12,SCALE=34),
+ 'q5':model(P1,28,150,2,3,QUOTA=4,SURVIVAL=0,VALUE=V1,LEAF=0,SAMPLES=24,SCALE=48,PROBE=0),
  'guide2':model(P2,65,340),
  'guide3':model(P2,42,260,3,SURVIVAL=15,QUOTA=4),
  'guide4':model(P2,35,400,4,3,PROBE=0),

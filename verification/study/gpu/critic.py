@@ -118,8 +118,9 @@ def main(args):
     sim=Simulator(args.decks,args.batch,aggregate=True,limit=args.limit)
     check=Simulator(args.test,args.batch,aggregate=True)
     assert args.check<=len(check.pool)
-    actor=Player().cuda().eval()
-    actor.load_state_dict(torch.load(args.player,map_location='cuda',weights_only=True))
+    weights=torch.load(args.player,map_location='cuda',weights_only=True)
+    actor=Player('fuse.weight' in weights).cuda().eval()
+    actor.load_state_dict(weights)
     val=Segment(check,actor)
     valid=[]
     wins=0
