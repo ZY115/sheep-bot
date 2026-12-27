@@ -42,7 +42,7 @@ def check_record():
     assert len(game.left) == 78
 
 
-def play(pipe, offset, threshold, seed=1, most=12, permute=None):
+def play(pipe, offset, threshold, seed=1, most=12, permute=None, actions=None):
     game, v = start_at(offset, threshold, permute)
     trace = []
     first = None
@@ -68,6 +68,8 @@ def play(pipe, offset, threshold, seed=1, most=12, permute=None):
             if actual is None:
                 break
             trace.append(game.take(actual))
+            if actions is not None:
+                actions.append((offset+begin,offset+len(trace),i,trace[-1]))
             v = game.observe()
         assert len(trace) > begin
     assert not game.left or len(game.bar) == 6
@@ -79,7 +81,7 @@ def play(pipe, offset, threshold, seed=1, most=12, permute=None):
 
 def evaluate(a):
     check_record()
-    metadata = dict(exe=sha(a.exe), repeat=a.permute, params={})
+    metadata = dict(exe=sha(a.exe), repeat=a.repeat, start=a.start, permuted=a.permute, params={})
     with a.output.open('x', newline='', encoding='utf8') as fp:
         writer = None
         for arm in a.arms:
@@ -89,15 +91,21 @@ def evaluate(a):
             with Session(a.exe,solver.NET,cfg) as pipe:
                 for offset in a.offsets:
                     for threshold in a.thresholds:
-                        r = play(pipe,offset,threshold,most=a.most)
-                        if a.permute:
-                            assert r == play(pipe,offset,threshold,most=a.most,permute=324811)
-                        if not writer:
-                            writer = csv.DictWriter(fp, fieldnames=['arm', *r])
-                            writer.writeheader()
-                        writer.writerow(dict(arm=arm, **r))
-                        fp.flush()
-                        print(arm, offset, threshold, r['first_kind'], r['steps'], r['win'])
+                        for repeat in range(a.start,a.start+a.repeat):
+                            seed=1+104729*repeat
+                            before=pipe.search
+                            r = play(pipe,offset,threshold,seed=seed,most=a.most)
+                            searches=pipe.search-before
+                            if a.permute:
+                                assert r == play(pipe,offset,threshold,seed=seed,most=a.most,permute=324811)
+                            r['searches']=searches
+                            if not writer:
+                                writer = csv.DictWriter(fp, fieldnames=['arm', *r])
+                                writer.writeheader()
+                            writer.writerow(dict(arm=arm, **r))
+                            fp.flush()
+                            print(arm, offset, threshold, seed, r['first_kind'], r['steps'], r['win'])
+                            pipe.records.clear()
     metadata['csv'] = sha(a.output)
     a.output.with_suffix('.json').write_text(json.dumps(metadata,indent=2,sort_keys=True)+'\n')
 
@@ -111,4 +119,6 @@ if __name__ == '__main__':
     p.add_argument('--offsets', type=int, nargs='+', default=[0,156])
     p.add_argument('--most', type=int, default=12)
     p.add_argument('--permute', action='store_true')
+    p.add_argument('--repeat', type=int, default=1)
+    p.add_argument('--start', type=int, default=0)
     evaluate(p.parse_args())

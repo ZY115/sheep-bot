@@ -1,0 +1,102 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/room2/player-4000.bin": {
+    "file": "58-training/weights/room2/player-4000.bin",
+    "sha256": "2c9a39aa2c8e28b7ff596766fab82872480a15c75b349eed1ac44ccf30f88968"
+  },
+  "out/study/room2/player-4500.bin": {
+    "file": "58-training/weights/room2/player-4500.bin",
+    "sha256": "55c4f895fe31ffd986bc8e097aab6fef3099f478ff649d6c6ccec2946e7d4736"
+  },
+  "out/study/room2/player-5000.bin": {
+    "file": "58-training/weights/room2/player-5000.bin",
+    "sha256": "7ca75cfcc9ec61af4198ddd96c5ca565266841a6b3bef7f9ff64c5f0da706dd6"
+  },
+  "out/study/room2/player-5500.bin": {
+    "file": "58-training/weights/room2/player-5500.bin",
+    "sha256": "12e28bec17261ad9e175bc56716c6a0b24a79178c8aca7fb4513db2328968c65"
+  },
+  "out/study/room2/player-6000.bin": {
+    "file": "58-training/weights/room2/player-6000.bin",
+    "sha256": "b6cc070c0f38c8085721f10cfd88606cbde411d9f551d508cb4905201c3afa1b"
+  },
+  "out/study/room4/player-3000.bin": {
+    "file": "58-training/weights/room4/player-3000.bin",
+    "sha256": "77061931527f4b6521e7b2803413aa51a423c08641980f18e128ecf47f662c28"
+  },
+  "out/study/room4/player-3500.bin": {
+    "file": "58-training/weights/room4/player-3500.bin",
+    "sha256": "aabbb0f54cd914b7b3ff731072e19d5316e7d0930ab1902606d252ab0dede95a"
+  },
+  "out/study/room4/player-4000.bin": {
+    "file": "58-training/weights/room4/player-4000.bin",
+    "sha256": "cd83a88165967b974cd245003b5ea33044054389655405595b55141125e7fff8"
+  },
+  "out/study/stock4/player-1000.bin": {
+    "file": "58-training/weights/stock4/player-1000.bin",
+    "sha256": "c5703b9c8597db34c73cc8896e633d9c26acbd3ca7b8f761cdbc546c804731f9"
+  },
+  "out/study/stock4/player-1500.bin": {
+    "file": "58-training/weights/stock4/player-1500.bin",
+    "sha256": "e00197ceb01ec0eef90ccbb04c8d5f37c6f04e76908fd186cab146308463e2af"
+  },
+  "out/study/stock4/player-2000.bin": {
+    "file": "58-training/weights/stock4/player-2000.bin",
+    "sha256": "988dbd2133c47d42ee95ba50f8a927757bc2a1c95eba192ab34507a4ca065d4a"
+  },
+  "out/study/stock4/player-2500.bin": {
+    "file": "58-training/weights/stock4/player-2500.bin",
+    "sha256": "bc0b95234d9b40357a67770d481c992ab3265ba3767b350cca6466d28abd274e"
+  },
+  "out/study/stock4/player-3000.bin": {
+    "file": "58-training/weights/stock4/player-3000.bin",
+    "sha256": "5b4bbe6abd40d174ed1be2e2e0e75318cdb6b6b5e74469c886cbfa1ea199be51"
+  },
+  "out/study/stock4/player-500.bin": {
+    "file": "58-training/weights/stock4/player-500.bin",
+    "sha256": "ce2659efb5890cb9c59971ee97a4927716690a30d45a11cbce2a03bd444ac75a"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision6/links-7500.bin": {
+    "file": "58-training/weights/vision6/links-7500.bin",
+    "sha256": "18d2dc339e8489efcfb75b1db833ecfe554c6c5a27ef5e1a0c3f3ac16a0cf523"
+  },
+  "out/study/vision6/links-8000.bin": {
+    "file": "58-training/weights/vision6/links-8000.bin",
+    "sha256": "4260f31af63abdc9a63f53bf56103faa8d508c5e159893cc759470562c472c77"
+  },
+  "out/study/vision6/player-7500.bin": {
+    "file": "58-training/weights/vision6/player-7500.bin",
+    "sha256": "5b1853f705b4a705a89494250236b6ace2c83211d6c5fac720712b6fc19662a2"
+  },
+  "out/study/vision6/player-8000.bin": {
+    "file": "58-training/weights/vision6/player-8000.bin",
+    "sha256": "b4c9a37aec2e338523f5e2a92580718c52fee2b472cbc298b0e4d80ca076e16a"
+  },
+  "out/study/vision8/player-4500.bin": {
+    "file": "58-training/weights/vision8/player-4500.bin",
+    "sha256": "88288ca0f83ac46492797e6239dfe26cf7dcded56759dd35181605c0ab7c21c8"
+  },
+  "out/study/vision8/player-5000.bin": {
+    "file": "58-training/weights/vision8/player-5000.bin",
+    "sha256": "e4b31f4ef3a65de8998128337a27f99b5ecc1d10447286de450be53771417af4"
+  },
+  "out/study/vision8/player-5500.bin": {
+    "file": "58-training/weights/vision8/player-5500.bin",
+    "sha256": "6eceab5fba898ce283d83e65226b1f0d869a6826b8ea698aeda78be94be37b79"
+  },
+  "out/study/vision8/player-6000.bin": {
+    "file": "58-training/weights/vision8/player-6000.bin",
+    "sha256": "b323e2847d8a61421270b57c57799959b7cf1f6eccb78a8df4ca2f83dc8e0369"
+  },
+  "out/study/vision8/player-6500.bin": {
+    "file": "58-training/weights/vision8/player-6500.bin",
+    "sha256": "245966e7fb6d91fd929f0cbdfeb38426919358db04baf2a7e8acac6b12aa8880"
+  }
+}

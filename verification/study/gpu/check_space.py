@@ -24,10 +24,12 @@ def check(args):
     torch.backends.cuda.matmul.allow_tf32=False
     p=torch.load(args.player,weights_only=True,map_location='cuda')
     flavor=dict(capacity='shield' in p,supply='supply' in p)
-    assert sum(flavor.values())==1
-    player=Player(context='fuse.weight' in p,side=True,tactical=True,**flavor).cuda().eval()
+    assert sum(flavor.values())<=1
+    tactical=any(flavor.values())
+    assert p['first.weight'].shape[1]==(224 if tactical else 192)
+    player=Player(context='fuse.weight' in p,side=True,tactical=tactical,**flavor).cuda().eval()
     player.load_state_dict(p)
-    sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=True,**flavor,
+    sim=Simulator(args.decks,args.games,sky=True,relaxed=True,tactical=tactical,**flavor,
                   limit=args.games,quadrants=args.quadrants)
     assert len(sim.pool)==args.games
     lift(sim,args.height)
@@ -79,6 +81,7 @@ def check(args):
             gaps.append(float(a.max()-a[b.argmax()]))
             different+=int(a.argmax()!=b.argmax())
         stats=dict(games=args.games,sensor=args.quadrants,stride=args.stride,wins=int(wins),steps=int(steps),
+                   columns=player.first.in_features,**flavor,
                    states=len(indexes),actions=stored,changed=different,max_gap=max(gaps),
                    max_error=float(delta.max()),p99_error=float(np.quantile(delta,.99)),
                    source=digest(inputs),weights=digest(args.player.with_suffix('.bin')),

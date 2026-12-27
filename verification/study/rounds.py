@@ -479,6 +479,77 @@ for stem,base in [('aid','owe14w11s3p500'),('dry','flip2h3c1d0p2400')]:
                         ARMS[key]=with_flow(base,AID=rule,AID_DEPTH=depth,AID_GUARD=guard,AID_PRICE=price,
                                             AID_GAIN=gain,AID_STOCK=1,AID_FROM=3,AID_WORK=1024)
 
+for guard in range(5,10):
+    for price,gain in [(0,3000),(0,6000),(0,12000),(50,6000),(50,12000)]:
+        for formula in (1,3,4):
+            arm=f'strand{guard}r{formula}k{price}p{gain}'
+            ARMS[arm]=with_flow('owe14w11s3p500',AID=formula,AID_DEPTH=3,AID_GUARD=guard,
+                                AID_PRICE=price,AID_GAIN=gain,AID_STOCK=1,AID_FROM=3,AID_WORK=1024)
+
+for tag,base in [('buffer','owe14w11s3p500'),('bothways','strand9r3k0p6000'),
+                 ('probe','flip2h3c1d0p2400'),('bothsafe','strand6r3k0p6000')]:
+    for flags in (1,2,3,4,5,6,7,9,11,13,15):
+        for start in (4,5):
+            for spare in (0,1):
+                for gain in (300,900,2400,6000,12000):
+                    key=f'{tag}{flags}b{start}r{spare}p{gain}'
+                    ARMS[key]=with_flow(base,CUSHION=flags,CUSHION_FROM=start,CUSHION_STOCK=2,
+                                        CUSHION_SPARE=spare,CUSHION_GAIN=gain)
+
+for tag,base in [('twice','owe14w11s3p500'),('ask','strand6r3k0p6000')]:
+    for rule in (1,2,3):
+        for depth in (2,3,4):
+            for credit,room,end in [(0,0,0),(1,0,0),(1,1,0),(0,1,0),(1,0,16),(0,0,32)]:
+                for prior,guard in [(0,1),(1,1),(2,1),(0,2),(0,3)]:
+                    for gain in (200,600,1200,2400,6000):
+                        key=f'{tag}{rule}h{depth}c{credit}m{room}e{end}d{prior}g{guard}p{gain}'
+                        ARMS[key]=with_flow(base,TWO=rule,TWO_DEPTH=depth,TWO_PAID=credit,TWO_ROOM=room,
+                            TWO_BONUS=end,TWO_PRIOR=prior,TWO_GUARD=guard,TWO_GAIN=gain,TWO_TOP=4,
+                            TWO_FROM=3,TWO_STOCK=2,TWO_WORK=3072)
+
+for rule in range(1,13):
+    for begin in (0,2,3,4,5):
+        for done in (0,60,100,120,150,180):
+            key=f'recall{rule}b{begin}a{done}'
+            ARMS[key]=with_flow('owe14w11s3p500',RECALL=rule,RECALL_FROM=begin,RECALL_AFTER=done)
+
+for series in (1,2,3,4,5,6):
+    for step in (1,2,3,4,5,6,8,9,10,12):
+        for metric,guard in [(0,3),(0,2),(0,7),(0,0),(0,11),(1,3),(2,3),(3,3),(4,3),(6,3)]:
+            for cut in (0,10,30,50,70,100,150,250,1000):
+                arm=f'proof{series}e{step}m{metric}g{guard}c{cut}'
+                ARMS[arm]=with_flow('owe14w11s3p500',EXPOSURE=f'out/study/danger{series}/risk-{step}.bin',
+                    EXPOSURE_MODE=metric,EXPOSURE_WIDTH=6,EXPOSURE_GUARD=guard,EXPOSURE_CUT=cut)
+for series in (1,2,3,4):
+    for step in range(1,11):
+        for mode in (0,1,2,3,4):
+            for cut in (0,10,30,60,120):
+                arm=f'hint{series}e{step}m{mode}c{cut}'
+                ARMS[arm]=with_flow('vs16000n3',SWITCH=f'out/study/future{series}/switch-{step}.bin',
+                    TARGET=mode,DEBT=3,MARGIN_MIN=cut)
+
+# Keep the input normalization common to both predictors. Only the capacity
+# policy uses the 32 clearance columns. The older LN05 weights ignore them.
+for stem in ('slack6500','slack7500','slack8000','slack8500','slack9000',
+             'slack9500','slack10000','slack11000','slack12000','slack13500',
+             'space6000','space9000','space12000','keep6000','keep9000','keep12000'):
+    for label,base in [('d','owe14w11s3p500'),('t','twice2h3c1m0e0d0g1p2400'),
+                       ('g','twice1h3c1m0e0d0g1p600'),('v','stockroom1p0c0')]:
+        ARMS[stem+label]=with_flow(base,AGENT=ARMS[stem]['AGENT'])
+    for rule in (3,14):
+        for gain in (125,250,500,750,1000):
+            ARMS[f'{stem}j{rule}p{gain}']=with_flow(stem,SETTLE=rule,WINDOW=11,SETTLE_FROM=3,
+                                                     SETTLE_BONUS=gain,SETTLE_NODES=768)
+    for ratio in (25,50,100,200,400):
+        for mode in (0,1,2):
+            root=f'{stem}u{ratio}z{mode}'
+            ARMS[root]=with_flow(stem,OTHER=ARMS['vs16000n3']['AGENT'],RATIO=ratio,
+                                 CORRECT_ALL=1,MERGE=mode)
+            if mode==0:
+                ARMS[root+'d']=with_flow('owe14w11s3p500',AGENT=ARMS[stem]['AGENT'],
+                    OTHER=ARMS['vs16000n3']['AGENT'],CORRECT_ALL=1,MERGE=mode,RATIO=ratio,
+                    SETTLE_BONUS=385,BONUS=2308)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

@@ -90,7 +90,7 @@ struct AidPolicy {
     guard=get("STUDY_AID_GUARD",0);
     gain=get("STUDY_AID_GAIN",0)*.01f;price=get("STUDY_AID_PRICE",100)*.01f;
     if(rule<0||rule>6||start<0||start>6||depth<1||depth>4||nodes<1||nodes>100000||
-       maxBright<0||maxBright>64||gain<0||gain>200||price<0||price>50||guard<0||guard>4)
+       maxBright<0||maxBright>64||gain<0||gain>200||price<0||price>50||guard<0||guard>9)
       throw std::runtime_error("bad dry-layer options");
   }
   bool enabled(const Skyline& g)const{
@@ -117,8 +117,26 @@ struct AidPolicy {
       best=std::max(best,stats[j].hits);
     }
     int top=int(std::max_element(adjusted.begin(),adjusted.end())-adjusted.begin());
+    const auto& chosen=stats[top];
+    // Allow trading one known group only at a tight boundary. The
+    // proposed route must still reach a clear, without introducing a
+    // new stranded singleton. Never infer a specific hidden face.
+    if(guard>=5){
+      if(!chosen.orphans||chosen.hits<1||chosen.hits!=best||chosen.slot<3)return;
+      if(guard>=7&&g.q.group)return;
+      if(guard>=8&&chosen.slot<4)return;
+    }
     auto allow=[&](int j){
       int h=stats[j].hits;
+      if(guard>=5){
+        if(j==top)return true;
+        auto& next=stats[j];
+        if(h<std::max(1,best-1)||next.slot>chosen.slot||next.orphans>=chosen.orphans)return false;
+        if(guard>=6&&next.unique<chosen.unique)return false;
+        if(guard>=8&&next.orphans)return false;
+        if(guard>=9&&next.unique==chosen.unique)return false;
+        return true;
+      }
       if(guard==0)return h>=stats[top].hits;
       if(guard==1)return h>=std::max(best-1,int(best>0));
       if(guard==2)return h>=int(best>0);

@@ -31,10 +31,10 @@ struct Peek {
   };
   struct Position {
     int held[K]{},slot=0,groups=0,paid=0;
-    Position(const Peek& engine,Set m,int token){
+    Position(const Peek& engine,Set m,int token,int second=None){
       auto& f=engine.g;
       for(int t=0;t<engine.kinds;++t){
-        int n=f.bar[t]+F::count(f.color[t]&m)+(t==token);
+        int n=f.bar[t]+F::count(f.color[t]&m)+(t==token)+(t==second);
         held[t]=n%3;
         slot+=held[t];
         groups+=n/3;
@@ -76,26 +76,26 @@ struct Peek {
   // Remove every action not needed for the first clear from its prefix.
   // Before the peek that closure must not consume a pile top. With a known
   // bonus, pay for a missing copy only when it closes its own group.
-  template<class Emit>void next(Set used,const Position& s,Set forbidden,bool token,Emit emit){
+  template<class Emit>void variants(Set used,const Position& s,Set forbidden,int tokens,Emit emit){
     const int space=7-s.slot;
     for(int t=0;t<kinds&&!stop;++t){
       int want=3-s.held[t];
       if(want>space)continue;
       Set available=g.color[t]&~used;
       int count=F::count(available);
-      if(count+int(token)<want)continue;
+      if(count+tokens<want)continue;
       auto offer=[&](Set m,int n){
         if(stop||((m&forbidden)!=0))return;
-        bool extra=n+1==want;
-        if((n!=want&&!(extra&&token))||F::count(m)+int(extra)>space||F::count(m&available)!=n)return;
+        int extra=want-n;
+        if(extra<0||extra>tokens||F::count(m)+extra>space||F::count(m&available)!=n)return;
         for(Set rest=m&~available;rest;){
           int u=g.suit[F::firstBit(rest)];
           if(s.held[u]+F::count(m&g.color[u])>=3)return;
           rest&=~g.color[u];
         }
-        emit(used|m,extra?t:None);
+        emit(used|m,t,extra);
       };
-      if(token&&want==1)offer(0,0);
+      if(tokens>=want)offer(0,0);
       for(Set a=available;a&&!stop;a&=a-1){
         Set x=g.closure[F::firstBit(a)]&~used;
         if(F::count(x)>space||(x&forbidden))continue;
@@ -111,6 +111,10 @@ struct Peek {
         }
       }
     }
+  }
+
+  template<class Emit>void next(Set used,const Position& s,Set blocked,bool token,Emit emit){
+    variants(used,s,blocked,int(token),[&](Set m,int t,int n){emit(m,n?t:None);});
   }
 
   // The exposed bonus has already been consumed. Only ordinary cards remain.

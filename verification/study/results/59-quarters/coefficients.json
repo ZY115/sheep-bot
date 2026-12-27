@@ -1,0 +1,22 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision8/player-4500.bin": {
+    "file": "58-training/weights/vision8/player-4500.bin",
+    "sha256": "88288ca0f83ac46492797e6239dfe26cf7dcded56759dd35181605c0ab7c21c8"
+  },
+  "out/study/vision8/player-5000.bin": {
+    "file": "58-training/weights/vision8/player-5000.bin",
+    "sha256": "e4b31f4ef3a65de8998128337a27f99b5ecc1d10447286de450be53771417af4"
+  },
+  "out/study/vision8/player-5500.bin": {
+    "file": "58-training/weights/vision8/player-5500.bin",
+    "sha256": "6eceab5fba898ce283d83e65226b1f0d869a6826b8ea698aeda78be94be37b79"
+  }
+}

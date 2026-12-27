@@ -7,6 +7,10 @@
 #include "clearance.hpp"
 #include "peek.hpp"
 #include "relief.hpp"
+#include "cushion.hpp"
+#include "cascade.hpp"
+#include "review.hpp"
+#include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
 #include "switch_model.hpp"
@@ -40,6 +44,10 @@ struct Flow {
   ClearPolicy settle;
   PeekPolicy peek;
   AidPolicy aid;
+  Cushion cushion;
+  SecondLook cascade;
+  Review review;
+  ExposurePolicy exposure;
   Pause pause;
   anticipate::Adviser advice;
   std::shared_ptr<Messages> messages;
@@ -99,12 +107,24 @@ struct Flow {
     settle.configure(option);
     peek.configure(option);
     aid.configure(option);
+    cushion.configure(option);
+    cascade.configure(option);
+    review.configure(option);
+    exposure.load(option,specified);
+    if(exposure.net&&(pair||risk||advice.reader||messages||veto||pace||alternative.model||chain||review.rule))
+      throw std::runtime_error("exposure expects an unfiltered one-tap policy");
+    if(review.rule&&(chain||lens||pair||advice.reader||messages||risk))
+      throw std::runtime_error("review expects an unfiltered one-step controller");
+    if(cascade.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon||peek.rule))
+      throw std::runtime_error("two reveals require a single public actor without a one-reveal bonus");
+    if(cushion.flags&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon||chain))
+      throw std::runtime_error("cushion requires a one-tap public controller");
     if(aid.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon))
       throw std::runtime_error("relief expects a single capacity-based actor");
     if(peek.rule&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||horizon))
       throw std::runtime_error("peek expects the capacity-based public policy");
     comparison.load(option,specified);
-    if(comparison.model&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||aid.rule||
+    if(comparison.model&&(pair||risk||messages||advice.reader||veto||pace||alternative.model||aid.rule||cushion.flags||cascade.rule||
         (comparison.mode==2&&(!settle.rule||horizon))||(comparison.mode==1&&settle.rule)))
       throw std::runtime_error("comparison requires one unmodified actor or a tray adjustment");
     pause.load(option,specified);
@@ -280,7 +300,9 @@ struct Flow {
     if(comparison.mode==2)raw=first;
     if(settle.rule)settle.apply(v,graph,legal,first);
     if(peek.rule)peek.apply(v,graph,legal,first);
+    if(cascade.rule)cascade.apply(v,graph,legal,first);
     if(aid.rule)aid.apply(v,graph,legal,raw,first);
+    if(cushion.flags)cushion.apply(v,graph,legal,first);
     accelerate(q,v,legal,first,previous);
     if(horizon){
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
@@ -306,6 +328,7 @@ struct Flow {
       result.push_back({legal[k],float(prior)});total+=prior;
     }
     for(auto& c:result)c.prior=float(c.prior/total);
+    if(exposure.net)exposure.apply(v,graph,legal,rows,result);
     if(alternative.model)alternative.apply(v,graph,legal,rows,result);
     if(comparison.model)comparison.intervene(v,graph,legal,rows,result,raw,cfg.temperature);
     if(veto&&q.slot>=begin){
@@ -468,6 +491,7 @@ struct Flow {
     if(!cfg.quick||!bud.blindMode||bud.afterItem||original.mixed||original.moves||original.shuffles||
        original.undos||original.held>=0||int(original.past.size())>=cfg.quick||
        std::any_of(original.out.begin(),original.out.end(),[](int n){return n!=0;}))return false;
+    if(review.request(original,kinds))return false;
     if(lens||(partial&&std::find(original.type.begin(),original.type.end(),UNKNOWN)!=original.type.end())){
       View view;
       std::vector<int> id;

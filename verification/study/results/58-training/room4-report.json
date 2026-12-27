@@ -1,0 +1,72 @@
+[
+  {
+    "wins": 1965,
+    "games": 4096,
+    "left": 50.0881,
+    "iteration": 0,
+    "seconds": 37.02
+  },
+  {
+    "wins": 1966,
+    "games": 4096,
+    "left": 51.873,
+    "iteration": 500,
+    "seconds": 585.03
+  },
+  {
+    "wins": 1957,
+    "games": 4096,
+    "left": 52.5864,
+    "iteration": 1000,
+    "seconds": 1238.28
+  },
+  {
+    "wins": 1968,
+    "games": 4096,
+    "left": 52.6992,
+    "iteration": 1500,
+    "seconds": 1914.62
+  },
+  {
+    "wins": 1953,
+    "games": 4096,
+    "left": 52.3257,
+    "iteration": 2000,
+    "seconds": 2590.5
+  },
+  {
+    "wins": 1972,
+    "games": 4096,
+    "left": 51.5493,
+    "iteration": 2500,
+    "seconds": 3271.61
+  },
+  {
+    "wins": 1975,
+    "games": 4096,
+    "left": 52.1895,
+    "iteration": 3000,
+    "seconds": 3915.45
+  },
+  {
+    "wins": 1927,
+    "games": 4096,
+    "left": 53.2705,
+    "iteration": 3500,
+    "seconds": 4572.56
+  },
+  {
+    "wins": 1943,
+    "games": 4096,
+    "left": 52.4465,
+    "iteration": 4000,
+    "seconds": 5223.8
+  },
+  {
+    "wins": 1999,
+    "games": 4096,
+    "left": 52.0781,
+    "iteration": 4500,
+    "seconds": 5882.56
+  }
+]

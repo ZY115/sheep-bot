@@ -48,9 +48,12 @@ def guided(folder):
     edit(folder/'race.cpp','study::begin(v,budget,round);','study::begin(v,budget,round);lane::bind(v);')
     edit(folder/'race.cpp','    const auto inferenceStart=Clock::now();','''    Plan quick;
     if(lane::quickChoice(v,kinds,budget,quick)){
+      if(lane::config.flow.review.rule)memory.clear();
       study::guard(v,quick,budget);study::plan(quick,round);return quick;
     }
     const auto inferenceStart=Clock::now();''')
+    edit(folder/'race.cpp','    if(budget.blindMode)study::guard(v,result,budget);','''    if(budget.blindMode&&lane::config.flow.review.rule&&!budget.afterItem)protectKnown(v,result);
+    if(budget.blindMode)study::guard(v,result,budget);''')
     edit(tree,'#include "variants.hpp"','#include "variants.hpp"\n#include "gpu/options.hpp"\n#include "branch.hpp"')
     edit(tree,'#include "branch.hpp"','#include "branch.hpp"\n#include "outcomes.hpp"')
     edit(tree,'#include "outcomes.hpp"','#include "outcomes.hpp"\n#include "halving.hpp"')
@@ -130,7 +133,7 @@ def guided(folder):
         goto done;''')
     edit(tree,'  const Policy p = policyFor(bud);\n  // 第一次只改',
          '''  const Policy p = policyFor(bud);
-  if(lane::config.mode==1 && std::any_of(gs.front().s.type.begin(),gs.front().s.type.end(),
+  if(lane::config.mode==1 && !lane::config.flow.review.rule && std::any_of(gs.front().s.type.begin(),gs.front().s.type.end(),
         [](int t){return t==UNKNOWN;}) && lane::direct(gs,types,p,bud,a.c,lane::config)){
     lane::compare.plan(gs,types,p,bud,a.c);
     a.line={a.c.front().tile};

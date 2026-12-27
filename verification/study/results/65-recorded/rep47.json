@@ -1,0 +1,191 @@
+{
+  "csv": "6ff0428ee8b4ecb25a7392f42eedc09aeb678ea9c1d8c6cbb0636de3bd1648e7",
+  "exe": "8b3668cf78a9f66fefcd8e8e9c79520e8aa5e1724b3ed0ccfeec1d09ffe600a8",
+  "params": {
+    "flip2h3c1d0p2400": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_CAPACITY": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PEEK": "2",
+        "STUDY_PEEK_DEPTH": "3",
+        "STUDY_PEEK_FROM": "3",
+        "STUDY_PEEK_GAIN": "2400",
+        "STUDY_PEEK_GUARD": "1",
+        "STUDY_PEEK_PAID": "1",
+        "STUDY_PEEK_PRIOR": "0",
+        "STUDY_PEEK_STOCK": "2",
+        "STUDY_PEEK_TOP": "4",
+        "STUDY_PEEK_WORK": "1536",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SETTLE": "14",
+        "STUDY_SETTLE_BONUS": "500",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_SPARE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100",
+        "STUDY_WINDOW": "11"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+      }
+    },
+    "menuwait2e12d1c100a1": {
+      "cfg": {
+        "STUDY_ACCUMULATE": "1",
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_CAPACITY": "1",
+        "STUDY_CHAIN": "3",
+        "STUDY_CHANCE": "100",
+        "STUDY_DIVERGE": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PAUSE": "out/study/lag2/pause-12.bin",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SETTLE": "14",
+        "STUDY_SETTLE_BONUS": "500",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_SPAN": "6",
+        "STUDY_SPARE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100",
+        "STUDY_WINDOW": "11"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "STUDY_PAUSE": "b91be6be9bbc94d9b6efd080226a58df8c86de8ec0f13ecf174812453f5bb8f5"
+      }
+    },
+    "owe14w11s3p500": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_CAPACITY": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SETTLE": "14",
+        "STUDY_SETTLE_BONUS": "500",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_SPARE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100",
+        "STUDY_WINDOW": "11"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+      }
+    },
+    "owe3w11s3p500": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_CAPACITY": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SETTLE": "3",
+        "STUDY_SETTLE_BONUS": "500",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_SPARE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100",
+        "STUDY_WINDOW": "11"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+      }
+    },
+    "stockroom1p0c0": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_CAPACITY": "1",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SPARE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+      }
+    },
+    "vs16000n3": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+        "STUDY_BONUS": "3000",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "3",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MODE": "1",
+        "STUDY_PROJECT": "3",
+        "STUDY_QUICK": "600",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_TEMP": "130",
+        "STUDY_WEIGHT": "100"
+      },
+      "checksums": {
+        "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+      }
+    }
+  },
+  "repeat": true
+}
