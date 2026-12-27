@@ -8,13 +8,14 @@ from ppo import Arena, Simulator
 @torch.no_grad()
 def compare(args):
     torch.set_num_threads(2)
+    if args.district:args.capacity=True
     if args.links or args.capacity or args.supply:args.tactical=True
     if args.tactical:args.sky=True
-    dim=288 if args.links else 224 if args.tactical else 192 if args.sky else 80
+    dim=288 if args.links else 256 if args.district else 224 if args.tactical else 192 if args.sky else 80
     rec=np.fromfile(args.frames,dtype='<i4').reshape(-1,286,dim+1)
     batch=len(rec)
     sim=Simulator(args.decks,batch,surface=True,relaxed=args.sky,sky=args.sky,tactical=args.tactical,
-                  links=args.links,quadrants=args.quadrants,capacity=args.capacity,supply=args.supply)
+                  links=args.links,quadrants=args.quadrants,capacity=args.capacity,supply=args.supply,district=args.district)
     env=Arena(sim,None)
     index=torch.arange(batch,device='cuda')
     cases=index.int()
@@ -82,6 +83,7 @@ if __name__=='__main__':
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
     p.add_argument('--capacity',action='store_true')
+    p.add_argument('--district',action='store_true')
     p.add_argument('--supply',action='store_true')
     p.add_argument('frames',type=Path)
     p.add_argument('decks',type=Path)

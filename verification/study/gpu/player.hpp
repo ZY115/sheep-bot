@@ -6,6 +6,7 @@
 #include "supply.h"
 #include <cstdio>
 #include <cstddef>
+#include <stdexcept>
 
 namespace lane {
 using namespace sheep;
@@ -16,8 +17,9 @@ struct Player {
   float extra[Whole-D][64];
   float side[64][64];
   float proofs[ProofFeatures][64];
+  float districtWeights[32][64];
   float shield[2]{};
-  bool context=false,plus=false,publicInputs=false,tactical=false,capacity=false,supply=false;
+  bool context=false,plus=false,publicInputs=false,tactical=false,capacity=false,supply=false,district=false;
   bool load(const char* path){
     FILE* f=std::fopen(path,"rb");if(!f)return false;
     char header[4]={};
@@ -26,7 +28,8 @@ struct Player {
     plus=header[3]>='3';
     publicInputs=header[3]>='5';
     tactical=header[3]>='7';
-    capacity=header[2]=='1'&&tactical;
+    district=header[2]=='3'&&tactical;
+    capacity=(header[2]=='1'&&tactical)||district;
     supply=header[2]=='2'&&tactical;
     static_assert(offsetof(Player,fuse)==71240);
     const size_t bytes=offsetof(Player,fuse)+(context?sizeof(fuse):0);
@@ -34,6 +37,7 @@ struct Player {
        std::fread(this,1,bytes,f)==bytes && (!plus||std::fread(extra,1,sizeof extra,f)==sizeof extra) &&
        (!publicInputs||std::fread(side,1,sizeof side,f)==sizeof side) &&
        (!tactical||std::fread(proofs,1,sizeof proofs,f)==sizeof proofs) &&
+       (!district||std::fread(districtWeights,1,sizeof districtWeights,f)==sizeof districtWeights) &&
        (!capacity||std::fread(shield,1,sizeof shield,f)==sizeof shield) &&
        std::fgetc(f)==EOF;
     std::fclose(f);
@@ -55,12 +59,16 @@ struct Player {
     accumulate(x,weights,y);activate(y);
   }
   float evaluate(const float* x,float* pool=nullptr,float* embedding=nullptr,const float* publicData=nullptr,
-                 const float* proof=nullptr) const {
+                 const float* proof=nullptr,const float* neighbors=nullptr) const {
     float h[64],z[64];
     std::memcpy(h,b,sizeof h);
     accumulate(x,w,h);if(plus)accumulate(x+D,extra,h);
     if(publicInputs&&publicData)accumulate(publicData,side,h);
     if(tactical&&proof)accumulate(proof,proofs,h);
+    if(district){
+      if(!neighbors)throw std::logic_error("district model requires a public neighborhood");
+      accumulate(neighbors,districtWeights,h);
+    }
     activate(h);layer(h,u,d,z);
     float out=bias;
     for(int i=0;i<D;i++)out+=x[i]*prior[i];

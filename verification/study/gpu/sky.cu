@@ -197,9 +197,15 @@ struct Roof {
         z[36]+=(r<=192)*.5f;z[37]+=(r<=512)*.25f;z[38]+=(r<=1280)*.125f;
       }
     }
+#ifdef LANE_DISTRICT
+    District local{};
+#endif
     for(int u=0;u<n;++u)if(u!=i&&tag[u]>=0){
       const Surface v=Surface::unpack(piece[u]);
       int dx=p.x-v.x,dy=p.y-v.y,r=dx*dx+dy*dy;
+#ifdef LANE_DISTRICT
+      local.put(s,a.type,tag[u],dx,dy,high[u]-high[i],v.depth-p.depth);
+#endif
       const int same=tag[u]==a.type,mirror=p.x+v.x==56&&!dy;
       if(!gone[u]){
         const int free=!active[u];
@@ -216,6 +222,9 @@ struct Roof {
         z[54]+=(same&&v.depth==p.depth)*.5f;z[55]+=(same&&abs(v.depth-p.depth)<=2)*.25f;
       }
     }
+#ifdef LANE_DISTRICT
+    local.describe(s,a.type,f+224);
+#endif
     int clear=s.took[a.type];
     z[56]=clear/15.f;z[57]=clear>=12;z[58]=clear>=15;z[59]=z[53]>0&&f[18]>0;
     z[60]=z[28]>0&&f[18]>0;z[61]=z[28]>0&&f[27]>0;

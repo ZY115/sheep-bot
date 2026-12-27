@@ -20,7 +20,7 @@ int main(int argc,char** argv){
                !partner.publicInputs||(!fixed&&!router.load(argv[5]))))return 8;
   std::ifstream in(argv[2],std::ios::binary);
   std::ofstream out(argv[3],std::ios::binary);
-  const int dim=model.tactical?224:model.publicInputs?192:model.plus?128:80;
+  const int dim=model.district?256:model.tactical?224:model.publicInputs?192:model.plus?128:80;
   int n=0,cases=0,total=0;
   while(in.peek()!=EOF){
     in.read(reinterpret_cast<char*>(&n),4);
@@ -29,6 +29,7 @@ int main(int argc,char** argv){
     for(auto& row:rows){
       in.read(reinterpret_cast<char*>(row.sum),std::min(dim,192)*4);
       if(dim>192)in.read(reinterpret_cast<char*>(row.proof),sizeof row.proof);
+      if(dim>224)in.read(reinterpret_cast<char*>(row.neighbors),sizeof row.neighbors);
     }
     lane::Links edges;
     if(argc==5){

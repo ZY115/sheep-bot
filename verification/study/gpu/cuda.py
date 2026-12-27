@@ -49,14 +49,15 @@ class Kernel:
 
 
 class Simulator(Kernel):
-    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False,quadrants=0,capacity=False,supply=False):
+    def __init__(self,dataset,batch,aggregate=False,limit=None,surface=False,relaxed=False,plus=False,sky=False,tactical=False,links=False,quadrants=0,capacity=False,supply=False,district=False):
         self.batch=batch
         if tactical and not sky:raise ValueError('Public graph required')
         if links and not tactical:raise ValueError('Links require the tactical actor')
         if capacity and (links or not tactical or not relaxed):raise ValueError('Capacity needs free public play')
         if supply and (links or capacity or not tactical or not relaxed):
             raise ValueError('Supply needs a free public player with a separate feature bank')
-        self.dim=288 if links else 224 if tactical else 192 if sky else 128 if plus else 80
+        if district and not capacity:raise ValueError('District requires the public capacity player')
+        self.dim=288 if links else 256 if district else 224 if tactical else 192 if sky else 128 if plus else 80
         surface=surface or sky
         self.device=torch.device('cuda')
         self.states=torch.zeros((batch,384),dtype=torch.int32,device=self.device)
@@ -81,6 +82,7 @@ class Simulator(Kernel):
             if tactical:source+=b'#define LANE_TACTICAL\n'+(HERE/'outlook.h').read_bytes()+b'\n'
             if links:source+=b'#define LANE_LINKS\n'+(HERE/'relation.h').read_bytes()+b'\n'
             source+=b'#define LANE_SKY\n'+(HERE/'topology.h').read_bytes()+b'\n'
+            if district:source+=b'#define LANE_DISTRICT\n'+(HERE/'district.h').read_bytes()+b'\n'
             if supply:source+=b'#define LANE_SUPPLY\n'+(HERE/'supply.h').read_bytes()+b'\n'
             body=body.replace(b'// SKYLINE_DATATYPE',(HERE/'sky.cu').read_bytes())
             if capacity:

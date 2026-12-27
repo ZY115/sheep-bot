@@ -19,9 +19,10 @@ DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self,context=False,plus=False,side=False,tactical=False,links=False,capacity=False,supply=False):
+    def __init__(self,context=False,plus=False,side=False,tactical=False,links=False,capacity=False,supply=False,district=False):
         super().__init__()
-        self.first=nn.Linear(224 if tactical else 192 if side else 128 if plus else D,64)
+        if district and not capacity:raise ValueError('Neighborhoods require capacity inputs')
+        self.first=nn.Linear(256 if district else 224 if tactical else 192 if side else 128 if plus else D,64)
         self.mid=nn.Linear(64,64)
         self.actor=nn.Linear(64,1)
         self.critic=nn.Sequential(nn.Linear(128,64),nn.SiLU(),nn.Linear(64,1))
@@ -174,7 +175,7 @@ def main(args):
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
     sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,
                   plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links,quadrants=args.quadrants,
-                  capacity=args.capacity,supply=args.supply)
+                  capacity=args.capacity,supply=args.supply,district=args.district)
     if args.height:
         if not args.sky:raise ValueError('Lift the visible graph only')
         # A frozen auxiliary model. Keep correction and policy separate so
@@ -193,7 +194,7 @@ def main(args):
             x.index_copy_(2,fields,updated*mask[:,:,None])
         sim.restore=restore
     validation=sim.load(args.test)
-    net=Player(args.context,args.plus,args.sky,args.tactical,args.links,args.capacity,args.supply).cuda()
+    net=Player(args.context,args.plus,args.sky,args.tactical,args.links,args.capacity,args.supply,args.district).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
         delta=net.first.in_features-params['first.weight'].size(1)
@@ -215,6 +216,8 @@ def main(args):
         if args.reserve:raise ValueError('Reserve reads different tactical columns')
         net.shield.copy_(torch.tensor([args.shield,args.caution],device=DEVICE))
     elif args.shield or args.caution:raise ValueError('Capacity features required')
+    if args.district and (args.coach or (args.mix_partner and not args.team)):
+        raise ValueError('Use a plain or fixed-mixture player with neighborhood features')
     if args.team and (not args.mix_partner or args.mix_delta or args.mix_init):
         raise ValueError('Pair fine-tuning needs a partner without a routing network')
     if args.anchor_loss and not args.team:raise ValueError('Pair anchor requires --team')
@@ -406,6 +409,7 @@ if __name__=='__main__':
     p.add_argument('--tactical',action='store_true')
     p.add_argument('--links',action='store_true')
     p.add_argument('--capacity',action='store_true')
+    p.add_argument('--district',action='store_true')
     p.add_argument('--supply',action='store_true')
     p.add_argument('--shield',type=float,default=0.)
     p.add_argument('--caution',type=float,default=0.)

@@ -19,6 +19,7 @@
 #include "reserve.hpp"
 #include "substitute.hpp"
 #include "precedence.hpp"
+#include "bottlenecks.hpp"
 #include "exposure_net.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
@@ -67,6 +68,7 @@ struct Flow {
   Reserve reserve;
   Substitute substitute;
   Precedence precedence;
+  OptionsPolicy routes;
   Protect protectOrder;
   ExposurePolicy exposure;
   Pause pause;
@@ -152,6 +154,7 @@ struct Flow {
     reserve.configure(option);
     substitute.configure(option);
     precedence.configure(option);
+    routes.configure(option);
     if(precedence.gain&&(unguarded||review.rule||orientation||lens||ordering))
       throw std::invalid_argument("exchange preference needs an unfiltered decision");
     if(substitute.depth&&(unguarded||review.rule||orientation||lens||ordering))
@@ -226,8 +229,8 @@ struct Flow {
     float pool[128]={};
     for(int i=0;i<n;++i){
       const auto* x=rows[i].sum;const auto* z=model.publicInputs?x+Whole:nullptr;
-      result[i]=(model.context||attention)?model.evaluate(x,pool,local.data()+64*i,z,rows[i].proof):
-                              model.evaluate(x,nullptr,nullptr,z,rows[i].proof);
+      result[i]=(model.context||attention)?model.evaluate(x,pool,local.data()+64*i,z,rows[i].proof,rows[i].neighbors):
+                              model.evaluate(x,nullptr,nullptr,z,rows[i].proof,rows[i].neighbors);
     }
     model.rescore(pool,local.data(),result.data(),n);
     if(attention){
@@ -320,6 +323,11 @@ struct Flow {
     for(int i=0;i<graph.n;++i)projection.pos[i].z=-graph.depth[i];
     for(int i=graph.n;i<graph.m;++i)projection.past[i-graph.n].z=-graph.depth[i];
     if(!graph.extract(projection,legal,rows))return false;
+    if(cfg.model.district||other.district||third.district){
+      if(router||pivot.model)throw std::runtime_error("router expects a fixed pair");
+      for(size_t i=0;i<legal.size();++i)
+        graph.neighborhood(v,legal[i],rows[i].neighbors);
+    }
     if(cfg.model.supply||other.supply||third.supply){
       if((cfg.model.tactical&&!cfg.model.supply)||(other.tactical&&!other.supply)||
          (third.tactical&&!third.supply)||capacityMode||risk||messages||alternative.model||!cfg.relaxed)
@@ -389,6 +397,7 @@ struct Flow {
       if(pair&&merger==1)throw std::runtime_error("frontier requires logits");
       protect(v,graph,legal,first);
     }
+    if(routes.price)routes.apply(v,graph,legal,first);
     if(draw.mode)draw.apply(v,graph,legal,first);
     if(risk&&!raw.empty()){
       RiskInputs inputs;

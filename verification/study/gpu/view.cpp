@@ -18,7 +18,8 @@ struct Frame {
 };
 int main(int argc,char**argv){
   const bool links=argc==5&&std::string(argv[4])=="--links";
-  const bool capacity=argc==5&&std::string(argv[4])=="--capacity";
+  const bool district=argc==5&&std::string(argv[4])=="--district";
+  const bool capacity=district||argc==5&&std::string(argv[4])=="--capacity";
   const bool supply=argc==5&&std::string(argv[4])=="--supply";
   const bool tactical=links||capacity||supply||(argc==5&&std::string(argv[4])=="--tactical");
   const bool sky=tactical||(argc==5&&std::string(argv[4])=="--sky");
@@ -74,6 +75,7 @@ int main(int argc,char**argv){
         }
       }
       if(act<0)return 2;
+      if(district)cards.neighborhood(v,act,f.x+lane::Features+lane::ProofFeatures);
       if(supply)lane::Supply::describe(cards.q,cards.option[act],cards.topo,f.x+lane::Features);
       if(capacity){
         lane::Space space{};
@@ -102,7 +104,7 @@ int main(int argc,char**argv){
       ++n;
     }
     total+=n;
-    int columns=links?288:tactical?224:sky?lane::Features:lane::D;
+    int columns=links?288:district?256:tactical?224:sky?lane::Features:lane::D;
     for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),(columns+1)*4);
   }
   out.close();

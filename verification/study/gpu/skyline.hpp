@@ -3,6 +3,7 @@
 // contact graph and histories. Components identify piles, towers and caps.
 #pragma once
 #include "belief.hpp"
+#include "district.h"
 namespace lane {
 struct Skyline {
   struct Part {
@@ -132,6 +133,15 @@ struct Skyline {
       topo.offer(q,a.type,a.h,a.load,a.n,freed,hidden);
     }
     return q.open&&(q.slot<6||q.hit);
+  }
+  void neighborhood(const View& v,int i,float* output)const{
+    District d{};
+    for(int j=0;j<m;++j)if(j!=i){
+      int t=j<n?v.type[j]:v.pastType[j-n];
+      d.put(q,v.type[i],t,place[i].x-place[j].x,place[i].y-place[j].y,
+            height[j]-height[i],depth[j]-depth[i]);
+    }
+    d.describe(q,v.type[i],output);
   }
   bool extract(const View& v,const std::vector<int>& legal,std::vector<Moments>& rows)const{
     if(legal.empty())return false;

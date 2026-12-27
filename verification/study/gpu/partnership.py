@@ -13,7 +13,7 @@ import torch.nn.functional as F
 class Partnership(nn.Module):
     def __init__(self,primary,partner,tune,anchor):
         super().__init__()
-        if primary.first.in_features!=224 or primary.shield is None or partner.first.in_features!=192:
+        if primary.first.in_features not in (224,256) or primary.shield is None or partner.first.in_features!=192:
             raise ValueError('Expected the public capacity and public base players')
         if tune not in ('primary','partner','both') or not 0.<=anchor<=1.:
             raise ValueError('Invalid team training option')

@@ -26,7 +26,10 @@ def check(args):
     flavor=dict(capacity='shield' in p,supply='supply' in p)
     assert sum(flavor.values())<=1
     tactical=any(flavor.values())
-    assert p['first.weight'].shape[1]==(224 if tactical else 192)
+    if p['first.weight'].shape[1]==256:
+        assert flavor['capacity'] and not args.router
+        flavor['district']=True
+    else:assert p['first.weight'].shape[1]==(224 if tactical else 192)
     player=Player(context='fuse.weight' in p,side=True,tactical=tactical,**flavor).cuda().eval()
     player.load_state_dict(p)
     columns=player.first.in_features

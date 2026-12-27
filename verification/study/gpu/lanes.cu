@@ -2,6 +2,8 @@
 using namespace lane;
 #ifdef LANE_LINKS
 constexpr int Columns=288;
+#elif defined(LANE_DISTRICT)
+constexpr int Columns=256;
 #elif defined(LANE_TACTICAL)
 constexpr int Columns=224;
 #elif defined(LANE_SKY)

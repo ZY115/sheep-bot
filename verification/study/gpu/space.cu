@@ -39,11 +39,11 @@ struct Workspace : Capacity {
       __syncthreads();
       if(!i)extend();
       __syncthreads();
-      if(i<rows)encode(i,base+i*224+192);
+      if(i<rows)encode(i,base+i*::Columns+192);
       return;
     }
     if(size>Width||size==0){
-      if(i<rows)for(int k=0;k<Columns;++k)base[224*i+192+k]=0;
+      if(i<rows)for(int k=0;k<Columns;++k)base[::Columns*i+192+k]=0;
       return;
     }
     if(i<rows)atomicOr(&legal,bit(ids[moves[i]]));
@@ -91,6 +91,6 @@ struct Workspace : Capacity {
       }
     }
     __syncthreads();
-    if(i<rows)encode(ids[moves[i]],base+i*224+192);
+    if(i<rows)encode(ids[moves[i]],base+i*::Columns+192);
   }
 };

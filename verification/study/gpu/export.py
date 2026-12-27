@@ -8,10 +8,11 @@ import torch
 
 def export(src,dst):
     p=torch.load(src,map_location='cpu',weights_only=True)
-    assert p['first.weight'].shape in [(64,80),(64,128),(64,192),(64,224)]
+    assert p['first.weight'].shape in [(64,80),(64,128),(64,192),(64,224),(64,256)]
     plus=p['first.weight'].shape[1]>=128
     side=p['first.weight'].shape[1]>=192
-    tactical=p['first.weight'].shape[1]==224
+    tactical=p['first.weight'].shape[1]>=224
+    district=p['first.weight'].shape[1]==256
     if side:p['side']=p['first.weight'][:,128:]
     if plus:
         assert not torch.any(p['prior'][80:])
@@ -22,9 +23,10 @@ def export(src,dst):
         context='fuse.weight' in p
         capacity='shield' in p
         supply='supply' in p
+        if district:assert capacity and not supply
         if supply:assert tactical and not capacity and 'links.project.weight' not in p and int(p['supply'])==1
         if capacity:assert tactical and 'links.project.weight' not in p and p['shield'].shape==(2,)
-        f.write(b'LN%d%d'%(int(capacity)+2*int(supply),1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
+        f.write(b'LN%d%d'%(int(capacity)+2*int(supply)+2*int(district),1+int(context)+2*int(plus)+2*int(side)+2*int(tactical)))
         fields=['first.weight','first.bias','mid.weight','mid.bias','actor.weight','actor.bias',
                   'prior','critic.0.weight','critic.0.bias','critic.2.weight','critic.2.bias']
         if context:fields.append('fuse.weight')

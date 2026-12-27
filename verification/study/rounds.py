@@ -745,6 +745,20 @@ for series in range(0,5):
             ARMS[f'credit{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
                                                             OTHER=f'{src}/partner-{step}.bin')
 
+for series in range(6):
+    for step in (8,*range(0,6001,500)):
+        src=f'out/study/sharp{series}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('q','safe7q')]:
+            ARMS[f'sharp{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                           OTHER=f'{src}/partner-{step}.bin')
+
+for series in range(0,6):
+    for step in (8,*range(0,10001,500)):
+        src=f'out/study/district{series}'
+        for suffix,host in [('d','late12500u50d'),('p','stream2c200a1'),('q','safe7q')]:
+            ARMS[f'district{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
+                                                              OTHER=f'{src}/partner-{step}.bin')
+
 # Per-offer supervision recomputed with the later capacity player.
 for label,host in [('glance','stream'),('joint','live7'),('brief','safe7'),('ceil','live5')]:
     for recipe in ('p','q','r','s','t','pc','pe'):
@@ -817,7 +831,8 @@ for label,host in [('subLive','live7p'),('subBrief','briefp'),('subLate','late12
 for series in range(0,9):
     for step in (3,*range(0,3001,100)):
         src=f'out/study/mirror{series}'
-        for suffix,host in [('d','late12500u50d'),('l','live7p'),('q','safe7q'),('s','glances')]:
+        for suffix,host in [('d','late12500u50d'),('l','live7p'),('q','safe7q'),('s','glances'),
+                            ('p','stream2c200a1')]:
             ARMS[f'mirror{series}e{step}{suffix}']=with_flow(host,AGENT=f'{src}/player-{step}.bin',
                                                             OTHER=f'{src}/partner-{step}.bin')
 
@@ -830,6 +845,19 @@ for label,host in [('ahead','late12500u50d'),('aheadLive','live7p'),('aheadSafe'
                 key=f'{label}{gain}f{flags}r{odds}'
                 assert key not in ARMS
                 ARMS[key]=with_flow(host,EXTRA_COVERS=gain,COVER_CONDITIONS=flags,COVER_RATIO=odds)
+
+
+# Minimum unavoidable cards among all schedules with the same first tap.
+for label,host in [('paths','late12500u50d'),('opens','focus4v48r0'),('trails','array4v48r0'),
+                   ('pathq','safe7q'),('steps','glimpse4v48r0')]:
+    for scope in range(6):
+        for depth,begin in [(1,3),(2,3),(3,2),(3,3),(3,4),(3,5)]:
+            for flags in (0,1,2,4,5,8,10,16,32):
+                for price in (80,200,500,1200,3000):
+                    key=f'{label}{scope}d{depth}b{begin}f{flags}p{price}'
+                    assert key not in ARMS
+                    ARMS[key]=with_flow(host,ROUTE_PRICE=price,ROUTE_SCOPE=scope,ROUTE_DEPTH=depth,
+                                        ROUTE_FROM=begin,ROUTE_FLAGS=flags,ROUTE_WORK=8192)
 
 
 def by_group(dataset,data):
