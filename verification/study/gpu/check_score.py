@@ -13,7 +13,9 @@ def main(a):
     torch.set_num_threads(2)
     params=torch.load(a.player,map_location='cpu',weights_only=True)
     d=params['first.weight'].shape[1]
-    net=Player('fuse.weight' in params,d>=128,d>=192,d==224).eval()
+    links='links.project.weight' in params
+    net=Player('fuse.weight' in params,d>=128,d>=192,d==224,links).eval()
+    rng=np.random.default_rng(22061)
     net.load_state_dict(params)
     _,sizes,rows=load(a.data,a.limit,224 if a.tactical else 192)
     if d>rows.shape[1]-128:raise ValueError('Missing public inputs')
@@ -31,10 +33,23 @@ def main(a):
                     pad[i,:n]=rows[off:off+n,:d]
                     f.write(int(n).to_bytes(4,'little'))
                     f.write(pad[i,:n].tobytes())
+                    if links:
+                        if i==0:edge=np.zeros((*pad.shape[:2],pad.shape[1]),dtype=np.uint8)
+                        edge[i,:n,:n]=rng.integers(0,128,(n,n),dtype=np.uint8)
+                        np.fill_diagonal(edge[i,:n,:n],128)
+                        f.write(edge[i,:n,:n].tobytes())
                 mask=torch.from_numpy(np.arange(pad.shape[1])[None,:]<block[:,None])
-                logits,_=net(torch.from_numpy(pad),mask)
+                if links:pad=np.concatenate((pad,edge),2)
+                x=torch.from_numpy(pad)
+                logits,_=net(x,mask)
+                if links:
+                    perm=torch.from_numpy(rng.permutation(pad.shape[1]))
+                    y=torch.cat((x[:,perm,:224],x[:,perm,224:][:,:,perm]),2)
+                    replay,_=net(y,mask[:,perm])
+                    assert (logits[:,perm]-replay).abs().max()<.001
                 refs.append(logits[mask].numpy())
-        subprocess.run([a.exe,a.player.with_suffix('.bin'),inputs,scores],check=True)
+        extra=[a.player.with_name(a.player.stem.replace('player-','links-')+'.bin')] if links else []
+        subprocess.run([a.exe,a.player.with_suffix('.bin'),inputs,scores,*extra],check=True)
         cpu=np.fromfile(scores,dtype='<f4')
     ref=np.concatenate(refs)
     assert cpu.shape==ref.shape and np.isfinite(cpu).all() and np.isfinite(ref).all()

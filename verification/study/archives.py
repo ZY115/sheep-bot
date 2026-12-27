@@ -13,7 +13,7 @@ from run import BASE, indexed, rows, run, pair, sha, summary
 from record import ROOT, check_params
 
 MODELS={'STUDY_AGENT':'agent','STUDY_NET':'model','STUDY_VALUE':'value','STUDY_FACE':'face',
-        'STUDY_HEIGHT':'height','STUDY_OTHER':'other','STUDY_THIRD':'third','STUDY_RISK':'risk'}
+        'STUDY_HEIGHT':'height','STUDY_OTHER':'other','STUDY_THIRD':'third','STUDY_RISK':'risk','STUDY_LINKS':'links'}
 
 def weights():
     catalog={}
@@ -115,6 +115,12 @@ if __name__=='__main__':
     if a.replay:reproduce(ROOT/a.replay[0],a.replay[1],a.build,a.out,catalog)
     else:
         for folder in sorted(ROOT.iterdir()):
+            if (folder/'phone.csv').is_file():
+                from screens import verify as verify_screens
+                verify_screens(folder)
+            if (folder/'estimates.csv').is_file():
+                from estimates import verify as verify_estimates
+                verify_estimates(folder)
             if (folder/'reveals.csv.gz').is_file():check_reveals(folder,catalog)
             if (folder/'index.json').is_file() and (folder/'summary.csv').is_file():
                 verify(folder,catalog)

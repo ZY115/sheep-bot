@@ -3,6 +3,7 @@
 #include "screen.hpp"
 #include "public.hpp"
 #include "skyline.hpp"
+#include "links.hpp"
 #include "diverse.hpp"
 #include <filesystem>
 #include <fstream>
@@ -11,10 +12,11 @@
 using namespace sheep;
 struct Frame {
   int tile=-1;
-  float x[lane::Features+lane::ProofFeatures];
+  float x[lane::Features+lane::ProofFeatures+lane::A];
 };
 int main(int argc,char**argv){
-  const bool tactical=argc==5&&std::string(argv[4])=="--tactical";
+  const bool links=argc==5&&std::string(argv[4])=="--links";
+  const bool tactical=links||(argc==5&&std::string(argv[4])=="--tactical");
   const bool sky=tactical||(argc==5&&std::string(argv[4])=="--sky");
   if((argc!=4&&!sky)||std::filesystem::exists(argv[1]))return 1;
   int count=std::stoi(argv[2]);uint64_t seed=std::stoull(argv[3]);
@@ -64,6 +66,19 @@ int main(int argc,char**argv){
         }
       }
       if(act<0)return 2;
+      if(links){
+        std::vector<int> legal;
+        for(int k=0;k<int(v.lit.size());++k)
+          if(v.lit[k]&&(v.bar.size()<6||cards.q.held[v.type[k]]==2))legal.push_back(k);
+        // Only the verifier uses judge IDs to align attention columns.
+        std::sort(legal.begin(),legal.end(),[&](int a,int b){return id[a]<id[b];});
+        lane::Links pairs;
+        if(!pairs.build(v,cards,legal))return 6;
+        auto which=std::find(legal.begin(),legal.end(),act);
+        if(which==legal.end())return 7;
+        auto& row=pairs.edge[which-legal.begin()];
+        std::copy(row.begin(),row.end(),f.x+lane::Features+lane::ProofFeatures);
+      }
       int tile=f.tile=id[act],t=s.type[tile];
       s.gone[tile]=true;
       int len=int(s.bar.size());s.bar.push_back(0);
@@ -73,7 +88,8 @@ int main(int argc,char**argv){
       ++n;
     }
     total+=n;
-    for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),tactical?sizeof(Frame):((sky?lane::Features:lane::D)+1)*4);
+    int columns=links?288:tactical?224:sky?lane::Features:lane::D;
+    for(auto& f:frames)out.write(reinterpret_cast<char*>(&f),(columns+1)*4);
   }
   out.close();
   std::cout<<count<<" public projections, "<<total<<" active frames\n";

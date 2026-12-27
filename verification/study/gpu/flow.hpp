@@ -5,6 +5,7 @@
 #include "frontier.hpp"
 #include "lens.hpp"
 #include "risk_net.hpp"
+#include "messages.hpp"
 #include "timing.hpp"
 #include "height.hpp"
 #include <stdexcept>
@@ -12,7 +13,7 @@
 namespace lane {
 struct Flow {
   Player other{},third{};
-  bool pair=false,trio=false;
+  bool pair=false,trio=false,correctAll=false;
   int merger=0;   // 0: log odds, 1: probability mixture, 2: clipped log odds
   int veto=0,begin=4;
   int chain=0,span=1,margin=0,stop=6;
@@ -24,6 +25,8 @@ struct Flow {
   int horizon=0,kind=0,pressure=3,effort=256;
   double bonus=1.;
   std::shared_ptr<RiskNet> risk;
+  std::shared_ptr<Messages> messages;
+  float strength=1.f;
   int riskMode=2;
   double riskGain=0.;
   double ratio=1.,weight=1.;
@@ -39,6 +42,7 @@ struct Flow {
       trio=true;
     }
     merger=option("STUDY_MERGE",0);ratio=option("STUDY_RATIO",100)*.01;
+    correctAll=option("STUDY_CORRECT_ALL",0)!=0;
     weight=option("STUDY_THIRD_WEIGHT",100)*.01;
     veto=option("STUDY_VETO",0);begin=option("STUDY_BEGIN",4);
     chain=option("STUDY_CHAIN",0);span=option("STUDY_SPAN",4);
@@ -63,6 +67,12 @@ struct Flow {
         throw std::runtime_error("invalid secondary ranking");
     }
     if(ordering<0||ordering>4)throw std::runtime_error("invalid action ordering");
+    if(auto path=specified("STUDY_LINKS")){
+      strength=.01f*option("STUDY_ATTENTION",100);
+      messages=std::make_shared<Messages>();
+      if(!messages->load(path)||strength<0||strength>5||pair)
+        throw std::runtime_error("invalid edge model");
+    }
     margin=option("STUDY_MARGIN",0);stop=option("STUDY_STOP",6);
     if(merger<0||merger>2||ratio<=0||weight<=0||begin<0||begin>6||veto<0||veto>3||
        chain<0||chain>5||span<1||span>12||margin<0||margin>100||stop<1||stop>6)
@@ -80,16 +90,21 @@ struct Flow {
     }
     return false;
   }
-  static std::vector<float> score(const Player& model,const std::vector<Moments>& rows){
+  static std::vector<float> score(const Player& model,const std::vector<Moments>& rows,
+                                  const Messages* attention=nullptr,const Links* labels=nullptr,float amount=1.f){
     int n=int(rows.size());
-    std::vector<float> result(n),local(model.context?64*n:0);
+    std::vector<float> result(n),local(model.context||attention?64*n:0);
     float pool[128]={};
     for(int i=0;i<n;++i){
       const auto* x=rows[i].sum;const auto* z=model.publicInputs?x+Whole:nullptr;
-      result[i]=model.context?model.evaluate(x,pool,local.data()+64*i,z,rows[i].proof):
+      result[i]=(model.context||attention)?model.evaluate(x,pool,local.data()+64*i,z,rows[i].proof):
                               model.evaluate(x,nullptr,nullptr,z,rows[i].proof);
     }
     model.rescore(pool,local.data(),result.data(),n);
+    if(attention){
+      if(!model.tactical||!labels)throw std::runtime_error("missing attention inputs");
+      attention->adjust(local.data(),*labels,result,amount);
+    }
     return result;
   }
   static void scale(std::vector<float>& logits,double temp,int merge){
@@ -181,10 +196,14 @@ struct Flow {
     std::vector<float> secondary,tertiary;
     // A calibrated policy can use corrected depth features while policies
     // trained directly on observations consume the original, unmodified rows.
-    if(pair)secondary=score(other,rows);
-    if(trio)tertiary=score(third,rows);
+    if(pair&&!correctAll)secondary=score(other,rows);
+    if(trio&&!correctAll)tertiary=score(third,rows);
     if(cfg.restore)cfg.estimator.correct(rows,cfg.restore,cfg.gain);
-    auto first=score(cfg.model,rows);
+    if(pair&&correctAll)secondary=score(other,rows);
+    if(trio&&correctAll)tertiary=score(third,rows);
+    Links links;
+    if(messages&&!links.build(v,graph,legal))return false;
+    auto first=score(cfg.model,rows,messages.get(),&links,strength);
     if(pair){
       scale(first,cfg.temperature,merger);scale(secondary,cfg.temperature,merger);
       if(trio)scale(tertiary,cfg.temperature,merger);

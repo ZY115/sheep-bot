@@ -19,7 +19,7 @@ DEVICE='cuda'
 
 
 class Player(nn.Module):
-    def __init__(self,context=False,plus=False,side=False,tactical=False):
+    def __init__(self,context=False,plus=False,side=False,tactical=False,links=False):
         super().__init__()
         self.first=nn.Linear(224 if tactical else 192 if side else 128 if plus else D,64)
         self.mid=nn.Linear(64,64)
@@ -40,8 +40,16 @@ class Player(nn.Module):
                     71:.8,72:1.8,74:1.7,78:4.5,79:5.}.items():
             w[k]=v
         self.register_buffer('prior',w)
+        self.links=None
+        if links:
+            if not tactical:raise ValueError('Relative attention needs a tactical view')
+            from messages import Messages
+            self.links=Messages()
 
     def forward(self,x,mask):
+        if self.links is not None:
+            edge=x[:,:,224:]
+            x=x[:,:,:224]
         h=F.silu(self.first(x))
         z=F.silu(self.mid(h))
         raw=self.actor(z).squeeze(-1)+F.linear(x,self.prior[None]).squeeze(-1)
@@ -51,6 +59,7 @@ class Player(nn.Module):
         if self.fuse is not None:
             gate=.25*self.fuse(context).tanh()
             raw=raw+(z*gate[:,None,:]).sum(-1)
+        if self.links is not None:raw=raw.float()+self.links(z,edge,mask)
         logits=raw.float().masked_fill(~mask,-1.e8)
         return logits,self.critic[2](context).squeeze(1).float()
 
@@ -142,7 +151,7 @@ def main(args):
     torch.backends.cuda.matmul.allow_tf32=True
     print(torch.cuda.get_device_name(),torch.__version__,vars(args),flush=True)
     sim=Simulator(args.decks,args.batch,limit=args.limit,surface=args.surface,relaxed=args.relaxed,
-                  plus=args.plus,sky=args.sky,tactical=args.tactical)
+                  plus=args.plus,sky=args.sky,tactical=args.tactical,links=args.links)
     if args.height:
         if not args.sky:raise ValueError('Lift the visible graph only')
         # A frozen auxiliary model. Keep correction and policy separate so
@@ -161,10 +170,12 @@ def main(args):
             x.index_copy_(2,fields,updated*mask[:,:,None])
         sim.restore=restore
     validation=sim.load(args.test)
-    net=Player(args.context,args.plus,args.sky,args.tactical).cuda()
+    net=Player(args.context,args.plus,args.sky,args.tactical,args.links).cuda()
     if args.init:
         params=torch.load(args.init,weights_only=True,map_location='cuda')
-        delta=sim.dim-params['first.weight'].size(1)
+        delta=net.first.in_features-params['first.weight'].size(1)
+        if args.links and 'links.project.weight' not in params:
+            params.update({'links.'+k:v for k,v in net.links.state_dict().items()})
         if delta>0:
             for key in ('first.weight','prior'):params[key]=F.pad(params[key],(0,delta))
         if args.context and 'fuse.weight' not in params:params['fuse.weight']=net.fuse.weight.detach().clone()
@@ -283,6 +294,7 @@ if __name__=='__main__':
     p.add_argument('--plus',action='store_true')
     p.add_argument('--sky',action='store_true')
     p.add_argument('--tactical',action='store_true')
+    p.add_argument('--links',action='store_true')
     p.add_argument('--height',type=Path)
     p.add_argument('--restore',type=int,choices=(1,2,3),default=2)
     p.add_argument('--gain',type=float,default=1.)

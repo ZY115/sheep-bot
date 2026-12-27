@@ -274,6 +274,63 @@ for base in ('st2','st8','sk16','sk6','st10','vs3000','vt2000'):
     for count in (3,4,5,8,10):
         ARMS[f'{base}x{count}']=with_flow(base,CHAIN=3,SPAN=count,ORDER=1)
 
+def blend_variants(anchor):
+    for suffix,chain,opts in (('',0,{}),('c',3,dict(SENSE=3)),('a',3,{}),('e',3,dict(BURST=1))):
+        root=anchor+suffix+'n3'
+        ARMS[root]=with_flow(anchor,CHAIN=chain,SPAN=6,FRONT=3,RULE=1,BONUS=3000,**opts)
+        for gain in (20,40,60,70,80,90):
+            ARMS[f'{root}h{gain}']=with_flow(root,GAIN=gain)
+        for pace in (0,1,2):
+            for force in ((800,1500) if pace else (0,)):
+                ARMS[f'{root}t{pace}w{force}']=with_flow(root,ORDER=3,PACE=pace,FORCE=force,LENS=3)
+
+for step in range(1,13):
+    name='swa'+str(step)
+    ARMS[name]=with_flow('vs4500',AGENT=f'out/study/smooth1/player-{step}.bin')
+    blend_variants(name)
+for i,(anchor,support) in enumerate([('vs4500','vs10500'),('vs4500','vs7000'),('vs4500','swa11'),
+                                      ('swa1','swa7'),('swa6','swa11'),('vs4500','vr2000'),
+                                      ('vs4500','vt4500'),('vs4500','swa6'),('vs10500','vr2000')]):
+    for weight in (35,100,200):
+        name=f'avg{i}w{weight}'
+        ARMS[name]=with_flow(anchor,OTHER=ARMS[support]['AGENT'],RATIO=weight,
+                             CORRECT_ALL=0 if support.startswith('vt') else 1)
+        blend_variants(name)
+
+for base in ('vs11500cn3','vs11500n3','vs11500en3','vs11500an3','vs12500cn3','vs12500n3',
+             'vr500cn3','vr500n3','swa6cn3','swa6n3','swa2cn3','swa1n3'):
+    rerank(base)
+    for lens in (0,3):
+        label=base+f'l{lens}'
+        ARMS[label]=with_flow(base,LENS=lens,ORDER=3)
+        for rule in (1,2,3,4,5,6):
+            for strength in (400,800,1200,1500,2000,3000):
+                for tail in (0,1):
+                    ARMS[f'{label}t{rule}w{strength}x{tail}']=with_flow(label,PACE=rule,FORCE=strength,CONTINUE=tail)
+
+def coupled(label):
+    for stage in (4,12,16):
+        for scale in (15,45,90):
+            ARMS[f'{label}z{stage}w{scale}']=with_flow(
+                label,RISK=f'out/study/risk1/risk-{stage}.bin',CRITERION=2,PREFERENCE=scale*100)
+
+for base in ('vs11500cn3','vs11500an3','vs11500en3','swa6cn3','vr500cn3'):
+    for lens in (0,3):
+        for suffix in ('','t2w800x0','t1w1500x0','t1w1500x1','t6w1500x0','t4w800x0'):
+            coupled(base+f'l{lens}'+suffix)
+
+for step in (12,*range(0,18001,500)):
+    run_name='vision6' if step!=12 else 'relative-smoke'
+    entry=f'out/study/{run_name}'
+    for suffix,options in [('',dict(CHAIN=0)),('a',{}),('c',dict(SENSE=3)),('e',dict(BURST=1))]:
+        opts=dict(AGENT=f'{entry}/player-{step}.bin',LINKS=f'{entry}/links-{step}.bin',CHAIN=3,SPAN=6)
+        opts.update(options)
+        root=f'graph{step}{suffix}'
+        ARMS[root]=with_flow('vs4500',**opts)
+        for gain in (0,50,100,140):
+            label=root+'n3'+('' if gain==100 else 'w'+str(gain))
+            ARMS[label]=with_flow(root,FRONT=3,RULE=1,BONUS=3000,ATTENTION=gain)
+
 def by_group(dataset,data):
     cases=indexed(BASE/dataset/'manifest.csv')
     return {g:sum(int(r['win']) for i,r in data.items() if cases[i]['group']==g)

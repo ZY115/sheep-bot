@@ -49,6 +49,7 @@ class Polled(Scheduled):
         finally:
             self.window=None
 
+
     def timed(self,stage,fn,*args,**kwargs):
         if self.window is not None and stage=='wait' and len(args)==1 and fn==self.phone.sleep:
             now=self.phone.clock()
@@ -82,3 +83,27 @@ class Adaptive(Polled):
             return Player.watch(self,clicked,after,quick,final=final)
         finally:
             self.window=None
+
+
+class Rhythm(Adaptive):
+    """Spend fewer captures while healthy. Never acknowledge from time."""
+    first_poll=None
+    def watch(self,clicked,after=None,quick=False,*,final=False):
+        if (quick and not final and self.paced and self.eye.bar and not self.recalled
+                and not self.strange and not self.phone.gentle and not self.slow("接着点")
+                and all(not loose and f.sure and self.lit(f) for f,loose in clicked)
+                and len(self.response_times)>=8):
+            # Observations of disappearance are quantized by our own
+            # sampling. Subtract more than one frame to avoid drift.
+            early=self.early(list(self.response_times)[-24:],.17)
+            self.first_poll=min(.28,early-max(.035,1.55*self.frame_delay))
+        try:
+            return super().watch(clicked,after,quick,final=final)
+        finally:
+            self.first_poll=None
+
+    def timed(self,stage,fn,*args,**kwargs):
+        if self.first_poll is not None and stage=='wait' and len(args)==1 and fn==self.phone.sleep:
+            args=(max(args[0],self.first_poll),)
+            self.first_poll=None
+        return super().timed(stage,fn,*args,**kwargs)

@@ -48,6 +48,8 @@ def windows_fonts():
 class Sim(fakegame.FakePhone):
     fast=True
     frames=0
+    shot_s=.028
+    press_s=.083
     def _background(self):
         im=super()._background()
         d=ImageDraw.Draw(im)
@@ -56,11 +58,29 @@ class Sim(fakegame.FakePhone):
         return im
     def capture(self):
         self.frames+=1
-        self.sleep(.028)
+        self.sleep(self.shot_s)
         return super().capture()
     def click(self,x,y):
         super().click(x,y)
-        self.sleep(.135 if self.gentle else .083)
+        self.sleep(max(.135,self.press_s) if self.gentle else self.press_s)
+
+
+class Timeline(Sim):
+    """Process animation events at their own timestamps between two polls.
+
+    In the original fake phone a flight starts at the end of the first
+    sleep crossing the click time. Sparse polling can thus delay the phone
+    itself. Keep this independent clock in the environment, not the solver.
+    """
+    def sleep(self,seconds):
+        if seconds<0:raise ValueError('negative delay')
+        target=self.now+seconds
+        while True:
+            earliest=min([target]+[t[0] for t in self.touches]+
+                         [t[1] for t in self.moving]+[t[1] for t in self.fading])
+            self.now=max(self.now,earliest)
+            self._settle()
+            if self.now>=target:break
 
 
 class Session(Pipe):
@@ -100,7 +120,11 @@ def replay(args,case,policy):
     look=replace(fakegame.REAL,width=780,height=1712,unit=11.226,left=30.8,top=355.7,bar_top=1387.,bar_gap=8.035)
     assert all(0<=look.left+look.unit*x<=look.width-look.unit*8 and
                0<=look.top+look.unit*y<=look.bar_top-look.unit*9 for x,y,z,t in cards)
-    phone=Sim(cards,look,seed=args.seed,lag=.30,fly=.42,vanish=.46,deaf=0)
+    sim=Timeline if args.timeline else Sim
+    shot,tap,lag,fly,vanish=args.latency
+    phone=sim(cards,look,seed=args.seed,lag=lag,fly=fly,vanish=vanish,deaf=args.deaf)
+    phone.shot_s=shot
+    phone.press_s=tap
     phone.drop_clicks=args.drop
     if args.freeze:phone.freeze=tuple(args.freeze)
     def trace(text):
@@ -115,6 +139,9 @@ def replay(args,case,policy):
     if args.adaptive:
         from schedule import Adaptive
         controller=Adaptive
+    if args.rhythm:
+        from schedule import Rhythm
+        controller=Rhythm
     player=controller(phone,seconds=0,rollouts=240,threads=1,say=trace,moves=0,undos=0,shuffles=0)
     player.review_mode='off'
     profile=defaultdict(lambda:[0,0,0.])
@@ -157,7 +184,7 @@ def replay(args,case,policy):
     row=dict(arm=policy,case=case,group=meta['group'],board=meta['sha256'],n=len(cards),
              solver=sha(args.exe),weights={k:sha(v) for k,v in settings.items() if v.endswith('.bin')},
              seed=args.seed,drop=args.drop,freeze=args.freeze,limit=args.steps,schedule=args.schedule,poll=args.poll,
-             adaptive=args.adaptive,
+             adaptive=args.adaptive,rhythm=args.rhythm,timeline=args.timeline,latency=args.latency,deaf=args.deaf,
              result=result,device=phone.status,steps=player.steps,accepted=len(cards)-phone.left(),
              synchronized=correct,clicks=phone.clicks,wasted=phone.wasted,shots=phone.frames,
              peak=phone.crowd,rail=bool(player.eye.rail),requests=len(latency),
@@ -179,13 +206,19 @@ def main():
     p.add_argument('--seed',type=int,default=0)
     p.add_argument('--drop',type=float,default=0.)
     p.add_argument('--freeze',nargs=2,type=float)
+    p.add_argument('--timeline',action='store_true')
+    p.add_argument('--latency',nargs=5,type=float,default=(.028,.083,.30,.42,.46),
+                   metavar=('SHOT','PRESS','LAG','FLIGHT','FADE'))
+    p.add_argument('--deaf',type=float,default=0.)
     p.add_argument('--verbose',action='store_true')
     group=p.add_mutually_exclusive_group()
     group.add_argument('--schedule',action='store_true')
     group.add_argument('--poll',action='store_true')
     group.add_argument('--adaptive',action='store_true')
+    group.add_argument('--rhythm',action='store_true')
     p.add_argument('--keep',action='store_true',help='Local synthetic public decision requests only')
     a=p.parse_args()
+    if min(a.latency)<=0 or a.deaf<0 or not 0<=a.drop<1:p.error('invalid simulated timings')
     if os.name=='nt':windows_fonts()
     cv2.setNumThreads(1)
     with a.out.open('x',encoding='utf-8') as f:

@@ -1,6 +1,8 @@
 // NVRTC translation unit. One CTA per game. features.h is prepended by cuda.py.
 using namespace lane;
-#ifdef LANE_TACTICAL
+#ifdef LANE_LINKS
+constexpr int Columns=288;
+#elif defined(LANE_TACTICAL)
 constexpr int Columns=224;
 #elif defined(LANE_SKY)
 constexpr int Columns=192;
@@ -44,6 +46,9 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
   __shared__ Stats s;
 #ifdef LANE_SKY
   __shared__ Roof roof;
+#endif
+#ifdef LANE_LINKS
+  __shared__ int opener[A];
 #endif
 #ifdef LANE_PLUS
   __shared__ Topology topo;
@@ -221,6 +226,37 @@ extern "C" __global__ void observe(const Game* pool,int* memory,const int* prev,
     if(allowed&&rank<A)moves[rank]=i;
     if(i==319){available=rank;status[2]=rank;}
     __syncthreads();
+#ifdef LANE_LINKS
+    // Only relative edge labels, never a column number as an input.
+    const int width=min(available,A);
+    if(i<width){
+      int flags=0;
+      for(int k=0;k<dimmer;++k){
+        int u=exposed[k];
+        if(shade[u]==1&&cover(roof.piece[moves[i]],roof.piece[u]))flags|=1<<roof.tag[u];
+      }
+      opener[i]=flags;
+    }
+    __syncthreads();
+    for(int pair=i;pair<width*A;pair+=blockDim.x){
+      int a=pair/A,b=pair%A,edge=0;
+      if(b<width){
+        int u=moves[a],v=moves[b];
+        Surface p=Surface::unpack(roof.piece[u]),q=Surface::unpack(roof.piece[v]);
+        bool both=false;
+        if(abs(p.x-q.x)<16&&abs(p.y-q.y)<16&&u!=v)for(int k=0;k<dimmer;++k){
+          int j=exposed[k];
+          if(shade[j]==2&&cover(roof.piece[u],roof.piece[j])&&cover(roof.piece[v],roof.piece[j])){
+            both=true;break;
+          }
+        }
+        edge=relation(roof.tag[u],roof.tag[v],opener[a],opener[b],p.x-q.x,p.y-q.y,
+                      both,roof.up[u]==roof.up[v],u==v);
+      }
+      features[a*Columns+224+b]=float(edge);
+    }
+    __syncthreads();
+#endif
     if(i<A){
       legal[i]=i<available?1.f:0.f;
       if(i>=available){

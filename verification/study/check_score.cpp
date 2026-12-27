@@ -8,7 +8,9 @@
 using namespace sheep;
 
 int main(int argc,char** argv){
-  if(argc!=4||std::filesystem::exists(argv[3]))return 1;
+  if((argc!=4&&argc!=5)||std::filesystem::exists(argv[3]))return 1;
+  lane::Messages attention;
+  if(argc==5&&!attention.load(argv[4]))return 6;
   lane::Player model{};
   if(!model.load(argv[1]))return 2;
   std::ifstream in(argv[2],std::ios::binary);
@@ -23,8 +25,16 @@ int main(int argc,char** argv){
       in.read(reinterpret_cast<char*>(row.sum),std::min(dim,192)*4);
       if(dim>192)in.read(reinterpret_cast<char*>(row.proof),sizeof row.proof);
     }
+    lane::Links edges;
+    if(argc==5){
+      edges.edge.resize(n);
+      for(auto& r:edges.edge){
+        in.read(reinterpret_cast<char*>(r.data()),n);
+        if(*std::max_element(r.begin(),r.end())>128)return 7;
+      }
+    }
     if(!in)return 4;
-    auto logits=lane::Flow::score(model,rows);
+    auto logits=lane::Flow::score(model,rows,argc==5?&attention:nullptr,&edges);
     out.write(reinterpret_cast<char*>(logits.data()),4*n);
     ++cases;total+=n;
   }

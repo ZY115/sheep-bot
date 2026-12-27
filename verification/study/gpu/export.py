@@ -29,6 +29,12 @@ def export(src,dst):
             assert np.isfinite(t).all()
             np.ascontiguousarray(t,dtype='<f4').tofile(f)
     print(dst,dst.stat().st_size,hashlib.sha256(dst.read_bytes()).hexdigest())
+    if 'links.project.weight' in p:
+        from messages import export as save_edges
+        if not dst.name.startswith('player-'):raise ValueError('need player- prefix to name attention file')
+        extra=dst.with_name(dst.name.replace('player-','links-',1))
+        save_edges(p,extra)
+        print(extra,extra.stat().st_size,hashlib.sha256(extra.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':

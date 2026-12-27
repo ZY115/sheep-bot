@@ -1,0 +1,46 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/risk1/risk-4.bin": {
+    "file": "24-survival/weights/risk1/risk-4.bin",
+    "sha256": "f7169a9a778cd33c32e6873c03361c6c171bbed3557b8bf05b6359117580e411"
+  },
+  "out/study/vision1/player-11500.bin": {
+    "file": "24-survival/weights/vision1/player-11500.bin",
+    "sha256": "4f1f82083ba65f2e696268e8b3870e41d0fdbf3cfe5955ee34b9159b2c9adfe2"
+  },
+  "out/study/vision1/player-12000.bin": {
+    "file": "24-survival/weights/vision1/player-12000.bin",
+    "sha256": "34cb2616dcf3533bdcc33d653c4d385307bee3950ff07a916ac270a26c28ef70"
+  },
+  "out/study/vision1/player-12500.bin": {
+    "file": "24-survival/weights/vision1/player-12500.bin",
+    "sha256": "0802931897ebb2aa18f4785b28f91890e64f79148fa745e8b162bc8bce9b585a"
+  },
+  "out/study/vision1/player-13000.bin": {
+    "file": "24-survival/weights/vision1/player-13000.bin",
+    "sha256": "7f42cd6ab09277811f1b7aa8534a38a5097bb60f9d13cd18db33eab32de10fcd"
+  },
+  "out/study/vision1/player-4500.bin": {
+    "file": "17-limits/weights/vision1/player-4500.bin",
+    "sha256": "57170bec821f25431a58a6dbbc85bcacd4e538f34f668e67c58ef6b5fc9ec1f3"
+  },
+  "out/study/vision4/player-1000.bin": {
+    "file": "24-survival/weights/vision4/player-1000.bin",
+    "sha256": "42c466afa7aa28916b6c97edfd4154a3553aa7432c451734fdc61443c4155e2b"
+  },
+  "out/study/vision4/player-1500.bin": {
+    "file": "24-survival/weights/vision4/player-1500.bin",
+    "sha256": "d0501763577f8a4a3721208e6ab1c2143ecd35eac5a8a2075e0575434fd84ec9"
+  },
+  "out/study/vision4/player-2000.bin": {
+    "file": "24-survival/weights/vision4/player-2000.bin",
+    "sha256": "8588db96f843dd08232f4481733decfbe60ca252329f0e3755d8a31fbd233ce9"
+  },
+  "out/study/vision4/player-500.bin": {
+    "file": "24-survival/weights/vision4/player-500.bin",
+    "sha256": "b6dde2210760f6020128d5cc05c62d3101657a486d66f369881e5f348df229f7"
+  }
+}
