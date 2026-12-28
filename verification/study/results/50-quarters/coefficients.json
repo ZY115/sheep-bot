@@ -1,0 +1,58 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision7/player-5500.bin": {
+    "file": "50-quarters/weights/vision7/player-5500.bin",
+    "sha256": "d94851f0a0a7c7cf96422292f522c83ca23b17a1c1435f9c71cfe705cfe0f42b"
+  },
+  "out/study/vision7/player-6000.bin": {
+    "file": "50-quarters/weights/vision7/player-6000.bin",
+    "sha256": "181d5293dbb14dda81525587654299f2970e9cdd9b0f2962fe1d3487400bcd77"
+  },
+  "out/study/vision7/player-6500.bin": {
+    "file": "50-quarters/weights/vision7/player-6500.bin",
+    "sha256": "f081817318d7a56792d584dd7ebadbf3b8940e1749913c535143cc60985b1062"
+  },
+  "out/study/vision7/player-7000.bin": {
+    "file": "50-quarters/weights/vision7/player-7000.bin",
+    "sha256": "2d47e91b6c54fbe2841be08ad24e0923dfb878a1ed02273e1d4775d4a7663d95"
+  },
+  "out/study/vision8/player-1000.bin": {
+    "file": "50-quarters/weights/vision8/player-1000.bin",
+    "sha256": "b3a7a799dd59502f53103a5b144ac5bcaa61e40f472a5d5eb58da4fa6fa266fb"
+  },
+  "out/study/vision8/player-1500.bin": {
+    "file": "50-quarters/weights/vision8/player-1500.bin",
+    "sha256": "7a355f90b598a6ea63235c5a93b44db8ba2df9c7322f4ea817087c947d1363d7"
+  },
+  "out/study/vision8/player-2000.bin": {
+    "file": "50-quarters/weights/vision8/player-2000.bin",
+    "sha256": "ee71c1bbebcd8f3c21a6d7e6f067b807a87830be259477f1352618f2d246df0e"
+  },
+  "out/study/vision8/player-2500.bin": {
+    "file": "50-quarters/weights/vision8/player-2500.bin",
+    "sha256": "f19303a7080f2279823ee850c7f6228e23bb1a702a2660ab18702f0bb2e93e5c"
+  },
+  "out/study/vision8/player-3000.bin": {
+    "file": "50-quarters/weights/vision8/player-3000.bin",
+    "sha256": "60d4f6dbd2d236de683c73daefbb114f99daa80b3edade3a98c073e0e3189b59"
+  },
+  "out/study/vision8/player-3500.bin": {
+    "file": "50-quarters/weights/vision8/player-3500.bin",
+    "sha256": "49691006106102b57816f9bf8c60f539a04ec150b15f1884e1e9b6da14c7780f"
+  },
+  "out/study/vision8/player-4000.bin": {
+    "file": "50-quarters/weights/vision8/player-4000.bin",
+    "sha256": "9c4a1ca3e8a6c726038af92edaf7fda072d47cca98e2d91b64758dbc5a4f2fd8"
+  },
+  "out/study/vision8/player-500.bin": {
+    "file": "50-quarters/weights/vision8/player-500.bin",
+    "sha256": "aac4bac2535d5d44457b2d6ed087dfecbd8be5a73c7ddffe50e164f1583a3a78"
+  }
+}

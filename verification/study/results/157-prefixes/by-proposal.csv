@@ -1,0 +1,5 @@
+experiment,games,plans,wins,useful,harmful,single_useful,single_harmful,potential_saves,potential_losses,extra_saves,extra_losses
+batch0,32,2980,19,24,15,24,13,2,4,0,1
+batchtest,32,2248,18,13,5,11,5,3,2,0,0
+batch1,8192,468188,4124,2343,2699,1884,2155,783,922,84,102
+batch2,2048,115610,977,664,751,541,592,215,238,21,30

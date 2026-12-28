@@ -1,0 +1,7 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,pixel80d/bothRd48,bothRd48,0,30.8,0.0,won,won,234,234,0,0,20,True,234,0,1823,159,4,c78fad11c99f116b501fca4100e0f6506de43c5abe8321f594343913a3e68496,1,1,220 226 229 232,157,717,0,0,0,0,0,,pixel80d/bothRd48,
+1,pixel80d/bothFd48,bothFd48,0,30.8,0.0,won,won,234,234,0,0,19,True,234,0,2058,174,3,68fde59acd4ee78fbba7a2a7c3e4bb9751877e1ba2dd67dea54781be6e50eac4,1,1,225 227 230,173,774,0,0,0,0,0,11,pixel80d/bothFd48,
+2,pixel80d/bothCd48,bothCd48,0,30.8,0.0,won,won,234,234,0,0,19,True,234,0,2058,174,3,68fde59acd4ee78fbba7a2a7c3e4bb9751877e1ba2dd67dea54781be6e50eac4,1,1,225 227 230,173,774,0,0,0,0,0,11,pixel80d/bothCd48,
+3,pixel80d/bothBd48,bothBd48,0,30.8,0.0,won,won,234,234,0,0,20,True,234,0,1823,159,4,c78fad11c99f116b501fca4100e0f6506de43c5abe8321f594343913a3e68496,1,1,220 226 229 232,157,717,0,0,0,0,0,,pixel80d/bothBd48,
+4,pixel80d/bothRk48,bothRk48,0,30.8,0.0,won,won,234,234,0,0,17,True,234,0,1821,156,4,1a59b8947b94f0a67aa1f1c25d81c4253adf8eca32c9c2c5bb3157e9a7b36a05,1,1,221 224 227 230,154,698,0,0,0,0,0,50,pixel80d/bothRk48,
+5,pixel80d/bothRs48,bothRs48,0,30.8,0.0,won,won,234,234,0,0,3,True,234,0,1777,158,4,9dbcf733411f919094dd6594a9a4e7a766dbb090447fc019e2706d7b5054744f,1,1,222 227 228 232,156,644,0,0,0,0,0,77,pixel80d/bothRs48,

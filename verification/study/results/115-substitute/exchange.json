@@ -1,0 +1,141 @@
+{
+  "code": {
+    "certificate.hpp": "91cb8f9acb3840c8f121b11dc8106634c843550711cd8db87efdd9157e7599cf",
+    "exchange.cpp": "eeb6223496b7d6307ba9087cbd44583dbe838339d53c7530670acfd45a7d507e",
+    "exchange.hpp": "6179a4d8484a7862e04da3139041219063b07cfc3600e4b414c9d174e8ce2093"
+  },
+  "compiler": "Zig 0.15.2",
+  "flags": "-target x86_64-windows-gnu -mcpu=x86_64_v3 -std=c++20 -O3 -fno-sanitize=all -s -ffast-math -Isolver -Iverification/study",
+  "proofs": [
+    {
+      "budget": 2000000,
+      "cache": 1800000,
+      "case": 0,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 1,
+      "values": [
+        98,
+        1,
+        111617,
+        111706,
+        862529,
+        166197,
+        11030
+      ]
+    },
+    {
+      "budget": 2000000,
+      "cache": 1800000,
+      "case": 2,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 1,
+      "values": [
+        98,
+        1,
+        111617,
+        111706,
+        862529,
+        166197,
+        10954
+      ]
+    },
+    {
+      "budget": 12000000,
+      "cache": 10500000,
+      "case": 0,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 0,
+      "values": [
+        99,
+        0,
+        1351953,
+        1351953,
+        11060372,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 12000000,
+      "cache": 10500000,
+      "case": 2,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 0,
+      "values": [
+        99,
+        0,
+        1351953,
+        1351953,
+        11060372,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 7800000,
+      "cache": 6500000,
+      "case": 2,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 1,
+      "values": [
+        99,
+        0,
+        312355,
+        312355,
+        2503721,
+        528427,
+        34102
+      ]
+    },
+    {
+      "budget": 8000000,
+      "cache": 6500000,
+      "case": 0,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 1,
+      "values": [
+        99,
+        0,
+        312355,
+        312355,
+        2503721,
+        528427,
+        34222
+      ]
+    },
+    {
+      "budget": 12000000,
+      "cache": 10500000,
+      "case": 0,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 0,
+      "values": [
+        98,
+        1,
+        227548,
+        227637,
+        1856054,
+        0,
+        0
+      ]
+    },
+    {
+      "budget": 12000000,
+      "cache": 10500000,
+      "case": 2,
+      "exe": "c6f866ebc6505fb56903f33127ca9a831e78116d51f6b572e695825c6a1681e6",
+      "prune": 0,
+      "values": [
+        98,
+        1,
+        227548,
+        227637,
+        1856054,
+        0,
+        0
+      ]
+    }
+  ],
+  "row": "after, live, states, cached, examined, pruned, nonempty requirements",
+  "tests": "10000 graphs 3072687 states 3035507 live 3407198 attempts 379161 removed 26124 covered replacements"
+}

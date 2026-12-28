@@ -1,0 +1,1090 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.2158779352903366,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.888987,
+        "triples": 68724,
+        "regret": 1209,
+        "changes": 281
+      },
+      "reach@15": {
+        "score": 1.891176,
+        "triples": 68793,
+        "regret": 1172,
+        "changes": 730
+      },
+      "reach@45": {
+        "score": 1.896951,
+        "triples": 68998,
+        "regret": 1098,
+        "changes": 1780
+      },
+      "reach@150": {
+        "score": 1.904623,
+        "triples": 69239,
+        "regret": 978,
+        "changes": 4023
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889111,
+        "triples": 68729,
+        "regret": 1206,
+        "changes": 268
+      },
+      "contrast@15": {
+        "score": 1.892224,
+        "triples": 68833,
+        "regret": 1161,
+        "changes": 740
+      },
+      "contrast@45": {
+        "score": 1.898677,
+        "triples": 69058,
+        "regret": 1079,
+        "changes": 1756
+      },
+      "contrast@150": {
+        "score": 1.906797,
+        "triples": 69313,
+        "regret": 945,
+        "changes": 3982
+      }
+    },
+    "seconds": 62.17200000002049,
+    "sha": "1b70033b32329aeac34c96ff9735252998bb9f87c14b6260f8f4dd7988a113fc"
+  },
+  {
+    "epoch": 2,
+    "loss": 0.20647315680980682,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889891,
+        "triples": 68756,
+        "regret": 1197,
+        "changes": 289
+      },
+      "reach@15": {
+        "score": 1.893162,
+        "triples": 68862,
+        "regret": 1151,
+        "changes": 780
+      },
+      "reach@45": {
+        "score": 1.899241,
+        "triples": 69076,
+        "regret": 1070,
+        "changes": 1884
+      },
+      "reach@150": {
+        "score": 1.907672,
+        "triples": 69333,
+        "regret": 931,
+        "changes": 4278
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890022,
+        "triples": 68760,
+        "regret": 1194,
+        "changes": 295
+      },
+      "contrast@15": {
+        "score": 1.892933,
+        "triples": 68856,
+        "regret": 1152,
+        "changes": 801
+      },
+      "contrast@45": {
+        "score": 1.899305,
+        "triples": 69073,
+        "regret": 1070,
+        "changes": 1922
+      },
+      "contrast@150": {
+        "score": 1.907982,
+        "triples": 69346,
+        "regret": 925,
+        "changes": 4265
+      }
+    },
+    "seconds": 108.51500000001397,
+    "sha": "b60df4ba77355470838824647869f1160f2c1921efff5f9b43d59864367fd067"
+  },
+  {
+    "epoch": 3,
+    "loss": 0.20522503554821014,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889685,
+        "triples": 68748,
+        "regret": 1199,
+        "changes": 286
+      },
+      "reach@15": {
+        "score": 1.892791,
+        "triples": 68849,
+        "regret": 1154,
+        "changes": 758
+      },
+      "reach@45": {
+        "score": 1.899436,
+        "triples": 69076,
+        "regret": 1066,
+        "changes": 1866
+      },
+      "reach@150": {
+        "score": 1.908567,
+        "triples": 69368,
+        "regret": 918,
+        "changes": 4060
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889307,
+        "triples": 68734,
+        "regret": 1204,
+        "changes": 244
+      },
+      "contrast@15": {
+        "score": 1.89223,
+        "triples": 68830,
+        "regret": 1163,
+        "changes": 690
+      },
+      "contrast@45": {
+        "score": 1.899158,
+        "triples": 69068,
+        "regret": 1067,
+        "changes": 1770
+      },
+      "contrast@150": {
+        "score": 1.908386,
+        "triples": 69360,
+        "regret": 926,
+        "changes": 4050
+      }
+    },
+    "seconds": 154.89000000001397,
+    "sha": "ed91590ca14802bbf92f654cb9dc65d047dc280ce4591566ec360d94f88891cf"
+  },
+  {
+    "epoch": 4,
+    "loss": 0.2042130082845688,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.88964,
+        "triples": 68746,
+        "regret": 1199,
+        "changes": 293
+      },
+      "reach@15": {
+        "score": 1.89319,
+        "triples": 68867,
+        "regret": 1152,
+        "changes": 763
+      },
+      "reach@45": {
+        "score": 1.89901,
+        "triples": 69066,
+        "regret": 1069,
+        "changes": 1837
+      },
+      "reach@150": {
+        "score": 1.907802,
+        "triples": 69341,
+        "regret": 925,
+        "changes": 4088
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889845,
+        "triples": 68753,
+        "regret": 1198,
+        "changes": 313
+      },
+      "contrast@15": {
+        "score": 1.892975,
+        "triples": 68856,
+        "regret": 1152,
+        "changes": 850
+      },
+      "contrast@45": {
+        "score": 1.899857,
+        "triples": 69095,
+        "regret": 1057,
+        "changes": 2041
+      },
+      "contrast@150": {
+        "score": 1.909502,
+        "triples": 69402,
+        "regret": 909,
+        "changes": 4596
+      }
+    },
+    "seconds": 200.28100000007544,
+    "sha": "f7169a9a778cd33c32e6873c03361c6c171bbed3557b8bf05b6359117580e411"
+  },
+  {
+    "epoch": 5,
+    "loss": 0.20352497696876526,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.88963,
+        "triples": 68746,
+        "regret": 1200,
+        "changes": 289
+      },
+      "reach@15": {
+        "score": 1.89346,
+        "triples": 68877,
+        "regret": 1150,
+        "changes": 803
+      },
+      "reach@45": {
+        "score": 1.899133,
+        "triples": 69073,
+        "regret": 1070,
+        "changes": 1887
+      },
+      "reach@150": {
+        "score": 1.907803,
+        "triples": 69347,
+        "regret": 930,
+        "changes": 4212
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.89042,
+        "triples": 68776,
+        "regret": 1192,
+        "changes": 292
+      },
+      "contrast@15": {
+        "score": 1.893818,
+        "triples": 68889,
+        "regret": 1145,
+        "changes": 798
+      },
+      "contrast@45": {
+        "score": 1.899372,
+        "triples": 69076,
+        "regret": 1067,
+        "changes": 1906
+      },
+      "contrast@150": {
+        "score": 1.90931,
+        "triples": 69395,
+        "regret": 914,
+        "changes": 4149
+      }
+    },
+    "seconds": 245.90600000007544,
+    "sha": "a2fbbf31c1fb9c38bf410abf90ab54de6341a6111b90daa0a6f1e42f33cefa56"
+  },
+  {
+    "epoch": 6,
+    "loss": 0.2030884325504303,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889602,
+        "triples": 68746,
+        "regret": 1199,
+        "changes": 268
+      },
+      "reach@15": {
+        "score": 1.89284,
+        "triples": 68854,
+        "regret": 1154,
+        "changes": 690
+      },
+      "reach@45": {
+        "score": 1.899365,
+        "triples": 69079,
+        "regret": 1061,
+        "changes": 1678
+      },
+      "reach@150": {
+        "score": 1.909384,
+        "triples": 69401,
+        "regret": 911,
+        "changes": 3630
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889821,
+        "triples": 68754,
+        "regret": 1197,
+        "changes": 288
+      },
+      "contrast@15": {
+        "score": 1.892559,
+        "triples": 68842,
+        "regret": 1158,
+        "changes": 772
+      },
+      "contrast@45": {
+        "score": 1.899221,
+        "triples": 69069,
+        "regret": 1062,
+        "changes": 1900
+      },
+      "contrast@150": {
+        "score": 1.90892,
+        "triples": 69380,
+        "regret": 920,
+        "changes": 4205
+      }
+    },
+    "seconds": 291.5779999999795,
+    "sha": "67bf859b9ff4c78edc1957df977beddc163be5f12777930e589b8379668b9a04"
+  },
+  {
+    "epoch": 7,
+    "loss": 0.20256279408931732,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889541,
+        "triples": 68744,
+        "regret": 1201,
+        "changes": 266
+      },
+      "reach@15": {
+        "score": 1.892901,
+        "triples": 68857,
+        "regret": 1154,
+        "changes": 691
+      },
+      "reach@45": {
+        "score": 1.898209,
+        "triples": 69035,
+        "regret": 1077,
+        "changes": 1706
+      },
+      "reach@150": {
+        "score": 1.908588,
+        "triples": 69376,
+        "regret": 919,
+        "changes": 3782
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889598,
+        "triples": 68744,
+        "regret": 1198,
+        "changes": 282
+      },
+      "contrast@15": {
+        "score": 1.892681,
+        "triples": 68851,
+        "regret": 1159,
+        "changes": 730
+      },
+      "contrast@45": {
+        "score": 1.900064,
+        "triples": 69101,
+        "regret": 1058,
+        "changes": 1765
+      },
+      "contrast@150": {
+        "score": 1.908812,
+        "triples": 69381,
+        "regret": 920,
+        "changes": 3877
+      }
+    },
+    "seconds": 338.03100000007544,
+    "sha": "09134fc5b8df1f197a69eb386e660edb8e95e585fbb90f66aea73319935b78b1"
+  },
+  {
+    "epoch": 8,
+    "loss": 0.20212748646736145,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.890173,
+        "triples": 68767,
+        "regret": 1192,
+        "changes": 272
+      },
+      "reach@15": {
+        "score": 1.89301,
+        "triples": 68862,
+        "regret": 1153,
+        "changes": 717
+      },
+      "reach@45": {
+        "score": 1.898968,
+        "triples": 69060,
+        "regret": 1072,
+        "changes": 1713
+      },
+      "reach@150": {
+        "score": 1.908909,
+        "triples": 69389,
+        "regret": 921,
+        "changes": 3738
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890118,
+        "triples": 68764,
+        "regret": 1192,
+        "changes": 287
+      },
+      "contrast@15": {
+        "score": 1.893102,
+        "triples": 68866,
+        "regret": 1153,
+        "changes": 752
+      },
+      "contrast@45": {
+        "score": 1.898934,
+        "triples": 69058,
+        "regret": 1076,
+        "changes": 1735
+      },
+      "contrast@150": {
+        "score": 1.909061,
+        "triples": 69395,
+        "regret": 928,
+        "changes": 3745
+      }
+    },
+    "seconds": 384.3429999999935,
+    "sha": "bf8aa64d97a617abf1d6656613eb4fc4e653354cb8c499e2a958f1b4fa670a06"
+  },
+  {
+    "epoch": 9,
+    "loss": 0.2017061710357666,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.88948,
+        "triples": 68741,
+        "regret": 1202,
+        "changes": 278
+      },
+      "reach@15": {
+        "score": 1.892934,
+        "triples": 68858,
+        "regret": 1153,
+        "changes": 710
+      },
+      "reach@45": {
+        "score": 1.898218,
+        "triples": 69035,
+        "regret": 1079,
+        "changes": 1696
+      },
+      "reach@150": {
+        "score": 1.907875,
+        "triples": 69355,
+        "regret": 944,
+        "changes": 3706
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.88992,
+        "triples": 68756,
+        "regret": 1197,
+        "changes": 284
+      },
+      "contrast@15": {
+        "score": 1.893352,
+        "triples": 68874,
+        "regret": 1151,
+        "changes": 722
+      },
+      "contrast@45": {
+        "score": 1.898553,
+        "triples": 69045,
+        "regret": 1078,
+        "changes": 1684
+      },
+      "contrast@150": {
+        "score": 1.906844,
+        "triples": 69313,
+        "regret": 958,
+        "changes": 3676
+      }
+    },
+    "seconds": 430.0,
+    "sha": "c26e8fca1a8244908d9d2ae731a9f80f1c7063d184124a475dac5ce67f1436d7"
+  },
+  {
+    "epoch": 10,
+    "loss": 0.2013399451971054,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889653,
+        "triples": 68747,
+        "regret": 1199,
+        "changes": 303
+      },
+      "reach@15": {
+        "score": 1.894221,
+        "triples": 68904,
+        "regret": 1139,
+        "changes": 776
+      },
+      "reach@45": {
+        "score": 1.900742,
+        "triples": 69128,
+        "regret": 1043,
+        "changes": 1868
+      },
+      "reach@150": {
+        "score": 1.910664,
+        "triples": 69445,
+        "regret": 891,
+        "changes": 4017
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890079,
+        "triples": 68761,
+        "regret": 1195,
+        "changes": 309
+      },
+      "contrast@15": {
+        "score": 1.893807,
+        "triples": 68889,
+        "regret": 1142,
+        "changes": 823
+      },
+      "contrast@45": {
+        "score": 1.900648,
+        "triples": 69123,
+        "regret": 1045,
+        "changes": 1959
+      },
+      "contrast@150": {
+        "score": 1.909873,
+        "triples": 69413,
+        "regret": 905,
+        "changes": 4238
+      }
+    },
+    "seconds": 475.56200000003446,
+    "sha": "85f669adeac8f22c5493068fc8071f90506c486088033b8ecbea19dfb8465771"
+  },
+  {
+    "epoch": 11,
+    "loss": 0.20090700685977936,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889672,
+        "triples": 68748,
+        "regret": 1200,
+        "changes": 300
+      },
+      "reach@15": {
+        "score": 1.893686,
+        "triples": 68883,
+        "regret": 1146,
+        "changes": 763
+      },
+      "reach@45": {
+        "score": 1.900216,
+        "triples": 69110,
+        "regret": 1053,
+        "changes": 1876
+      },
+      "reach@150": {
+        "score": 1.910428,
+        "triples": 69437,
+        "regret": 894,
+        "changes": 4249
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.889524,
+        "triples": 68739,
+        "regret": 1200,
+        "changes": 295
+      },
+      "contrast@15": {
+        "score": 1.893499,
+        "triples": 68876,
+        "regret": 1148,
+        "changes": 804
+      },
+      "contrast@45": {
+        "score": 1.900025,
+        "triples": 69099,
+        "regret": 1058,
+        "changes": 1874
+      },
+      "contrast@150": {
+        "score": 1.909419,
+        "triples": 69395,
+        "regret": 906,
+        "changes": 4127
+      }
+    },
+    "seconds": 522.1720000000205,
+    "sha": "42fbfe144a13b59f732193066f5780d7009037ed79052f1d64be139bbd804c31"
+  },
+  {
+    "epoch": 12,
+    "loss": 0.20066243410110474,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.89029,
+        "triples": 68769,
+        "regret": 1192,
+        "changes": 314
+      },
+      "reach@15": {
+        "score": 1.894829,
+        "triples": 68927,
+        "regret": 1135,
+        "changes": 868
+      },
+      "reach@45": {
+        "score": 1.901654,
+        "triples": 69155,
+        "regret": 1031,
+        "changes": 1998
+      },
+      "reach@150": {
+        "score": 1.912833,
+        "triples": 69514,
+        "regret": 862,
+        "changes": 4313
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890161,
+        "triples": 68762,
+        "regret": 1193,
+        "changes": 342
+      },
+      "contrast@15": {
+        "score": 1.894843,
+        "triples": 68925,
+        "regret": 1132,
+        "changes": 899
+      },
+      "contrast@45": {
+        "score": 1.902096,
+        "triples": 69171,
+        "regret": 1028,
+        "changes": 2085
+      },
+      "contrast@150": {
+        "score": 1.911396,
+        "triples": 69457,
+        "regret": 875,
+        "changes": 4397
+      }
+    },
+    "seconds": 567.6870000000345,
+    "sha": "b0bf3422fd4a98a030fb91d96312eae3bd7c8aaee08ef829710a1b43e3ec0793"
+  },
+  {
+    "epoch": 13,
+    "loss": 0.20018602907657623,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.890317,
+        "triples": 68772,
+        "regret": 1193,
+        "changes": 313
+      },
+      "reach@15": {
+        "score": 1.893721,
+        "triples": 68887,
+        "regret": 1147,
+        "changes": 806
+      },
+      "reach@45": {
+        "score": 1.900491,
+        "triples": 69119,
+        "regret": 1052,
+        "changes": 1887
+      },
+      "reach@150": {
+        "score": 1.909559,
+        "triples": 69409,
+        "regret": 909,
+        "changes": 4010
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890285,
+        "triples": 68769,
+        "regret": 1192,
+        "changes": 328
+      },
+      "contrast@15": {
+        "score": 1.893657,
+        "triples": 68884,
+        "regret": 1147,
+        "changes": 846
+      },
+      "contrast@45": {
+        "score": 1.901971,
+        "triples": 69166,
+        "regret": 1037,
+        "changes": 1917
+      },
+      "contrast@150": {
+        "score": 1.909668,
+        "triples": 69399,
+        "regret": 909,
+        "changes": 4044
+      }
+    },
+    "seconds": 613.734000000055,
+    "sha": "0190fa53847636e108c339953eafd6fdbda8e1c1e0caf8d84db00e9fedb536b4"
+  },
+  {
+    "epoch": 14,
+    "loss": 0.1998220682144165,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889611,
+        "triples": 68745,
+        "regret": 1201,
+        "changes": 287
+      },
+      "reach@15": {
+        "score": 1.893925,
+        "triples": 68894,
+        "regret": 1146,
+        "changes": 733
+      },
+      "reach@45": {
+        "score": 1.89954,
+        "triples": 69083,
+        "regret": 1066,
+        "changes": 1782
+      },
+      "reach@150": {
+        "score": 1.910557,
+        "triples": 69434,
+        "regret": 897,
+        "changes": 3819
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890028,
+        "triples": 68758,
+        "regret": 1195,
+        "changes": 301
+      },
+      "contrast@15": {
+        "score": 1.893718,
+        "triples": 68886,
+        "regret": 1148,
+        "changes": 779
+      },
+      "contrast@45": {
+        "score": 1.900483,
+        "triples": 69114,
+        "regret": 1055,
+        "changes": 1892
+      },
+      "contrast@150": {
+        "score": 1.909553,
+        "triples": 69394,
+        "regret": 911,
+        "changes": 4027
+      }
+    },
+    "seconds": 659.515000000014,
+    "sha": "cc28262458e91e43062d707adc2f7351ed6181e91f29029a8be3164875d55147"
+  },
+  {
+    "epoch": 15,
+    "loss": 0.1995065063238144,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.88987,
+        "triples": 68753,
+        "regret": 1197,
+        "changes": 321
+      },
+      "reach@15": {
+        "score": 1.894195,
+        "triples": 68902,
+        "regret": 1139,
+        "changes": 812
+      },
+      "reach@45": {
+        "score": 1.901519,
+        "triples": 69151,
+        "regret": 1036,
+        "changes": 1922
+      },
+      "reach@150": {
+        "score": 1.911821,
+        "triples": 69482,
+        "regret": 879,
+        "changes": 4157
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890146,
+        "triples": 68762,
+        "regret": 1194,
+        "changes": 335
+      },
+      "contrast@15": {
+        "score": 1.894141,
+        "triples": 68899,
+        "regret": 1140,
+        "changes": 897
+      },
+      "contrast@45": {
+        "score": 1.90209,
+        "triples": 69165,
+        "regret": 1031,
+        "changes": 2083
+      },
+      "contrast@150": {
+        "score": 1.910225,
+        "triples": 69416,
+        "regret": 897,
+        "changes": 4366
+      }
+    },
+    "seconds": 704.9529999999795,
+    "sha": "c164ff558d9bee285513e0db480bd0a4c6ee51ce5541040bb2c901676d2cd0fb"
+  },
+  {
+    "epoch": 16,
+    "loss": 0.19908708333969116,
+    "scores": {
+      "reach@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "reach@5": {
+        "score": 1.889972,
+        "triples": 68757,
+        "regret": 1196,
+        "changes": 324
+      },
+      "reach@15": {
+        "score": 1.894307,
+        "triples": 68905,
+        "regret": 1138,
+        "changes": 822
+      },
+      "reach@45": {
+        "score": 1.901575,
+        "triples": 69153,
+        "regret": 1034,
+        "changes": 1961
+      },
+      "reach@150": {
+        "score": 1.91119,
+        "triples": 69459,
+        "regret": 883,
+        "changes": 4125
+      },
+      "contrast@0": {
+        "score": 1.887489,
+        "triples": 68672,
+        "regret": 1229,
+        "changes": 0
+      },
+      "contrast@5": {
+        "score": 1.890047,
+        "triples": 68759,
+        "regret": 1195,
+        "changes": 312
+      },
+      "contrast@15": {
+        "score": 1.894462,
+        "triples": 68908,
+        "regret": 1136,
+        "changes": 861
+      },
+      "contrast@45": {
+        "score": 1.901616,
+        "triples": 69153,
+        "regret": 1034,
+        "changes": 1983
+      },
+      "contrast@150": {
+        "score": 1.909639,
+        "triples": 69395,
+        "regret": 904,
+        "changes": 4089
+      }
+    },
+    "seconds": 752.609000000055,
+    "sha": "eddadf205e22582476eb45e02e392418549efd6b18937500989c77719d2d0148"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "games": 256,
+  "frames": 4096,
+  "actions": 90331,
+  "quadrants": 0,
+  "nodes": 62568,
+  "hidden_faces_changed": 80967,
+  "modified_frames": 4004,
+  "resets": 22,
+  "changed_summaries": 3982,
+  "changed_action_targets": 10748,
+  "public_mismatches": 0,
+  "oracle_mismatches": 0,
+  "player": "02bcd7353c3e580ce72090352a55fd0fd1d2963519f249a1d211ef3aa739a6e6",
+  "height": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+  "decks": "05815e580d3004fefdbd4cb28ff62ba5f2bb3859767cdaa6a667243bf8a92ae2",
+  "steps": 256,
+  "stride": 16
+}

@@ -1,0 +1,87 @@
+{
+  "options": {
+    "out": "out\\study\\odds1",
+    "train": [
+      "out\\study\\rival1",
+      "out\\study\\rival2",
+      "out\\study\\rival3"
+    ],
+    "validation": "out\\study\\rival-validation1",
+    "test": false,
+    "width": 208,
+    "device": "cuda"
+  },
+  "training": [
+    {
+      "games": 16384,
+      "steps": 3220881,
+      "wins": 8272,
+      "jobs": 785374,
+      "joined": 648469,
+      "checked": 4096,
+      "gained": 5827,
+      "lost": 5647,
+      "saved_games": 1827,
+      "lost_games": 1950,
+      "chunks": "0c9ec7feaa4ffd08a8fb0f221305cdeaabcae1749e73df33b8f668073cc0d9e0",
+      "args": "6ec2838366d3b906e2441815d12803762543d6d9ec1a53755fae76ecbe947cd5"
+    },
+    {
+      "games": 16384,
+      "steps": 3221001,
+      "wins": 8245,
+      "jobs": 790701,
+      "joined": 654937,
+      "checked": 4096,
+      "gained": 5471,
+      "lost": 5500,
+      "saved_games": 1799,
+      "lost_games": 1852,
+      "chunks": "03eaf14841c71e8000e10d173a2c8a2d6da791aa36904107c4100c4f574d739e",
+      "args": "1c8b0c8c411c3c37265541a6f2a7e29adf2804f1a50b7e3c22af5c69e138719c"
+    },
+    {
+      "games": 65536,
+      "steps": 12925248,
+      "wins": 33262,
+      "jobs": 3164498,
+      "joined": 2614661,
+      "checked": 6144,
+      "gained": 23004,
+      "lost": 23856,
+      "saved_games": 7365,
+      "lost_games": 7976,
+      "chunks": "958741c61565062b52d7c053380076559c6b4d0d779a2bff105f80f6059fb5a6",
+      "args": "0f6b99bfba60cb33e3622175ce13ff557ee7b3554913a16028f81eda832cb097"
+    }
+  ],
+  "validation": {
+    "games": 4096,
+    "steps": 804384,
+    "wins": 2045,
+    "jobs": 194534,
+    "joined": 160264,
+    "checked": 1536,
+    "gained": 1588,
+    "lost": 1309,
+    "saved_games": 480,
+    "lost_games": 457,
+    "chunks": "0ef63177d073c4a1cf1b844748ca30fbb47f807b9c3e88cc798004cf1b8dc080",
+    "args": "40685603033742fa799a26f967c159a2e2fed26674d46e4a0bf047be1dc79bfa"
+  },
+  "flips": 69305,
+  "lengths": 199064,
+  "jobs": 4740573,
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "fold_error": 3.266334533691406e-05,
+  "code": {
+    "decisive.py": "38efef1f4314aa111803a964aa74ad42389337d5b7d076ddc201dcbcc6948c58",
+    "rival_fit.py": "e12cc808a142391ed527332a01bfcef47415c735d5475487777acf171b9e75a2",
+    "rival.py": "5905fc8d25b7ee85a7a605e9d5d7d814c77ef1e4484dd19390b487030812bbe8",
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "ppo.py": "684f92fa7f8beded85f775bfcdcdeb6bc6c061ddae6d97434cfea715666a871c",
+    "partnership.py": "24c9ee43984b955b7e59166b71e7779d15c0781798702cbc50e713b989446327",
+    "export.py": "07d9bb1f324acb55c2aa1e8cc3770b3333f42326401b5bd4aee9def4ffc07833"
+  }
+}

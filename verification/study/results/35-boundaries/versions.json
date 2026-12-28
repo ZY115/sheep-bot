@@ -1,0 +1,83 @@
+{
+  "policy": {
+    "agent": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+    "build": "8388050c6ac0da485e8048881409e097595b19c9d3f9619eeee1f47fd230b853",
+    "dataset": "pilot",
+    "exe": "4f299dd8ac39eb0dff59b268bc71d8acfa0d596dc522e60b437371f2f66b596b",
+    "face": null,
+    "height": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+    "ids": "d4bad27d7c79d6fde579f2ed60d80ea05b4706799667d2b13599b480e582df0c",
+    "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "parameters": {
+      "GUARD": 0,
+      "JOBS": 4,
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_BONUS": 3000,
+      "STUDY_FLOW": 1,
+      "STUDY_FREE": 1,
+      "STUDY_FRONT": 3,
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_LIMIT": 1,
+      "STUDY_MODE": 1,
+      "STUDY_PROJECT": 3,
+      "STUDY_QUICK": 600,
+      "STUDY_RESTORE": 1,
+      "STUDY_RULE": 1,
+      "STUDY_TEMP": 130,
+      "STUDY_WEIGHT": 100
+    },
+    "results": "eeb946187a4290146d6b2d5b66544b7136e2d3f7f4723d58e44aa69577436bf9",
+    "settings": {
+      "DETAILS": "0",
+      "GUARD": "0",
+      "HARD": "10",
+      "JOBS": "4",
+      "LATE": "0",
+      "MILLIS": "0",
+      "MOST": "12",
+      "PROFILE": "0",
+      "SIMS": "240",
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_BONUS": "3000",
+      "STUDY_FLOW": "1",
+      "STUDY_FREE": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_LIMIT": "1",
+      "STUDY_MODE": "1",
+      "STUDY_NET": "",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_RESTORE": "1",
+      "STUDY_RULE": "1",
+      "STUDY_TEMP": "130",
+      "STUDY_WEIGHT": "100"
+    },
+    "value": null
+  },
+  "proof": "0a38dc57c0e0466e13ba5a99b3c33608e4d376314cf5437b52882cb15fcae029",
+  "settings": [
+    {
+      "beam": 48,
+      "budget": 24000,
+      "edge": 24,
+      "tag": "direct-beam"
+    },
+    {
+      "beam": 192,
+      "budget": 160000,
+      "edge": 64,
+      "tag": "direct-deep"
+    }
+  ],
+  "sha256": {
+    "out/study/branch.exe": "8d1b83cd74961667f86c484132ba9e8359d08ee7992f3a04adfde2241e047a36",
+    "out/study/certify2.exe": "03375d134d23e812bc533d95c9490e8c92bb7c01b56e53875c4553070918bd1d",
+    "out/study/direct-counter/trace.csv": "4502e12730db336b9504a0269441bc1979910ece002beedd6154e307859184e4",
+    "out/study/direct-extra/trace.csv": "4f6b88835fa31d3a0051413d7502a1f7188443b22a3b5e128d4c1f85689a7987",
+    "out/study/direct-trace/trace.csv": "d50f6953c1a4de93a289ae932cca9c1b75880e9ed638e96398439724bf831c8e",
+    "out/study/pilot/manifest.csv": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+    "out/study/pilot24/vs16000n3/meta.json": "2ccc9cc56571bbe859f7dd0608a7a9b24015e5e2d684e3c88080d3be0353fa10"
+  }
+}

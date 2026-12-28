@@ -1,0 +1,90 @@
+{
+  "out/study/compare1/switch-10.bin": {
+    "file": "41-switch/weights/compare1/switch-10.bin",
+    "sha256": "9ef1ede1debc3f154de13fa7b0b4b352563171c491aa12b3af919eb16f092e2a"
+  },
+  "out/study/compare1/switch-4.bin": {
+    "file": "41-switch/weights/compare1/switch-4.bin",
+    "sha256": "1f5c2d5af57c135955b869c67536457eade4bbc017220b0918c4c7e7a1aea0f0"
+  },
+  "out/study/compare1/switch-8.bin": {
+    "file": "41-switch/weights/compare1/switch-8.bin",
+    "sha256": "3a0f9eceb4e8d258f3c997e8afe6cc06b8af88582a4a65f0e11c0f1e158b41a1"
+  },
+  "out/study/compare2/switch-10.bin": {
+    "file": "41-switch/weights/compare2/switch-10.bin",
+    "sha256": "5258fd0f66fc62b4ee0e3be79fb5f13b6f8e4b6f25f66f807b4d97dabee654b8"
+  },
+  "out/study/compare2/switch-6.bin": {
+    "file": "41-switch/weights/compare2/switch-6.bin",
+    "sha256": "06192d53d2004ae07c9e4c2f81d02783371da179d466c1d615f32e820c19f54f"
+  },
+  "out/study/compare2/switch-8.bin": {
+    "file": "41-switch/weights/compare2/switch-8.bin",
+    "sha256": "38a86bbc4e8e7a3113de8ed013398da046d54caa2a9f534fb92f990def1a8fbe"
+  },
+  "out/study/compare3/switch-1.bin": {
+    "file": "41-switch/weights/compare3/switch-1.bin",
+    "sha256": "4e1e0c0bf6bc7e0656c1086a980afd188d27fedb9e9bfae155b85a6fd9dd3de0"
+  },
+  "out/study/compare3/switch-10.bin": {
+    "file": "41-switch/weights/compare3/switch-10.bin",
+    "sha256": "2617865101439e70be558ab662e3f649c5af83fbe20a75e60e6d84504b2ec59f"
+  },
+  "out/study/compare3/switch-2.bin": {
+    "file": "41-switch/weights/compare3/switch-2.bin",
+    "sha256": "d47966505f3efbec6aef930dbb9b247bd913ae015fc1fb9d904b2ac15c428ed6"
+  },
+  "out/study/compare4/switch-10.bin": {
+    "file": "41-switch/weights/compare4/switch-10.bin",
+    "sha256": "d12c9842974397c38d6412a455b8640e9c09d157f58ecf7309f93ce344ac7b52"
+  },
+  "out/study/compare4/switch-4.bin": {
+    "file": "41-switch/weights/compare4/switch-4.bin",
+    "sha256": "f8eb39fd4a92d8a9e12b997ef703dd66cad91255475bdfa9d002278fc54e32ea"
+  },
+  "out/study/compare4/switch-6.bin": {
+    "file": "41-switch/weights/compare4/switch-6.bin",
+    "sha256": "21b7affb759f867e5914c05f1c5b95b27e22fca4d9e627b946895470e6d3f0b8"
+  },
+  "out/study/compare4/switch-8.bin": {
+    "file": "41-switch/weights/compare4/switch-8.bin",
+    "sha256": "b82117bd06763337f7099b44651e5987f50caf9effdbf6b8b7951092990a8416"
+  },
+  "out/study/compare5/switch-10.bin": {
+    "file": "41-switch/weights/compare5/switch-10.bin",
+    "sha256": "45e47ce0b5f973a373111338aa5d99d6b4a99b24ae5d3273d307bcfe2410477b"
+  },
+  "out/study/compare5/switch-4.bin": {
+    "file": "41-switch/weights/compare5/switch-4.bin",
+    "sha256": "a2a981d050405ac1e0bc3d308ab1d9dfef80990adf946376fa5bfeeb773ec20b"
+  },
+  "out/study/compare5/switch-8.bin": {
+    "file": "41-switch/weights/compare5/switch-8.bin",
+    "sha256": "8e2abb5ee93aad23f9feb69d183ddd51ebae5fe63474de065dc09b5bf5fdef6c"
+  },
+  "out/study/compare6/switch-10.bin": {
+    "file": "41-switch/weights/compare6/switch-10.bin",
+    "sha256": "cad9f573fb12b620d1b8f4e06586b743e52e4661335d93dadb8e3d9d7bf40f31"
+  },
+  "out/study/compare6/switch-6.bin": {
+    "file": "41-switch/weights/compare6/switch-6.bin",
+    "sha256": "ce1d7828008e4a18d6c75eea44798c241cf90ce7469caee51ecd8dcd61166c12"
+  },
+  "out/study/compare7/switch-2.bin": {
+    "file": "41-switch/weights/compare7/switch-2.bin",
+    "sha256": "91928d959797f27c89766758356d640d66eb0399c42e6f336177fdea4717223c"
+  },
+  "out/study/compare7/switch-4.bin": {
+    "file": "41-switch/weights/compare7/switch-4.bin",
+    "sha256": "8b8f52652ba4e463b5106d0510b8c057a768044210901ddbf50cfabeabe91b96"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

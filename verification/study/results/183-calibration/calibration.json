@@ -1,0 +1,135 @@
+[
+  {
+    "case": 0,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "243c9ee7b28987fdabe6767324d8543b167b9a36346e60fbdf6aff29c010bc89",
+    "postponements": {
+      "watch": 155,
+      "confirm": 36
+    },
+    "mode": 15,
+    "watch_samples": 24,
+    "clear_samples": 11
+  },
+  {
+    "case": 1,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "39aed81d345216b22fc892d77f963b2356d81a25092c4d5ff1f5621cf3749f3f",
+    "postponements": {
+      "watch": 155
+    },
+    "mode": 7,
+    "watch_samples": 24,
+    "clear_samples": 24
+  },
+  {
+    "case": 2,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "44b8ff3e6969ed50f929fac570a85dc5b85a8c3c049fa8cdc7312d1358c421a3",
+    "postponements": {
+      "confirm": 36
+    },
+    "mode": 11,
+    "watch_samples": 24,
+    "clear_samples": 12
+  },
+  {
+    "case": 3,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "0b7bfb0c70d64a117933b74a32792e54f72b9e3d8d2876dea57502c3eb19c987",
+    "postponements": {
+      "watch": 168,
+      "confirm": 39
+    },
+    "mode": 15,
+    "watch_samples": 17,
+    "clear_samples": 8
+  },
+  {
+    "case": 4,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "144b6b1d8af992f68ab0da7fa51978d8c98bf0c98db2f56051a7594bc150bf36",
+    "postponements": {
+      "watch": 168
+    },
+    "mode": 7,
+    "watch_samples": 17,
+    "clear_samples": 24
+  },
+  {
+    "case": 5,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "3d3e30d08b85d05125c5302fa5c0d875bd035c92c119dc388e42307cf76df47c",
+    "postponements": {
+      "confirm": 39
+    },
+    "mode": 11,
+    "watch_samples": 24,
+    "clear_samples": 9
+  },
+  {
+    "case": 6,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "c1308977180aad8f8bda69e5d587dd65480732a3bc907a1a1916ed8fe460668b",
+    "postponements": {
+      "watch": 137,
+      "confirm": 36
+    },
+    "mode": 15,
+    "watch_samples": 19,
+    "clear_samples": 9
+  },
+  {
+    "case": 7,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "bc9e67fc0f2f18a627044fd7e574758784655429dbdae458b0a23663215c11db",
+    "postponements": {
+      "watch": 137
+    },
+    "mode": 7,
+    "watch_samples": 19,
+    "clear_samples": 24
+  },
+  {
+    "case": 8,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "9b9b9312fbdd35701b5963cda17e9334e04f87a62638482b84ec6fdedd21cad8",
+    "postponements": {
+      "confirm": 37
+    },
+    "mode": 11,
+    "watch_samples": 24,
+    "clear_samples": 9
+  },
+  {
+    "case": 9,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "249135cb09cc7ec07021d513c385173112b9feefd5d8814b7c3a78471871a20d",
+    "postponements": {
+      "watch": 165
+    },
+    "mode": 15,
+    "watch_samples": 8,
+    "clear_samples": 2
+  },
+  {
+    "case": 10,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "5f2e5fe0b002bdb9b37ff8bfa1b0e662ff0cf779bafdeac70f4310e490e4f9e6",
+    "postponements": {
+      "watch": 165
+    },
+    "mode": 7,
+    "watch_samples": 8,
+    "clear_samples": 2
+  },
+  {
+    "case": 11,
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "8a4df645e69688c00eb97f2a844c60fe9a3719fca855881ebec664d815bb1153",
+    "postponements": {},
+    "mode": 11,
+    "watch_samples": 15,
+    "clear_samples": 2
+  }
+]

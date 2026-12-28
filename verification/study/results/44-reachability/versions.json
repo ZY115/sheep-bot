@@ -1,0 +1,185 @@
+{
+  "manifest": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+  "previous": "832ea8ac354995b7589973509ee3642787185c152b2c1560c31ac312cdf1a3c8",
+  "files": {
+    "additions.csv.gz": "6d19c4462d05ca5b59f4a6df478007dd263e9e74db9c6c08f20455409fed8978",
+    "groups.csv": "9c55939f4f67131d0452ed97b94c4eb134d23f0fd8f2610659df4748f6ac638a",
+    "ledger.csv": "5365f1149657d1db2c40c8a8c6e5d4fb57c8543abdcba0d36c8b4b21666cd98f",
+    "merges.csv": "d619bf1599e71f93266d0636ad44abdfa79234c7070983ae7c948e465409ce20",
+    "parts.csv": "1d77e207b8fe40a698532de56f71d097bd3eda047302c38f6f00579d5d5db96a",
+    "proofs.csv": "9fc757c5b6eb5217895390bb55fcfc00f3cfbad58f0059415ed3a9ea1d786542",
+    "reverse.csv": "9482c4a51043a51d8af3d186699d5c885dfc4433f20644990e90f2265dea5c8c"
+  },
+  "activity": {
+    "direct-wide": {
+      "cases": 129,
+      "sha256": "12b267e7823d861672c6fcb45969d8351d2bba7860f3ad0638980045890c304a",
+      "nodes": 1734830151,
+      "solves": 254338,
+      "reordered": 94561,
+      "verified": 137896,
+      "live": 177429,
+      "dead": 55300,
+      "unknown": 154149,
+      "beam": 250684783,
+      "connected": 54268
+    },
+    "vault-b": {
+      "cases": 107,
+      "sha256": "b8001400d707db3d1e86fcbfcbe3038da3f9dadf2511c433bdf7d933c371014c",
+      "observed": 41,
+      "impossible": 173,
+      "timeout": 518,
+      "expanded": 6581917,
+      "dfs": 364709529,
+      "duplicate": 16797292,
+      "offered": 2623989031,
+      "skipped": 82596178
+    },
+    "vault-d": {
+      "cases": 73,
+      "sha256": "7fe1c33072b615e2abae7f00a66f1e88e26e40eda91e4e51df60b27df1e7279e",
+      "observed": 67,
+      "impossible": 75,
+      "timeout": 386,
+      "expanded": 35996840,
+      "dfs": 1377999771,
+      "duplicate": 113325059,
+      "offered": 8721983794,
+      "skipped": 282015074
+    },
+    "vault-f": {
+      "cases": 65,
+      "sha256": "df53cad50393b119aac6feb2b7652de61a13f3bef13d2aec78880d88b1fc425e",
+      "observed": 18,
+      "impossible": 62,
+      "timeout": 281,
+      "expanded": 44027854,
+      "dfs": 3395349696,
+      "duplicate": 142414556,
+      "offered": 21068459235,
+      "skipped": 691576458
+    },
+    "rev-a": {
+      "cases": 59,
+      "sha256": "39733817d82752f4712a00cdb563daa6ad22a67bf4c03fd41e2add205f07aa3b",
+      "depth": 7721,
+      "visits": 6290748,
+      "candidates": 50369262,
+      "bridges": 16951,
+      "bridge_nodes": 5625547,
+      "duplicates": 18996743
+    },
+    "rev-c": {
+      "cases": 59,
+      "sha256": "a34ab47c26d480593fe4e9f30f10d67b0433a78992411c892a3c8b8cf16ac86c",
+      "depth": 8037,
+      "visits": 22701332,
+      "candidates": 162049633,
+      "bridges": 22418,
+      "bridge_nodes": 26162356,
+      "duplicates": 67426738
+    },
+    "rev-e": {
+      "cases": 59,
+      "sha256": "baac953bde36dd8ddca3e46135e94be6926380ac19c8e5765307e8ced42f8206",
+      "depth": 8466,
+      "visits": 65072877,
+      "candidates": 479273903,
+      "bridges": 26114,
+      "bridge_nodes": 23545357,
+      "duplicates": 207210975
+    },
+    "rev-g": {
+      "cases": 59,
+      "sha256": "42eed78a7d4306e5982a59c7b7ca18ab74b4fc92a35a3a7fd6bc6158c3b9fbd6",
+      "depth": 8227,
+      "visits": 144079135,
+      "candidates": 1093550815,
+      "bridges": 25814,
+      "bridge_nodes": 59485372,
+      "duplicates": 542464202
+    },
+    "cut-a": {
+      "cases": 59,
+      "sha256": "346a6837b78b238a5d1083db394e886a4c2b8223039dd2c62fc85838a3457229",
+      "complete_layers": 3505,
+      "states": 50539907,
+      "attempts": 548668394
+    },
+    "cut-c": {
+      "cases": 43,
+      "sha256": "3737f6bdbeb114884934b762b4d04699f6ebe0daa78835afa8cc8e323541f303",
+      "complete_layers": 3619,
+      "states": 232535769,
+      "attempts": 2546348876
+    },
+    "cut-e": {
+      "cases": 30,
+      "sha256": "673d5ed5e06d88d5ec14fc0001d1eb655908de34cf1ce83e71e5205a8d90da4d",
+      "complete_layers": 2568,
+      "states": 467144766,
+      "attempts": 5545951559
+    },
+    "cut-g": {
+      "cases": 2,
+      "sha256": "26ebfd11348cb8c3bb394c0dfb8695a97d1efb5ca668a8a252d4ec3664052300",
+      "complete_layers": 133,
+      "states": 30213372,
+      "attempts": 390889099
+    },
+    "cut-h": {
+      "cases": 20,
+      "sha256": "400f81a20bae2495b42fa188015f2819892bec1bd275b7c6655cec419eb25ba6",
+      "complete_layers": 1548,
+      "states": 624744752,
+      "attempts": 7707685394
+    },
+    "cut-i": {
+      "cases": 2,
+      "sha256": "02850afead56c01b444be8cfbab3a3b92842cc9961c1af1e1c588c74183951cf",
+      "complete_layers": 139,
+      "states": 55068354,
+      "attempts": 795265500
+    },
+    "islands-a": {
+      "cases": 4,
+      "sha256": "a916318033e4c82b09c38d761aa8d3b0b94fccd15327f419a941db5c645764ea",
+      "queries": 4,
+      "single": 0
+    },
+    "vault-g2": {
+      "cases": 14,
+      "sha256": "762d6be683ccb3e8fc07dc7269e0afe209e6ee6b9677fa75ef2d6d51ca9d08cc",
+      "observed": 3,
+      "impossible": 9,
+      "timeout": 55,
+      "expanded": 26113023,
+      "dfs": 2005312063,
+      "duplicate": 81608521,
+      "offered": 12958203627,
+      "skipped": 551234791
+    },
+    "pass-b": {
+      "cases": 1,
+      "sha256": "8e847ec01980226abcf4263c0a736fb8fa9f127bacb9a46c80bc7f72e3c30753",
+      "instances": 180,
+      "tests": 720,
+      "dead_halves": 0
+    },
+    "pass-d": {
+      "cases": 1,
+      "sha256": "97e65bc5ddcb51545a2ac1c70774fc7735f24e00c0a69916b3cf88959cba8499",
+      "instances": 600,
+      "tests": 1810,
+      "dead_halves": 524
+    },
+    "pass-e": {
+      "cases": 13,
+      "sha256": "7c131acace5817082882c079fa48a2137cb3f7d8aa62545011a5debddc6797f9",
+      "instances": 720,
+      "tests": 2160,
+      "dead_halves": 725
+    }
+  }
+}

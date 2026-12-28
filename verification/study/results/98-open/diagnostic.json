@@ -1,0 +1,10 @@
+{
+  "old": "open-test/slack6500u50z0d",
+  "new": "open-test/draw1f0m0b3",
+  "manifest": "e11fa8f967dfe524a7a1f4b5aa1e1cf0c6089569dad54a26f621b27f3e7e07c6",
+  "exe": "da9fe91530a63a4b1ee964ef1b8e34f342991af9eb8f05a0107f7f4586f9e8b0",
+  "jobs": 2,
+  "old_out": "ed0f527485fc37c148f457b0b24c8298bf10c486cb655520c084b07ee55f73a7",
+  "new_out": "3a541165384eba1691f8e80bf5b402e8254847a9c52277afc550103ffe4f8aff",
+  "pairs": "dc71d5a166d03f7b2687ea2507effa3bc5d44b590d1aeaea12eaa653ac9626f3"
+}

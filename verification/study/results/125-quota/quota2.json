@@ -1,0 +1,49 @@
+{
+  "arm": "screen-u/late12500u50d",
+  "exe": "c0c457fc2362b43cbd075c278ac99ccc152fad822caa2021ccffe20c88f765c0",
+  "groups": {
+    "otherrandom": {
+      "deps_lag": {
+        "lead": 433,
+        "median": 0,
+        "n": 1429,
+        "ten": 21
+      },
+      "failed": 1429,
+      "inventory": 22,
+      "lag": {
+        "lead": 92,
+        "median": 4.0,
+        "n": 98,
+        "ten": 21
+      },
+      "spare": 9,
+      "total": 1600
+    },
+    "random": {
+      "deps_lag": {
+        "lead": 489,
+        "median": 0,
+        "n": 1579,
+        "ten": 45
+      },
+      "failed": 1579,
+      "inventory": 28,
+      "lag": {
+        "lead": 121,
+        "median": 6,
+        "n": 125,
+        "ten": 45
+      },
+      "spare": 9,
+      "total": 1600
+    }
+  },
+  "ids": "b9386e644cc70a672296728f49c5ee498a5bc8758d00e759b599de2ad094bd7a",
+  "jobs": 1,
+  "ledger": "8ae0eb2a11cd63ac4a83985d30bb1e3ea92352106165b8e224ea4866f3a90bbb",
+  "limit": 2048,
+  "manifest": "d40a2af09d7a56da505fae6b8163e7bf67179afe4ea3d48a4e5d68481065233e",
+  "results": "50e2e824275035e2a3c0f34766108d46a8bc0c5763f706c65c1ac3662c5f08c9",
+  "script": "ec17bfeb85631b0a18e09ee158ed035895930a8d1eaeee8db2a2ee6260c8439c"
+}

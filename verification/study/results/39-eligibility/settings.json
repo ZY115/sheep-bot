@@ -1,0 +1,21 @@
+{
+  "seed": 2077419603,
+  "games": 16384,
+  "jobs": 5,
+  "interval": 256,
+  "toolchain": "zig 0.15.2 x86_64_v3 C++20 O3 -ffast-math -fno-sanitize=all -s",
+  "digest": "588028cfc91539c04425eaf2568f04e0cc5bc4c691a0c453295120a4c23a9a1f",
+  "individual": 640,
+  "exe": "999aafaf21a24af42fe2d9d84c51ce5dabe8b7f06674d24c9c21676bbc00d78a",
+  "geometry": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+  "actor": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+  "source": {
+    "partition.cpp": "319e33b1f9c9c9f8ad1bf8b3d304a1db1456b0d256a637ca0a08b4e51ec14f20",
+    "gpu/after.cpp": "e9eb428edc0c1b45228f4eab6c10fb9ddc66b4f1d0194a49da17976d0accd4b3",
+    "gpu/diverse.hpp": "ea5f833ac6c97e205f50254c68a102d08eb33459265bc5dd49fb648720ca79b2",
+    "gpu/flow.hpp": "e6cf71181d9d8fddf7e914f35e96e6fe2c05732c1b4f7194ba255bbf6e465d52",
+    "gpu/capacity.h": "3a18251f79aa6c5f22f7e8b1d4db84ac66a8c433e7c09cd010f7ede78d772d19",
+    "gpu/space.hpp": "75bed5b937205643f82d06bd96318f7912b7cc94e60d05d04c15866e79b568a3",
+    "gpu/skyline.hpp": "c770866b692f552d3983e4589c0161de9447fe6790537c8b7f910a24c14f03c9"
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "stock-0": {
+    "env": {
+      "STUDY_OFFSET": "0",
+      "STUDY_FOLDER": "out/study/compare80/stock-0",
+      "GUARD": "4",
+      "STUDY_REPEATS": "3",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "41.108016",
+      "games_min": "116.765547",
+      "visits_s": "519854.034016",
+      "steps_s": "350.880470",
+      "steps": "14424",
+      "decisions": "10008",
+      "reviews": "1894",
+      "visits": "21370168",
+      "wins": "26",
+      "invalid": "0",
+      "path": "5958565373020729145"
+    },
+    "changed_vs_v1": 0,
+    "weights": {},
+    "hashes": {
+      "round-1.csv": "39ded1a6ee07dabc5195470f052804c18925eb95e067680b5693db34520ec5c6",
+      "round-2.csv": "8b6f1d660e71dc77dc5cfe091692bf3c432ca8fd03124177bca4f60e5a55621e",
+      "round-3.csv": "cb65cbde47ffd85698a8f82d14ea18e8bc4e1c49b45fb158953db1821909723a",
+      "summary.csv": "66da68cf2fb36408ac8b30438c9a0a198faf3b5ccde41fc147e6dc60015562bf"
+    }
+  },
+  "stock-104729": {
+    "env": {
+      "STUDY_OFFSET": "104729",
+      "STUDY_FOLDER": "out/study/seeds80/stock-104729",
+      "GUARD": "4",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "46.186469",
+      "games_min": "103.926542",
+      "visits_s": "491864.318495",
+      "steps_s": "325.225123",
+      "steps": "15021",
+      "decisions": "10438",
+      "reviews": "1996",
+      "visits": "22717476",
+      "wins": "32",
+      "invalid": "0",
+      "path": "1259684729896124544"
+    },
+    "changed_vs_v1": 80,
+    "weights": {},
+    "hashes": {
+      "round-1.csv": "e33636d0c20a93da64444c01f2a34382d77711daf359c97a0eaec2f85669d7ed",
+      "summary.csv": "0c64aca43393afb4d6d18e0274fc2f8e79b79fa25266433ee36f8d6238083e95"
+    }
+  },
+  "stock-209458": {
+    "env": {
+      "STUDY_OFFSET": "209458",
+      "STUDY_FOLDER": "out/study/seeds80/stock-209458",
+      "GUARD": "4",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "48.379299",
+      "games_min": "99.215989",
+      "visits_s": "445375.697662",
+      "steps_s": "301.244547",
+      "steps": "14574",
+      "decisions": "10061",
+      "reviews": "1895",
+      "visits": "21546964",
+      "wins": "30",
+      "invalid": "0",
+      "path": "14521284351680890304"
+    },
+    "changed_vs_v1": 80,
+    "weights": {},
+    "hashes": {
+      "round-1.csv": "8b256450cbb609adfb3c716e12385aa8f105b64572da778e90fbda9d3aecd011",
+      "summary.csv": "b2eaffe5d48779f32fd400bbf4326d9f5578e24ccb771027423eb1e2c02d689f"
+    }
+  },
+  "stock-314187": {
+    "env": {
+      "STUDY_OFFSET": "314187",
+      "STUDY_FOLDER": "out/study/seeds80/stock-314187",
+      "GUARD": "4",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "53.241349",
+      "games_min": "90.155492",
+      "visits_s": "430786.664125",
+      "steps_s": "279.087596",
+      "steps": "14859",
+      "decisions": "10441",
+      "reviews": "1972",
+      "visits": "22935663",
+      "wins": "29",
+      "invalid": "0",
+      "path": "17172772820300459038"
+    },
+    "changed_vs_v1": 80,
+    "weights": {},
+    "hashes": {
+      "round-1.csv": "f75a3786b753876b19a1c226a4fc246ddd68ebd93ab3eeb91a3c0b7610af0e67",
+      "summary.csv": "f6ced8f410418342b86dc0c8fb16361f03c0a9a9d0a5764ebbcf9a02caa42718"
+    }
+  },
+  "stock-418916": {
+    "env": {
+      "STUDY_OFFSET": "418916",
+      "STUDY_FOLDER": "out/study/seeds80/stock-418916",
+      "GUARD": "4",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "50.984090",
+      "games_min": "94.147017",
+      "visits_s": "445064.764322",
+      "steps_s": "296.327737",
+      "steps": "15108",
+      "decisions": "10542",
+      "reviews": "1965",
+      "visits": "22691222",
+      "wins": "31",
+      "invalid": "0",
+      "path": "1577549598969932330"
+    },
+    "changed_vs_v1": 80,
+    "weights": {},
+    "hashes": {
+      "round-1.csv": "3ceb65b3086eaf29f05023dcfff399038a183f640fd4958b3685e276ddcea37f",
+      "summary.csv": "5ef30ad8051d63e4b1b89335d505e2931f3d73bf9cd78f754d1aaafa76f3074f"
+    }
+  },
+  "vs16000n3-0": {
+    "env": {
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_MODE": "1",
+      "STUDY_WEIGHT": "100",
+      "STUDY_TEMP": "130",
+      "STUDY_LIMIT": "1",
+      "STUDY_FREE": "1",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_RESTORE": "1",
+      "STUDY_FLOW": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_RULE": "1",
+      "STUDY_BONUS": "3000",
+      "STUDY_OFFSET": "0",
+      "STUDY_FOLDER": "out/study/compare80/vs16000n3-0",
+      "GUARD": "0",
+      "STUDY_REPEATS": "3",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "0.312462",
+      "games_min": "15361.882752",
+      "visits_s": "0.000000",
+      "steps_s": "50454.183665",
+      "steps": "15765",
+      "decisions": "15805",
+      "reviews": "0",
+      "visits": "0",
+      "wins": "40",
+      "invalid": "0",
+      "path": "7869847024780429498"
+    },
+    "changed_vs_v1": 80,
+    "weights": {
+      "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+      "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+    },
+    "hashes": {
+      "round-1.csv": "46639e2c6ffc4e912d612388ae9237752b9699857937ce17304b8e62389fbcf5",
+      "round-2.csv": "b3cd023e56b3f2f40cb211560d615794104ebf570ffcb97b81fa585994ff0bd6",
+      "round-3.csv": "5325033044b01acfa76faa998db9197d52602c3fc2d638176f07702de85dd016",
+      "summary.csv": "5a99f2987ceb341cf9e8af88fdba6e177b2c40511c2d37a99cc37adb744db1fc"
+    }
+  },
+  "vs16000n3-104729": {
+    "env": {
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_MODE": "1",
+      "STUDY_WEIGHT": "100",
+      "STUDY_TEMP": "130",
+      "STUDY_LIMIT": "1",
+      "STUDY_FREE": "1",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_RESTORE": "1",
+      "STUDY_FLOW": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_RULE": "1",
+      "STUDY_BONUS": "3000",
+      "STUDY_OFFSET": "104729",
+      "STUDY_FOLDER": "out/study/seeds80/vs16000n3-104729",
+      "GUARD": "0",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "0.318986",
+      "games_min": "15047.663474",
+      "visits_s": "0.000000",
+      "steps_s": "49422.169723",
+      "steps": "15765",
+      "decisions": "15805",
+      "reviews": "0",
+      "visits": "0",
+      "wins": "40",
+      "invalid": "0",
+      "path": "7869847024780429498"
+    },
+    "changed_vs_v1": 80,
+    "weights": {
+      "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+      "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+    },
+    "hashes": {
+      "round-1.csv": "48176febe2c1e18583117af57a724931846e9bcf0bd851ebbc2e75a052b00a89",
+      "summary.csv": "e161b629e7ad15dc03ce52fb7eb75c940e2c90eac78d14087304696a02195e80"
+    }
+  },
+  "vs16000n3-209458": {
+    "env": {
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_MODE": "1",
+      "STUDY_WEIGHT": "100",
+      "STUDY_TEMP": "130",
+      "STUDY_LIMIT": "1",
+      "STUDY_FREE": "1",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_RESTORE": "1",
+      "STUDY_FLOW": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_RULE": "1",
+      "STUDY_BONUS": "3000",
+      "STUDY_OFFSET": "209458",
+      "STUDY_FOLDER": "out/study/seeds80/vs16000n3-209458",
+      "GUARD": "0",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "0.347353",
+      "games_min": "13818.779376",
+      "visits_s": "0.000000",
+      "steps_s": "45386.053512",
+      "steps": "15765",
+      "decisions": "15805",
+      "reviews": "0",
+      "visits": "0",
+      "wins": "40",
+      "invalid": "0",
+      "path": "7869847024780429498"
+    },
+    "changed_vs_v1": 80,
+    "weights": {
+      "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+      "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+    },
+    "hashes": {
+      "round-1.csv": "cda490b0f9d9fa4ffbc4b838b09b4e45ad279f26431594c459174704794019ec",
+      "summary.csv": "ff3b4fad2afed03ea6aad454cd653062d9609dd23aebd17385bf02554ae5195c"
+    }
+  },
+  "vs16000n3-314187": {
+    "env": {
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_MODE": "1",
+      "STUDY_WEIGHT": "100",
+      "STUDY_TEMP": "130",
+      "STUDY_LIMIT": "1",
+      "STUDY_FREE": "1",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_RESTORE": "1",
+      "STUDY_FLOW": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_RULE": "1",
+      "STUDY_BONUS": "3000",
+      "STUDY_OFFSET": "314187",
+      "STUDY_FOLDER": "out/study/seeds80/vs16000n3-314187",
+      "GUARD": "0",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "0.292200",
+      "games_min": "16427.104723",
+      "visits_s": "0.000000",
+      "steps_s": "53952.772074",
+      "steps": "15765",
+      "decisions": "15805",
+      "reviews": "0",
+      "visits": "0",
+      "wins": "40",
+      "invalid": "0",
+      "path": "7869847024780429498"
+    },
+    "changed_vs_v1": 80,
+    "weights": {
+      "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+      "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+    },
+    "hashes": {
+      "round-1.csv": "5016289b312360c1b8e2debed6ad2351a8c826513634bfe2c081048148f5fdee",
+      "summary.csv": "b36c363e6469634117026f5e6f009481a90c82a353e28473876d78192f797554"
+    }
+  },
+  "vs16000n3-418916": {
+    "env": {
+      "STUDY_AGENT": "out/study/vision1/player-16000.bin",
+      "STUDY_MODE": "1",
+      "STUDY_WEIGHT": "100",
+      "STUDY_TEMP": "130",
+      "STUDY_LIMIT": "1",
+      "STUDY_FREE": "1",
+      "STUDY_PROJECT": "3",
+      "STUDY_QUICK": "600",
+      "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+      "STUDY_RESTORE": "1",
+      "STUDY_FLOW": "1",
+      "STUDY_FRONT": "3",
+      "STUDY_RULE": "1",
+      "STUDY_BONUS": "3000",
+      "STUDY_OFFSET": "418916",
+      "STUDY_FOLDER": "out/study/seeds80/vs16000n3-418916",
+      "GUARD": "0",
+      "STUDY_REPEATS": "1",
+      "STUDY_CAPTURE": "0"
+    },
+    "summary": {
+      "version": "study-d2c7ad7307a8a673",
+      "jobs": "16",
+      "cases": "80",
+      "repeat": "median",
+      "seconds": "0.352083",
+      "games_min": "13633.160618",
+      "visits_s": "0.000000",
+      "steps_s": "44776.411905",
+      "steps": "15765",
+      "decisions": "15805",
+      "reviews": "0",
+      "visits": "0",
+      "wins": "40",
+      "invalid": "0",
+      "path": "7869847024780429498"
+    },
+    "changed_vs_v1": 80,
+    "weights": {
+      "STUDY_AGENT": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+      "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+    },
+    "hashes": {
+      "round-1.csv": "c4ee59921f684fc64ab90a6e2109bd5ec4c47658fb88e6d802144cc8340c5e05",
+      "summary.csv": "141635795943a93a0a82d5851d541548ae3f57a20b42ea94d704a2b91bbec202"
+    }
+  }
+}

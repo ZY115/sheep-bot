@@ -1,0 +1,18 @@
+[
+  {
+    "wins": 982,
+    "games": 2048,
+    "left": 51.4731,
+    "iteration": 0,
+    "seconds": 109.77,
+    "router": "6cb98941d9e84961e88d4b692ea68c2b7046446a2e660ed081f357687c60bacb"
+  },
+  {
+    "wins": 992,
+    "games": 2048,
+    "left": 51.0278,
+    "iteration": 500,
+    "seconds": 863.23,
+    "router": "c0e84baabdcd3dc186c36211431774777b82e714da9a10a11cac7377eccbb9d3"
+  }
+]

@@ -1,0 +1,288 @@
+[
+  {
+    "case": 0,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 36,
+      "watch.normal.点中": 9,
+      "watch.normal.看清": 64,
+      "watch.normal.离开": 2
+    },
+    "fly": 0.42,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 208,
+      "watch.normal.点中": 228,
+      "watch.normal.看清": 450,
+      "watch.normal.离开": 16
+    },
+    "lag": 0.3,
+    "mode": 0,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "775b2ed5b21813d81d2296ab73dd5ffc9d9992a77082c9ba560efb7e9a24086c",
+    "result": "95bcd5afda8a2d599247ac0450b7598100e6649cec22eec7e92073da426d7d4f",
+    "totals": {
+      "confirm.normal": 208,
+      "other.normal": 79,
+      "watch.normal": 694
+    },
+    "vanish": 0.46
+  },
+  {
+    "case": 1,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 36,
+      "watch.normal.点中": 9,
+      "watch.normal.看清": 64,
+      "watch.normal.离开": 2
+    },
+    "fly": 0.42,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 200,
+      "watch.normal.点中": 196,
+      "watch.normal.看清": 437,
+      "watch.normal.离开": 16
+    },
+    "lag": 0.3,
+    "mode": 3,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "775b2ed5b21813d81d2296ab73dd5ffc9d9992a77082c9ba560efb7e9a24086c",
+    "result": "6a98797441bec32dcbdccbebfee784e739544d8324c2c9e6bee4aa906a84f75c",
+    "totals": {
+      "confirm.normal": 200,
+      "other.normal": 79,
+      "watch.normal": 649
+    },
+    "vanish": 0.46
+  },
+  {
+    "case": 2,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 35,
+      "watch.normal.漏点": 2,
+      "watch.normal.点中": 10,
+      "watch.normal.看清": 64,
+      "watch.normal.离开": 3
+    },
+    "fly": 0.42,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 202,
+      "watch.normal.漏点": 66,
+      "watch.normal.点中": 273,
+      "watch.normal.看清": 451,
+      "watch.normal.离开": 21
+    },
+    "lag": 0.3,
+    "mode": 0,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "c59b73b4a775797eb9c5f6db155d3d2c352fae2049f184ae5d8d5ff9d42376f3",
+    "result": "83858e415c145d368a0d6286b57bde5421b99814899d5d4880c01f38ec42b7ce",
+    "totals": {
+      "confirm.normal": 202,
+      "other.normal": 77,
+      "watch.normal": 811
+    },
+    "vanish": 0.46
+  },
+  {
+    "case": 3,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 35,
+      "watch.normal.漏点": 2,
+      "watch.normal.点中": 10,
+      "watch.normal.看清": 64,
+      "watch.normal.离开": 3
+    },
+    "fly": 0.42,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 194,
+      "watch.normal.漏点": 48,
+      "watch.normal.点中": 223,
+      "watch.normal.看清": 438,
+      "watch.normal.离开": 21
+    },
+    "lag": 0.3,
+    "mode": 3,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "c59b73b4a775797eb9c5f6db155d3d2c352fae2049f184ae5d8d5ff9d42376f3",
+    "result": "7c586bea4d9b718e10a3b715f8083733f540237a3231b6550537869b2e936f61",
+    "totals": {
+      "confirm.normal": 194,
+      "other.normal": 77,
+      "watch.normal": 730
+    },
+    "vanish": 0.46
+  },
+  {
+    "case": 4,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 34,
+      "watch.normal.没点中": 1,
+      "watch.normal.漏点": 1,
+      "watch.normal.点中": 9,
+      "watch.normal.看清": 63,
+      "watch.normal.离开": 2
+    },
+    "fly": 0.38,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 180,
+      "watch.normal.没点中": 50,
+      "watch.normal.漏点": 36,
+      "watch.normal.点中": 197,
+      "watch.normal.看清": 409,
+      "watch.normal.离开": 11
+    },
+    "lag": 0.24,
+    "mode": 0,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "3049843af624b089a45307b01f4cad27815abe5607d1efa1fc00fc6ca148e6c7",
+    "result": "616962d9c438c46a43afb0d52c52d79eb064af6f2f39b4da6947bf78339d005d",
+    "totals": {
+      "confirm.normal": 180,
+      "other.normal": 80,
+      "watch.normal": 703
+    },
+    "vanish": 0.38
+  },
+  {
+    "case": 5,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 34,
+      "watch.normal.没点中": 1,
+      "watch.normal.漏点": 1,
+      "watch.normal.点中": 9,
+      "watch.normal.看清": 63,
+      "watch.normal.离开": 2
+    },
+    "fly": 0.38,
+    "gentle_after": null,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 175,
+      "watch.normal.没点中": 44,
+      "watch.normal.漏点": 36,
+      "watch.normal.点中": 175,
+      "watch.normal.看清": 397,
+      "watch.normal.离开": 11
+    },
+    "lag": 0.24,
+    "mode": 3,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "3049843af624b089a45307b01f4cad27815abe5607d1efa1fc00fc6ca148e6c7",
+    "result": "2505047216cbe56a783e0fc7280fc65d8c79fe7ca87fba99eee66261b1c12d95",
+    "totals": {
+      "confirm.normal": 175,
+      "other.normal": 80,
+      "watch.normal": 663
+    },
+    "vanish": 0.38
+  },
+  {
+    "case": 6,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 4,
+      "confirm.slow.unchanged": 46,
+      "watch.normal.漏点": 3,
+      "watch.normal.点中": 4,
+      "watch.normal.看清": 5,
+      "watch.slow.没点中": 1,
+      "watch.slow.点中": 5,
+      "watch.slow.看清": 58,
+      "watch.slow.离开": 5
+    },
+    "fly": 0.52,
+    "gentle_after": 22,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 29,
+      "confirm.slow.unchanged": 618,
+      "watch.normal.漏点": 108,
+      "watch.normal.点中": 126,
+      "watch.normal.看清": 59,
+      "watch.slow.没点中": 48,
+      "watch.slow.点中": 169,
+      "watch.slow.看清": 618,
+      "watch.slow.离开": 47
+    },
+    "lag": 0.36,
+    "mode": 0,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "ffc087ab9c02950a6e54c29bd1804b4acd6f41eabe2d47893f714e8152335a7d",
+    "result": "3bd75b70310162e5d09ac0f9ad062e2ab543bf52fabf7cadde385264c25c525e",
+    "totals": {
+      "confirm.normal": 29,
+      "confirm.slow": 618,
+      "other.normal": 44,
+      "other.slow": 17,
+      "watch.normal": 293,
+      "watch.slow": 882
+    },
+    "vanish": 0.59
+  },
+  {
+    "case": 7,
+    "controller": "6c0f14d7553aecea1960fe2db16f76fc35dfe1a6dd7bc577ae785af91012d753",
+    "deaf": 0.0,
+    "events": {
+      "confirm.normal.unchanged": 4,
+      "confirm.slow.unchanged": 46,
+      "watch.normal.漏点": 3,
+      "watch.normal.点中": 4,
+      "watch.normal.看清": 5,
+      "watch.slow.没点中": 1,
+      "watch.slow.点中": 5,
+      "watch.slow.看清": 58,
+      "watch.slow.离开": 5
+    },
+    "fly": 0.52,
+    "gentle_after": 22,
+    "hasty": 0.0,
+    "images": {
+      "confirm.normal.unchanged": 24,
+      "confirm.slow.unchanged": 530,
+      "watch.normal.漏点": 85,
+      "watch.normal.点中": 100,
+      "watch.normal.看清": 52,
+      "watch.slow.没点中": 35,
+      "watch.slow.点中": 127,
+      "watch.slow.看清": 381,
+      "watch.slow.离开": 26
+    },
+    "lag": 0.36,
+    "mode": 3,
+    "player": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "response_log": "ffc087ab9c02950a6e54c29bd1804b4acd6f41eabe2d47893f714e8152335a7d",
+    "result": "dcb5aba0e6c6ddc9a6efbbd254d4761574f85371b292022f075efe66251c587b",
+    "totals": {
+      "confirm.normal": 24,
+      "confirm.slow": 530,
+      "other.normal": 44,
+      "other.slow": 17,
+      "watch.normal": 237,
+      "watch.slow": 569
+    },
+    "vanish": 0.59
+  }
+]

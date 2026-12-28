@@ -1,0 +1,23 @@
+[
+  {
+    "wins": 1965,
+    "games": 4096,
+    "left": 50.0881,
+    "iteration": 0,
+    "seconds": 38.58
+  },
+  {
+    "wins": 1997,
+    "games": 4096,
+    "left": 49.3059,
+    "iteration": 500,
+    "seconds": 447.2
+  },
+  {
+    "wins": 1932,
+    "games": 4096,
+    "left": 51.1904,
+    "iteration": 1000,
+    "seconds": 866.47
+  }
+]

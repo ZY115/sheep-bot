@@ -1,0 +1,38 @@
+{
+  "observations": 79998,
+  "options": 477647,
+  "cuts": 5,
+  "metrics": 7,
+  "changed": 9419,
+  "by_cut": {
+    "0": {
+      "changed": 9419,
+      "max_regret": 1.7881393432617188e-07,
+      "above_tolerance": 0
+    },
+    "0.01": {
+      "changed": 0,
+      "max_regret": 0.0,
+      "above_tolerance": 0
+    },
+    "0.03": {
+      "changed": 0,
+      "max_regret": 0.0,
+      "above_tolerance": 0
+    },
+    "0.07": {
+      "changed": 0,
+      "max_regret": 0.0,
+      "above_tolerance": 0
+    },
+    "0.15": {
+      "changed": 0,
+      "max_regret": 0.0,
+      "above_tolerance": 0
+    }
+  },
+  "largest_logit_error": 2.09808349609375e-05,
+  "largest_score_error": 9.5367431640625e-07,
+  "weights": "a36830d03fb4a5f7236fbd61efb59987b4e8b7b56695834f487181410c8d9cbb",
+  "program": "2491599007020a6bec9189b84e7adb226ac6012673cd443a8559bde008f2ff9b"
+}

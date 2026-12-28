@@ -1,0 +1,52 @@
+{
+  "project": [
+    {
+      "sensor": 0,
+      "games": 1024,
+      "frames": 125940,
+      "evaluated": 125909,
+      "unknown": 31,
+      "different": 0,
+      "hidden_changed": 78751,
+      "input": "1442a24106a4f6cc8c67e343140a37731e1896a66ef28803e42469517a177c0f"
+    },
+    {
+      "sensor": 16,
+      "games": 1024,
+      "frames": 131649,
+      "evaluated": 131623,
+      "unknown": 26,
+      "different": 0,
+      "hidden_changed": 28579,
+      "input": "555c3f526661c8d635fd04fd67f36d9193eb36c52568778f2391c0ed8c95ecf6"
+    },
+    {
+      "sensor": 15,
+      "games": 1024,
+      "frames": 133278,
+      "evaluated": 133243,
+      "unknown": 35,
+      "different": 0,
+      "hidden_changed": 28579,
+      "input": "035ca047c41b798f7cae13a337fea04743bf2f29e413015cf35a65097e5fc489"
+    }
+  ],
+  "brute": [
+    "49167 nonempty graphs, 1374 over cap, 660825 slot/action pairs, 220275 cross-checks, 166827 bright shortcuts",
+    "slots 7 groups 1 feasible 190422 mixed views 1316",
+    "slots 7 groups 2 feasible 150708 mixed views 914",
+    "slots 7 groups 3 feasible 102475 mixed views 521",
+    "slots 6 groups 1 feasible 158178 mixed views 5043",
+    "slots 6 groups 2 feasible 122832 mixed views 3786",
+    "slots 6 groups 3 feasible 81557 mixed views 2442",
+    "slots 5 groups 1 feasible 126285 mixed views 5292",
+    "slots 5 groups 2 feasible 96892 mixed views 3656",
+    "slots 5 groups 3 feasible 64072 mixed views 2128"
+  ],
+  "suite": {
+    "scope-data.bin": "05815e580d3004fefdbd4cb28ff62ba5f2bb3859767cdaa6a667243bf8a92ae2",
+    "check-capacity3.exe": "2bb694998f36c31cbc84ee70203e0fe6d619d5a6dc84920d90791c45acdd6fbb",
+    "cap3-view.exe": "b8470016e9d1f50fad260822ccc169755cca535b8d92cc7c41c14e055a78a6e9",
+    "diverge.exe": "80a8dddb911a46a6b96dd91435c75ec6efe61421dbedd63f5e21d71009b0732d"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "out/study/eight1/player-500.bin": {
+    "file": "99-players/weights/eight1/player-500.bin",
+    "sha256": "31709cc6ae210e4a17eefe1e71c04df66c9ece3e1a6c80b8bdba34af000c33bf"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/room4/player-10000.bin": {
+    "file": "99-players/weights/room4/player-10000.bin",
+    "sha256": "e83609a5fe61a3d01ee35463918513138ae59028115a5eb188404856af798cad"
+  },
+  "out/study/room4/player-11500.bin": {
+    "file": "99-players/weights/room4/player-11500.bin",
+    "sha256": "de0dcd49e73bf0d492c0c485b8c0a22ed7c0f630947362ff14ba4d5ec30d920e"
+  },
+  "out/study/room4/player-12000.bin": {
+    "file": "99-players/weights/room4/player-12000.bin",
+    "sha256": "cac80d3fe13f922f16803ecd651b9a0d47479fafe6254e0b07e84f94013f2863"
+  },
+  "out/study/room5/player-8500.bin": {
+    "file": "99-players/weights/room5/player-8500.bin",
+    "sha256": "d9b8ee90e07d17e2891defecd94c582bcc22f7eb497bfb6b65af9aacbbddaefd"
+  },
+  "out/study/room5/player-9500.bin": {
+    "file": "99-players/weights/room5/player-9500.bin",
+    "sha256": "1f9e236613906eb4a70de2691bd05c7d43b963c6ec2deaef43a4d836242b9365"
+  },
+  "out/study/route1/mix-2500.bin": {
+    "file": "99-players/weights/route1/mix-2500.bin",
+    "sha256": "c5db0428ad3d0d48db1548179d56708b19e0d72b488fe504c907885e88d41bc9"
+  },
+  "out/study/route2/mix-2000.bin": {
+    "file": "99-players/weights/route2/mix-2000.bin",
+    "sha256": "f0fcd02a0943b67f6ff1e2230f300ed5c02a0f6260dc2f9b08a257414df0243a"
+  },
+  "out/study/scatter1/player-7000.bin": {
+    "file": "99-players/weights/scatter1/player-7000.bin",
+    "sha256": "4c1b75977348248bc47c8b0021d5d92459bd4cdfe208d9dc0f6befa19ebe202e"
+  },
+  "out/study/scatter1/player-8000.bin": {
+    "file": "99-players/weights/scatter1/player-8000.bin",
+    "sha256": "96e94884102c8d55ea1c422e0fbb479f9b7909326c4c460193573a152d2c6965"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision6/links-12000.bin": {
+    "file": "99-players/weights/vision6/links-12000.bin",
+    "sha256": "45de57dbc6827ccf037dc04ded24ca50ae492e58a54c922115ec653bf2205c07"
+  },
+  "out/study/vision6/player-12000.bin": {
+    "file": "99-players/weights/vision6/player-12000.bin",
+    "sha256": "3afa2b9bede923e5f8f08d24e2427603f5d154d9ddfbad0b0d20a6c1d87514fd"
+  }
+}

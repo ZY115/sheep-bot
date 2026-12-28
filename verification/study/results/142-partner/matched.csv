@@ -1,0 +1,4 @@
+arm,reference,low,high,gained,lost,delta_pp,p,paths_changed
+screen-al/duet1e3000p,screen-ac/stream2c200a1,-0.341,0.554,675,658,0.106,0.6612335791597096,15956
+screen-al/mirror1e600p,screen-ac/stream2c200a1,-0.278,0.228,211,215,-0.025,0.8844562136620813,13563
+screen-al/duet2e4000d,screen-af/array4v48r0,-0.264,0.614,656,628,0.175,0.45116433077883045,15995

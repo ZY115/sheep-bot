@@ -1,0 +1,12 @@
+{
+  "code": "ef11d827b03590cc74bac335fb284f324a3112c8dc6c520c1fd64de8944c14cd",
+  "tool": "b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e",
+  "study": "glass",
+  "pairs": 152,
+  "used": 152,
+  "prefix": 24000,
+  "beam": 48,
+  "jobs": 1,
+  "trials": "3c85de4ffd95d42eda49f99306f3ced7e4953bf12f1d5f738b2a24f2dec79139",
+  "manifest": "3966af84ac2d9f128b6d0b8d4a1ad5f9400430849a29ca0f1a06781dee356b35"
+}

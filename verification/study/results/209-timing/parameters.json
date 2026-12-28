@@ -1,0 +1,9 @@
+{
+  "prefix": 50000,
+  "beam": 96,
+  "jobs": 1,
+  "tool": "b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e",
+  "trials": "3c85de4ffd95d42eda49f99306f3ced7e4953bf12f1d5f738b2a24f2dec79139",
+  "manifest": "3966af84ac2d9f128b6d0b8d4a1ad5f9400430849a29ca0f1a06781dee356b35",
+  "code": "0885281a467b668b46445ce7dafd7799e36863cba103e54de6877dacc661bd43"
+}

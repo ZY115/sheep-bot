@@ -1,0 +1,3 @@
+case,n,steps,lo,hi,status,boundary,nodes,solves,reordered,verified,live,dead,unknown,ms,beam,connected
+1,234,105,95,96,lost,96,205015,571,687,11,687,79,556,430.179,1893,1
+8,234,114,111,112,lost,112,153967,585,695,10,695,23,572,285.462,1266,0

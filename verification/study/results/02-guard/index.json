@@ -1,0 +1,108 @@
+{
+  "dev-clear": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "events_file": "dev-clear-events.csv.gz",
+    "events_sha256": "b5fa9cc0e7cf2f1c898b03a65a7bbe88bbf5d3955f6847eb4e9a05f5b433f59f",
+    "games_file": "dev-clear-games.csv.gz",
+    "games_sha256": "6732b900378c74ee6ab16d3f2c566b3e5a180711486c318e564fe6d6b70438b9",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 1,
+      "JOBS": 16,
+      "LATE": 0
+    },
+    "results": "6732b900378c74ee6ab16d3f2c566b3e5a180711486c318e564fe6d6b70438b9"
+  },
+  "dev-late": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "events_file": "dev-late-events.csv.gz",
+    "events_sha256": "1f231b60f783ef50764847debdb78cad5fd468e46f485fb376824504290f327d",
+    "games_file": "dev-late-games.csv.gz",
+    "games_sha256": "bf8e74bb49d530b83f270ba01a0a82c19d4794d1439f84e9be22b14403ad2b5d",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 4,
+      "JOBS": 16,
+      "LATE": 60
+    },
+    "results": "bf8e74bb49d530b83f270ba01a0a82c19d4794d1439f84e9be22b14403ad2b5d"
+  },
+  "dev-order": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "events_file": "dev-order-events.csv.gz",
+    "events_sha256": "af1670c1d139bfbce2a1167363ff16877dd633c2c120f28aae7d1b709cd3b772",
+    "games_file": "dev-order-games.csv.gz",
+    "games_sha256": "affbaf069d8001c0df6d45e845891767f5ff39fd87c4833d786bb6e2bed95a41",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 3,
+      "JOBS": 16,
+      "LATE": 0
+    },
+    "results": "affbaf069d8001c0df6d45e845891767f5ff39fd87c4833d786bb6e2bed95a41"
+  },
+  "dev-plain": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "games_file": "dev-plain-games.csv.gz",
+    "games_sha256": "96d5df128b9403f1e7d352dbbf69a4a88e33352907cef1599dbc47673c948fe2",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 0,
+      "JOBS": 16,
+      "LATE": 0
+    },
+    "results": "96d5df128b9403f1e7d352dbbf69a4a88e33352907cef1599dbc47673c948fe2"
+  },
+  "dev-reserve": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "events_file": "dev-reserve-events.csv.gz",
+    "events_sha256": "81d8064b049d011323c3467f6f99383b385746e7a7a44163c12ff1e9c7c177a0",
+    "games_file": "dev-reserve-games.csv.gz",
+    "games_sha256": "09bb8a06850205611643d923f8ff74a0e86a4f28effd8ee6b2af49907008333c",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 2,
+      "JOBS": 16,
+      "LATE": 0
+    },
+    "results": "09bb8a06850205611643d923f8ff74a0e86a4f28effd8ee6b2af49907008333c"
+  },
+  "dev-stock": {
+    "archived_model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+    "build": "c09f7819e690b18113d34d0a817621580e71b7b277df736e057fc39340cfd66c",
+    "build_file": "build-base.json",
+    "dataset": "dev",
+    "events_file": "dev-stock-events.csv.gz",
+    "events_sha256": "c953651101a28cc8188eb1611dd323981f0878afe1a664f764e4c127d73b426c",
+    "games_file": "dev-stock-games.csv.gz",
+    "games_sha256": "8d9b72a265e8cbd07e75bd7b24ef1cb4190614d0cd67e45e12654b14c1694717",
+    "ids": "f37a7251b0910f45ec782314dc55589df2a0ea2e8007cd169897c408742c9c0a",
+    "manifest": "bb7e6ec95aba92d2da336736abcb313b09bae4f9ebae5f45e827f446b3a1a831",
+    "parameters": {
+      "GUARD": 4,
+      "JOBS": 16,
+      "LATE": 0
+    },
+    "results": "8d9b72a265e8cbd07e75bd7b24ef1cb4190614d0cd67e45e12654b14c1694717"
+  }
+}

@@ -273,13 +273,34 @@ def score(level, result: str, player: Player, seconds: float, log: Path) -> None
         f.write(json.dumps(line, ensure_ascii=False) + "\n")
 
 
+def open_plan48():
+    from plan48 import Session
+    try:
+        return Session()
+    except (OSError, RuntimeError) as exc:
+        raise Stop(f"没有启动 Plan48，尚未连接手机。{exc}") from exc
+
+
+def prepare_plan48(args) -> None:
+    # Build and validate assets only. Never open the mirror, issue taps or run a match.
+    with open_plan48() as session:
+        try:
+            session.check_load()
+        except RuntimeError as exc:
+            raise Stop(str(exc)) from exc
+        print(f"Plan48 已准备好，8 份权重已加载。本机程序 {session.fingerprint[:12]}。未连接手机。")
+
+
 def cmd_go(args) -> None:
-    with solver.Session() as session:
+    with (open_plan48() if getattr(args, "plan48", False) else solver.Session()) as session:
         play_session(args, session)
 
 
 def play_session(args, session) -> None:
-    if not solver.ready():
+    if getattr(args, "plan48", False):
+        print("Plan48 · 单局盲打，无道具、分享或复活。基础预算 240，单线程。", flush=True)
+        print("认出至少 12 种图案且满足盲打条件时启用新版策略。简单关卡仍可使用原搜索。", flush=True)
+    elif not solver.ready():
         print("第一次用，先编译求解器，要等一会儿……")
     solver.warm(session)  # 别等到开局了才编
     phone, read = connect(), Reader()
@@ -310,6 +331,19 @@ def run(args, phone, read, say, session=None) -> None:
         with tempfile.TemporaryDirectory(prefix="sheep-game-") as folder:
             return _run(args, phone, read, say, session, Path(folder))
     return _run(args, phone, read, say, session, DATA)
+
+
+class Plan48Player(Player):
+    """Use the same visible-layer repair and fixed budget as the image replay."""
+
+    def __init__(self, phone, *, log, home, say):
+        super().__init__(phone, moves=0, shuffles=0, undos=0, seconds=0,
+                         rollouts=240, threads=1, log=log, home=home, say=say)
+        self.review_mode = "off"  # The original background process runs a different policy.
+
+    def ask(self, sit, seconds, review=None):
+        from verification.study.visibility import repair
+        return super().ask(repair(sit, area=1), seconds)
 
 
 def _run(args, phone, read, say, session, home) -> None:
@@ -353,8 +387,11 @@ def _run(args, phone, read, say, session, home) -> None:
                                     allow_revive=args.auto_revive and not revive_attempted,
                                     allow_ad=getattr(args,"revive_ad",False) and not revive_attempted)
         stock = (0, 0, 0) if itemless else (args.move_out, args.shuffle, args.undo)
-        player = Player(phone, None if blind else Shelf(home), *stock, args.think, total=None if blind else args.total,
-                        on_stuck=help_items, log=log, home=home, say=say)
+        if getattr(args, "plan48", False):
+            player = Plan48Player(phone, log=log, home=home, say=say)
+        else:
+            player = Player(phone, None if blind else Shelf(home), *stock, args.think, total=None if blind else args.total,
+                            on_stuck=help_items, log=log, home=home, say=say)
         player.session = session
         player.resume_stuck = resume
         level, result, end, guide.eye = stage(phone.capture()), "stopped", None, None
@@ -362,6 +399,10 @@ def _run(args, phone, read, say, session, home) -> None:
             from matchlog import MatchLog
             player.trace = MatchLog(player, session, level, run_id)
             player.session = player.trace
+            if getattr(args, "plan48", False):
+                from plan48 import LOCK, POLICY
+                player.trace.event("policy", name=POLICY, selection=LOCK, binary=session.fingerprint,
+                                   threads=1, area=1, review="off")
             if player.trace.file:
                 print(f"完整记录写入 {log.relative_to(HERE)}", flush=True)
         say.show(level=f"第{'一二三四五'[level[0] - 1]}关" if level else "", game=games, reset=True)
@@ -385,7 +426,7 @@ def _run(args, phone, read, say, session, home) -> None:
         except Stop:
             raise
         except Exception as e:  # 程序自己出错了，牌局还好好的：每一步都存了进度，接着玩
-            if auto:
+            if auto or getattr(args, "plan48", False):
                 raise  # 外部界面可能已发生变化，禁止重启后按旧坐标重试。
             broken += 1
             log.mkdir(parents=True, exist_ok=True)
@@ -408,6 +449,8 @@ def _run(args, phone, read, say, session, home) -> None:
         idle = idle + 1 if player.steps == player.first else 0
         if result == "broken" or (result == "revived" and idle < 3):
             continue
+        if result == "blocked" and getattr(args, "plan48", False):
+            raise end or Stop("Plan48 未核实到牌面，已停止。")
         if auto and result=="blocked" and (player.steps or help_items.tried):
             raise end or Stop("没有核实到本局牌面，已停止。")
         if result == "blocked" and idle < 3:  # 三次都没点成：带路的说看到牌了，这里却玩不下去
@@ -460,7 +503,10 @@ def main() -> None:
     scan = sub.add_parser("scan", help="只识别，不点击")
     scan.add_argument("--image", type=Path, help="识别一张已有的截图")
     scan.set_defaults(func=cmd_scan)
+    prepare = sub.add_parser("prepare-plan48", help="校验模型并编译 Mac 本机程序，不连接手机")
+    prepare.set_defaults(func=prepare_plan48)
     go = sub.add_parser("go", help="自动玩")
+    go.add_argument("--plan48", action="store_true", help="使用研究版 Plan48，只打一次，无道具，不分享")
     go.add_argument("--steps", type=int, help="最多走几步")
     go.add_argument("--blind", action="store_true", help="盲打，不给总牌数，默认不读旧局、不使用道具，只打一次")
     go.add_argument("--auto-rescue", action="store_true", help="盲打确认六格无解后才自动用道具，不等待人工接管")
@@ -472,12 +518,21 @@ def main() -> None:
     go.add_argument("--move-out", type=int, help="还能用几次移出（含复活）；默认看按钮是亮是暗")
     go.add_argument("--shuffle", type=int, help="还能用几次洗牌；默认看按钮是亮是暗")
     go.add_argument("--undo", type=int, help="还能用几次撤回；默认看按钮是亮是暗")
-    go.add_argument("--think", type=think_seconds, default=0.02, help="每张牌的基础搜索秒数，默认 0.02，难局最多用十倍，另计识别和准备时间")
+    go.add_argument("--think", type=think_seconds, help="每张牌的基础搜索秒数，默认 0.02，难局最多用十倍，另计识别和准备时间")
     go.add_argument("--total", type=int, help="这一关的总牌数；不知道就不用填，程序会自己推算")
     go.add_argument("--tries", type=int, help="最多打几局，通常为 5，盲打为 1")
     go.add_argument("--no-panel", action="store_true", help="不要浮在镜像旁边的小窗")
     go.set_defaults(func=cmd_go)
     args = ap.parse_args()
+    if getattr(args, "plan48", False):
+        if args.auto_rescue or args.tries not in (None, 1) or args.think is not None:
+            go.error("Plan48 只支持单局无道具盲打，预算已固定，不能配合 --auto-rescue、多局或 --think 使用")
+        if args.steps is not None and args.steps <= 0:
+            go.error("Plan48 的 --steps 必须大于零")
+        args.blind = True
+        args.think = 0.0
+    elif hasattr(args, "think") and args.think is None:
+        args.think = 0.02
     if getattr(args,"revive_ad",False) and not (args.auto_rescue and args.auto_revive):
         go.error("--revive-ad 需要同时开启 --auto-rescue 与 --auto-revive")
     if getattr(args, "auto_rescue", False):

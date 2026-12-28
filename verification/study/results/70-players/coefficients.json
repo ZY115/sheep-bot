@@ -1,0 +1,42 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/room2/player-10000.bin": {
+    "file": "70-players/weights/room2/player-10000.bin",
+    "sha256": "71ecbeac4c8a1da946fd4ac22f720614ffb3beb03f0113b14357321a7bb9091d"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/room2/player-9500.bin": {
+    "file": "70-players/weights/room2/player-9500.bin",
+    "sha256": "33a949c895bf180c1af21e54eca6e83b7413912968706dde8e8e2335e275de52"
+  },
+  "out/study/room4/player-6500.bin": {
+    "file": "70-players/weights/room4/player-6500.bin",
+    "sha256": "b2049580843df860235bdc47614d13b4333b0bace863de435c50972c3c304624"
+  },
+  "out/study/room4/player-7000.bin": {
+    "file": "70-players/weights/room4/player-7000.bin",
+    "sha256": "1ef0ce4fac4f313e8899658d5e8eda151ad929206cba8ca6667b86b805a77355"
+  },
+  "out/study/room5/player-1500.bin": {
+    "file": "70-players/weights/room5/player-1500.bin",
+    "sha256": "3566917418e9d1f02f979586c306f262e8a88843aa28926758303ef9b3d8e835"
+  },
+  "out/study/room5/player-2000.bin": {
+    "file": "70-players/weights/room5/player-2000.bin",
+    "sha256": "319170915473fc8c7b9c374036bd76ab847e714a88fe8b9a52abcf5c09d69525"
+  },
+  "out/study/scatter1/player-0.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/scatter1/player-500.bin": {
+    "file": "70-players/weights/scatter1/player-500.bin",
+    "sha256": "0f652d86748f4510b1f16382fdbb682afe31a847091f78c7a37f8fc5eb5c768c"
+  }
+}

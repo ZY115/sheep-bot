@@ -1,0 +1,26 @@
+{
+  "out/study/future1/switch-4.bin": {
+    "file": "72-horizons/weights/future1/switch-4.bin",
+    "sha256": "df9351c9053be98495a03b5b81edbc7ee31c910fdb0fd282006bd06b4259bc6e"
+  },
+  "out/study/future1/switch-6.bin": {
+    "file": "72-horizons/weights/future1/switch-6.bin",
+    "sha256": "f8157d19f6f1c0ecf5b8bff699a6c95aae3fac5d6edd8d4d4be0b7bdd2797193"
+  },
+  "out/study/future2/switch-10.bin": {
+    "file": "72-horizons/weights/future2/switch-10.bin",
+    "sha256": "e097bcaf747ace7be89e6b442e74f606e416d05ba0db6d4c90e1cb053030bd34"
+  },
+  "out/study/future2/switch-8.bin": {
+    "file": "72-horizons/weights/future2/switch-8.bin",
+    "sha256": "cff8e49eea22c8ad5544d555281ef105027ca9f139ee89625bc8f014b1f7c6a3"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "support": 24,
+  "masses": [
+    24,
+    65
+  ],
+  "clairvoyant": [
+    24,
+    65
+  ],
+  "optimal": [
+    24,
+    65
+  ],
+  "opening": {
+    "0": [
+      24,
+      65
+    ],
+    "1": [
+      24,
+      65
+    ],
+    "2": [
+      24,
+      65
+    ],
+    "3": [
+      24,
+      65
+    ]
+  },
+  "belief_states": 177,
+  "uniform_states": 177,
+  "spec": [
+    "ABCD",
+    "ABCD",
+    "2222"
+  ],
+  "actions": [
+    {
+      "policy": "stock",
+      "won": [
+        24,
+        65
+      ],
+      "query_nodes": 8,
+      "first": 0,
+      "stopped": 0,
+      "nodes": {
+        "0": 1,
+        "1": 4,
+        "2": 3
+      },
+      "loss_by_depth": [
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        }
+      ],
+      "signature": "fe0d3b849fdd2f5e14fac44c602e43e04e6bbf2bed34f845fa606f526d5623d7"
+    }
+  ]
+}

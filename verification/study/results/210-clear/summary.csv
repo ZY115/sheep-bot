@@ -1,0 +1,4 @@
+arm,n,wins,steps,median_ms,p95_ms,visits,interventions,gained,lost,delta_pp,p,paths_changed,lower,upper,illegal,reviews,changes,matched_wins,clear_by_3,no_next_clear
+screen-a/vs16000n3,16000,8342,199.79,46.715,73.198,0,0,0,0,0,1,0,0.0,0.0,0,0,0,8342,0,0
+screen-as/deferp21,16000,8526,200.97,92.77,139.078,0,0,962,778,1.15,1.1286252139092574e-05,15994,0.639,1.661,0,0,0,8342,0,0
+screen-as/deferp63,16000,8559,201.12,94.201,147.432,0,0,980,763,1.356,2.2170170008960632e-07,15994,0.845,1.867,0,0,0,8342,0,0

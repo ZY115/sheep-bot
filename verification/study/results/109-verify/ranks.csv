@@ -1,0 +1,10 @@
+original,case,step,occupied,legal,known_winners,unknown,candidates,best_live,worst_live,reply,rank,live
+briefp,1,96,5,10,1,0,10,6,6,briefp,1,0
+briefp,1,96,5,10,1,0,10,6,6,subBrief1f0,6,1
+briefp,1,96,5,10,1,0,10,6,6,subBrief1f1,6,1
+briefp,1,96,5,10,1,0,10,6,6,subBrief1f2,6,1
+briefp,1,96,5,10,1,0,10,6,6,subBrief1f3,6,1
+briefp,1,96,5,10,1,0,10,6,6,subBrief2f17,1,0
+briefp,1,96,5,10,1,0,10,6,6,subBrief3f1,1,0
+briefp,1,96,5,10,1,0,10,6,6,subBrief3f19,1,0
+live7p,8,112,3,8,1,0,8,2,2,live7p,1,0

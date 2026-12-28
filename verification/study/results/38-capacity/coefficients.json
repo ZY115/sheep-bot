@@ -1,0 +1,42 @@
+{
+  "out/study/cohort1/player-1200.bin": {
+    "file": "38-capacity/weights/cohort1/player-1200.bin",
+    "sha256": "c80e18f7339253da619b3d1b6ae696924e46e4788a7d6f6ebd2df51e6d424aef"
+  },
+  "out/study/cohort1/player-1400.bin": {
+    "file": "38-capacity/weights/cohort1/player-1400.bin",
+    "sha256": "74aeb977b4cc81ebddf0bb9b36b614be3b06ba2f53100e01e18a128187a4b7fd"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/room1/player-0.bin": {
+    "file": "38-capacity/weights/room1/player-0.bin",
+    "sha256": "309a8191882a93d78d1ca4b42e527ad621ee9049b3903b04f817ffa79f25dd75"
+  },
+  "out/study/room1/player-8.bin": {
+    "file": "38-capacity/weights/room1/player-8.bin",
+    "sha256": "755f22d302a1a67a936f42e4c0641c5fc5487554569ea8e5c8c4a12fd9bdd429"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision5/player-12500.bin": {
+    "file": "38-capacity/weights/vision5/player-12500.bin",
+    "sha256": "0832586e7c74abadcd17a17122cd578cce1898e00a6992a358052ca92a8d4aac"
+  },
+  "out/study/vision5/player-13000.bin": {
+    "file": "38-capacity/weights/vision5/player-13000.bin",
+    "sha256": "4c73f818c5ebc2cc4887df16d096f802fbc355992e8016dbfe54d05f83a5e4da"
+  },
+  "out/study/vision6/links-4000.bin": {
+    "file": "38-capacity/weights/vision6/links-4000.bin",
+    "sha256": "5db774f34e1c1fe0476e662d3d53fd88cc823af202f362494668f4b5f87dfa9a"
+  },
+  "out/study/vision6/player-4000.bin": {
+    "file": "38-capacity/weights/vision6/player-4000.bin",
+    "sha256": "374c3a89ba8784fda5466661b91205acd54882a738c1118dfd712ca46dbf85a5"
+  }
+}

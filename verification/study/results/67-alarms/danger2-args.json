@@ -1,0 +1,106 @@
+{
+  "args": {
+    "out": "out\\study\\danger2",
+    "train": "out\\study\\crisis-train",
+    "valid": "out\\study\\crisis-dev",
+    "limit": null,
+    "check": null,
+    "epochs": 9,
+    "batch": 2048,
+    "seed": 133274029,
+    "lr": 0.00125,
+    "alert": 2.0,
+    "order": 0.35,
+    "end": 0.4,
+    "no_rank": true,
+    "init": null
+  },
+  "train": {
+    "folder": "out/study/crisis-train",
+    "config": {
+      "games": 32768,
+      "seed": 2212817183,
+      "jobs": 6,
+      "budget": 192,
+      "frequent": 1,
+      "sparse": 12,
+      "retries": 0
+    },
+    "games": 32768,
+    "observations": 638744,
+    "options": 3814664,
+    "urgent": 270594,
+    "columns": "d80238132114dce27c0bdbebe6db345185612eff35e742748032858549e91fc6",
+    "labels": "9c409c9293313ed8f4c9b5d76027b584a98d5fc26b4355173339a73d514cac82",
+    "known": [
+      3814664,
+      3814664,
+      3814664,
+      3814535,
+      3813014,
+      3807974,
+      3779186,
+      3025592
+    ],
+    "gain_sites": [
+      6247,
+      5981,
+      6465,
+      7122,
+      7188,
+      7053,
+      6583,
+      4028
+    ]
+  },
+  "validation": {
+    "folder": "out/study/crisis-dev",
+    "config": {
+      "games": 4096,
+      "seed": 2784163191,
+      "jobs": 6,
+      "budget": 256,
+      "frequent": 1,
+      "sparse": 12,
+      "retries": 0
+    },
+    "games": 4096,
+    "observations": 79998,
+    "options": 477647,
+    "urgent": 33777,
+    "columns": "8e3e895ea3232191b86a2a6b2003926a7035541b922e2c92bd3f7f6ba23462ca",
+    "labels": "a5889d1f3661489b4b76dd3740315e5c485f36864345fcf4437e7453932225b3",
+    "known": [
+      477647,
+      477647,
+      477647,
+      477633,
+      477504,
+      477094,
+      474118,
+      385115
+    ],
+    "gain_sites": [
+      780,
+      727,
+      806,
+      867,
+      867,
+      879,
+      834,
+      540
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "model": "NVIDIA GeForce RTX 5070 Ti",
+  "targets": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    12,
+    18,
+    120
+  ]
+}

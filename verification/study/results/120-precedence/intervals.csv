@@ -1,0 +1,7 @@
+sample,case,arm,offset,steps,lo,hi,status
+rep76a,18,aheadSafe1f2r0,0,177,97,105,unknown
+rep76a,20,aheadSafe1f4r0,0,177,97,105,unknown
+rep76a,28,aheadSafe2f0r0,0,177,97,105,unknown
+rep76a,34,aheadAdapt1f2r0,0,177,97,100,unknown
+rep76a,36,aheadAdapt1f4r0,0,177,97,100,unknown
+rep76a,44,aheadAdapt2f0r0,0,177,97,100,unknown

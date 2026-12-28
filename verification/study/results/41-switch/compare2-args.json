@@ -1,0 +1,49 @@
+{
+  "train": {
+    "games": 8192,
+    "positions": 96800,
+    "options": 361532,
+    "supported": 94586,
+    "mixed": 12346,
+    "source": "out/study/duals-train",
+    "seed": 3467194919,
+    "labels": "3517d95f19463759599707e3a6a3d8105318218595a1af66d0835bdf240e2f5e",
+    "features": {
+      "features-0": "c1e667cc2f95bffe13ad2f0d8cc7f55f731b1761d773b632fd6845f8e46e23b0"
+    }
+  },
+  "validation": {
+    "games": 4096,
+    "positions": 48210,
+    "options": 179912,
+    "supported": 47082,
+    "mixed": 6219,
+    "source": "out/study/duals-check",
+    "seed": 2926818081,
+    "labels": "5f474c24b2834d8f5c5d9c764a65af4944bbb2f394e9af602ed638eab1c180bf",
+    "features": {
+      "features": "2d7e9575626057fa7105aeb99f03603accd51f95d439c2eb26769928bdd2c918"
+    }
+  },
+  "args": {
+    "out": "out\\study\\compare2",
+    "shards": [
+      "out\\study\\duals-train\\features-0"
+    ],
+    "train": "out\\study\\duals-train",
+    "test": "out\\study\\duals-check",
+    "games": 8192,
+    "check": 4096,
+    "lr": 0.00175,
+    "epochs": 10,
+    "batch": 1024,
+    "seed": 719227031,
+    "boost": 3.0,
+    "outcome": 1.2,
+    "join": 0.35,
+    "init": null,
+    "ablate": true
+  },
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti"
+}

@@ -1,0 +1,46 @@
+{
+  "out/study/buttons1/batch-14.bin": {
+    "file": "161-geometry/weights/buttons1/batch-14.bin",
+    "sha256": "71792a22c0fc5f240feaf72f83deecc76d02b0492d65df95c00a6762917ddb9b"
+  },
+  "out/study/duet2/partner-4000.bin": {
+    "file": "136-fits/weights/duet2/partner-4000.bin",
+    "sha256": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+  },
+  "out/study/duet2/player-4000.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/relay2/partner-500.bin": {
+    "file": "177-handoff/weights/relay2/partner-500.bin",
+    "sha256": "7e87046c7490dd30ca7ee4136304ccaf9943d155a33521e00d54140836aed0c3"
+  },
+  "out/study/relay2/player-500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/relay3a/partner-3000.bin": {
+    "file": "179-geometry/weights/relay3a/partner-3000.bin",
+    "sha256": "0d390dda6080f7b8743d4fb45f56614925e2949c4f3f0282b1725a400daa14e2"
+  },
+  "out/study/relay3a/player-3000.bin": {
+    "file": "179-geometry/weights/relay3a/player-3000.bin",
+    "sha256": "7fa5aa1b0c175e5fef7b9737907e856aacde679f17fdedd951435db56238644f"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

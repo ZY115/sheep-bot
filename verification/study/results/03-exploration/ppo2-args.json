@@ -1,0 +1,21 @@
+{
+  "out": "out\\study\\ppo2",
+  "decks": "out\\study\\decks2.bin",
+  "test": "out\\study\\check.bin",
+  "init": "out\\study\\ppo1\\player-3000.pt",
+  "batch": 2048,
+  "steps": 32,
+  "chunk": 4096,
+  "check": 4096,
+  "iterations": 12000,
+  "save": 500,
+  "log": 100,
+  "epochs": 2,
+  "seed": 9203251,
+  "lr": 0.0007,
+  "critic": 1.0,
+  "entropy": 0.003,
+  "gamma": 0.9985,
+  "trace": 0.965,
+  "alive": 0.0005
+}

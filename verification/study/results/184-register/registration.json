@@ -1,0 +1,66 @@
+[
+  {
+    "case": "0",
+    "dx": 0,
+    "dy": 0,
+    "program": "fe7fa2d00427901faddb44a0ecf7eb6b03caa6892c3e501355939e2a3bc8f872",
+    "client": "c20ab173589a1bd05ab8bda1bcdeb0b2f823bee633aac68c96c392ed9dcc6a5f",
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "e79e177ee33fe9feaa1870203cb3eb10ef7fd511880f103dc05f6024a9aa8053",
+    "alignment": 7,
+    "muted": 157,
+    "affected": 65,
+    "postponed": {
+      "watch": 117,
+      "confirm": 25
+    }
+  },
+  {
+    "case": "1",
+    "dx": 0,
+    "dy": 0,
+    "program": "fe7fa2d00427901faddb44a0ecf7eb6b03caa6892c3e501355939e2a3bc8f872",
+    "client": "c20ab173589a1bd05ab8bda1bcdeb0b2f823bee633aac68c96c392ed9dcc6a5f",
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "e79e177ee33fe9feaa1870203cb3eb10ef7fd511880f103dc05f6024a9aa8053",
+    "alignment": 4,
+    "muted": 157,
+    "affected": 65,
+    "postponed": {
+      "watch": 117,
+      "confirm": 25
+    }
+  },
+  {
+    "case": "2",
+    "dx": 0,
+    "dy": 0,
+    "program": "fe7fa2d00427901faddb44a0ecf7eb6b03caa6892c3e501355939e2a3bc8f872",
+    "client": "c20ab173589a1bd05ab8bda1bcdeb0b2f823bee633aac68c96c392ed9dcc6a5f",
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "243c9ee7b28987fdabe6767324d8543b167b9a36346e60fbdf6aff29c010bc89",
+    "alignment": 3,
+    "muted": 0,
+    "affected": 0,
+    "postponed": {
+      "watch": 155,
+      "confirm": 36
+    }
+  },
+  {
+    "case": "3",
+    "dx": 0,
+    "dy": 0,
+    "program": "fe7fa2d00427901faddb44a0ecf7eb6b03caa6892c3e501355939e2a3bc8f872",
+    "client": "c20ab173589a1bd05ab8bda1bcdeb0b2f823bee633aac68c96c392ed9dcc6a5f",
+    "calibration": "a47992269169a81dc478d85c54effb7f59ad91cb461cdb271cbcd161cb0cc2ac",
+    "observer": "243c9ee7b28987fdabe6767324d8543b167b9a36346e60fbdf6aff29c010bc89",
+    "alignment": 1,
+    "muted": 0,
+    "affected": 0,
+    "postponed": {
+      "watch": 155,
+      "confirm": 36
+    }
+  }
+]

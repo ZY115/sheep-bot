@@ -1,0 +1,5 @@
+arm,subset,games,bright,recognized,hidden,no_route_after_clear,later_in_batch
+pilot4/sk6,lost,72,10,13,23,26,0
+pilot4/sk6,both_failed,781,43,158,230,350,0
+pilot5/tap3,lost,69,7,17,22,23,33
+pilot5/tap3,both_failed,785,49,175,238,323,337

@@ -1,0 +1,10 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,pixel75a/briefq,briefq,0,30.8,0.0,won,won,234,234,0,0,19,True,234,0,1966,156,2,b5d9962414ec968eedf378dc7a9521d802b224612d5e97fbbfc3d677df87fbf7,1,1,226 230,154,704,0,0,0,0,0,,pixel75a/briefq,
+1,pixel75a/briefp,briefp,0,30.8,0.0,playing,Lost,105,105,129,6,0,True,105,0,957,69,0,a7d10b66479ac5c8b3038a54df193f6d6cecb8b4b1068f47a4a7a4420ad24428,1,1,,69,326,0,0,0,0,0,7,pixel75a/briefp,
+2,pixel75a/briefr,briefr,0,30.8,0.0,won,won,234,234,0,0,21,True,234,0,1918,163,2,54df0dfb6605175c56a5cd03ba1ffda0ed8a1bfac439ee0a21e2f255624376fe,1,1,226 230,162,748,0,0,0,0,0,11,pixel75a/briefr,
+3,pixel75a/briefs,briefs,0,30.8,0.0,won,won,234,234,0,0,19,True,234,0,2006,175,2,b5d9962414ec968eedf378dc7a9521d802b224612d5e97fbbfc3d677df87fbf7,1,1,226 230,173,796,0,0,0,0,0,,pixel75a/briefs,
+4,pixel75a/brieft,brieft,0,30.8,0.0,won,won,234,234,0,0,23,True,234,0,1945,191,2,2ef4081c284bbe3e4f9b3a669df62835a192c551cf2dadd1c3353eae693ee58d,1,1,228 230,189,846,0,0,0,0,0,225,pixel75a/brieft,
+5,pixel75a/briefpc,briefpc,0,30.8,0.0,won,won,234,234,0,0,20,True,234,0,2059,161,2,80052de05ec3d83540085797b0a2c134932d08c9dafbfe4d5ded3f417403546d,1,1,228 230,160,711,0,0,0,0,0,11,pixel75a/briefpc,
+6,pixel75a/briefpe,briefpe,0,30.8,0.0,won,won,234,234,0,0,20,True,234,0,1806,156,2,0ef11b39033bb99263376618a92b1df7a3c4a08557bc7a8b08b88a2142aab370,1,1,228 230,154,665,0,0,0,0,0,11,pixel75a/briefpe,
+7,pixel75a/agree3v1s0,agree3v1s0,0,30.8,0.0,won,won,234,234,0,0,18,True,234,0,2005,153,2,54df0dfb6605175c56a5cd03ba1ffda0ed8a1bfac439ee0a21e2f255624376fe,1,1,226 230,152,687,0,0,0,0,0,11,pixel75a/agree3v1s0,
+8,pixel75a/live7p,live7p,0,30.8,0.0,playing,Lost,114,114,120,6,0,True,114,0,859,66,0,2b6bf7695991a7df320092ce276671e6c502b60c90b7657e52d6d9e562b61b13,1,1,,66,362,0,0,0,0,0,1,pixel75a/live7p,

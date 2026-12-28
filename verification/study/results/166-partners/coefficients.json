@@ -1,0 +1,106 @@
+{
+  "out/study/duet2/partner-4000.bin": {
+    "file": "136-fits/weights/duet2/partner-4000.bin",
+    "sha256": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+  },
+  "out/study/duet2/player-4000.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/partner1/partner-2000.bin": {
+    "file": "166-partners/weights/partner1/partner-2000.bin",
+    "sha256": "0f6f0fddd397f7c748df0585097cc1501fb3334818a54a89d4a2ac423a4e7051"
+  },
+  "out/study/partner1/partner-2500.bin": {
+    "file": "166-partners/weights/partner1/partner-2500.bin",
+    "sha256": "63fef3ea74452884d82da03cbfb9e99c7e77160e25c9d729bbd1f043b2109847"
+  },
+  "out/study/partner1/partner-3000.bin": {
+    "file": "166-partners/weights/partner1/partner-3000.bin",
+    "sha256": "b00a1efda77190e907d549de854438ea0ff64539e193d634c8a09e6c0389805d"
+  },
+  "out/study/partner1/partner-3500.bin": {
+    "file": "166-partners/weights/partner1/partner-3500.bin",
+    "sha256": "70ff3b94519fe6e622b89a522355c06617dac1219ed04fda26cc3fa002468766"
+  },
+  "out/study/partner1/partner-4000.bin": {
+    "file": "166-partners/weights/partner1/partner-4000.bin",
+    "sha256": "4cd64fc4658eaef59770a98ded1858b3406a704d2814f818181a87900214b4cb"
+  },
+  "out/study/partner1/partner-4500.bin": {
+    "file": "166-partners/weights/partner1/partner-4500.bin",
+    "sha256": "e664001724e3898372e137e924ab8e27ff6a48c950a4513021e296f0bbb54973"
+  },
+  "out/study/partner1/partner-5000.bin": {
+    "file": "166-partners/weights/partner1/partner-5000.bin",
+    "sha256": "ba3eb061b941be18e7776af1088015d68a753f257880456f272c8587918e1f0f"
+  },
+  "out/study/partner2/partner-2000.bin": {
+    "file": "166-partners/weights/partner2/partner-2000.bin",
+    "sha256": "4bb1a58c512c56946789cb4803e56685d29dc783247eacef272dcafe80de8bec"
+  },
+  "out/study/partner2/partner-2500.bin": {
+    "file": "166-partners/weights/partner2/partner-2500.bin",
+    "sha256": "881edc84e8070778f19c3d462f6651e86e718ae3efc635c9082f64bce0e407ea"
+  },
+  "out/study/partner2/partner-3000.bin": {
+    "file": "166-partners/weights/partner2/partner-3000.bin",
+    "sha256": "43b285e684f3a7028bef898e529e3b0474035dbf6a7bd9dc0034edb3f9052c42"
+  },
+  "out/study/partner2/partner-3500.bin": {
+    "file": "166-partners/weights/partner2/partner-3500.bin",
+    "sha256": "53f4ddf9fb9d5d16fb0f0f6ba12809212b3f2f120daa18c61b2136991844e11b"
+  },
+  "out/study/partner2/partner-4000.bin": {
+    "file": "166-partners/weights/partner2/partner-4000.bin",
+    "sha256": "a483cd9b292e777d73e5e8c63850334a9bb6ec0ac55ce1c9f920684bc468243f"
+  },
+  "out/study/partner2/partner-4500.bin": {
+    "file": "166-partners/weights/partner2/partner-4500.bin",
+    "sha256": "6fda21f993d21b459aeb891c891e8058c6c9a52253a867d3eafae27053446cf0"
+  },
+  "out/study/partner2/partner-5000.bin": {
+    "file": "166-partners/weights/partner2/partner-5000.bin",
+    "sha256": "1585d140addff153690af2ba73869bb47b6c6e831c0a9ff66634e6a917fd702b"
+  },
+  "out/study/partner3/partner-2000.bin": {
+    "file": "166-partners/weights/partner3/partner-2000.bin",
+    "sha256": "28cde8f4cafaacf361b64af5bc8d2b2a64a79e6df06d40d5c1454972c221381e"
+  },
+  "out/study/partner3/partner-2500.bin": {
+    "file": "166-partners/weights/partner3/partner-2500.bin",
+    "sha256": "9985b25b823df09d58f5de9d745f09d8438d555a2b48e73f7c85f04fbd22c5a1"
+  },
+  "out/study/partner3/partner-3000.bin": {
+    "file": "166-partners/weights/partner3/partner-3000.bin",
+    "sha256": "ecdf94fe072c3c88b0d6d4e59ec20bb87d86ecfa74dc7a80f07ffb2cef92e723"
+  },
+  "out/study/partner3/partner-3500.bin": {
+    "file": "166-partners/weights/partner3/partner-3500.bin",
+    "sha256": "fd0a7c16fdb884ec8d923b90574220ed5ba2f075f3cab70c4c3d6c0c545e4d23"
+  },
+  "out/study/partner3/partner-4000.bin": {
+    "file": "166-partners/weights/partner3/partner-4000.bin",
+    "sha256": "89b58ede685b7eda94baf38f12875d61efb679750b941e78c4b1b7b83e0cdc3a"
+  },
+  "out/study/partner3/partner-4500.bin": {
+    "file": "166-partners/weights/partner3/partner-4500.bin",
+    "sha256": "a51efed7e95b66d9402b98b147073819b09d4d88cf8df6f8b706ff5f7985f690"
+  },
+  "out/study/partner3/partner-5000.bin": {
+    "file": "166-partners/weights/partner3/partner-5000.bin",
+    "sha256": "07f7f3923458fbc718667eed46f7a9406aa88cf0931ba763e5303bdd3d667ec1"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

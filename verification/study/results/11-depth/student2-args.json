@@ -1,0 +1,41 @@
+{
+  "args": {
+    "out": "out\\study\\student2",
+    "data": "out\\study\\sky3",
+    "test": "out\\study\\sky2",
+    "teacher": "out\\study\\plus1\\player-7500.pt",
+    "init": "out\\study\\student1\\player-16.pt",
+    "context": true,
+    "limit": 0,
+    "seed": 4101231,
+    "lr": 0.00125,
+    "batch": 512,
+    "epochs": 16,
+    "tau": 1.6,
+    "value": 0.2,
+    "anchor": 0.05,
+    "every": 2
+  },
+  "train": {
+    "path": "out\\study\\sky3",
+    "states": 1010219,
+    "boards": 65532,
+    "choices": 20797868,
+    "last": 65535,
+    "records": "d432354913d53e3e6d1fed173028f9346f6803b69135f1aac7628dc59f4296c4",
+    "features": "80326bddde15b17664baa22040ff6a4323aab970bad7834434d8bc73b5eba6be"
+  },
+  "test": {
+    "path": "out\\study\\sky2",
+    "states": 23413,
+    "boards": 2046,
+    "choices": 472973,
+    "last": 2047,
+    "records": "9754d1a263446cea7512f3c8e34d72fd71aba8c5f5e093b2baf9d3ab582bd160",
+    "features": "244b3720a823558fb67dfb63d0da0879ee0c57c226174daeace8487904cf4f65"
+  },
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "teacher": "6506cf83e189eaa6e3801dc719def8ae3eea7f3bfb45d0fd604548b2fc7274d2",
+  "initial": "fd4e23895c3fcca20ca4de7e97e9596152cee4f0f62d5255cc05c84c40b01d7d"
+}

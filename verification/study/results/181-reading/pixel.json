@@ -1,0 +1,142 @@
+{
+  "arm": {
+    "planf1e14p800r0": {
+      "cfg": {
+        "STUDY_AGENT": "out/study/room2/player-6500.bin",
+        "STUDY_BATCH_CAP": "7",
+        "STUDY_BATCH_PLAN": "out/study/buttons1/batch-14.bin",
+        "STUDY_BATCH_PRICE": "800",
+        "STUDY_BATCH_REBATE": "0",
+        "STUDY_BONUS": "2308",
+        "STUDY_CAPACITY": "1",
+        "STUDY_CHAIN": "3",
+        "STUDY_COMPLETE": "1",
+        "STUDY_CORRECT_ALL": "1",
+        "STUDY_DRAW": "1",
+        "STUDY_DRAW_BONUS": "50",
+        "STUDY_DRAW_FLAGS": "0",
+        "STUDY_DRAW_FROM": "3",
+        "STUDY_DRAW_MARGIN": "0",
+        "STUDY_FLOW": "1",
+        "STUDY_FREE": "1",
+        "STUDY_FRONT": "0",
+        "STUDY_HEIGHT": "out/study/hs1/height-24.bin",
+        "STUDY_LATER": "out/study/duet2/partner-4000.bin",
+        "STUDY_LIMIT": "1",
+        "STUDY_MAINTAIN": "7",
+        "STUDY_MERGE": "0",
+        "STUDY_MODE": "1",
+        "STUDY_OTHER": "out/study/vision1/player-16000.bin",
+        "STUDY_PRESSURE": "0",
+        "STUDY_PROJECT": "3",
+        "STUDY_PROLONG": "16",
+        "STUDY_QUICK": "600",
+        "STUDY_RATIO": "50",
+        "STUDY_RESERVE": "1",
+        "STUDY_RESERVE_FLAGS": "15",
+        "STUDY_RESERVE_READY": "7",
+        "STUDY_RESTORE": "1",
+        "STUDY_RULE": "1",
+        "STUDY_SETTLE": "14",
+        "STUDY_SETTLE_BONUS": "385",
+        "STUDY_SETTLE_FROM": "3",
+        "STUDY_SETTLE_NODES": "768",
+        "STUDY_SPAN": "6",
+        "STUDY_SPARE": "0",
+        "STUDY_STAGE": "4",
+        "STUDY_STAGE_AT": "48",
+        "STUDY_STAGE_REVERSE": "0",
+        "STUDY_TEMP": "130",
+        "STUDY_THIRD": "out/study/duet2/player-4000.bin",
+        "STUDY_TIGHT": "1",
+        "STUDY_TIGHT_FLAGS": "3",
+        "STUDY_TIGHT_MARGIN": "0",
+        "STUDY_WEIGHT": "100",
+        "STUDY_WINDOW": "11"
+      },
+      "weights": {
+        "STUDY_AGENT": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d",
+        "STUDY_BATCH_PLAN": "71792a22c0fc5f240feaf72f83deecc76d02b0492d65df95c00a6762917ddb9b",
+        "STUDY_HEIGHT": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df",
+        "STUDY_LATER": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9",
+        "STUDY_OTHER": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+        "STUDY_THIRD": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+      }
+    }
+  },
+  "code": {
+    "fakegame.py": "8e904bcf3cb4f8b4f6f995e3c7e2f5860bcd67760d1ca3a01b27286f1ffcfc31",
+    "player.py": "7855d80f7fc7ebc0b11a27e3d9e97a0674421284811688e1b57f5a781e9f1edc",
+    "solver/__init__.py": "50e83f4616a2373bc852f2316e49143dcf0ba9baf0eb44728ff837df2089d0e9",
+    "verification/study/check_visibility.py": "bbdedd5eace8905ac868b2b161ad3307b6a9d2fcbe45cc13d9f0499423884922",
+    "verification/study/device.py": "074e306e7b86b46cdcaf2037538fc074681a7162835352d4ad62609e2908e409",
+    "verification/study/pixel_audit.py": "f608aad342c0adee5131896e03cc944599d092b0c25a169c584f232e2e7c1a46",
+    "verification/study/pixels.py": "f19fb478a77b5bb028934107b9e3c85c9a354c9f3de03d5d5ba66f5d0e58a826",
+    "verification/study/scan_layers.py": "09fac0abd6b4e472b5b423dcabe194b6f76fe48aac11046255b52a064a73fd4e",
+    "verification/study/visibility.py": "f01efcc7c94809e9d234f717740472d9eabdc30a0bc61206a0a482ea3264cd9d",
+    "vision.py": "fb0bd841c016dcd8aa8ef36c3f3b59d0a8db1f9e3266fb683eeded6980481c29"
+  },
+  "exe": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+  "files": {
+    "boundaries.csv": "610383f4a7ab516a443c53974343ea11c0f57ca85f1ca866b8b3b8416b7b5518",
+    "checked.csv": "8194a5921ee96770fb1759a28127cb96dae58a2e93eb15bc415f60f3d3535c07",
+    "observe.json": "8ba673a3207aaece9123641bf4d0c74a8446e5ad76185a38fdfe8420b986a5ec"
+  },
+  "fixture": "cea2f3fbdbc8e7286b8ae4e419861d040ef9df233a829d810130aeaa833ef06f",
+  "judge": "b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e",
+  "options": {
+    "sam82blatem0/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82blatem3/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bmissm0/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bmissm3/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bnormalm0/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bnormalm3/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bshiftm0/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    },
+    "sam82bshiftm3/planf1e14p800r0": {
+      "all_unknown": true,
+      "area": 1,
+      "only_missing": false,
+      "weighted": false
+    }
+  },
+  "versions": {
+    "cv2": "5.1.0",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  }
+}

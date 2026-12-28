@@ -1,0 +1,10 @@
+{
+  "out/study/buttons1/batch-14.bin": "verification/study/results/161-geometry/weights/buttons1/batch-14.bin",
+  "out/study/duet2/partner-4000.bin": "verification/study/results/136-fits/weights/duet2/partner-4000.bin",
+  "out/study/duet2/player-4000.bin": "verification/study/results/85-training/weights/room2/player-12500.bin",
+  "out/study/hs1/height-24.bin": "verification/study/results/08-observation/weights/hs1/height-24.bin",
+  "out/study/room2/player-6500.bin": "verification/study/results/62-checkpoints/weights/room2/player-6500.bin",
+  "out/study/vision1/player-16000.bin": "verification/study/results/28-pilot/weights/vision1/player-16000.bin",
+  "solver/blind.bin": "solver/blind.bin",
+  "solver/net.bin": "solver/net.bin"
+}

@@ -1,0 +1,66 @@
+{
+  "out/study/credit3/partner-3000.bin": {
+    "file": "143-regions/weights/credit3/partner-3000.bin",
+    "sha256": "e2d991f0a1183263d8822fe9a2c375fb0989ccfefb13d20475d2f5173b359529"
+  },
+  "out/study/credit3/player-3000.bin": {
+    "file": "143-regions/weights/credit3/player-3000.bin",
+    "sha256": "2960e7d53f1b1b13beafb009798eb9bef9d287ea06eb0554f8fb2d13cdb8d56b"
+  },
+  "out/study/duet2/partner-4000.bin": {
+    "file": "136-fits/weights/duet2/partner-4000.bin",
+    "sha256": "3ee079717a84ed4ec5bb469b4b6ce92a53e8b26f39f57480a4a0a11e02165fa9"
+  },
+  "out/study/duet2/player-4000.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/lag2/pause-12.bin": {
+    "file": "42-pauses/weights/lag2/pause-12.bin",
+    "sha256": "b91be6be9bbc94d9b6efd080226a58df8c86de8ec0f13ecf174812453f5bb8f5"
+  },
+  "out/study/lag3/pause-14.bin": {
+    "file": "108-pause/weights/lag3/pause-14.bin",
+    "sha256": "3abaf23fbc309cc9f717ea6294af8cb6875f8aa79c45f8c84d6ad132c8e8ced6"
+  },
+  "out/study/rfit4/partner-17.bin": {
+    "file": "145-roots/weights/rfit4/partner-17.bin",
+    "sha256": "5f7d210db7da65947ad5eb2aa254769837dcc0883aa9eeba1a06354a232f53ec"
+  },
+  "out/study/rfit4/player-17.bin": {
+    "file": "145-roots/weights/rfit4/player-17.bin",
+    "sha256": "17a4a61f901f287fd5a503a416b230ae64c714073fa41af8894cba552456c569"
+  },
+  "out/study/rfit5/partner-12.bin": {
+    "file": "145-roots/weights/rfit5/partner-12.bin",
+    "sha256": "05cdf4d3300091f52a0273360a00aa57e6178073358dc12ace18f17f543876f7"
+  },
+  "out/study/rfit5/partner-17.bin": {
+    "file": "145-roots/weights/rfit5/partner-17.bin",
+    "sha256": "99fd18b566a893081af62bc362a776e0863336177f3f42df226d15c7f9c997c8"
+  },
+  "out/study/rfit5/player-12.bin": {
+    "file": "145-roots/weights/rfit5/player-12.bin",
+    "sha256": "8948fad8cbfff3fad1ad8ee4681a544aefbb119cb789f0de60f97fb79e1c8413"
+  },
+  "out/study/rfit5/player-17.bin": {
+    "file": "145-roots/weights/rfit5/player-17.bin",
+    "sha256": "30e78b861d0871afb696bf4aa63538c981dd8625b5babde04aec107c64257ec6"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/room2/player-6500.bin": {
+    "file": "62-checkpoints/weights/room2/player-6500.bin",
+    "sha256": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

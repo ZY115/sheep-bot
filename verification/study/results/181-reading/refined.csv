@@ -1,0 +1,3 @@
+case,n,steps,lo,hi,status,boundary,nodes,solves,reordered,verified,live,dead,unknown,ms,beam,connected,judge,prefix_nodes,edge_nodes,beam_width,checked_prefix
+6,234,108,86,87,lost,87,1517401,783,534,11,535,180,766,2663.99,0,0,b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e,1500000,0,512,86
+7,234,108,86,87,lost,87,1517231,783,534,11,535,180,766,2356.96,0,0,b0744a1c0eb17adbb902194410f2d3e9c2b11ae0c79e48b5e069df4bbacda45e,1500000,0,512,86

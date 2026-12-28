@@ -1,0 +1,69 @@
+{
+  "options": {
+    "out": "out\\study\\buttons2",
+    "check": "out\\study\\batch2",
+    "train": "out\\study\\batch1",
+    "epochs": 14,
+    "lr": 0.002,
+    "seed": 38075449,
+    "batch": 2048,
+    "plain": true,
+    "test": false
+  },
+  "train": {
+    "plans": 468188,
+    "rows": 1177395,
+    "checked": 1252,
+    "disagreements": 322933,
+    "immediate": 876509,
+    "joined": 1123019,
+    "gain": 4111,
+    "loss": 4602,
+    "win": 4124,
+    "files": {
+      "teacher/cases.csv": "f21c0d8b26b1f30adade2e0eac6325cb6590331c6411e3b983e2e8c14ee3f5bb",
+      "teacher/params.json": "18c1826264a6872f1a76d76ec0d682b4f25deb9ea7edaf04c67725f6301a2294",
+      "batch/cases.csv": "3fc4c352956f31366d6879449cd80dd551dfd9f543ba24eab258e557181077e8",
+      "batch/params.json": "74cc08827c353e6428c1ae5adfca35e920f73989a80e5d1f02cadcc4b17a4c80",
+      "batch/records": "b47dfaff2cd4d4e987675952adc039dba5390f193cb57cbd38d58d2fec347af1",
+      "setup.json": "2b8682535f50786197fe9b55c20cc42bf20cd769a7a102c0394dcf4fa0a3427d"
+    }
+  },
+  "check": {
+    "plans": 115610,
+    "rows": 289810,
+    "checked": 1565,
+    "disagreements": 78900,
+    "immediate": 216390,
+    "joined": 276017,
+    "gain": 1119,
+    "loss": 1313,
+    "win": 977,
+    "files": {
+      "teacher/cases.csv": "6714d195d0351051e0e50daf8cd83d690ca393d9a409abed70e1b92735f99d7e",
+      "teacher/params.json": "5e9da14264b719607260663bab2a7fdd1bfa93eadd309f3751c104e8d7b8ad98",
+      "batch/cases.csv": "e75a025350a3e0c90d6ac61002acc7d093499daa9442766f9f50f78b20819947",
+      "batch/params.json": "2a542082a02a96d2e519e9514f9487be74d9247c6f26f6929cbf9d9d16e568e9",
+      "batch/records": "eaf5f25e5c26903f68de537c754c7b0d53545fcb944d09fc67fc1f6508b44915",
+      "setup.json": "78f8ff0c14036aabd06f028a34bf1b58a26d14385040997418f6077423204ae3"
+    }
+  },
+  "train_classes": [
+    876509,
+    117866,
+    134105,
+    40202,
+    4602,
+    4111
+  ],
+  "check_classes": [
+    216390,
+    28464,
+    32441,
+    10083,
+    1313,
+    1119
+  ],
+  "source": "e685a12472126232afef8381fa8a82b3af9b51ad5b357850ddce11fda13420c4",
+  "torch": "2.8.0+cu128"
+}

@@ -1,0 +1,98 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/hs2/height-20.bin": {
+    "file": "11-depth/weights/hs2/height-20.bin",
+    "sha256": "801d07b538328d979582cdbd7f87412639d0abd382e8ff9948ad30ecb78b0fad"
+  },
+  "out/study/student2/player-16.bin": {
+    "file": "11-depth/weights/student2/player-16.bin",
+    "sha256": "b14ad188c947580b3c3fde94ef0d6ffa4dbb0c5b63225f572b7f61eb2df7ec27"
+  },
+  "out/study/student4/player-10.bin": {
+    "file": "17-limits/weights/student4/player-10.bin",
+    "sha256": "5986fe00b053f719d969159a47aba4a543ddafbeed1a53f7c8c66cd6e6154b7b"
+  },
+  "out/study/student4/player-14.bin": {
+    "file": "20-closures/weights/student4/player-14.bin",
+    "sha256": "fa885dea74a91a2bc5bcd144925aca0038180a50cdba0254bc28357ba532621c"
+  },
+  "out/study/student4/player-16.bin": {
+    "file": "20-closures/weights/student4/player-16.bin",
+    "sha256": "2851c3619add6ed45ca572808510a4e673754a4d3f8a0b9fc44fb39d263b1e8d"
+  },
+  "out/study/student4/player-20.bin": {
+    "file": "20-closures/weights/student4/player-20.bin",
+    "sha256": "cdcbd9932b39875c22e1a1d97d1044c091a35e6252336533da7b77a9c2609f4e"
+  },
+  "out/study/student5/player-0.bin": {
+    "file": "20-closures/weights/student5/player-0.bin",
+    "sha256": "348612b696904ca713ba92e1f9246b00aa35d39918ee60cd61dcd0a3b4581566"
+  },
+  "out/study/student5/player-2.bin": {
+    "file": "20-closures/weights/student5/player-2.bin",
+    "sha256": "0a73cd503388b8f347a6c55b102dc698155a4e508879d7e492f4f6a4259fbcd0"
+  },
+  "out/study/vision1/player-3500.bin": {
+    "file": "17-limits/weights/vision1/player-3500.bin",
+    "sha256": "cfd295c8756c0d0c106dd88bc13529223a9427f24e892a96dfe2441fc74f5bc6"
+  },
+  "out/study/vision1/player-4500.bin": {
+    "file": "17-limits/weights/vision1/player-4500.bin",
+    "sha256": "57170bec821f25431a58a6dbbc85bcacd4e538f34f668e67c58ef6b5fc9ec1f3"
+  },
+  "out/study/vision1/player-5000.bin": {
+    "file": "17-limits/weights/vision1/player-5000.bin",
+    "sha256": "a0ece687bc3b7c9bb094fd9e741b6d45733ca41fd80ecd74ab33d28f01191a07"
+  },
+  "out/study/vision1/player-5500.bin": {
+    "file": "20-closures/weights/vision1/player-5500.bin",
+    "sha256": "e7f76518a85986c36c1d28837aa176be787da84d4995087b82c9c0a106757590"
+  },
+  "out/study/vision1/player-6000.bin": {
+    "file": "20-closures/weights/vision1/player-6000.bin",
+    "sha256": "5a6e8a54b819c0ac606e379b977b12eb31a7e80bb4800daa9001e02e50c7b651"
+  },
+  "out/study/vision1/player-6500.bin": {
+    "file": "20-closures/weights/vision1/player-6500.bin",
+    "sha256": "b099a7253b58a79852832d3ae8d029b24fbff95d4f75d4d3c57361cad55fb7eb"
+  },
+  "out/study/vision1/player-7000.bin": {
+    "file": "19-feasibility/weights/vision1/player-7000.bin",
+    "sha256": "41c93ad1fa72163630a0081df89d59979503cd66abecf0808a0651f55c61321d"
+  },
+  "out/study/vision1/player-7500.bin": {
+    "file": "20-closures/weights/vision1/player-7500.bin",
+    "sha256": "3edce1adb407be69d3ac03d6b66600968fe611a1896e17110ef655c13716e717"
+  },
+  "out/study/vision1/player-8000.bin": {
+    "file": "20-closures/weights/vision1/player-8000.bin",
+    "sha256": "3ddfb72ad72df5a4cf4aeceb747b17e8bc6fd4a3040beb31b720856a9ede369c"
+  },
+  "out/study/vision2/player-2000.bin": {
+    "file": "14-surface/weights/vision2/player-2000.bin",
+    "sha256": "34bd0d5e78f8ba18176fd9ec0b08a023c8e6511a48e21822493120ad3b9c592a"
+  },
+  "out/study/vision2/player-4500.bin": {
+    "file": "20-closures/weights/vision2/player-4500.bin",
+    "sha256": "0a65e8b203a9f682e29c2d9324ae5d5d19791728142a76c9546183a11305dc28"
+  },
+  "out/study/vision2/player-5000.bin": {
+    "file": "20-closures/weights/vision2/player-5000.bin",
+    "sha256": "ed800db7910d420854bd5c90074fbdabafab2e28c987519dd32413accba29f3a"
+  },
+  "out/study/vision2/player-5500.bin": {
+    "file": "20-closures/weights/vision2/player-5500.bin",
+    "sha256": "c783c140ad55056db05c0a35ec063decf93ac55f6a2fa6af225246ceb40db6ec"
+  },
+  "out/study/vision2/player-6000.bin": {
+    "file": "20-closures/weights/vision2/player-6000.bin",
+    "sha256": "3ff86d0211e4b3a5ae98df7130ecf450d43a6809e8b2c9d1db6af0e3df0dea2c"
+  },
+  "out/study/vision2/player-6500.bin": {
+    "file": "20-closures/weights/vision2/player-6500.bin",
+    "sha256": "b9aab57c52a3356c6baa371757b77a202b7c209a77825cc743813d8a2b436c87"
+  }
+}

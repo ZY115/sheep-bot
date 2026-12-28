@@ -1,0 +1,135 @@
+{
+  "args": {
+    "out": "out\\study\\fork1",
+    "teacher": "out\\study\\ppo2\\player-12000.pt",
+    "critic": "out\\study\\compact1\\value-448.pt",
+    "decks": "out\\study\\rich.bin",
+    "test": "out\\study\\control.bin",
+    "batch": 2048,
+    "limit": 131072,
+    "check": 4096,
+    "iterations": 6000,
+    "save": 500,
+    "log": 100,
+    "stride": 4,
+    "horizon": 32,
+    "temp": 3.0,
+    "noise": 0.85,
+    "win": 0.7,
+    "scale": 2.0,
+    "anchor": 0.9,
+    "keep": 0.2,
+    "lr": 0.00027,
+    "seed": 218301
+  },
+  "teacher": "f92c0f444dffdbd9daf2d0b90c86dcc6bff9d74f44ee21d557e0434acbac06ed",
+  "value": "84da6e94f136bd91ac3467788a6f4b39887063ef8695a9e410f86b3f76d8b33a",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "version": "2.8.0+cu128",
+  "history": [
+    {
+      "wins": 1851,
+      "games": 4096,
+      "left": 59.3101,
+      "iteration": 0,
+      "seconds": 28.078,
+      "pairs": 0
+    },
+    {
+      "wins": 1873,
+      "games": 4096,
+      "left": 58.9043,
+      "iteration": 500,
+      "seconds": 66.078,
+      "pairs": 1024000
+    },
+    {
+      "wins": 1875,
+      "games": 4096,
+      "left": 58.2378,
+      "iteration": 1000,
+      "seconds": 104.125,
+      "pairs": 2048000
+    },
+    {
+      "wins": 1841,
+      "games": 4096,
+      "left": 59.2427,
+      "iteration": 1500,
+      "seconds": 141.765,
+      "pairs": 3072000
+    },
+    {
+      "wins": 1855,
+      "games": 4096,
+      "left": 59.0479,
+      "iteration": 2000,
+      "seconds": 179.5,
+      "pairs": 4096000
+    },
+    {
+      "wins": 1849,
+      "games": 4096,
+      "left": 59.0361,
+      "iteration": 2500,
+      "seconds": 217.171,
+      "pairs": 5120000
+    },
+    {
+      "wins": 1851,
+      "games": 4096,
+      "left": 59.0098,
+      "iteration": 3000,
+      "seconds": 254.875,
+      "pairs": 6144000
+    },
+    {
+      "wins": 1851,
+      "games": 4096,
+      "left": 58.7659,
+      "iteration": 3500,
+      "seconds": 292.656,
+      "pairs": 7168000
+    },
+    {
+      "wins": 1861,
+      "games": 4096,
+      "left": 58.793,
+      "iteration": 4000,
+      "seconds": 330.234,
+      "pairs": 8192000
+    },
+    {
+      "wins": 1865,
+      "games": 4096,
+      "left": 58.6399,
+      "iteration": 4500,
+      "seconds": 367.734,
+      "pairs": 9216000
+    },
+    {
+      "wins": 1851,
+      "games": 4096,
+      "left": 59.0588,
+      "iteration": 5000,
+      "seconds": 405.296,
+      "pairs": 10240000
+    },
+    {
+      "wins": 1854,
+      "games": 4096,
+      "left": 58.9775,
+      "iteration": 5500,
+      "seconds": 443.281,
+      "pairs": 11264000
+    },
+    {
+      "wins": 1852,
+      "games": 4096,
+      "left": 59.2039,
+      "iteration": 6000,
+      "seconds": 482.015,
+      "pairs": 12288000
+    }
+  ]
+}

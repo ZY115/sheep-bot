@@ -1,0 +1,49 @@
+case,variant,steps,win,first_click,path,first_field,first_draw,first_choice,first_guard
+5,base,84,0,equal,10463913082489881259,equal,equal,equal,equal
+5,contract,135,0,4,4158671647973393488,1/0/candidates,4/0/draw,1: 13 34 1 -> 13 34 1 53,33/0/guard
+5,strict,240,1,4,17976555241125331368,1/0/draw,1/0/draw,1: 13 34 1 -> 13 34 1 53,24/0/guard
+5,ltr,84,0,equal,10463913082489881259,equal,equal,equal,equal
+5,rtl,240,1,2,14267377258906927988,1/0/draw,1/0/draw,1: 13 34 1 -> 13 1 30,14/0/guard
+5,ties,240,1,2,14396852118497924804,1/0/candidates,4/0/draw,1: 13 34 1 -> 13 44,33/0/guard
+46,base,270,1,equal,11719714700370136229,equal,equal,equal,equal
+46,contract,270,1,14,3598670290983803513,1/0/candidates,23/0/draw,14: 23 35 -> 35 23,195/0/guard
+46,strict,126,0,1,2261718701888329143,1/0/draw,1/0/draw,1: 7 -> 0,145/0/guard
+46,ltr,270,1,equal,11719714700370136229,equal,equal,equal,equal
+46,rtl,270,1,2,5728132053174269361,1/0/draw,1/0/draw,2: 34 -> 3,195/0/guard
+46,ties,270,1,4,15022346805454348093,1/0/candidates,6/0/draw,4: 21 0 -> 42,195/0/guard
+4,base,165,0,equal,13134492320481962702,equal,equal,equal,equal
+4,contract,144,0,7,10497144516157482344,1/0/candidates,8/0/draw,7: 52 -> 15,71/0/guard
+4,strict,174,0,4,4707915192078259902,1/0/layout,1/0/draw,4: 56 18 -> 10 33,72/0/guard
+4,ltr,165,0,equal,13134492320481962702,equal,equal,equal,equal
+4,rtl,117,0,1,14623787473177495777,1/0/draw,1/0/draw,1: 17 -> 38,72/0/guard
+4,ties,246,1,3,4271892967317482565,1/0/candidates,4/0/draw,2: 27 37 -> 27 10 42 3 34,72/0/guard
+45,base,150,0,equal,3103367899565664528,equal,equal,equal,equal
+45,contract,246,1,11,6463185702286716469,1/0/candidates,12/0/draw,11: 24 -> 29,47/1/guard
+45,strict,246,1,2,17500842332931573733,1/0/draw,1/0/draw,2: 7 -> 22,9/0/guard
+45,ltr,150,0,equal,3103367899565664528,equal,equal,equal,equal
+45,rtl,246,1,11,7360861236952697365,1/0/draw,1/0/draw,11: 24 -> 5,102/0/guard
+45,ties,246,1,6,10188725544141201973,1/0/candidates,7/0/draw,6: 13 -> 23,9/0/guard
+49,base,210,0,equal,11269303889589499520,equal,equal,equal,equal
+49,contract,225,1,6,6284020725567549705,1/0/candidates,7/0/draw,6: 10 -> 1,12/0/guard
+49,strict,225,1,2,18329263177066325345,1/0/layout,1/0/draw,2: 25 39 -> 10,29/0/guard
+49,ltr,210,0,equal,11269303889589499520,equal,equal,equal,equal
+49,rtl,225,1,5,8022132914613965677,1/0/draw,1/0/draw,5: 46 -> 20,19/1/guard
+49,ties,225,1,7,12021276596130138841,1/0/candidates,8/0/draw,7: 15 -> 1,29/0/guard
+51,base,234,1,equal,5974612359512347563,equal,equal,equal,equal
+51,contract,132,0,1,7955281805477435417,1/0/candidates,3/0/draw,1: 35 40 -> 40,44/0/guard
+51,strict,129,0,1,6662387312031066860,1/0/layout,1/0/draw,1: 35 40 -> 17,44/0/guard
+51,ltr,234,1,equal,5974612359512347563,equal,equal,equal,equal
+51,rtl,117,0,12,11808289969019002072,1/0/draw,1/0/draw,12: 42 31 -> 31,44/0/guard
+51,ties,129,0,26,17941253878105404808,1/0/candidates,26/1/draw,26: 20 -> 2 16,45/0/guard
+62,base,174,0,equal,7890754068583862900,equal,equal,equal,equal
+62,contract,174,0,3,5063658573602320528,1/0/candidates,4/0/draw,2: 0 45 -> 0 16,11/0/guard
+62,strict,174,0,2,8994123464380190688,1/0/draw,1/0/draw,2: 0 45 -> 49,44/0/guard
+62,ltr,174,0,equal,7890754068583862900,equal,equal,equal,equal
+62,rtl,189,0,3,6497444959798198051,1/0/draw,1/0/draw,2: 0 45 -> 0 28,26/0/guard
+62,ties,165,0,2,4189381637280844894,1/0/candidates,4/0/draw,2: 0 45 -> 49,29/0/guard
+101,base,234,0,equal,1106922845533838555,equal,equal,equal,equal
+101,contract,258,1,1,10436776757556059239,1/0/candidates,2/0/draw,1: 53 -> 59,116/0/guard
+101,strict,258,1,1,6452740756090817307,1/0/draw,1/0/draw,1: 53 -> 1,114/0/guard
+101,ltr,234,0,equal,1106922845533838555,equal,equal,equal,equal
+101,rtl,258,1,1,17801919945121621411,1/0/draw,1/0/draw,1: 53 -> 56,158/0/guard
+101,ties,258,1,1,14456423009998285587,1/0/candidates,2/0/draw,1: 53 -> 1,158/0/guard

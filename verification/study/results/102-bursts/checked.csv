@@ -1,0 +1,13 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,pixel73a/safe3p,safe3p,0,30.8,0.0,won,won,234,234,0,0,29,True,234,0,2258,217,2,2ef4081c284bbe3e4f9b3a669df62835a192c551cf2dadd1c3353eae693ee58d,1,1,228 230,214,958,0,0,0,0,0,,pixel73a/safe3p,
+1,pixel73a/safe4p,safe4p,0,30.8,0.0,playing,Lost,177,177,57,6,1,True,177,0,1810,162,0,a642bbadebb9598e583d74f7688d5e891acb270314a1d33ed4b79347b9339175,1,1,,160,699,0,0,0,0,0,7,pixel73a/safe4p,
+2,pixel73a/safe5p,safe5p,0,30.8,0.0,playing,Lost,105,105,129,6,0,True,105,0,1025,79,0,a7d10b66479ac5c8b3038a54df193f6d6cecb8b4b1068f47a4a7a4420ad24428,1,1,,79,368,0,0,0,0,0,7,pixel73a/safe5p,
+3,pixel73a/safe6p,safe6p,0,30.8,0.0,playing,Lost,177,177,57,6,0,True,177,0,1629,123,0,014a00a4f9c249ff7f860486f132411c6c54b281f9795290146e0a35f980157b,1,1,,123,457,0,0,0,0,0,7,pixel73a/safe6p,
+4,pixel73b/safe7p,safe7p,0,30.8,0.0,playing,Lost,177,177,57,6,0,True,177,0,1533,114,0,014a00a4f9c249ff7f860486f132411c6c54b281f9795290146e0a35f980157b,1,1,,114,427,0,0,0,0,0,7,pixel73b/safe7p,
+5,pixel73b/safe7q,safe7q,0,30.8,0.0,won,won,234,234,0,0,18,True,234,0,2005,153,2,54df0dfb6605175c56a5cd03ba1ffda0ed8a1bfac439ee0a21e2f255624376fe,1,1,226 230,152,687,0,0,0,0,0,11,pixel73b/safe7q,
+6,pixel73b/safe7r,safe7r,0,30.8,0.0,won,won,234,234,0,0,20,True,234,0,1979,163,2,54df0dfb6605175c56a5cd03ba1ffda0ed8a1bfac439ee0a21e2f255624376fe,1,1,226 230,162,733,0,0,0,0,0,11,pixel73b/safe7r,
+7,pixel73b/safe7s,safe7s,0,30.8,0.0,won,won,234,234,0,0,19,True,234,0,1991,167,2,54df0dfb6605175c56a5cd03ba1ffda0ed8a1bfac439ee0a21e2f255624376fe,1,1,226 230,166,748,0,0,0,0,0,11,pixel73b/safe7s,
+8,pixel73b/safe7t,safe7t,0,30.8,0.0,won,won,234,234,0,0,23,True,234,0,1948,186,2,2ef4081c284bbe3e4f9b3a669df62835a192c551cf2dadd1c3353eae693ee58d,1,1,228 230,184,815,0,0,0,0,0,,pixel73b/safe7t,
+9,pixel73drop/safe7q,safe7q,0,30.8,0.03,won,won,234,234,0,0,18,True,242,8,3634,158,2,a83f28e0dd85f36e28e312d4e638b182a0291f7cfe4aef3678716531802992c8,1,1,226 230,157,713,0,0,0,0,0,11,pixel73b/safe7q,123
+10,pixel73offset/safe7q,safe7q,0,58.2,0.0,won,won,234,234,0,0,27,True,234,0,1990,152,2,de580b702cd2a7e2c37185a4039faeec6a7c8cf8fda28507b0501161ba18920b,1,1,226 230,151,682,0,0,0,0,0,11,pixel73b/safe7q,77
+11,pixel73offset/safe7r,safe7r,0,58.2,0.0,won,won,234,234,0,0,32,True,234,0,1971,163,2,de580b702cd2a7e2c37185a4039faeec6a7c8cf8fda28507b0501161ba18920b,1,1,226 230,161,728,0,0,0,0,0,11,pixel73b/safe7r,77

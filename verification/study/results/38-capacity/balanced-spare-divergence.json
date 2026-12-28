@@ -1,0 +1,10 @@
+{
+  "base": "pilot24/vs16000n3",
+  "challenger": "pilot35/stockroom1p0c0",
+  "source": "eeb946187a4290146d6b2d5b66544b7136e2d3f7f4723d58e44aa69577436bf9",
+  "test": "8e070cfb4f97a1068e125c03ac1a39a616eefb3791b6dbfdd5ab8d88c8938da4",
+  "inputs": "8bb75732fd4e5673276e2986f0d63602789734e81d7cf039e648755b834e7c7d",
+  "exe": "80a8dddb911a46a6b96dd91435c75ec6efe61421dbedd63f5e21d71009b0732d",
+  "changed": 70,
+  "data": "d0c313401eb5a4316a2a7a6784be0fdd0ff98b46e7e3f6f0f5892a3cf6c2cddf"
+}

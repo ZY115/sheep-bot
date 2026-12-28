@@ -1,0 +1,14 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/sign-test/direction-4.bin": {
+    "file": "51-direction/weights/sign-test/direction-4.bin",
+    "sha256": "afdb198ecf092a09f0056967f1e6b3639e4f6570cf6d957c02eace1e47ebf5db"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

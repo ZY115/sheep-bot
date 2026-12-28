@@ -1,0 +1,4 @@
+arm,n,wins,steps,median_ms,p95_ms,visits,interventions,gained,lost,delta_pp,p,paths_changed,lower,upper,illegal,reviews,changes,matched_wins,clear_by_3,no_next_clear
+pilot54/owe14w11s3p500,1600,882,203.67,44.159,60.451,0,0,0,0,0,1,0,0.0,0.0,0,0,0,882,0,0
+hybrid3/recall10b3a0,1600,881,203.87,71.977,433.625,6897,0,25,26,-0.062,1,676,-0.938,0.813,0,909,28,882,0,0
+hybrid3/recall7b3a0,1600,750,194.91,2328.305,6395.1,122566,0,58,190,-8.25,1.443350695941441e-17,1600,-10.137,-6.363,0,15827,454,882,0,0

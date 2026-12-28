@@ -1,0 +1,130 @@
+{
+  "out/study/cohort1/player-2800.bin": {
+    "file": "46-supply/weights/cohort1/player-2800.bin",
+    "sha256": "a4ee65b6c362daf8ffafe30d2f7f73e30d494116e63481cfa2240ee63496f98c"
+  },
+  "out/study/cohort1/player-3000.bin": {
+    "file": "46-supply/weights/cohort1/player-3000.bin",
+    "sha256": "755b600f76493b5b449ea83d9186e47f8350a391ea65217909d624206bc1b4fc"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/lag2/pause-12.bin": {
+    "file": "42-pauses/weights/lag2/pause-12.bin",
+    "sha256": "b91be6be9bbc94d9b6efd080226a58df8c86de8ec0f13ecf174812453f5bb8f5"
+  },
+  "out/study/room2/player-0.bin": {
+    "file": "46-supply/weights/room2/player-0.bin",
+    "sha256": "2f6bdabed80a38bb4b953c75477fc01ce38c493e0762ac952afab936a1384ffb"
+  },
+  "out/study/room2/player-1000.bin": {
+    "file": "46-supply/weights/room2/player-1000.bin",
+    "sha256": "ab9881ba381a67016929e2ed61451a9dfe546e3cb8aab795f7bd0e9854284a21"
+  },
+  "out/study/room2/player-1500.bin": {
+    "file": "46-supply/weights/room2/player-1500.bin",
+    "sha256": "e6ba066389a381ac8aa41a0d01252f08c739af3a7c6fa1788c4d13087af8f747"
+  },
+  "out/study/room2/player-2000.bin": {
+    "file": "46-supply/weights/room2/player-2000.bin",
+    "sha256": "011b3446781e0aec3e4e1a566783bb388c8b0f8e5e020101c168b2d0691f87d6"
+  },
+  "out/study/room2/player-2500.bin": {
+    "file": "46-supply/weights/room2/player-2500.bin",
+    "sha256": "9c8548cc42b387c2b1291ed1eedad75c8f8dfa76ad9c8aa52ea7fdf138a3202f"
+  },
+  "out/study/room2/player-500.bin": {
+    "file": "46-supply/weights/room2/player-500.bin",
+    "sha256": "21feb514e501670a7874880d87c72e5baaec0e3dda7fc0396a6af522473cc146"
+  },
+  "out/study/room4/player-0.bin": {
+    "file": "46-supply/weights/room4/player-0.bin",
+    "sha256": "aced07bef93707f03ce423255b77632025bc51057d3b7c5696d4d220513572c8"
+  },
+  "out/study/room4/player-1000.bin": {
+    "file": "46-supply/weights/room4/player-1000.bin",
+    "sha256": "15595f39f09c2bd716f12cee7394abb6285b763180b701602c4d35a34235a5df"
+  },
+  "out/study/room4/player-1500.bin": {
+    "file": "46-supply/weights/room4/player-1500.bin",
+    "sha256": "8e887b5c0bb95369566b7252aaf4594af12550eae222ad788ec3154acf7dfe61"
+  },
+  "out/study/room4/player-2000.bin": {
+    "file": "46-supply/weights/room4/player-2000.bin",
+    "sha256": "7629ee5fe37043dc4317a40faddebba8778a9ca1bac769f98a3efe0da4dc0037"
+  },
+  "out/study/room4/player-500.bin": {
+    "file": "46-supply/weights/room4/player-500.bin",
+    "sha256": "2e0dd85a91f36ef4a67c4796f88f5c17fc3c5272b391bb6754e0797984044eff"
+  },
+  "out/study/stock1/player-0.bin": {
+    "file": "46-supply/weights/stock1/player-0.bin",
+    "sha256": "1d6e461e6b2840a43d11c72e6bde26fafaa19f08e50db3c0c4e94b003b455a15"
+  },
+  "out/study/stock1/player-8.bin": {
+    "file": "46-supply/weights/stock1/player-8.bin",
+    "sha256": "d8b369cd2420fc9d9bf976fcd6e6b91ece3ec55ab8b43a5d2c2fbfe831ec04bc"
+  },
+  "out/study/stock2/player-1000.bin": {
+    "file": "46-supply/weights/stock2/player-1000.bin",
+    "sha256": "b3bc133aca14f86bc4a464864ef7aae2c8c777a57807f47e707659459bf65557"
+  },
+  "out/study/stock2/player-1500.bin": {
+    "file": "46-supply/weights/stock2/player-1500.bin",
+    "sha256": "521437706f25f1478628cc1661432790c1a769d005051ae804fbc4282e71fbfa"
+  },
+  "out/study/stock2/player-2000.bin": {
+    "file": "46-supply/weights/stock2/player-2000.bin",
+    "sha256": "4640b70ff776ae499ab56cbb697fa0d04660a4d1c580b098db25c5ff62475b1b"
+  },
+  "out/study/stock2/player-2500.bin": {
+    "file": "46-supply/weights/stock2/player-2500.bin",
+    "sha256": "20067a83fbcb46253abd73be85f9e177d12264b2410acb3a11a434ed496978f0"
+  },
+  "out/study/stock2/player-500.bin": {
+    "file": "46-supply/weights/stock2/player-500.bin",
+    "sha256": "bb263bbe2fbab96d57ec84cc4a037d1188798830c6516c65741cb7bca33d193d"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision5/player-17000.bin": {
+    "file": "46-supply/weights/vision5/player-17000.bin",
+    "sha256": "57ed70bec7ed9825c5fa9b5498688ae33c2cc9675feb23eeb465cc47495c81fc"
+  },
+  "out/study/vision5/player-17500.bin": {
+    "file": "46-supply/weights/vision5/player-17500.bin",
+    "sha256": "f54c00c0b3bba332d8780ba99cb8cd925ff1de1c1a9dd837e277fbfae4818323"
+  },
+  "out/study/vision5/player-18000.bin": {
+    "file": "46-supply/weights/vision5/player-18000.bin",
+    "sha256": "cfb8c11ecdd4260eb0b92845d8689dc7d703bdfdca163cf5090cd2af1b1c7624"
+  },
+  "out/study/vision6/links-6000.bin": {
+    "file": "46-supply/weights/vision6/links-6000.bin",
+    "sha256": "32fc6a1c59328671043b17e1da6fc56f9edd0540338920a2b76a35f0523f047d"
+  },
+  "out/study/vision6/links-6500.bin": {
+    "file": "46-supply/weights/vision6/links-6500.bin",
+    "sha256": "d5229d7803d507c0731bd7542185673268743355b4253c4b981f33b158c22e4b"
+  },
+  "out/study/vision6/links-7000.bin": {
+    "file": "46-supply/weights/vision6/links-7000.bin",
+    "sha256": "4654cc38aa0bd28c16c1d779a695ab3c09d5d276bdb7c587f00fcc377e5a3d8d"
+  },
+  "out/study/vision6/player-6000.bin": {
+    "file": "46-supply/weights/vision6/player-6000.bin",
+    "sha256": "60321a61eacc8c56c04dd7748564f025ea35ffa8fc07d35d4ee3fafeb66e139c"
+  },
+  "out/study/vision6/player-6500.bin": {
+    "file": "46-supply/weights/vision6/player-6500.bin",
+    "sha256": "ee07a47460646ab05f0ff862d2186e6822f10363de4b766f7fb5336432facdf1"
+  },
+  "out/study/vision6/player-7000.bin": {
+    "file": "46-supply/weights/vision6/player-7000.bin",
+    "sha256": "740eb4e07b42cf08d9438d7508cc2e3f5537c9606432b18a2fce45d849b7ccc1"
+  }
+}

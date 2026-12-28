@@ -1,0 +1,36 @@
+{
+  "args": {
+    "out": "out\\study\\risk1",
+    "train": "out\\study\\risk-train",
+    "test": "out\\study\\risk-test",
+    "lr": 0.0016,
+    "epochs": 16,
+    "scale": 0.5,
+    "seed": 11108227,
+    "batch": 512
+  },
+  "train": {
+    "data": "out\\study\\risk-train",
+    "states": 762161,
+    "options": 8750885,
+    "boards": 114445,
+    "distinguishable": 124204,
+    "regret": 38582,
+    "optimistic": 2644,
+    "positions_sha": "8e37845dc622c1bd8daec9983a2ed5810f4e40ce0e991d184925ab4227c79ca1",
+    "choices_sha": "09299e36ad0f2a5816ce00058ac815d5e7fb0a6ac3dbd4f361287ddd11f8465c"
+  },
+  "test": {
+    "data": "out\\study\\risk-test",
+    "states": 23909,
+    "options": 276221,
+    "boards": 3528,
+    "distinguishable": 3860,
+    "regret": 1229,
+    "optimistic": 56,
+    "positions_sha": "ab85fe689a0bcaa998d03e1cc1fdf3694c2c81d4ace8a3a96e3af69c445616bf",
+    "choices_sha": "ec70eb537556d20b97f0e95835f5479187771940b42b2238863af757129dafc4"
+  },
+  "torch": "2.8.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 5070 Ti"
+}

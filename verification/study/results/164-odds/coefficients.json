@@ -1,0 +1,122 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/lag3/pause-14.bin": {
+    "file": "108-pause/weights/lag3/pause-14.bin",
+    "sha256": "3abaf23fbc309cc9f717ea6294af8cb6875f8aa79c45f8c84d6ad132c8e8ced6"
+  },
+  "out/study/odds1/partner-15.bin": {
+    "file": "164-odds/weights/odds1/partner-15.bin",
+    "sha256": "46ae541ca8acfaaaa02a8122829ad7161307e9f55fccf73ee1026fabc107d743"
+  },
+  "out/study/odds1/partner-16.bin": {
+    "file": "164-odds/weights/odds1/partner-16.bin",
+    "sha256": "e12630302fe05706b9b90f8c42aff5ac294e7017110ac0e04238310117784b95"
+  },
+  "out/study/odds1/partner-19.bin": {
+    "file": "164-odds/weights/odds1/partner-19.bin",
+    "sha256": "c696f14de5e456e90e88d9cd26cfb13f4a27830aaac945f3993cf514b2e074ae"
+  },
+  "out/study/odds1/partner-20.bin": {
+    "file": "164-odds/weights/odds1/partner-20.bin",
+    "sha256": "c21362ce7ad55384e515f9fae1de684813e8b53e39cabce8c0e389658be062ab"
+  },
+  "out/study/odds1/partner-23.bin": {
+    "file": "164-odds/weights/odds1/partner-23.bin",
+    "sha256": "0056b8391edf1d5def7b9e806601157377112592d8ec0d0189256277fdcdb2fa"
+  },
+  "out/study/odds1/partner-3.bin": {
+    "file": "164-odds/weights/odds1/partner-3.bin",
+    "sha256": "548f35fffd026ffb51d1dd8e657b1886eeb022adfab57f7ed8afcd7d966aba3f"
+  },
+  "out/study/odds1/partner-7.bin": {
+    "file": "164-odds/weights/odds1/partner-7.bin",
+    "sha256": "66c9006804d61a081eca01ca8a31d0c92bfe6280dddd4328594cd9565af610e2"
+  },
+  "out/study/odds1/player-15.bin": {
+    "file": "164-odds/weights/odds1/player-15.bin",
+    "sha256": "371f2746d51c1798a8e5f4fc1a118f39b0dfc1fd87d36330d59899945369bb26"
+  },
+  "out/study/odds1/player-16.bin": {
+    "file": "164-odds/weights/odds1/player-16.bin",
+    "sha256": "558f42659a74d56e045556a34140665471830c37572093d1c5c2efed72a0c2eb"
+  },
+  "out/study/odds1/player-19.bin": {
+    "file": "164-odds/weights/odds1/player-19.bin",
+    "sha256": "7ff23ff6b590765de8c9c8f01d159371bea00486421ae37f94fbdae15c0b08d5"
+  },
+  "out/study/odds1/player-20.bin": {
+    "file": "164-odds/weights/odds1/player-20.bin",
+    "sha256": "4e9fd06b2656bd91a5f8cb8de29bd6fe1b09561d30095961d23e9303db5b74bd"
+  },
+  "out/study/odds1/player-23.bin": {
+    "file": "164-odds/weights/odds1/player-23.bin",
+    "sha256": "5c894a8ba6c6a8ddb449f0ca41521b5737d58eb2a2af27067c11913412b0dcd0"
+  },
+  "out/study/odds1/player-3.bin": {
+    "file": "164-odds/weights/odds1/player-3.bin",
+    "sha256": "67af7ac3098a20ca547ec4ee5b7c3a24325ed6a09a1ed063a1ee9f04dc0f10fd"
+  },
+  "out/study/odds1/player-7.bin": {
+    "file": "164-odds/weights/odds1/player-7.bin",
+    "sha256": "6adfad18f56821ad5dd2e8ca2dd8148492b556da0b0e58816977d6809e264f93"
+  },
+  "out/study/odds2/partner-15.bin": {
+    "file": "164-odds/weights/odds2/partner-15.bin",
+    "sha256": "e392f29abc12a346e1f38422ba82c62588f7bd7abc262052b6cf4ff394b3f241"
+  },
+  "out/study/odds2/partner-16.bin": {
+    "file": "164-odds/weights/odds2/partner-16.bin",
+    "sha256": "917632833b6795d5ee75c0e45beee4c7cf90dfde8a24853e6af5b364f53c305a"
+  },
+  "out/study/odds2/partner-19.bin": {
+    "file": "164-odds/weights/odds2/partner-19.bin",
+    "sha256": "7157fe959aff184758cf2c34d7969e5d4b5780ef79ff13e3e41f17bd4be9a567"
+  },
+  "out/study/odds2/partner-20.bin": {
+    "file": "164-odds/weights/odds2/partner-20.bin",
+    "sha256": "05321d10915362134e5c9f9e3ad1b2dd52893ad6bf53cdcc4f9c2f0a15161092"
+  },
+  "out/study/odds2/partner-3.bin": {
+    "file": "164-odds/weights/odds2/partner-3.bin",
+    "sha256": "72e730ed6c83ed0c00a07ca27198879e12c8ab8d6500c09d61d38e655b65a0d9"
+  },
+  "out/study/odds2/partner-7.bin": {
+    "file": "164-odds/weights/odds2/partner-7.bin",
+    "sha256": "3a37067ea5804bdc6c73ae39c87caa6802bab39efedd52885da421a42255f8cf"
+  },
+  "out/study/odds2/player-15.bin": {
+    "file": "164-odds/weights/odds2/player-15.bin",
+    "sha256": "5a0aba65fb7eec032c93597fb6c55d8a2e93dd45788c1b3f32f487bb296cdeb8"
+  },
+  "out/study/odds2/player-16.bin": {
+    "file": "164-odds/weights/odds2/player-16.bin",
+    "sha256": "5babf5a18b801f12b9589ccdc5322fb9931c7b1a7cf3d01bfcde38ddce86e393"
+  },
+  "out/study/odds2/player-19.bin": {
+    "file": "164-odds/weights/odds2/player-19.bin",
+    "sha256": "41db6b196f6a1aab5edc4d3bb081f19a0d5bd86e094d19ee82e3aee67a5b6790"
+  },
+  "out/study/odds2/player-20.bin": {
+    "file": "164-odds/weights/odds2/player-20.bin",
+    "sha256": "9a20e0319d0eb682b019414219244e747873ea9a35cf4de5b1548dd4628f71df"
+  },
+  "out/study/odds2/player-3.bin": {
+    "file": "164-odds/weights/odds2/player-3.bin",
+    "sha256": "1b54e2db43565c52fc5819bd9b6f79c80df35c929ca708774e85f9e0ff7c4045"
+  },
+  "out/study/odds2/player-7.bin": {
+    "file": "164-odds/weights/odds2/player-7.bin",
+    "sha256": "e3d4d2ea9c602e7562852467cf7bb43c42b96b259b45ea0280a7be68ad8fce80"
+  },
+  "out/study/room2/player-12500.bin": {
+    "file": "85-training/weights/room2/player-12500.bin",
+    "sha256": "d86ab75058d19be373e01e1a9d9e3490b4c08c9ea1b3e36020c9e70b217c7dd0"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  }
+}

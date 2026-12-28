@@ -1,0 +1,11 @@
+{
+  "base": "screen-a/vs16000n3",
+  "challenger": "screen-d/owe2w11s0p500",
+  "source": "c351a9dacb16c4415d23da30630f65ff3fb9fe9a950cea6703b476d842f55e7c",
+  "test": "1784753d2c82a33c521e7be1e1bcf1d1d6ead034106c2b1887a62b91c3fcf083",
+  "inputs": "d40a2af09d7a56da505fae6b8163e7bf67179afe4ea3d48a4e5d68481065233e",
+  "exe": "09e3ab79cbaf20bb0155760ccbbe54230e6a65fa356782ed7bf5dc8d44eb48f1",
+  "changed": 365,
+  "comparison": "win",
+  "data": "2592c15e3d6435bc1f6b569fa62c931748d1132a8f831f4122c99a9853da4972"
+}

@@ -1,0 +1,43 @@
+{
+  "options": {
+    "out": "out\\study\\mirror3",
+    "primary": "out\\study\\room2\\player-12500.pt",
+    "partner": "out\\study\\vision1\\player-16000.pt",
+    "height": "out\\study\\hs1\\height-24.pt",
+    "decks": "out\\study\\surf-train.bin",
+    "test": "out\\study\\surf-test.bin",
+    "prior": true,
+    "iterations": 1400,
+    "log": 10,
+    "save": 100,
+    "batch": 512,
+    "limit": 32768,
+    "check": 2048,
+    "passes": 2,
+    "width": 64,
+    "margin": 3.0,
+    "ridge": 0.003,
+    "sigma": 0.35,
+    "decay": 0.65,
+    "rate": 0.018,
+    "shrink": 0.002,
+    "bound": 0.5,
+    "mix": 0.0,
+    "seed": 267122026
+  },
+  "torch": "2.8.0+cu128",
+  "inputs": {
+    "out\\study\\room2\\player-12500.pt": "ffb9b0860e22de191cedb79388ca1173f08923604421161d747f00b439411ac5",
+    "out\\study\\vision1\\player-16000.pt": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+    "out\\study\\hs1\\height-24.pt": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8"
+  },
+  "code": {
+    "mirror.py": "1e4064fa6ba67dba82c2b8d36f37e5b6068913e3556a231a148d5d0f29b8ae0b",
+    "ppo.py": "f79e971f893816d80812b9300901e6435b4feef9bc62f2fe72c8241c25f2a44e",
+    "height.py": "f0284d1f2f16ca8f1f236bb5437b763e6dae4f0c39d97dd127b2468761798b32",
+    "cuda.py": "3697e338953a8389b85d3ab4c392d85582492c075901ae4b622a0643531fe095",
+    "paired_returns.py": "a1fe59b5050e2b0b2a429b5b0971ef616273e4a90dd6924f06de0037ebacdf49",
+    "partnership.py": "54a5b5205640619f399aa11f55bd25d82f145c076ea1399c49697054e5f575bb",
+    "export.py": "0fcd9caf3cb7bcbb9bea3ed13d83fe3f7d047278f1ba5a805ab0a83f4af821f7"
+  }
+}

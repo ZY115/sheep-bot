@@ -1,0 +1,58 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/student5/player-12.bin": {
+    "file": "22-tempo/weights/student5/player-12.bin",
+    "sha256": "309496e7fa55c8c94c47c4eca5fc6868648b762cd54221ef26d736a685e828e2"
+  },
+  "out/study/student5/player-16.bin": {
+    "file": "22-tempo/weights/student5/player-16.bin",
+    "sha256": "7bcbfe4e19117543af3e2cd2c7a3025171354c0922a70800a2824856de8c59e6"
+  },
+  "out/study/vision1/player-10000.bin": {
+    "file": "22-tempo/weights/vision1/player-10000.bin",
+    "sha256": "dd305e06b54bc9316667559dd49944458afbd4f058f344c9b782096f00ec7271"
+  },
+  "out/study/vision1/player-10500.bin": {
+    "file": "22-tempo/weights/vision1/player-10500.bin",
+    "sha256": "4307e8957aa9fa26d3bbd97e8c263edc6140a8957d8630cf323b107d846683c4"
+  },
+  "out/study/vision1/player-11000.bin": {
+    "file": "22-tempo/weights/vision1/player-11000.bin",
+    "sha256": "6d88504136d85e70713d420729f3cb380a2f87e65bd9ea443f226405700eabcd"
+  },
+  "out/study/vision1/player-4500.bin": {
+    "file": "17-limits/weights/vision1/player-4500.bin",
+    "sha256": "57170bec821f25431a58a6dbbc85bcacd4e538f34f668e67c58ef6b5fc9ec1f3"
+  },
+  "out/study/vision1/player-9500.bin": {
+    "file": "22-tempo/weights/vision1/player-9500.bin",
+    "sha256": "b6f1036ffe2ada68c9a16a1a33038d0eab70de1243eaa419c7d04d9946e9fedf"
+  },
+  "out/study/vision2/player-7000.bin": {
+    "file": "22-tempo/weights/vision2/player-7000.bin",
+    "sha256": "ff8289ae28adfa11265141827769953e29981fcb9ce225a7f4bc2d7b076ee86f"
+  },
+  "out/study/vision2/player-7500.bin": {
+    "file": "22-tempo/weights/vision2/player-7500.bin",
+    "sha256": "e79602ab573f02b9d93931b6cf04b803a1bd20fbf5e848b0d1aaa8431b666aac"
+  },
+  "out/study/vision2/player-8000.bin": {
+    "file": "22-tempo/weights/vision2/player-8000.bin",
+    "sha256": "f317e47586fb5e6559d9d45b68f2ad568a42698a0d8ba4bc1a9b5d3eec450723"
+  },
+  "out/study/vision2/player-8500.bin": {
+    "file": "22-tempo/weights/vision2/player-8500.bin",
+    "sha256": "4a4b61d79594e149f0cb276879bfc859c5005296ecd12dc480fe1e1fcdf2e6bb"
+  },
+  "out/study/vision2/player-9000.bin": {
+    "file": "22-tempo/weights/vision2/player-9000.bin",
+    "sha256": "3e6f3aab6d3153f7eff83ccad540174f8a98f8b60056ebae35a72cd62ae7cea0"
+  },
+  "out/study/vision2/player-9500.bin": {
+    "file": "22-tempo/weights/vision2/player-9500.bin",
+    "sha256": "408e5b12cb530a860494362600430eac713f026e7ed09a6e7409d4d4b9b1dfe1"
+  }
+}

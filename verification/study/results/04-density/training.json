@@ -1,0 +1,145 @@
+{
+  "args": {
+    "out": "out\\study\\density1",
+    "train": "out\\study\\face-train",
+    "test": "out\\study\\face-test",
+    "init": null,
+    "seed": 1423209,
+    "epochs": 10,
+    "batch": 8192,
+    "lr": 0.003
+  },
+  "version": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "history": [
+    {
+      "epoch": 0,
+      "metrics": [
+        2.6951205,
+        0.0699931,
+        0.9363745,
+        0.0398061
+      ],
+      "seconds": 20.38,
+      "sha": "37c755a6ca6b67b44757398726043b14718f13b33b5c590874970a181f1aa263"
+    },
+    {
+      "epoch": 1,
+      "metrics": [
+        2.3953725,
+        0.1538504,
+        0.8914859,
+        0.0398061
+      ],
+      "seconds": 32.0,
+      "sha": "fde1e52a447b73192f0721144401e68f66b60b9d0870ed7ad3e63cb2c3cacb4e"
+    },
+    {
+      "epoch": 2,
+      "metrics": [
+        2.3887828,
+        0.1552283,
+        0.8902772,
+        0.0398061
+      ],
+      "seconds": 43.28,
+      "sha": "acf5924175d0a8c760860243c82c5cc9845cc1cb9f0903b4b6dc399e65762e80"
+    },
+    {
+      "epoch": 3,
+      "metrics": [
+        2.3868505,
+        0.1550203,
+        0.8899376,
+        0.0398061
+      ],
+      "seconds": 54.53,
+      "sha": "f1711558f110c06ae3dd9518091779ffbf68a54877d0195602346a1fac393e5f"
+    },
+    {
+      "epoch": 4,
+      "metrics": [
+        2.3858348,
+        0.1545895,
+        0.8898104,
+        0.0398061
+      ],
+      "seconds": 66.14,
+      "sha": "1b6cfe2e6aeb1c89a99fb7ebdf8017a3b9b63abf366623ec91783af375185eeb"
+    },
+    {
+      "epoch": 5,
+      "metrics": [
+        2.3843758,
+        0.1545932,
+        0.8896004,
+        0.0398061
+      ],
+      "seconds": 77.47,
+      "sha": "9b894896f8a5d707065e8bd3e28829fbc088a6cbf8ba800807ee19e3b9d46cee"
+    },
+    {
+      "epoch": 6,
+      "metrics": [
+        2.3840115,
+        0.1551429,
+        0.8894585,
+        0.0398061
+      ],
+      "seconds": 88.75,
+      "sha": "2582ff897ef37b49ca0347170428cee507dcdbae95605463175f97eb418ac6a9"
+    },
+    {
+      "epoch": 7,
+      "metrics": [
+        2.3832379,
+        0.155414,
+        0.8894318,
+        0.0398061
+      ],
+      "seconds": 100.0,
+      "sha": "4d3946881276fe87aa4e9b0e1a5b84a2810de6e3abfe5b05135889f29d0562a1"
+    },
+    {
+      "epoch": 8,
+      "metrics": [
+        2.3822138,
+        0.1559117,
+        0.8892779,
+        0.0398061
+      ],
+      "seconds": 111.31,
+      "sha": "3352e74b266ea813bb561ef7c7c30c24fc7d8c62dbbcdb9c26932f7581d37c4f"
+    },
+    {
+      "epoch": 9,
+      "metrics": [
+        2.381078,
+        0.1560305,
+        0.8891436,
+        0.0398061
+      ],
+      "seconds": 122.64,
+      "sha": "c87fca93bffec394085593e181c40f1a4d044c333729e3711a15969dbca5cd8a"
+    },
+    {
+      "epoch": 10,
+      "metrics": [
+        2.3807357,
+        0.1558931,
+        0.8890446,
+        0.0398061
+      ],
+      "seconds": 133.97,
+      "sha": "b6ffc936cf7224321acc7275fa0f55c9fd6803cd5d6c2009519780ebaea5239a"
+    }
+  ],
+  "samples": 21572329,
+  "held": 269255,
+  "fields": [
+    "nll",
+    "accuracy",
+    "brier",
+    "unknown"
+  ]
+}

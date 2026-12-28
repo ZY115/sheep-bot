@@ -1,0 +1,42 @@
+{
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/student1/player-16.bin": {
+    "file": "08-observation/weights/student1/player-16.bin",
+    "sha256": "6d53bc70feb863050aceb1991efc6af487181445006eff65d64a22213dc5824a"
+  },
+  "out/study/student2/player-16.bin": {
+    "file": "11-depth/weights/student2/player-16.bin",
+    "sha256": "b14ad188c947580b3c3fde94ef0d6ffa4dbb0c5b63225f572b7f61eb2df7ec27"
+  },
+  "out/study/student3/player-10.bin": {
+    "file": "14-surface/weights/student3/player-10.bin",
+    "sha256": "b403f26e45c3c5042ad1c25410a7557ddd5d4215da9ffe05a9961ce3ac173dd5"
+  },
+  "out/study/student3/player-12.bin": {
+    "file": "14-surface/weights/student3/player-12.bin",
+    "sha256": "58b95060ee3ec89d65f1586cacd291e250ef7a1465c0d177b548950ed637643f"
+  },
+  "out/study/student3/player-16.bin": {
+    "file": "14-surface/weights/student3/player-16.bin",
+    "sha256": "65985416de1f9fb8941dd9801d377042dfc6f9ef04181018230e2d6865cd76be"
+  },
+  "out/study/student3/player-2.bin": {
+    "file": "14-surface/weights/student3/player-2.bin",
+    "sha256": "fd738e14cf180ffee59be57a414a6833a432deb5a1200bfe92c2f3bf30d0ef8f"
+  },
+  "out/study/student3/player-8.bin": {
+    "file": "14-surface/weights/student3/player-8.bin",
+    "sha256": "2aa762ce830a0de68dc7e181af858308a3667f12dcec97e373775779961d5729"
+  },
+  "out/study/vision1/player-3000.bin": {
+    "file": "14-surface/weights/vision1/player-3000.bin",
+    "sha256": "5105722ae11160b49ef6051da85e5496f5e5b9b07d7356a143b449c650c7f759"
+  },
+  "out/study/vision2/player-2000.bin": {
+    "file": "14-surface/weights/vision2/player-2000.bin",
+    "sha256": "34bd0d5e78f8ba18176fd9ec0b08a023c8e6511a48e21822493120ad3b9c592a"
+  }
+}

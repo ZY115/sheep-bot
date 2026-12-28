@@ -1,0 +1,15 @@
+{
+  "model": "tree4",
+  "rounds": 245,
+  "depth": 4,
+  "sha": "afdb198ecf092a09f0056967f1e6b3639e4f6570cf6d957c02eace1e47ebf5db",
+  "exe": "367e46ded7d1c0dfa73b3f4c81e689a0974cfa40743bcfc3e25aa967f9c5e3c4",
+  "check": 5377,
+  "extra": 8192,
+  "synthetic": 4096,
+  "n": 17665,
+  "rounded": 11305600,
+  "max_error": 0.0,
+  "thresholds": 12,
+  "changed": 0
+}

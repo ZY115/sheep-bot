@@ -1,0 +1,23 @@
+{
+  "games": 192,
+  "sensor": 0,
+  "stride": 5,
+  "wins": 99,
+  "steps": 38070,
+  "columns": 224,
+  "capacity": true,
+  "supply": false,
+  "states": 7396,
+  "actions": 154177,
+  "changed": 0,
+  "max_gap": 0.0,
+  "max_error": 5.340576171875e-05,
+  "p99_error": 2.288818359375e-05,
+  "source": "8783406fa920e5802697079d59ed38866abd7b98ad97c5dc40ee4eff0b2fa593",
+  "weights": "4bdc7813d4563295110432621b29315e05870ed1aa1ddce6221685026983cf7d",
+  "decks": "05815e580d3004fefdbd4cb28ff62ba5f2bb3859767cdaa6a667243bf8a92ae2",
+  "height": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+  "exe": "5ef89e09cd816671ba70e3bf2210b9e7a2121e003b11477c099a2495c4e26095",
+  "partner": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04",
+  "router": "e421a29d572765d59375caed2759f7e11e7e0bd74b8dd9c761a5cc5fe9cebd8c"
+}

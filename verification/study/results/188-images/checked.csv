@@ -1,0 +1,5 @@
+case,name,policy,seed,left,drop,device,result,steps,accepted,remaining,bar,corrections,synchronized,clicks,misses,frames,requests,searches,path,minimum_area,verified,search_at,observations,relations,errors,changed,gained,lost,remaining_errors,first_difference,policy_control,policy_difference
+0,sam82dnormalm0/relay2e500p,relay2e500p,0,30.8,0.0,playing,Lost,177,177,57,6,0,True,177,0,1485,134,0,69089d836bb454d8188e5f46bcd13d977c7fcfd961eb743c32442f34fc606b97,1,1,,133,559,0,0,0,0,0,,sam82dnormalm0/relay2e500p,
+1,sam82dmissm0/relay2e500p,relay2e500p,0,30.8,0.03,playing,Lost,177,177,57,6,0,True,183,6,2780,135,0,d67fa57a0a91f5f75ad2134cb63a9f219b010e54f579d0eb63537b45f402f6ad,1,1,,134,565,0,0,0,0,0,129,sam82dnormalm0/relay2e500p,129
+2,sam82dshiftm0/relay2e500p,relay2e500p,21,27.4,0.03,playing,Lost,177,177,57,6,0,True,184,7,2652,135,0,2ceca3881232ad07813f4aa6a977f62742c16fc07996c26b05d3c80310c9444d,1,1,,134,562,0,0,0,0,0,11,sam82dnormalm0/relay2e500p,11
+3,sam82dlatem0/relay2e500p,relay2e500p,96,30.8,0.03,playing,Lost,177,177,57,6,0,True,182,5,3443,134,0,69089d836bb454d8188e5f46bcd13d977c7fcfd961eb743c32442f34fc606b97,1,1,,134,560,0,0,0,0,0,,sam82dnormalm0/relay2e500p,

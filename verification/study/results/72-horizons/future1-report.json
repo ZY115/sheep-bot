@@ -1,0 +1,1136 @@
+[
+  {
+    "epoch": 1,
+    "loss": [
+      0.1363300383090973,
+      0.04983695223927498,
+      0.08760886639356613,
+      0.08606225252151489,
+      0.6933345198631287
+    ],
+    "fit": 1.3627701,
+    "scores": {
+      "terminal-0": {
+        "use": 4243,
+        "gain": 3,
+        "loss": 5,
+        "net": -2,
+        "cluster95": 5.5
+      },
+      "terminal-0.01": {
+        "use": 9,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.03": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.06": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.12": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "short-0": {
+        "use": 38420,
+        "gain": 600,
+        "loss": 671,
+        "net": -71,
+        "cluster95": 108.9
+      },
+      "short-0.01": {
+        "use": 14217,
+        "gain": 248,
+        "loss": 293,
+        "net": -45,
+        "cluster95": 57.8
+      },
+      "short-0.03": {
+        "use": 10118,
+        "gain": 176,
+        "loss": 205,
+        "net": -29,
+        "cluster95": 45.4
+      },
+      "short-0.06": {
+        "use": 7219,
+        "gain": 126,
+        "loss": 150,
+        "net": -24,
+        "cluster95": 38.2
+      },
+      "short-0.12": {
+        "use": 4663,
+        "gain": 87,
+        "loss": 88,
+        "net": -1,
+        "cluster95": 28.7
+      },
+      "long-0": {
+        "use": 6607,
+        "gain": 28,
+        "loss": 32,
+        "net": -4,
+        "cluster95": 15.9
+      },
+      "long-0.01": {
+        "use": 1118,
+        "gain": 10,
+        "loss": 16,
+        "net": -6,
+        "cluster95": 10.0
+      },
+      "long-0.03": {
+        "use": 557,
+        "gain": 3,
+        "loss": 5,
+        "net": -2,
+        "cluster95": 5.5
+      },
+      "long-0.06": {
+        "use": 213,
+        "gain": 0,
+        "loss": 1,
+        "net": -1,
+        "cluster95": 2.0
+      },
+      "long-0.12": {
+        "use": 42,
+        "gain": 0,
+        "loss": 1,
+        "net": -1,
+        "cluster95": 2.0
+      },
+      "blend-0": {
+        "use": 12677,
+        "gain": 112,
+        "loss": 127,
+        "net": -15,
+        "cluster95": 34.2
+      },
+      "blend-0.01": {
+        "use": 6634,
+        "gain": 81,
+        "loss": 94,
+        "net": -13,
+        "cluster95": 28.7
+      },
+      "blend-0.03": {
+        "use": 4002,
+        "gain": 63,
+        "loss": 69,
+        "net": -6,
+        "cluster95": 24.8
+      },
+      "blend-0.06": {
+        "use": 3044,
+        "gain": 49,
+        "loss": 52,
+        "net": -3,
+        "cluster95": 20.8
+      },
+      "blend-0.12": {
+        "use": 202,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "odds-0": {
+        "use": 4243,
+        "gain": 3,
+        "loss": 5,
+        "net": -2,
+        "cluster95": 5.5
+      },
+      "odds-0.01": {
+        "use": 3561,
+        "gain": 2,
+        "loss": 3,
+        "net": -1,
+        "cluster95": 4.4
+      },
+      "odds-0.03": {
+        "use": 2542,
+        "gain": 1,
+        "loss": 0,
+        "net": 1,
+        "cluster95": 2.0
+      },
+      "odds-0.06": {
+        "use": 1582,
+        "gain": 1,
+        "loss": 0,
+        "net": 1,
+        "cluster95": 2.0
+      },
+      "odds-0.12": {
+        "use": 504,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      }
+    },
+    "sha": "381405ccb73fc908ea4acf50a7894dad7508bb82c30dd2145cc83ccf673cb928"
+  },
+  {
+    "epoch": 2,
+    "loss": [
+      0.1085030660033226,
+      0.05637607350945473,
+      0.09222505241632462,
+      0.08323387801647186,
+      0.7250053882598877
+    ],
+    "fit": 1.061866,
+    "scores": {
+      "terminal-0": {
+        "use": 34582,
+        "gain": 428,
+        "loss": 493,
+        "net": -65,
+        "cluster95": 86.6
+      },
+      "terminal-0.01": {
+        "use": 24505,
+        "gain": 408,
+        "loss": 460,
+        "net": -52,
+        "cluster95": 84.2
+      },
+      "terminal-0.03": {
+        "use": 13975,
+        "gain": 318,
+        "loss": 359,
+        "net": -41,
+        "cluster95": 69.7
+      },
+      "terminal-0.06": {
+        "use": 3919,
+        "gain": 143,
+        "loss": 147,
+        "net": -4,
+        "cluster95": 42.0
+      },
+      "terminal-0.12": {
+        "use": 92,
+        "gain": 5,
+        "loss": 4,
+        "net": 1,
+        "cluster95": 5.9
+      },
+      "short-0": {
+        "use": 32200,
+        "gain": 503,
+        "loss": 548,
+        "net": -45,
+        "cluster95": 93.8
+      },
+      "short-0.01": {
+        "use": 9218,
+        "gain": 159,
+        "loss": 201,
+        "net": -42,
+        "cluster95": 43.8
+      },
+      "short-0.03": {
+        "use": 6863,
+        "gain": 119,
+        "loss": 143,
+        "net": -24,
+        "cluster95": 35.9
+      },
+      "short-0.06": {
+        "use": 5403,
+        "gain": 99,
+        "loss": 111,
+        "net": -12,
+        "cluster95": 31.5
+      },
+      "short-0.12": {
+        "use": 4232,
+        "gain": 77,
+        "loss": 85,
+        "net": -8,
+        "cluster95": 27.2
+      },
+      "long-0": {
+        "use": 36291,
+        "gain": 451,
+        "loss": 522,
+        "net": -71,
+        "cluster95": 88.4
+      },
+      "long-0.01": {
+        "use": 15412,
+        "gain": 336,
+        "loss": 384,
+        "net": -48,
+        "cluster95": 71.7
+      },
+      "long-0.03": {
+        "use": 1341,
+        "gain": 49,
+        "loss": 53,
+        "net": -4,
+        "cluster95": 22.3
+      },
+      "long-0.06": {
+        "use": 288,
+        "gain": 2,
+        "loss": 4,
+        "net": -2,
+        "cluster95": 4.8
+      },
+      "long-0.12": {
+        "use": 97,
+        "gain": 0,
+        "loss": 1,
+        "net": -1,
+        "cluster95": 2.0
+      },
+      "blend-0": {
+        "use": 36963,
+        "gain": 488,
+        "loss": 559,
+        "net": -71,
+        "cluster95": 93.0
+      },
+      "blend-0.01": {
+        "use": 24479,
+        "gain": 451,
+        "loss": 511,
+        "net": -60,
+        "cluster95": 87.9
+      },
+      "blend-0.03": {
+        "use": 8347,
+        "gain": 226,
+        "loss": 238,
+        "net": -12,
+        "cluster95": 55.4
+      },
+      "blend-0.06": {
+        "use": 3594,
+        "gain": 66,
+        "loss": 74,
+        "net": -8,
+        "cluster95": 25.3
+      },
+      "blend-0.12": {
+        "use": 1274,
+        "gain": 5,
+        "loss": 9,
+        "net": -4,
+        "cluster95": 7.3
+      },
+      "odds-0": {
+        "use": 34582,
+        "gain": 365,
+        "loss": 387,
+        "net": -22,
+        "cluster95": 75.3
+      },
+      "odds-0.01": {
+        "use": 33729,
+        "gain": 356,
+        "loss": 374,
+        "net": -18,
+        "cluster95": 74.2
+      },
+      "odds-0.03": {
+        "use": 31901,
+        "gain": 326,
+        "loss": 326,
+        "net": 0,
+        "cluster95": 68.0
+      },
+      "odds-0.06": {
+        "use": 28430,
+        "gain": 268,
+        "loss": 248,
+        "net": 20,
+        "cluster95": 58.2
+      },
+      "odds-0.12": {
+        "use": 18983,
+        "gain": 148,
+        "loss": 126,
+        "net": 22,
+        "cluster95": 39.5
+      }
+    },
+    "sha": "e46de4c9acd878298b4257c5f8469893923d5d59bb444d782690e7449328004d"
+  },
+  {
+    "epoch": 3,
+    "loss": [
+      0.08139055967330933,
+      0.053524985909461975,
+      0.0791643038392067,
+      0.07132326066493988,
+      0.7009409666061401
+    ],
+    "fit": 1.0316055,
+    "scores": {
+      "terminal-0": {
+        "use": 7117,
+        "gain": 11,
+        "loss": 7,
+        "net": 4,
+        "cluster95": 8.3
+      },
+      "terminal-0.01": {
+        "use": 2,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.03": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.06": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "terminal-0.12": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "short-0": {
+        "use": 26146,
+        "gain": 449,
+        "loss": 459,
+        "net": -10,
+        "cluster95": 85.5
+      },
+      "short-0.01": {
+        "use": 5603,
+        "gain": 119,
+        "loss": 127,
+        "net": -8,
+        "cluster95": 35.0
+      },
+      "short-0.03": {
+        "use": 4385,
+        "gain": 90,
+        "loss": 92,
+        "net": -2,
+        "cluster95": 29.2
+      },
+      "short-0.06": {
+        "use": 3873,
+        "gain": 78,
+        "loss": 79,
+        "net": -1,
+        "cluster95": 26.7
+      },
+      "short-0.12": {
+        "use": 3535,
+        "gain": 72,
+        "loss": 73,
+        "net": -1,
+        "cluster95": 25.5
+      },
+      "long-0": {
+        "use": 8391,
+        "gain": 21,
+        "loss": 20,
+        "net": 1,
+        "cluster95": 12.6
+      },
+      "long-0.01": {
+        "use": 564,
+        "gain": 6,
+        "loss": 10,
+        "net": -4,
+        "cluster95": 7.8
+      },
+      "long-0.03": {
+        "use": 303,
+        "gain": 3,
+        "loss": 5,
+        "net": -2,
+        "cluster95": 5.5
+      },
+      "long-0.06": {
+        "use": 169,
+        "gain": 0,
+        "loss": 1,
+        "net": -1,
+        "cluster95": 2.0
+      },
+      "long-0.12": {
+        "use": 24,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "blend-0": {
+        "use": 10353,
+        "gain": 72,
+        "loss": 75,
+        "net": -3,
+        "cluster95": 25.9
+      },
+      "blend-0.01": {
+        "use": 3587,
+        "gain": 59,
+        "loss": 67,
+        "net": -8,
+        "cluster95": 24.0
+      },
+      "blend-0.03": {
+        "use": 3341,
+        "gain": 58,
+        "loss": 63,
+        "net": -5,
+        "cluster95": 23.6
+      },
+      "blend-0.06": {
+        "use": 3044,
+        "gain": 46,
+        "loss": 49,
+        "net": -3,
+        "cluster95": 19.9
+      },
+      "blend-0.12": {
+        "use": 982,
+        "gain": 1,
+        "loss": 1,
+        "net": 0,
+        "cluster95": 2.8
+      },
+      "odds-0": {
+        "use": 7117,
+        "gain": 9,
+        "loss": 7,
+        "net": 2,
+        "cluster95": 7.8
+      },
+      "odds-0.01": {
+        "use": 6299,
+        "gain": 2,
+        "loss": 5,
+        "net": -3,
+        "cluster95": 5.2
+      },
+      "odds-0.03": {
+        "use": 4808,
+        "gain": 0,
+        "loss": 2,
+        "net": -2,
+        "cluster95": 2.8
+      },
+      "odds-0.06": {
+        "use": 2885,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "odds-0.12": {
+        "use": 699,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      }
+    },
+    "sha": "08b37228e658cef2f401eb0d804d5bca779b5a8eba694913aeabf53fc680981e"
+  },
+  {
+    "epoch": 4,
+    "loss": [
+      0.08123700320720673,
+      0.05099309980869293,
+      0.08310176432132721,
+      0.07265654951334,
+      0.7035145163536072
+    ],
+    "fit": 1.0170143,
+    "scores": {
+      "terminal-0": {
+        "use": 33806,
+        "gain": 389,
+        "loss": 409,
+        "net": -20,
+        "cluster95": 81.2
+      },
+      "terminal-0.01": {
+        "use": 14614,
+        "gain": 303,
+        "loss": 310,
+        "net": -7,
+        "cluster95": 67.9
+      },
+      "terminal-0.03": {
+        "use": 3780,
+        "gain": 132,
+        "loss": 125,
+        "net": 7,
+        "cluster95": 40.1
+      },
+      "terminal-0.06": {
+        "use": 536,
+        "gain": 21,
+        "loss": 21,
+        "net": 0,
+        "cluster95": 14.1
+      },
+      "terminal-0.12": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "short-0": {
+        "use": 28376,
+        "gain": 525,
+        "loss": 557,
+        "net": -32,
+        "cluster95": 97.4
+      },
+      "short-0.01": {
+        "use": 6616,
+        "gain": 133,
+        "loss": 153,
+        "net": -20,
+        "cluster95": 38.3
+      },
+      "short-0.03": {
+        "use": 5042,
+        "gain": 103,
+        "loss": 109,
+        "net": -6,
+        "cluster95": 32.4
+      },
+      "short-0.06": {
+        "use": 4268,
+        "gain": 87,
+        "loss": 87,
+        "net": 0,
+        "cluster95": 28.3
+      },
+      "short-0.12": {
+        "use": 3781,
+        "gain": 76,
+        "loss": 78,
+        "net": -2,
+        "cluster95": 26.6
+      },
+      "long-0": {
+        "use": 35788,
+        "gain": 420,
+        "loss": 436,
+        "net": -16,
+        "cluster95": 83.6
+      },
+      "long-0.01": {
+        "use": 4878,
+        "gain": 148,
+        "loss": 142,
+        "net": 6,
+        "cluster95": 42.1
+      },
+      "long-0.03": {
+        "use": 609,
+        "gain": 8,
+        "loss": 10,
+        "net": -2,
+        "cluster95": 8.3
+      },
+      "long-0.06": {
+        "use": 313,
+        "gain": 1,
+        "loss": 3,
+        "net": -2,
+        "cluster95": 3.9
+      },
+      "long-0.12": {
+        "use": 128,
+        "gain": 0,
+        "loss": 1,
+        "net": -1,
+        "cluster95": 2.0
+      },
+      "blend-0": {
+        "use": 35070,
+        "gain": 429,
+        "loss": 464,
+        "net": -35,
+        "cluster95": 86.7
+      },
+      "blend-0.01": {
+        "use": 11591,
+        "gain": 285,
+        "loss": 273,
+        "net": 12,
+        "cluster95": 62.4
+      },
+      "blend-0.03": {
+        "use": 4209,
+        "gain": 90,
+        "loss": 93,
+        "net": -3,
+        "cluster95": 30.3
+      },
+      "blend-0.06": {
+        "use": 3416,
+        "gain": 64,
+        "loss": 68,
+        "net": -4,
+        "cluster95": 25.1
+      },
+      "blend-0.12": {
+        "use": 2549,
+        "gain": 35,
+        "loss": 41,
+        "net": -6,
+        "cluster95": 18.6
+      },
+      "odds-0": {
+        "use": 33806,
+        "gain": 351,
+        "loss": 340,
+        "net": 11,
+        "cluster95": 72.1
+      },
+      "odds-0.01": {
+        "use": 31878,
+        "gain": 317,
+        "loss": 302,
+        "net": 15,
+        "cluster95": 66.9
+      },
+      "odds-0.03": {
+        "use": 27317,
+        "gain": 240,
+        "loss": 215,
+        "net": 25,
+        "cluster95": 54.6
+      },
+      "odds-0.06": {
+        "use": 18801,
+        "gain": 127,
+        "loss": 104,
+        "net": 23,
+        "cluster95": 36.3
+      },
+      "odds-0.12": {
+        "use": 6573,
+        "gain": 18,
+        "loss": 10,
+        "net": 8,
+        "cluster95": 10.7
+      }
+    },
+    "sha": "df9351c9053be98495a03b5b81edbc7ee31c910fdb0fd282006bd06b4259bc6e"
+  },
+  {
+    "epoch": 5,
+    "loss": [
+      0.08466663211584091,
+      0.0458817258477211,
+      0.07493451237678528,
+      0.06996693462133408,
+      0.664330780506134
+    ],
+    "fit": 1.001038,
+    "scores": {
+      "terminal-0": {
+        "use": 36547,
+        "gain": 567,
+        "loss": 587,
+        "net": -20,
+        "cluster95": 104.2
+      },
+      "terminal-0.01": {
+        "use": 11800,
+        "gain": 413,
+        "loss": 395,
+        "net": 18,
+        "cluster95": 86.0
+      },
+      "terminal-0.03": {
+        "use": 4007,
+        "gain": 233,
+        "loss": 227,
+        "net": 6,
+        "cluster95": 63.6
+      },
+      "terminal-0.06": {
+        "use": 1537,
+        "gain": 110,
+        "loss": 111,
+        "net": -1,
+        "cluster95": 43.0
+      },
+      "terminal-0.12": {
+        "use": 127,
+        "gain": 5,
+        "loss": 10,
+        "net": -5,
+        "cluster95": 8.1
+      },
+      "short-0": {
+        "use": 27000,
+        "gain": 510,
+        "loss": 552,
+        "net": -42,
+        "cluster95": 96.4
+      },
+      "short-0.01": {
+        "use": 6110,
+        "gain": 125,
+        "loss": 140,
+        "net": -15,
+        "cluster95": 36.7
+      },
+      "short-0.03": {
+        "use": 4837,
+        "gain": 100,
+        "loss": 106,
+        "net": -6,
+        "cluster95": 31.7
+      },
+      "short-0.06": {
+        "use": 4234,
+        "gain": 84,
+        "loss": 91,
+        "net": -7,
+        "cluster95": 28.3
+      },
+      "short-0.12": {
+        "use": 3764,
+        "gain": 74,
+        "loss": 83,
+        "net": -9,
+        "cluster95": 26.8
+      },
+      "long-0": {
+        "use": 37374,
+        "gain": 578,
+        "loss": 597,
+        "net": -19,
+        "cluster95": 104.1
+      },
+      "long-0.01": {
+        "use": 5371,
+        "gain": 259,
+        "loss": 244,
+        "net": 15,
+        "cluster95": 65.1
+      },
+      "long-0.03": {
+        "use": 1136,
+        "gain": 37,
+        "loss": 52,
+        "net": -15,
+        "cluster95": 23.4
+      },
+      "long-0.06": {
+        "use": 325,
+        "gain": 3,
+        "loss": 2,
+        "net": 1,
+        "cluster95": 4.4
+      },
+      "long-0.12": {
+        "use": 115,
+        "gain": 1,
+        "loss": 0,
+        "net": 1,
+        "cluster95": 2.0
+      },
+      "blend-0": {
+        "use": 34718,
+        "gain": 570,
+        "loss": 574,
+        "net": -4,
+        "cluster95": 103.4
+      },
+      "blend-0.01": {
+        "use": 9651,
+        "gain": 348,
+        "loss": 336,
+        "net": 12,
+        "cluster95": 76.8
+      },
+      "blend-0.03": {
+        "use": 5127,
+        "gain": 170,
+        "loss": 171,
+        "net": -1,
+        "cluster95": 49.7
+      },
+      "blend-0.06": {
+        "use": 3611,
+        "gain": 73,
+        "loss": 80,
+        "net": -7,
+        "cluster95": 26.7
+      },
+      "blend-0.12": {
+        "use": 3086,
+        "gain": 62,
+        "loss": 60,
+        "net": 2,
+        "cluster95": 23.8
+      },
+      "odds-0": {
+        "use": 36547,
+        "gain": 486,
+        "loss": 490,
+        "net": -4,
+        "cluster95": 92.0
+      },
+      "odds-0.01": {
+        "use": 33159,
+        "gain": 438,
+        "loss": 422,
+        "net": 16,
+        "cluster95": 85.0
+      },
+      "odds-0.03": {
+        "use": 25453,
+        "gain": 326,
+        "loss": 300,
+        "net": 26,
+        "cluster95": 69.3
+      },
+      "odds-0.06": {
+        "use": 15544,
+        "gain": 144,
+        "loss": 160,
+        "net": -16,
+        "cluster95": 44.6
+      },
+      "odds-0.12": {
+        "use": 5490,
+        "gain": 6,
+        "loss": 6,
+        "net": 0,
+        "cluster95": 6.8
+      }
+    },
+    "sha": "ec39ccef705d1e60073e00a77c5dc546b6cc14b8c56e0e35c51a633e81d64d32"
+  },
+  {
+    "epoch": 6,
+    "loss": [
+      0.07203395664691925,
+      0.046792712062597275,
+      0.07592295110225677,
+      0.06933632493019104,
+      0.6724399924278259
+    ],
+    "fit": 0.9908864,
+    "scores": {
+      "terminal-0": {
+        "use": 18263,
+        "gain": 156,
+        "loss": 146,
+        "net": 10,
+        "cluster95": 43.1
+      },
+      "terminal-0.01": {
+        "use": 1458,
+        "gain": 53,
+        "loss": 59,
+        "net": -6,
+        "cluster95": 24.0
+      },
+      "terminal-0.03": {
+        "use": 304,
+        "gain": 15,
+        "loss": 20,
+        "net": -5,
+        "cluster95": 12.6
+      },
+      "terminal-0.06": {
+        "use": 37,
+        "gain": 1,
+        "loss": 2,
+        "net": -1,
+        "cluster95": 3.4
+      },
+      "terminal-0.12": {
+        "use": 0,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      },
+      "short-0": {
+        "use": 32384,
+        "gain": 559,
+        "loss": 631,
+        "net": -72,
+        "cluster95": 103.4
+      },
+      "short-0.01": {
+        "use": 6388,
+        "gain": 126,
+        "loss": 150,
+        "net": -24,
+        "cluster95": 37.4
+      },
+      "short-0.03": {
+        "use": 5051,
+        "gain": 103,
+        "loss": 114,
+        "net": -11,
+        "cluster95": 32.1
+      },
+      "short-0.06": {
+        "use": 4402,
+        "gain": 90,
+        "loss": 93,
+        "net": -3,
+        "cluster95": 28.9
+      },
+      "short-0.12": {
+        "use": 3907,
+        "gain": 80,
+        "loss": 81,
+        "net": -1,
+        "cluster95": 26.9
+      },
+      "long-0": {
+        "use": 20353,
+        "gain": 184,
+        "loss": 172,
+        "net": 12,
+        "cluster95": 46.2
+      },
+      "long-0.01": {
+        "use": 1556,
+        "gain": 32,
+        "loss": 37,
+        "net": -5,
+        "cluster95": 17.2
+      },
+      "long-0.03": {
+        "use": 698,
+        "gain": 10,
+        "loss": 9,
+        "net": 1,
+        "cluster95": 8.5
+      },
+      "long-0.06": {
+        "use": 406,
+        "gain": 3,
+        "loss": 7,
+        "net": -4,
+        "cluster95": 6.2
+      },
+      "long-0.12": {
+        "use": 185,
+        "gain": 1,
+        "loss": 2,
+        "net": -1,
+        "cluster95": 3.4
+      },
+      "blend-0": {
+        "use": 20058,
+        "gain": 220,
+        "loss": 215,
+        "net": 5,
+        "cluster95": 52.6
+      },
+      "blend-0.01": {
+        "use": 4774,
+        "gain": 98,
+        "loss": 113,
+        "net": -15,
+        "cluster95": 33.4
+      },
+      "blend-0.03": {
+        "use": 3775,
+        "gain": 67,
+        "loss": 74,
+        "net": -7,
+        "cluster95": 25.5
+      },
+      "blend-0.06": {
+        "use": 3452,
+        "gain": 63,
+        "loss": 67,
+        "net": -4,
+        "cluster95": 24.3
+      },
+      "blend-0.12": {
+        "use": 1571,
+        "gain": 6,
+        "loss": 10,
+        "net": -4,
+        "cluster95": 7.8
+      },
+      "odds-0": {
+        "use": 18263,
+        "gain": 148,
+        "loss": 140,
+        "net": 8,
+        "cluster95": 42.0
+      },
+      "odds-0.01": {
+        "use": 14863,
+        "gain": 89,
+        "loss": 90,
+        "net": -1,
+        "cluster95": 30.7
+      },
+      "odds-0.03": {
+        "use": 9980,
+        "gain": 38,
+        "loss": 39,
+        "net": -1,
+        "cluster95": 19.3
+      },
+      "odds-0.06": {
+        "use": 6083,
+        "gain": 4,
+        "loss": 5,
+        "net": -1,
+        "cluster95": 5.9
+      },
+      "odds-0.12": {
+        "use": 2183,
+        "gain": 0,
+        "loss": 0,
+        "net": 0,
+        "cluster95": 0.0
+      }
+    },
+    "sha": "f8157d19f6f1c0ecf5b8bff699a6c95aae3fac5d6edd8d4d4be0b7bdd2797193"
+  }
+]

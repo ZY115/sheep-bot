@@ -1,0 +1,25 @@
+{
+  "handoff": 48,
+  "opening": "398b9c174407cf5399ff8f8a57ea070a7586ced618e2fb38332c2e780d912b0c",
+  "partner": "7a519e29ade5454752879c1ed0dbd1bbc1b62f2100991f0187fe9f6d8f56fb93",
+  "height": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+  "prefix_kernel": "c726fd3dbd40b23a7e632f66574d0ef1e5295e113bcade4d56e42e42594da43f",
+  "resume_kernel": "3e53e670e903745a13fec0fe385d4100665f8cec48f36102309aaa4d946c331d",
+  "training": {
+    "total": 65536,
+    "survived": 65054,
+    "earlier": 482,
+    "reset_checks": 65054,
+    "original_states": "e783ea5f07f814e0dcb031defff47b8f407fe3966db6ccc8907bc5afdf918a8f",
+    "reset_table": "99baa5b921d780c6fbffa914b6806ec0d53248613d3b3192fb06f8e780e27395"
+  },
+  "validation": {
+    "total": 8192,
+    "survived": 8126,
+    "earlier": 66,
+    "reset_checks": 8126,
+    "original_states": "f533753bef48cccb34aa86a125524fd1d99991f997e06f00a4f0865d1c1afef1",
+    "reset_table": "58349ad4cee844b97978b55af778ebc5224ed33d163fffd3e911762465088f37"
+  },
+  "quadrants": 15
+}

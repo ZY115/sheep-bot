@@ -1,0 +1,18 @@
+{
+  "games": 384,
+  "sensor": 0,
+  "stride": 4,
+  "wins": 189,
+  "steps": 76314,
+  "states": 18515,
+  "actions": 392887,
+  "changed": 0,
+  "max_gap": 0.0,
+  "max_error": 0.0001068115234375,
+  "p99_error": 1.9073486328125e-05,
+  "source": "894dff975e659cfd0f39888310980a3adebce4dd5a920a968a56294f989e88ca",
+  "weights": "755f22d302a1a67a936f42e4c0641c5fc5487554569ea8e5c8c4a12fd9bdd429",
+  "decks": "05815e580d3004fefdbd4cb28ff62ba5f2bb3859767cdaa6a667243bf8a92ae2",
+  "height": "20ebf416489982a8323d7a122875c7fd4e9893057004addfc62327309a8f8ab8",
+  "exe": "349c9bf0d095facbc2e7e8c1be48266572e0a41d14a8308a82af5b91fe46e08c"
+}

@@ -1,0 +1,39 @@
+{
+  "build": "14c760d67c6a03f643567bf45cba1e44678b1595b49a0d9842bc8ee698e0a0f5",
+  "dataset": "lock",
+  "manifest": "1b48be585775faefab3847233289051bd708290c916e30c34d265c10a022e370",
+  "ids": "8bb4b2da4fa892a10d8a22665ad3854fce743f9a0c1950523ee549ad7f5596a6",
+  "parameters": {
+    "JOBS": 16,
+    "DETAILS": 0,
+    "GUARD": 4,
+    "HARD": 10,
+    "LATE": 0,
+    "MILLIS": 0,
+    "MOST": 12,
+    "MULTIPLIER": 4,
+    "PROFILE": 0,
+    "REPEAT_REAL": 0,
+    "REVIEW": 1,
+    "SIMS": 240
+  },
+  "results": "f72c2f052ebd3cd7f221d94ab9d64f5dc7a975ff0db020f99f9f93d7589ec367",
+  "exe": "b585847181585a2cb2768793d1ceb9db0753e5eae4300c551b1ee09511f11f87",
+  "model": "a851fa7d07dc2a7c7f8bc99ed94ddd1b3e0cf4142f3246ec0811b2b465ba2001",
+  "agent": null,
+  "value": null,
+  "face": null,
+  "height": null,
+  "settings": {
+    "DETAILS": "0",
+    "GUARD": "4",
+    "HARD": "10",
+    "JOBS": "16",
+    "LATE": "0",
+    "MILLIS": "0",
+    "MOST": "12",
+    "PROFILE": "0",
+    "SIMS": "240",
+    "STUDY_NET": ""
+  }
+}

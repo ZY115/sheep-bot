@@ -1,0 +1,118 @@
+{
+  "out/study/choice1/risk-6.bin": {
+    "file": "30-choices/weights/choice1/risk-6.bin",
+    "sha256": "b9596ceb23e06f0d50e2a3378a54b6ca2032c2b6092aad61f1d35b84b702f8a8"
+  },
+  "out/study/choice2/risk-10.bin": {
+    "file": "30-choices/weights/choice2/risk-10.bin",
+    "sha256": "53df2f4f7d5c58c47ae71b781a19bc5937f7caba297cae8d4d1d704dac1e0552"
+  },
+  "out/study/choice2/risk-8.bin": {
+    "file": "30-choices/weights/choice2/risk-8.bin",
+    "sha256": "823df7a8744a502d39da8cb04938762fde11dd3cc5c2b18d1f502656c8b040d9"
+  },
+  "out/study/hs1/height-24.bin": {
+    "file": "08-observation/weights/hs1/height-24.bin",
+    "sha256": "10dd73e332e2050bbe462e5a086b04d5695eb8a78e7df6137d0a2bf3d21f42df"
+  },
+  "out/study/risk1/risk-12.bin": {
+    "file": "28-pilot/weights/risk1/risk-12.bin",
+    "sha256": "b0bf3422fd4a98a030fb91d96312eae3bd7c8aaee08ef829710a1b43e3ec0793"
+  },
+  "out/study/risk1/risk-16.bin": {
+    "file": "28-pilot/weights/risk1/risk-16.bin",
+    "sha256": "eddadf205e22582476eb45e02e392418549efd6b18937500989c77719d2d0148"
+  },
+  "out/study/risk1/risk-4.bin": {
+    "file": "24-survival/weights/risk1/risk-4.bin",
+    "sha256": "f7169a9a778cd33c32e6873c03361c6c171bbed3557b8bf05b6359117580e411"
+  },
+  "out/study/vision1/player-16000.bin": {
+    "file": "28-pilot/weights/vision1/player-16000.bin",
+    "sha256": "e2467af45d8fa56297df8d833efb6ce51f66d9931535e55f83d718867ff2cb04"
+  },
+  "out/study/vision2/player-13500.bin": {
+    "file": "30-choices/weights/vision2/player-13500.bin",
+    "sha256": "493c4943abdafd8930c2f84ca57fc84969871f8a9de4df9df6b59a7915c28363"
+  },
+  "out/study/vision2/player-15500.bin": {
+    "file": "30-choices/weights/vision2/player-15500.bin",
+    "sha256": "ac1a7d65b9eda8ffeb33df064a2bcf02e7f8fc56464b63320adc36091a38df51"
+  },
+  "out/study/vision2/player-17000.bin": {
+    "file": "30-choices/weights/vision2/player-17000.bin",
+    "sha256": "dc4adf01cb16e2223948522aa98e0b2335d67113511f3aa541d1064e4e6a1f77"
+  },
+  "out/study/vision2/player-18000.bin": {
+    "file": "30-choices/weights/vision2/player-18000.bin",
+    "sha256": "5a47e378c3ad0f48c7303b5099eaf86806e5f1074c09661f7e99796f325e26e9"
+  },
+  "out/study/vision4/player-10500.bin": {
+    "file": "30-choices/weights/vision4/player-10500.bin",
+    "sha256": "601d056e5d3980d871daeec77c79ff10aa0c573c14ae494397fb30886c56d0bf"
+  },
+  "out/study/vision4/player-11500.bin": {
+    "file": "30-choices/weights/vision4/player-11500.bin",
+    "sha256": "c76dff86b5ee73d017bf1f3bf90f537aeb118bb8f10e42186fbbb88802f5952b"
+  },
+  "out/study/vision4/player-12000.bin": {
+    "file": "30-choices/weights/vision4/player-12000.bin",
+    "sha256": "5d3c12efa7b0faba95169b21e149f648e80b57c2842069e50b24afc5b823b253"
+  },
+  "out/study/vision4/player-12500.bin": {
+    "file": "30-choices/weights/vision4/player-12500.bin",
+    "sha256": "7a5c41a4e3447980665e9e0e88edc74bf9514caa0bb8ea2884f283989f3fc229"
+  },
+  "out/study/vision4/player-13000.bin": {
+    "file": "30-choices/weights/vision4/player-13000.bin",
+    "sha256": "a42097ffe87397a9f27b678380a909aefe291a11c3dff8e919f70cb6560c8c3b"
+  },
+  "out/study/vision4/player-7500.bin": {
+    "file": "30-choices/weights/vision4/player-7500.bin",
+    "sha256": "dedb5a819560f4245c131064ceddc5cb27a59f5c6718fdcd89275975e61fe9a8"
+  },
+  "out/study/vision4/player-9000.bin": {
+    "file": "30-choices/weights/vision4/player-9000.bin",
+    "sha256": "cfbfaa982972640070e896dd671d2d5c1cf82819463c7215650703f2573b78f6"
+  },
+  "out/study/vision5/player-2000.bin": {
+    "file": "30-choices/weights/vision5/player-2000.bin",
+    "sha256": "f26a085ea25746d5e3c3629666cdd52cbcdcf747358b416a67f3738b1544668e"
+  },
+  "out/study/vision5/player-3000.bin": {
+    "file": "30-choices/weights/vision5/player-3000.bin",
+    "sha256": "70a2ad49a68e05d2365c93bce2879b4c619c274934d969c56f0d0b07e429c9c2"
+  },
+  "out/study/vision5/player-4000.bin": {
+    "file": "30-choices/weights/vision5/player-4000.bin",
+    "sha256": "356d0e4b999b5a6e142a37177f6d87ff9c5fe46b0e062ea026af5827ff75e300"
+  },
+  "out/study/vision5/player-5000.bin": {
+    "file": "30-choices/weights/vision5/player-5000.bin",
+    "sha256": "adf2b8e376887e29fa3196aa602e3e8f77ac9a463e307e06c06ae8320bf531be"
+  },
+  "out/study/vision5/player-5500.bin": {
+    "file": "30-choices/weights/vision5/player-5500.bin",
+    "sha256": "2e354ccd7c1eb902bd9a49703548bdc8539b69bbbe1d190da1fba3d01f2892e9"
+  },
+  "out/study/vision5/player-6000.bin": {
+    "file": "30-choices/weights/vision5/player-6000.bin",
+    "sha256": "3376eb67dc0f1b551ec5a53482019d9b38716fb855e8b3e4ceeecb500c744505"
+  },
+  "out/study/vision6/links-1000.bin": {
+    "file": "30-choices/weights/vision6/links-1000.bin",
+    "sha256": "246a6390cc7d4080e1f9ac04a5c8cc4a8ae49ea3be5f47545139a1d76988695e"
+  },
+  "out/study/vision6/links-500.bin": {
+    "file": "30-choices/weights/vision6/links-500.bin",
+    "sha256": "8959f1897d6dd3804981e993be3c12816cb5a94bf13f0a333b3fff4d8728bebf"
+  },
+  "out/study/vision6/player-1000.bin": {
+    "file": "30-choices/weights/vision6/player-1000.bin",
+    "sha256": "1e7067eb281584b8ad5ce37ffc179e9c754f39d097954ff18a8f4a45f9989a7a"
+  },
+  "out/study/vision6/player-500.bin": {
+    "file": "30-choices/weights/vision6/player-500.bin",
+    "sha256": "2e4b24c9adcb650055c4aca0980f72209bbeb7ffb7483db3b0851440be5a9479"
+  }
+}

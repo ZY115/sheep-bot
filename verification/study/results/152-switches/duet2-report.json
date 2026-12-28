@@ -1,0 +1,79 @@
+[
+  {
+    "wins": 1014,
+    "games": 2048,
+    "left": 50.6455,
+    "iteration": 0,
+    "seconds": 79.56
+  },
+  {
+    "wins": 1010,
+    "games": 2048,
+    "left": 50.5635,
+    "iteration": 500,
+    "seconds": 653.38
+  },
+  {
+    "wins": 999,
+    "games": 2048,
+    "left": 50.4463,
+    "iteration": 1000,
+    "seconds": 1307.55
+  },
+  {
+    "wins": 992,
+    "games": 2048,
+    "left": 50.5708,
+    "iteration": 1500,
+    "seconds": 1966.98
+  },
+  {
+    "wins": 1029,
+    "games": 2048,
+    "left": 49.3652,
+    "iteration": 2000,
+    "seconds": 2589.17
+  },
+  {
+    "wins": 1021,
+    "games": 2048,
+    "left": 50.1372,
+    "iteration": 2500,
+    "seconds": 3847.05
+  },
+  {
+    "wins": 1024,
+    "games": 2048,
+    "left": 49.6831,
+    "iteration": 3000,
+    "seconds": 5134.62
+  },
+  {
+    "wins": 1027,
+    "games": 2048,
+    "left": 50.2866,
+    "iteration": 3500,
+    "seconds": 6098.33
+  },
+  {
+    "wins": 1021,
+    "games": 2048,
+    "left": 49.7681,
+    "iteration": 4000,
+    "seconds": 6760.09
+  },
+  {
+    "wins": 1009,
+    "games": 2048,
+    "left": 50.4419,
+    "iteration": 4500,
+    "seconds": 7428.45
+  },
+  {
+    "wins": 1014,
+    "games": 2048,
+    "left": 50.439,
+    "iteration": 5000,
+    "seconds": 8082.09
+  }
+]
