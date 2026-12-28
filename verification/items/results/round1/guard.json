@@ -1,0 +1,10 @@
+{
+  "parent": "planA.json",
+  "extra_sources": {
+    "plan48/terminal.py": "0a63b5b51271269fb31e30a591955c7f313901563c3e0d7c96285524410c95e7",
+    "verification/items/guard.py": "d93e2f233577eaa402d00c3c93e2785ca8ee9443fadde3100374e6f6f9232223"
+  },
+  "count": 1600,
+  "jobs": 16,
+  "base_commit": "071691bcea42fed6b4c56cf0b8438ec56b464f14"
+}

@@ -1479,6 +1479,8 @@ class Player:
                     self.confirm()
                     return "paused"
                 answer, faces, sit = self.think(img)
+                if (advisor := getattr(self, "stack_advisor", None)) is not None:
+                    answer = advisor.review(self, sit, answer, faces)
                 if self.trace:
                     self.trace.event("plan", situation=sit, answer=answer, faces=faces, grid=self.eye.grid, check_for=self.check_for,
                                      dims=self.dims, image_shape=img.shape, album_version=self.eye.album.version)

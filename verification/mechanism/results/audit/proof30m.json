@@ -1,0 +1,985 @@
+{
+  "sources": {
+    "barePilot": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "4500d4da0f19510ed57759912e9e6c63ffe9fd0ed6086140abc373949628be7b",
+      "head": "864f36af861ce6886c2115bf728e283986c1d19e"
+    },
+    "carry": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "5214bbe3a5fc2cedd7ad52d340f4d424a0f5b73d11deacea51f3755825de0134",
+      "head": "6491a52d6a492011172aed6b2f3726fe10f3b885"
+    },
+    "soloG": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "5b3c62eca6b62cd166827f1644b0269742780aa0ec9c8c89b8f458d10b8b7f29",
+      "head": "8a4811814c247ea136e6b95feca1e1153ae26ef0"
+    }
+  },
+  "groups": {
+    "otherrandom": {
+      "n": 160,
+      "found": 146,
+      "barePilot_wins": 20,
+      "barePilot_missed_proven": 126,
+      "carry_wins": 45,
+      "carry_missed_proven": 101,
+      "soloG_wins": 57,
+      "soloG_missed_proven": 89,
+      "impossible": 8,
+      "unknown": 6
+    },
+    "all": {
+      "n": 1600,
+      "found": 1576,
+      "barePilot_wins": 840,
+      "barePilot_missed_proven": 736,
+      "carry_wins": 1058,
+      "carry_missed_proven": 519,
+      "soloG_wins": 1121,
+      "soloG_missed_proven": 456,
+      "impossible": 10,
+      "unknown": 14
+    },
+    "mixed": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 75,
+      "barePilot_missed_proven": 85,
+      "carry_wins": 103,
+      "carry_missed_proven": 57,
+      "soloG_wins": 117,
+      "soloG_missed_proven": 43
+    },
+    "othermixed": {
+      "n": 160,
+      "found": 159,
+      "barePilot_wins": 98,
+      "barePilot_missed_proven": 61,
+      "carry_wins": 121,
+      "carry_missed_proven": 38,
+      "soloG_wins": 127,
+      "soloG_missed_proven": 32,
+      "impossible": 1
+    },
+    "zones": {
+      "n": 160,
+      "found": 159,
+      "barePilot_wins": 135,
+      "barePilot_missed_proven": 24,
+      "carry_wins": 147,
+      "carry_missed_proven": 13,
+      "soloG_wins": 155,
+      "soloG_missed_proven": 5,
+      "unknown": 1
+    },
+    "drift": {
+      "n": 160,
+      "found": 158,
+      "barePilot_wins": 64,
+      "barePilot_missed_proven": 94,
+      "carry_wins": 107,
+      "carry_missed_proven": 51,
+      "soloG_wins": 120,
+      "soloG_missed_proven": 38,
+      "unknown": 2
+    },
+    "patch": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 84,
+      "barePilot_missed_proven": 76,
+      "carry_wins": 114,
+      "carry_missed_proven": 46,
+      "soloG_wins": 108,
+      "soloG_missed_proven": 52
+    },
+    "islands": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 47,
+      "barePilot_missed_proven": 113,
+      "carry_wins": 87,
+      "carry_missed_proven": 73,
+      "soloG_wins": 103,
+      "soloG_missed_proven": 57
+    },
+    "regular": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 155,
+      "barePilot_missed_proven": 5,
+      "carry_wins": 160,
+      "carry_missed_proven": 0,
+      "soloG_wins": 159,
+      "soloG_missed_proven": 1
+    },
+    "random": {
+      "n": 160,
+      "found": 154,
+      "barePilot_wins": 2,
+      "barePilot_missed_proven": 152,
+      "carry_wins": 14,
+      "carry_missed_proven": 140,
+      "soloG_wins": 15,
+      "soloG_missed_proven": 139,
+      "unknown": 5,
+      "impossible": 1
+    },
+    "split": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 160,
+      "barePilot_missed_proven": 0,
+      "carry_wins": 160,
+      "carry_missed_proven": 0,
+      "soloG_wins": 160,
+      "soloG_missed_proven": 0
+    }
+  },
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math",
+      "-Wl,--stack,16777216"
+    ],
+    "source": "slotproof.cpp",
+    "sha256": "0e8445205b61b33490aaab30a5a3284949e3d5474a737d8851784c4e2e3a40e3",
+    "exe": "065ea93ae7eea9dca2cd72e5cb20df53ce2ad9adeca3ff9d26f5a9c90004ec1d",
+    "head": "6ce3f88e49e9fbceb483a9b122765362278129c6"
+  },
+  "base": "6a8455e1dfc21c12b8420bb94e915d1eddc90bcead7a6413fa3a5b692348e9ca",
+  "cases": "d60b3c24341e71d3a074e5358145941bca8b8cd451dee7ec5a87adc2d1957a73",
+  "options": {
+    "base": "proof3m",
+    "name": "proof30m",
+    "jobs": 16,
+    "bits": 24,
+    "limit": 30000000,
+    "choices": [
+      "1,0",
+      "0,15",
+      "1,18",
+      "0,11"
+    ]
+  },
+  "trace": {
+    "81": [
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 69007963,
+        "deepest": 127
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 83078549,
+        "deepest": 147
+      },
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 61112753,
+        "deepest": 129
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 54015893,
+        "deepest": 141
+      }
+    ],
+    "82": [
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 48409808,
+        "deepest": 178
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "found",
+        "visits": 4744146,
+        "hits": 12585627,
+        "deepest": 228,
+        "peak": 6,
+        "witness_sha256": "119c2e4e7f330111983436bad9403187f735d474abf19ef69c1f036ef61ea591"
+      }
+    ],
+    "105": [
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 46429694,
+        "deepest": 148
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 49714634,
+        "deepest": 144
+      },
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 61891271,
+        "deepest": 163
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 75583557,
+        "deepest": 144
+      }
+    ],
+    "113": [
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 59470201,
+        "deepest": 199
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 50863342,
+        "deepest": 159
+      },
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 91952338,
+        "deepest": 181
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 53647942,
+        "deepest": 138
+      }
+    ],
+    "164": [
+      {
+        "n": 219,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 44554357,
+        "deepest": 181
+      },
+      {
+        "n": 219,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 31978358,
+        "deepest": 180
+      },
+      {
+        "n": 219,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 48898585,
+        "deepest": 181
+      },
+      {
+        "n": 219,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 39463285,
+        "deepest": 180
+      }
+    ],
+    "179": [
+      {
+        "n": 219,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "found",
+        "visits": 10788570,
+        "hits": 29725769,
+        "deepest": 219,
+        "peak": 6,
+        "witness_sha256": "3cd62943e82cd79080a7e7719a67f0f1841d189b1c0da5c6b9e219c6b86b9f57"
+      }
+    ],
+    "345": [
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 48985100,
+        "deepest": 205
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 59216537,
+        "deepest": 198
+      },
+      {
+        "n": 228,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 44677408,
+        "deepest": 205
+      },
+      {
+        "n": 228,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 59914206,
+        "deepest": 198
+      }
+    ],
+    "373": [
+      {
+        "n": 246,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 43198669,
+        "deepest": 205
+      },
+      {
+        "n": 246,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 38099783,
+        "deepest": 219
+      },
+      {
+        "n": 246,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 45497684,
+        "deepest": 211
+      },
+      {
+        "n": 246,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 51765664,
+        "deepest": 195
+      }
+    ],
+    "455": [
+      {
+        "n": 234,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 57551946,
+        "deepest": 145
+      },
+      {
+        "n": 234,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 37577377,
+        "deepest": 174
+      },
+      {
+        "n": 234,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 43619968,
+        "deepest": 184
+      },
+      {
+        "n": 234,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 47348727,
+        "deepest": 204
+      }
+    ],
+    "514": [
+      {
+        "n": 219,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "found",
+        "visits": 6368358,
+        "hits": 18314615,
+        "deepest": 219,
+        "peak": 6,
+        "witness_sha256": "747664242209eae4861484142dff19f4b642fef5fe7a81a1cd8396b077621486"
+      }
+    ],
+    "702": [
+      {
+        "n": 234,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "found",
+        "visits": 6730254,
+        "hits": 20856232,
+        "deepest": 234,
+        "peak": 6,
+        "witness_sha256": "adb2b94a4b6f0faef523095fb8a222e744da7f59d4bcaad32671e1fea1a5908c"
+      }
+    ],
+    "703": [
+      {
+        "n": 243,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "found",
+        "visits": 3411378,
+        "hits": 9344578,
+        "deepest": 243,
+        "peak": 6,
+        "witness_sha256": "6c4bf9bb1a4139c9adaf9ed328e6faecd70476d4cda450306dff59c4f17a7eff"
+      }
+    ],
+    "916": [
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 96064163,
+        "deepest": 193
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 55606964,
+        "deepest": 195
+      },
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 59552166,
+        "deepest": 193
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 43781468,
+        "deepest": 171
+      }
+    ],
+    "926": [
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 69306777,
+        "deepest": 154
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 45591521,
+        "deepest": 198
+      },
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 77024301,
+        "deepest": 148
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 46898783,
+        "deepest": 198
+      }
+    ],
+    "1143": [
+      {
+        "n": 255,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 52760008,
+        "deepest": 211
+      },
+      {
+        "n": 255,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 39490672,
+        "deepest": 216
+      },
+      {
+        "n": 255,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 97340739,
+        "deepest": 211
+      },
+      {
+        "n": 255,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 35443111,
+        "deepest": 195
+      }
+    ],
+    "1296": [
+      {
+        "n": 252,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "found",
+        "visits": 5979988,
+        "hits": 14268922,
+        "deepest": 252,
+        "peak": 6,
+        "witness_sha256": "a02823547d72d05e9f924201974b313683a20d29740dbaa240cdce3ace8a35ad"
+      }
+    ],
+    "1352": [
+      {
+        "n": 231,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 45486223,
+        "deepest": 205
+      },
+      {
+        "n": 231,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 64949666,
+        "deepest": 171
+      },
+      {
+        "n": 231,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 75076810,
+        "deepest": 205
+      },
+      {
+        "n": 231,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 39880697,
+        "deepest": 171
+      }
+    ],
+    "1354": [
+      {
+        "n": 258,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 104116266,
+        "deepest": 130
+      },
+      {
+        "n": 258,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 54445867,
+        "deepest": 198
+      },
+      {
+        "n": 258,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 111329708,
+        "deepest": 130
+      },
+      {
+        "n": 258,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 44222705,
+        "deepest": 201
+      }
+    ],
+    "1509": [
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 72065620,
+        "deepest": 196
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 38669923,
+        "deepest": 165
+      },
+      {
+        "n": 225,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 50206468,
+        "deepest": 157
+      },
+      {
+        "n": 225,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 33275028,
+        "deepest": 186
+      }
+    ],
+    "1594": [
+      {
+        "n": 222,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 0,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 68808536,
+        "deepest": 160
+      },
+      {
+        "n": 222,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 15,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 46706443,
+        "deepest": 177
+      },
+      {
+        "n": 222,
+        "direction": "reverse",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 18,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 58742947,
+        "deepest": 159
+      },
+      {
+        "n": 222,
+        "direction": "forward",
+        "cap": 6,
+        "limit": 30000000,
+        "table_bits": 24,
+        "variant": 11,
+        "status": "unknown",
+        "visits": 30000000,
+        "hits": 61040200,
+        "deepest": 174
+      }
+    ]
+  },
+  "source": "2a0b5c7deed0c4e5a904698ca9fce7769d07620e6395027c5a037d03cd2107a6"
+}

@@ -1,0 +1,84 @@
+{
+  "input": "50b75396eb45ee578ce24c5d9bdb4eef57161fc7ed01a4bb4647629e148cee88",
+  "code": "1e309a8c05e0a5b30919b722d616d0b226b24ceed44ec29122ea78ca2f5fe926",
+  "games": {
+    "1": {
+      "plans": 19,
+      "opening": 57,
+      "all": {
+        "observed": 88,
+        "distinct": 14,
+        "minimum": 108,
+        "minimum_balanced": 186
+      },
+      "confirmed": {
+        "observed": 71,
+        "distinct": 14,
+        "minimum": 90,
+        "minimum_balanced": 183
+      }
+    },
+    "2": {
+      "plans": 120,
+      "opening": 64,
+      "all": {
+        "observed": 204,
+        "distinct": 15,
+        "minimum": 219,
+        "minimum_balanced": 237
+      },
+      "confirmed": {
+        "observed": 196,
+        "distinct": 15,
+        "minimum": 210,
+        "minimum_balanced": 234
+      }
+    },
+    "3": {
+      "plans": 99,
+      "opening": 66,
+      "all": {
+        "observed": 147,
+        "distinct": 15,
+        "minimum": 159,
+        "minimum_balanced": 186
+      },
+      "confirmed": {
+        "observed": 138,
+        "distinct": 15,
+        "minimum": 156,
+        "minimum_balanced": 186
+      }
+    },
+    "4": {
+      "plans": 77,
+      "opening": 53,
+      "all": {
+        "observed": 146,
+        "distinct": 15,
+        "minimum": 156,
+        "minimum_balanced": 237
+      },
+      "confirmed": {
+        "observed": 139,
+        "distinct": 15,
+        "minimum": 150,
+        "minimum_balanced": 237
+      }
+    }
+  },
+  "detail": {
+    "game": 2,
+    "n": 160,
+    "cut": 111,
+    "confirmed": 160,
+    "end_step": 139,
+    "last_before": 69,
+    "first_after": 77,
+    "first_resume_or_item": 150,
+    "fresh_occurrences": 11,
+    "first_batch": 7,
+    "fresh_in_first_batch": 5,
+    "fixed_event_only": 9.395725269027036e-07
+  }
+}

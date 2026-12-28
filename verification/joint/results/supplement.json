@@ -1,0 +1,32 @@
+{
+  "arms": [
+    "bare",
+    "stockMUS",
+    "stockM",
+    "stockMS",
+    "stockMU",
+    "stockUS",
+    "stockS",
+    "stockU"
+  ],
+  "files": {
+    "bare.csv.gz": "098666d41331307102e891e36b888e9b242eb772d8f04bc8c4b9466a118de8ce",
+    "bare.json": "a0dfd5f5afb7b2d53ff931ef0b74a687babee0c0acf70b87832b8bd01bcb0654",
+    "stockM.csv.gz": "a60b2b4b6a0594327519270aeecee1cb6b09580e8fd4cd9069c2b0fa2183c1dd",
+    "stockM.json": "5cf299cbe3790014009ae1b9e5d7dfb2ca81c9403b4698fb58a2384e01227d37",
+    "stockMS.csv.gz": "48a11b0b505bd20f94d90928ebd0445c7a99fa3839a11131828922d841dcaa60",
+    "stockMS.json": "1e49f94cf5bf1492a3c560ea3420c008d8ffd77b5a7bb3add2d2baf85c34733d",
+    "stockMU.csv.gz": "752ca29d2beafb73f59762433601ff8b84e618f03c7fbaac54be32e2647d3cfb",
+    "stockMU.json": "39d50e17219904d7ecaa018add29e46b707acadd9796e7ddebb454c20828ba9b",
+    "stockMUS.csv.gz": "36a4c54be000341a8fc5bfef19e6546e574397b66cb7fcef9f4ae96d8a415fbc",
+    "stockMUS.json": "39efac9723af7149c5955b7f6e0142d164e8e8842a2dad596d16359e9f14e446",
+    "stockS.csv.gz": "cf225f35eabe9d9e07c36f7d6a222da2077489f99b580d7124eafc5f19170d0c",
+    "stockS.json": "5fadf0d141564f322b1bb8b00422f06ddda9eb9326a3f48a26c970b07569cc0a",
+    "stockU.csv.gz": "081db45561eb5e3cec1bb31e3cd76ae4a0f4dbb1a3392bb47b4c633f16be5eff",
+    "stockU.json": "2b72283367c71c42af163f0892213a6ddaca9d52753872f191e783a6376e216f",
+    "stockUS.csv.gz": "1f11f7809629980584dbd5e731231738170cedd980272c0d468bfb6bbe773c7b",
+    "stockUS.json": "2010eb8f69c89738e3432f26e94959a4e3ca30163c39096584c61e5b62872622"
+  },
+  "original": "7421a094ec7fdfdeca3be627091061cc94b2c4c0d479238bb5c347e5093d381d",
+  "supplementary": true
+}

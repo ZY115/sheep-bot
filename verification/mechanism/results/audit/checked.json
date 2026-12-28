@@ -1,0 +1,26 @@
+{
+  "sample": {
+    "manifest": "76586183a486b073cf950951da7a22f4580321f07e52e86e569b88a25e0365c1",
+    "decks": 2240,
+    "path_peaks": {
+      "6": 320
+    },
+    "triples": 320
+  },
+  "validate": {
+    "manifest": "f70969402ac928fa24f1134961771b42f00820a9d93a5832782d3990eb8801f2",
+    "decks": 4480,
+    "path_peaks": {
+      "6": 640
+    },
+    "triples": 640
+  },
+  "confirm": {
+    "manifest": "9d1a84177a7c22da6c30fac5873fcc8f81157486fbd984944773ba51b9129777",
+    "decks": 8960,
+    "path_peaks": {
+      "6": 1280
+    },
+    "triples": 1280
+  }
+}

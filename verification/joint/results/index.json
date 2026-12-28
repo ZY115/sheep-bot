@@ -1,0 +1,58 @@
+{
+  "arms": [
+    "lastA",
+    "jointA",
+    "proxyA",
+    "lastR",
+    "jointR",
+    "proxyR"
+  ],
+  "backend": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+  "commit": "6f1e246786ed33cc97ffe47c34ef941791672332",
+  "comparisons": [
+    [
+      "lastA",
+      "jointA"
+    ],
+    [
+      "proxyA",
+      "jointA"
+    ],
+    [
+      "lastA",
+      "proxyA"
+    ],
+    [
+      "lastR",
+      "jointR"
+    ],
+    [
+      "proxyR",
+      "jointR"
+    ],
+    [
+      "lastR",
+      "proxyR"
+    ]
+  ],
+  "files": {
+    "check.csv.gz": "18e67c8284139cf020521779cf5c461c0deb332a9c89cf3b4a588e43d100dbaa",
+    "dev.csv.gz": "542c44bde046b2f956aabc3a66890868690e8125fe885e6c5045229039525560",
+    "divergence.csv": "29387a1a1d238142373642daad857ddeafcfd50a8de094c5f200bab7d48a855e",
+    "jointA.csv.gz": "0fd5ea985af48cf877e1e351cd8832cba1f2a8357b672b66a1b0c6ba495429c7",
+    "jointA.json": "65db2099509f46e51da4575a08eba5d4a3610cacbeffec2e25f3a86c286732c8",
+    "jointR.csv.gz": "d53c1447eb11014966a4452e695d4da6e0ee9d46e4aecd13236cb6bd9e365be3",
+    "jointR.json": "4a8d21c191393ba0f69bd650ae969d0cf50d5023524b9620129a6c2c8094e4ba",
+    "lastA.csv.gz": "1377a90c4687abc7c05f0fc9297b199aa69e8b36d888629c2ee2f9f3a900fee9",
+    "lastA.json": "3d1cb5f407e9bb3effe01a652acea029389595a1ba5b0e6d62c5c8a4b426ce09",
+    "lastR.csv.gz": "de6b75ee1058abaa4dac976c2c5c0911d4801372e11e00abe55d4e2a3238f5e3",
+    "lastR.json": "cb5544da20d0a5dc050d70f63a16e42bb5fb3f05b647a9e4e9e3698974979a53",
+    "proxyA.csv.gz": "09dfb598a0f803d3755718f902281475d48767a2d16c5afd1c411f96c27b097f",
+    "proxyA.json": "c5ccddffc6599a65b3bfc492afa39cd1d005a0fb06aed84e6c4525813493f845",
+    "proxyR.csv.gz": "db5397f2564447352260363b05254be3878923c269f22eb83190f4452f7c1c9c",
+    "proxyR.json": "5ab59605cfff040b4188b6704e0a84678f043db86b75fcfa90c494971c5f1ab0",
+    "train.csv.gz": "ff834fb6c2b148342f38e3980bfbb1b9988ad0d35cc818ec2d4596265d0eec42"
+  },
+  "library": "fc973e080bef67e562204fc009f7865b1b7e4d17a415a6b26a53187f255309ab",
+  "value": "7e8d510c772ab52e2e7674fd6820e2fc2e1d4d882254dabaf131e6b92662920d"
+}

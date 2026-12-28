@@ -1,0 +1,33 @@
+{
+  "tests": {
+    "known": 894,
+    "blind": 206,
+    "actions": 653,
+    "fractional": 152
+  },
+  "seed": 762231,
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-shared"
+    ],
+    "inputs": {
+      "chance.cpp": "744b3b60c6f6f6896a6c2c0c923025aae5c78e696b4b7bfefe7a4ae24fecf59b",
+      "library.py": "952db57846577d38cccdbad29da6f92fdb00ff6584a3c866349b0105d1b57b8c"
+    },
+    "program": "e4c1ca278ab8230852fd5762278c3fd5c8056f11bcd60d304d11af92216aabf3",
+    "head": "d11070540c90807a9b5cf87dbdf86b92052a3fd2"
+  },
+  "inputs": {
+    "risk.py": "f1cf0273aa159ea78b3a9055b8d80fa7c3fd65380c8c0313ce97897601014db4",
+    "chance_check.py": "d2b5b8c6a7ed7a4a6f343fed288b4f6066148b3f605bebf78147d3beaa53fcbc"
+  }
+}

@@ -1,4 +1,4 @@
-"""盲打遇到确定死局后才启用。普通搜索始终没有道具，不等人工接管。"""
+"""盲打的自动救场。普通搜索始终没有道具，使用前另行核实。"""
 from __future__ import annotations
 
 from dataclasses import replace
@@ -186,6 +186,9 @@ class AutoRescue(Helper):
         self.reason = ""
         self.just_undone = False
 
+    early_event = "after_undo"
+    early_text = "撤回后五种单张仍无法凑三，保留两格洗牌。"
+
     def early_shuffle(self, player, sit):
         from lifeline import after_undo
         if "洗牌" in self.tried or not after_undo(sit, player.used):
@@ -204,7 +207,7 @@ class AutoRescue(Helper):
         if (sit is not None and player.settled and not player.clearing and not player.pending
                 and sit.bar == player.world.bar and self.early_shuffle(player,sit)):
             self.just_undone = True
-            self.event("after_undo", bar=sit.bar, held=sit.held)
+            self.event(self.early_event, bar=sit.bar, held=sit.held)
             return solver.Answer([],shuffle=0.)
         if (sit is None or player.pending or player.clearing or not player.settled
                 or sit.bar != player.world.bar or any((sit.moves, sit.shuffles, sit.undos))
@@ -224,13 +227,16 @@ class AutoRescue(Helper):
             raise Lost(self.reason or "槽位已无解，可用道具已耗尽。")
         trial = replace(sit, moves=int(bool({"移出","复活"}&usable)), shuffles=int("洗牌" in usable), undos=int("撤回" in usable))
         # 单独的询问不计入常规零道具的决策编号，也不改变正常推演缓存。
-        answer = solver.decide(trial, min(.06, max(.025, player.seconds)), player.rollouts, player.threads,
-                               seed=player.steps+1, session=getattr(player.trace, "session", player.session))
+        answer = self.score_items(player, sit, trial, usable)
         if answer.options:
             raise Stop("道具复核发现可行走法，未使用道具。")
         self.event("evaluate", available=sorted(usable), bar=sit.bar, move=answer.move_out, undo=answer.undo,
                    shuffle=answer.shuffle, step_seed=player.steps+1)
         return answer
+
+    def score_items(self, player, sit, trial, usable):
+        return solver.decide(trial, min(.06, max(.025, player.seconds)), player.rollouts, player.threads,
+                             seed=player.steps+1, session=getattr(player.trace, "session", player.session))
 
     def check_board(self, img):
         p = self.player
@@ -285,7 +291,7 @@ class AutoRescue(Helper):
         self.shape, self.tone = img.shape, floor(img, self.spots)
         self.tried.add(advice)
         self.event("try", item=advice)
-        self.say("撤回后五种单张仍无法凑三，保留两格洗牌。" if self.just_undone else f"槽位已无解，自动使用{advice}。")
+        self.say(self.early_text if self.just_undone else f"槽位已无解，自动使用{advice}。")
         self.tap_item(img,advice)
         if self.follow(advice) == "":
             return advice

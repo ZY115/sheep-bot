@@ -1,0 +1,74 @@
+{
+  "seed": 1907122800,
+  "trials_per_shape": 4096,
+  "limit": 80000,
+  "bits": 17,
+  "variants": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      13
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "jobs": 16,
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math",
+      "-Wl,--stack,16777216"
+    ],
+    "source": "slotproof.cpp",
+    "sha256": "0e8445205b61b33490aaab30a5a3284949e3d5474a737d8851784c4e2e3a40e3",
+    "exe": "065ea93ae7eea9dca2cd72e5cb20df53ce2ad9adeca3ff9d26f5a9c90004ec1d",
+    "head": "6ce3f88e49e9fbceb483a9b122765362278129c6"
+  },
+  "confidence": 0.99,
+  "procedure": "one-sided Hoeffding union over 2 shapes",
+  "174": {
+    "result": {
+      "found": 3881,
+      "unknown": 199,
+      "impossible": 16
+    },
+    "lower": 0.9220781463950198,
+    "statistic": "exhausted",
+    "conditional_ceiling": 5.639742613183062e-20
+  },
+  "234": {
+    "result": {
+      "unknown": 3886,
+      "found": 186,
+      "impossible": 24
+    },
+    "lower": 0.019978537020019855,
+    "statistic": "residue",
+    "conditional_ceiling": 0.0017463368166646177
+  }
+}

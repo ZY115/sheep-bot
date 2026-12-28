@@ -1,0 +1,250 @@
+{
+  "source": "df934539d4625652b61050bc519ad327674e79ebb47621bf190e1c51076e8f37",
+  "prior": "d02ca49495b14f787fb0a8cd0ad3e93574061dc422e7c4cb4e573e19dec80f49",
+  "bits": 19,
+  "nodes": 10000000,
+  "jobs": 16,
+  "games": {
+    "2": {
+      "2": {
+        "steps": 147,
+        "tray": 3,
+        "goal": 61,
+        "finish_cap": 2,
+        "bright": 10,
+        "missing": 0,
+        "legal": 10,
+        "admit": 4,
+        "actual": {
+          "stock": 1,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            9,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "remaining_by_pile": [
+          2,
+          2
+        ],
+        "ranks": [
+          2,
+          3,
+          4,
+          8
+        ]
+      },
+      "6": {
+        "steps": 147,
+        "tray": 3,
+        "goal": 61,
+        "finish_cap": 6,
+        "bright": 10,
+        "missing": 0,
+        "legal": 10,
+        "admit": 4,
+        "actual": {
+          "stock": 1,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            9,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "remaining_by_pile": [
+          2,
+          2
+        ],
+        "ranks": [
+          2,
+          3,
+          4,
+          8
+        ]
+      }
+    },
+    "3": {
+      "3": {
+        "steps": 81,
+        "tray": 6,
+        "goal": 41,
+        "finish_cap": 3,
+        "bright": 23,
+        "missing": 0,
+        "legal": 4,
+        "admit": 3,
+        "actual": {
+          "stock": 2,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "remaining_by_pile": [
+          1,
+          1
+        ],
+        "ranks": [
+          2,
+          3,
+          4
+        ]
+      },
+      "6": {
+        "steps": 91,
+        "tray": 4,
+        "goal": 41,
+        "finish_cap": 6,
+        "bright": 21,
+        "missing": 0,
+        "legal": 21,
+        "admit": 4,
+        "actual": {
+          "stock": 1,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            18,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "remaining_by_pile": [
+          2,
+          1
+        ],
+        "ranks": [
+          2,
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    "4": {
+      "3": {
+        "steps": 104,
+        "tray": 2,
+        "goal": 41,
+        "finish_cap": 3,
+        "bright": 14,
+        "missing": 0,
+        "legal": 14,
+        "admit": 2,
+        "actual": {
+          "stock": 0,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            12,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "remaining_by_pile": [
+          2,
+          1
+        ],
+        "ranks": [
+          5,
+          12
+        ]
+      },
+      "6": {
+        "steps": 104,
+        "tray": 2,
+        "goal": 41,
+        "finish_cap": 6,
+        "bright": 14,
+        "missing": 0,
+        "legal": 14,
+        "admit": 2,
+        "actual": {
+          "stock": 0,
+          "pile": false,
+          "rank": 1,
+          "choice": true
+        },
+        "remaining_by_stock": [
+          [
+            12,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "remaining_by_pile": [
+          2,
+          1
+        ],
+        "ranks": [
+          5,
+          12
+        ]
+      }
+    }
+  }
+}

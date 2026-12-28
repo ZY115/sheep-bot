@@ -1,0 +1,21 @@
+{
+  "version": "3.12.14",
+  "seed": 1872000000,
+  "shapes": 1280,
+  "decks": 8960,
+  "generator": "aad501d230e5aa66fed7540de92a73082fe1c4b31a0371a0cc4f66ed7c24aba0",
+  "families": [
+    "urn",
+    "high",
+    "depth",
+    "height",
+    "path",
+    "remix",
+    "triples"
+  ],
+  "source": "177d4b6e61280b07ef2502c44af6a458f835cd5244c08bd13c06682df049582b",
+  "jobs": 16,
+  "judge": "a8632013cfa11882a37dadce42852a0cae1688d4d355dc13144e908455f025e7",
+  "manifest": "9d1a84177a7c22da6c30fac5873fcc8f81157486fbd984944773ba51b9129777",
+  "head": "ceb192631d8f0f499061affd4b6bea4bcc19aef0"
+}

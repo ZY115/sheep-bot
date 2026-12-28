@@ -1,0 +1,193 @@
+{
+  "sources": {
+    "barePilot": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "4500d4da0f19510ed57759912e9e6c63ffe9fd0ed6086140abc373949628be7b",
+      "head": "864f36af861ce6886c2115bf728e283986c1d19e"
+    },
+    "carry": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "5214bbe3a5fc2cedd7ad52d340f4d424a0f5b73d11deacea51f3755825de0134",
+      "head": "6491a52d6a492011172aed6b2f3726fe10f3b885"
+    },
+    "soloG": {
+      "manifest": "6e70d92a1beaa044434b2ee571cb8a730772617d6047189e691372c2ca46aeaf",
+      "records": "5b3c62eca6b62cd166827f1644b0269742780aa0ec9c8c89b8f458d10b8b7f29",
+      "head": "8a4811814c247ea136e6b95feca1e1153ae26ef0"
+    }
+  },
+  "groups": {
+    "otherrandom": {
+      "n": 160,
+      "found": 144,
+      "barePilot_wins": 20,
+      "barePilot_missed_proven": 124,
+      "carry_wins": 45,
+      "carry_missed_proven": 99,
+      "soloG_wins": 57,
+      "soloG_missed_proven": 87,
+      "impossible": 8,
+      "unknown": 8
+    },
+    "all": {
+      "n": 1600,
+      "found": 1570,
+      "barePilot_wins": 840,
+      "barePilot_missed_proven": 730,
+      "carry_wins": 1058,
+      "carry_missed_proven": 513,
+      "soloG_wins": 1121,
+      "soloG_missed_proven": 450,
+      "impossible": 10,
+      "unknown": 20
+    },
+    "mixed": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 75,
+      "barePilot_missed_proven": 85,
+      "carry_wins": 103,
+      "carry_missed_proven": 57,
+      "soloG_wins": 117,
+      "soloG_missed_proven": 43
+    },
+    "othermixed": {
+      "n": 160,
+      "found": 158,
+      "barePilot_wins": 98,
+      "barePilot_missed_proven": 60,
+      "carry_wins": 121,
+      "carry_missed_proven": 37,
+      "soloG_wins": 127,
+      "soloG_missed_proven": 31,
+      "unknown": 1,
+      "impossible": 1
+    },
+    "zones": {
+      "n": 160,
+      "found": 159,
+      "barePilot_wins": 135,
+      "barePilot_missed_proven": 24,
+      "carry_wins": 147,
+      "carry_missed_proven": 13,
+      "soloG_wins": 155,
+      "soloG_missed_proven": 5,
+      "unknown": 1
+    },
+    "drift": {
+      "n": 160,
+      "found": 158,
+      "barePilot_wins": 64,
+      "barePilot_missed_proven": 94,
+      "carry_wins": 107,
+      "carry_missed_proven": 51,
+      "soloG_wins": 120,
+      "soloG_missed_proven": 38,
+      "unknown": 2
+    },
+    "patch": {
+      "n": 160,
+      "found": 159,
+      "barePilot_wins": 84,
+      "barePilot_missed_proven": 75,
+      "carry_wins": 114,
+      "carry_missed_proven": 45,
+      "soloG_wins": 108,
+      "soloG_missed_proven": 51,
+      "unknown": 1
+    },
+    "islands": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 47,
+      "barePilot_missed_proven": 113,
+      "carry_wins": 87,
+      "carry_missed_proven": 73,
+      "soloG_wins": 103,
+      "soloG_missed_proven": 57
+    },
+    "regular": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 155,
+      "barePilot_missed_proven": 5,
+      "carry_wins": 160,
+      "carry_missed_proven": 0,
+      "soloG_wins": 159,
+      "soloG_missed_proven": 1
+    },
+    "random": {
+      "n": 160,
+      "found": 152,
+      "barePilot_wins": 2,
+      "barePilot_missed_proven": 150,
+      "carry_wins": 14,
+      "carry_missed_proven": 138,
+      "soloG_wins": 15,
+      "soloG_missed_proven": 137,
+      "unknown": 7,
+      "impossible": 1
+    },
+    "split": {
+      "n": 160,
+      "found": 160,
+      "barePilot_wins": 160,
+      "barePilot_missed_proven": 0,
+      "carry_wins": 160,
+      "carry_missed_proven": 0,
+      "soloG_wins": 160,
+      "soloG_missed_proven": 0
+    }
+  },
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math",
+      "-Wl,--stack,16777216"
+    ],
+    "source": "slotproof.cpp",
+    "sha256": "0e8445205b61b33490aaab30a5a3284949e3d5474a737d8851784c4e2e3a40e3",
+    "exe": "065ea93ae7eea9dca2cd72e5cb20df53ce2ad9adeca3ff9d26f5a9c90004ec1d",
+    "head": "6ce3f88e49e9fbceb483a9b122765362278129c6"
+  },
+  "args": {
+    "budget": 3000000,
+    "bits": 23,
+    "name": "proof3m"
+  },
+  "variants": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      13
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "jobs": 16
+}

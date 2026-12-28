@@ -1,0 +1,19 @@
+{
+  "compiler": "Zig 0.15.2",
+  "flags": [
+    "c++",
+    "-target",
+    "x86_64-windows-gnu",
+    "-mcpu=x86_64_v3",
+    "-std=c++20",
+    "-O3",
+    "-fno-sanitize=all",
+    "-s",
+    "-ffast-math",
+    "-Wl,--stack,16777216"
+  ],
+  "source": "slotproof.cpp",
+  "sha256": "0e8445205b61b33490aaab30a5a3284949e3d5474a737d8851784c4e2e3a40e3",
+  "exe": "065ea93ae7eea9dca2cd72e5cb20df53ce2ad9adeca3ff9d26f5a9c90004ec1d",
+  "head": "806769054867539cdc19df54bce5c3bdba189ec6"
+}

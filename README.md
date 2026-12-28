@@ -1,5 +1,7 @@
 # Sheep Bot · 盲打求解与离线研究
 
+**2026-12-28 Mac 采集版** · [安装与收集一局](plan48/CAPTURE.md) · [Plan48采集这一局.command](Plan48采集这一局.command) · [发牌结构和盲堆试验](verification/mechanism/README.md)。采集入口可选原版、盲堆试验和常规道具规划。每次只启动一局，待检查数据留在本机。
+
 **本分支的 Mac 试用入口为 [Plan48盲打这一局.command](Plan48盲打这一局.command)**。先执行 `./run-adaptive prepare-plan48` 校验模型并编译，这一步不会连接手机或点击。原版入口保持不变。详见 [Mac 试用步骤](plan48/README.md) 和 [Windows 研究交接](verification/study/README.md)。
 
 **[Windows 开发计划](DEVELOPMENT.md)** · [问题与改进方向及盲打上限分析](问题与改进方向.md) · [两台机器的基准数据](benchmark/README.md) · [实机复盘](隐藏牌与救场.md)

@@ -1,0 +1,101 @@
+{
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math",
+      "-Wl,--stack,16777216"
+    ],
+    "source": "slotproof.cpp",
+    "sha256": "0e8445205b61b33490aaab30a5a3284949e3d5474a737d8851784c4e2e3a40e3",
+    "exe": "065ea93ae7eea9dca2cd72e5cb20df53ce2ad9adeca3ff9d26f5a9c90004ec1d",
+    "head": "6ce3f88e49e9fbceb483a9b122765362278129c6"
+  },
+  "tests": 2420,
+  "workers": 6,
+  "results": [
+    {
+      "n": 174,
+      "direction": "reverse",
+      "cap": 2,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 0,
+      "status": "impossible",
+      "visits": 480881,
+      "hits": 514453,
+      "deepest": 68
+    },
+    {
+      "n": 174,
+      "direction": "forward",
+      "cap": 3,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 3,
+      "status": "found",
+      "visits": 2301031,
+      "hits": 3919406,
+      "deepest": 174,
+      "peak": 3,
+      "witness_sha256": "a5a352115496f1f6aac7cce4044e42fb85796bf7255c223d2237226e0074dd46"
+    },
+    {
+      "n": 234,
+      "direction": "reverse",
+      "cap": 2,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 0,
+      "status": "impossible",
+      "visits": 1444,
+      "hits": 861,
+      "deepest": 17
+    },
+    {
+      "n": 234,
+      "direction": "reverse",
+      "cap": 3,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 0,
+      "status": "impossible",
+      "visits": 330415,
+      "hits": 572394,
+      "deepest": 40
+    },
+    {
+      "n": 234,
+      "direction": "reverse",
+      "cap": 4,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 0,
+      "status": "impossible",
+      "visits": 2075281,
+      "hits": 5139402,
+      "deepest": 66
+    },
+    {
+      "n": 234,
+      "direction": "reverse",
+      "cap": 5,
+      "limit": 5000000,
+      "table_bits": 23,
+      "variant": 7,
+      "status": "found",
+      "visits": 99449,
+      "hits": 133778,
+      "deepest": 234,
+      "peak": 5,
+      "witness_sha256": "6a3764f05a934e344ad9335f301bc13c5e6882dfca55f5593625a95399318ffc"
+    }
+  ]
+}

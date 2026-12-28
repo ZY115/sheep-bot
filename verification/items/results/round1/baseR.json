@@ -1,0 +1,41 @@
+{
+  "backend": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+  "compiler": "Zig 0.15.2",
+  "config": {
+    "arm": "base",
+    "count": null,
+    "dataset": "fresh",
+    "jobs": 16,
+    "name": "baseR",
+    "revival": true
+  },
+  "flags": [
+    "c++",
+    "-target",
+    "x86_64-windows-gnu",
+    "-mcpu=x86_64_v3",
+    "-std=c++20",
+    "-O3",
+    "-fno-sanitize=all",
+    "-s",
+    "-ffast-math"
+  ],
+  "head": "071691bcea42fed6b4c56cf0b8438ec56b464f14",
+  "manifest": "1b20431a949f7976d4fce99f3b20a14ff53068ccf4f455b68bb8f924e43f9d77",
+  "millis": 0,
+  "policy": "6d7a0c8052d4855be33c502fbfa6b0370be0052a3f70e4766a6097c30f1b9323",
+  "python": "3.12.14",
+  "sims": 240,
+  "source": {
+    "lifeline.py": "e020e4553ce28d41a28020ea16782cfce6987401a0badf97a502450b13654c94",
+    "plan48/__init__.py": "31af1dca96b66840d587415da16e85b29b6091725fb4b7d0e6eae71011f17ceb",
+    "solver/__init__.py": "50e83f4616a2373bc852f2316e49143dcf0ba9baf0eb44728ff837df2089d0e9",
+    "solver/net.bin": "f4bc2c8575fc130acec5acca8fe00e735b60e82e90ea186c4d2c9d0547e8d0e3",
+    "verification/items/paired.py": "6f4287429f1f789d8d90257e3cc7e321c4455537bf21b5dd960034dcd4837eb3",
+    "verification/items/prepare.py": "b7826cdc5b2843fd09b3167d64d27d39e67168f95b82e704c4f2e92112ef4d42",
+    "verification/items/table.py": "a8632013cfa11882a37dadce42852a0cae1688d4d355dc13144e908455f025e7",
+    "verification/study/prefix.py": "cdcfe5fabbe94ba0b2b4c423ff94fe95ba94f33a7ab9a8a5006ebae64ee0aef4",
+    "verification/study/visibility.py": "f01efcc7c94809e9d234f717740472d9eabdc30a0bc61206a0a482ea3264cd9d"
+  },
+  "threads": 1
+}

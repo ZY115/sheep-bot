@@ -1,0 +1,169 @@
+{
+  "build": {
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math",
+      "-Wl,--stack,16777216"
+    ],
+    "source": "orderperm.cpp",
+    "sha256": "542b765a7dcec4ecc64f5150f374dc615bef9484a5b3fa2a2b50951768b0eaac",
+    "exe": "a85e3709d81e16a4fe5efa83755c0475e5f198ad9cf410b8834b31bb2ca419c8",
+    "head": "c750168f7a8fdb6190a2a20a3b52e73a24dd6809"
+  },
+  "source": {
+    "ORDER.md": "b765e30b586beec3506796249f01ffb04db1f3bf32a803750c6221c36648c269",
+    "order_test.py": "23faa313932a3ae8463ee284926f08ff959ebee6f3d2a5e6aae3e7c6d97c0779",
+    "evidence.py": "8cfe09478c2468d777afc7d4938d5c12972e81b04d4c7a5d6b6d7e806d31c224",
+    "prequential.py": "c2c9eb6e0eaf11e787cd9fcd41008951d4a75f10d5076c594191001ed88a5d25"
+  },
+  "thresholds": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256,
+    288,
+    320
+  ],
+  "edge": 16,
+  "seed": 923462817,
+  "trials": 1000000,
+  "adjustment": 36,
+  "slots": 16,
+  "checks": {
+    "thresholds": 96,
+    "permutations": 2262
+  },
+  "games": {
+    "1": {
+      "read": 88,
+      "initial": 57,
+      "tests": {
+        "64": {
+          "max_pearson": 16.34805194805195,
+          "cut": 32,
+          "at_least": 487025,
+          "draws": 1000000,
+          "p": 0.48702551297448704,
+          "adjusted": 1.0
+        }
+      }
+    },
+    "2": {
+      "read": 204,
+      "initial": 64,
+      "tests": {
+        "64": {
+          "max_pearson": 16.87976637463496,
+          "cut": 17,
+          "at_least": 569975,
+          "draws": 1000000,
+          "p": 0.56997543002457,
+          "adjusted": 1.0
+        },
+        "96": {
+          "max_pearson": 24.137662337662338,
+          "cut": 80,
+          "at_least": 217837,
+          "draws": 1000000,
+          "p": 0.21783778216221783,
+          "adjusted": 1.0
+        },
+        "128": {
+          "max_pearson": 51.85528385528386,
+          "cut": 111,
+          "at_least": 53,
+          "draws": 1000000,
+          "p": 5.3999946000054e-05,
+          "adjusted": 0.001943998056001944
+        },
+        "160": {
+          "max_pearson": 57.737249573984265,
+          "cut": 111,
+          "at_least": 15,
+          "draws": 1000000,
+          "p": 1.5999984000016e-05,
+          "adjusted": 0.0005759994240005761
+        },
+        "192": {
+          "max_pearson": 57.02521903816804,
+          "cut": 110,
+          "at_least": 45,
+          "draws": 1000000,
+          "p": 4.5999954000046e-05,
+          "adjusted": 0.0016559983440016558
+        }
+      }
+    },
+    "3": {
+      "read": 147,
+      "initial": 66,
+      "tests": {
+        "64": {
+          "max_pearson": 13.919307359307359,
+          "cut": 44,
+          "at_least": 895484,
+          "draws": 1000000,
+          "p": 0.8954841045158954,
+          "adjusted": 1.0
+        },
+        "96": {
+          "max_pearson": 17.388843537414967,
+          "cut": 75,
+          "at_least": 748900,
+          "draws": 1000000,
+          "p": 0.7489002510997489,
+          "adjusted": 1.0
+        },
+        "128": {
+          "max_pearson": 30.48822279852583,
+          "cut": 110,
+          "at_least": 75604,
+          "draws": 1000000,
+          "p": 0.0756049243950756,
+          "adjusted": 1.0
+        }
+      }
+    },
+    "4": {
+      "read": 146,
+      "initial": 53,
+      "tests": {
+        "64": {
+          "max_pearson": 18.391919191919193,
+          "cut": 48,
+          "at_least": 309658,
+          "draws": 1000000,
+          "p": 0.30965869034130966,
+          "adjusted": 1.0
+        },
+        "96": {
+          "max_pearson": 28.931542531542533,
+          "cut": 54,
+          "at_least": 48846,
+          "draws": 1000000,
+          "p": 0.048846951153048844,
+          "adjusted": 1.0
+        },
+        "128": {
+          "max_pearson": 25.81413868374437,
+          "cut": 65,
+          "at_least": 187445,
+          "draws": 1000000,
+          "p": 0.18744581255418744,
+          "adjusted": 1.0
+        }
+      }
+    }
+  }
+}

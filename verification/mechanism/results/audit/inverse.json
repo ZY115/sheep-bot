@@ -1,0 +1,127 @@
+{
+  "174": {
+    "high_section_support": [
+      {
+        "kinds": 5,
+        "needed": 60,
+        "possible_partitions": 0
+      },
+      {
+        "kinds": 6,
+        "needed": 72,
+        "possible_partitions": 1
+      },
+      {
+        "kinds": 7,
+        "needed": 84,
+        "possible_partitions": 0
+      }
+    ],
+    "depth_chunks": {
+      "possible_interiors": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "min_largest_chunk": 156,
+      "fixed_widths": []
+    },
+    "height_chunks": {
+      "possible_interiors": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        162,
+        165,
+        168,
+        171
+      ],
+      "min_largest_chunk": 147,
+      "fixed_widths": []
+    },
+    "by_depth": {
+      "min_max_displacement": 41,
+      "minimum_max_layer_span": 7,
+      "min_total_span": 66,
+      "groups": 58
+    },
+    "by_height": {
+      "min_max_displacement": 25,
+      "minimum_max_layer_span": 5,
+      "min_total_span": 38,
+      "groups": 58
+    }
+  },
+  "234": {
+    "high_section_support": [
+      {
+        "kinds": 5,
+        "needed": 78,
+        "possible_partitions": 0
+      },
+      {
+        "kinds": 6,
+        "needed": 96,
+        "possible_partitions": 0
+      },
+      {
+        "kinds": 7,
+        "needed": 111,
+        "possible_partitions": 0
+      }
+    ],
+    "depth_chunks": {
+      "possible_interiors": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        150,
+        153,
+        156,
+        162,
+        168,
+        171,
+        225,
+        228,
+        231
+      ],
+      "min_largest_chunk": 93,
+      "fixed_widths": []
+    },
+    "height_chunks": {
+      "possible_interiors": [
+        3,
+        225,
+        228,
+        231
+      ],
+      "min_largest_chunk": 222,
+      "fixed_widths": []
+    },
+    "by_depth": {
+      "min_max_displacement": 17,
+      "minimum_max_layer_span": 5,
+      "min_total_span": 91,
+      "groups": 78
+    },
+    "by_height": {
+      "min_max_displacement": 60,
+      "minimum_max_layer_span": 13,
+      "min_total_span": 176,
+      "groups": 78
+    }
+  }
+}
