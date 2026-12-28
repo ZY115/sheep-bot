@@ -45,10 +45,20 @@ def test_export_excludes_raw_content_and_never_overwrites(tmp_path):
     assert end["sent"] == end["accepted"] == 1 and res["warnings"] == []
     assert res["plan48"] and res["inventory"] and res["stack"] and res["changes"] == 1
     assert res["applied"] == {"洗牌": 1}
+    assert res["compared"] == 1 and res["board_taps"] == 1 and res["reserve_taps"] == 0
     clicks = [e for e in field.events(data) if e["event"] == "accepted"]
     assert clicks[0]["cell"] == [2, 4]
     with pytest.raises(FileExistsError):
         capture.save(tmp_path, tmp_path / "out", KEY, 1)
+
+
+def test_reserve_taps_are_not_counted_twice_on_the_board():
+    raw = fixture()
+    raw[8]["loose"] = True
+    data = capture.packet(raw, *KEY, 1)
+    info = field.inspect(data)
+    assert info["accepted"] == 1 and info["reserve_taps"] == 1 and info["board_taps"] == 0
+    assert next(e for e in field.events(data) if e["event"] == "accepted")["cell"] is None
 
 
 def test_undo_and_mixed_preserve_exact_public_state():

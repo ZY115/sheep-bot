@@ -22,6 +22,22 @@ def load(name):
     return play.Still(DATA / name).capture()
 
 
+@pytest.mark.parametrize("responses,expected", [
+    ([True], "avc1"), ([False, True], "mp4v"), ([cv2.error("unavailable"), True], "mp4v"),
+    ([False, False], None)])
+def test_local_video_codec_order(tmp_path, responses, expected):
+    from unittest.mock import patch
+    with patch.object(tape.cv2, "VideoWriter") as make:
+        writer = make.return_value
+        writer.open.side_effect = responses
+        writer.isOpened.return_value = expected is not None
+        result, codec = tape.video_writer(tmp_path / "local.mp4", (200, 320))
+    assert result is writer and codec == expected
+    assert writer.open.call_count == len(responses)
+    for call, fmt in zip(writer.open.call_args_list, ["avc1", "mp4v"]):
+        assert call.args == (str(tmp_path / "local.mp4"), cv2.VideoWriter_fourcc(*fmt), 15, (200, 320))
+
+
 def test_whole_game_is_on_tape(tmp_path):
     """每一眼、每一下点击都录下来，还能照着点击把前后的画面找出来。"""
     phone = FakePhone(small(1), Look(**LOOK), shop=Shop())
@@ -64,7 +80,7 @@ def test_nothing_private_is_taped(tmp_path):
     t.photo("图.jpg", phone.capture())
     t.close()
     assert t.frames == 2 and len(tape.read(tmp_path)[1]) == 2
-    photo = cv2.imread(str(tmp_path / "图.jpg"))
+    photo = cv2.imdecode(np.frombuffer((tmp_path / "图.jpg").read_bytes(), np.uint8), cv2.IMREAD_COLOR)
     assert photo[: int(tape.TOP * len(photo)) - 8].max() < 12 < photo[len(photo) // 2 :].max()
 
 

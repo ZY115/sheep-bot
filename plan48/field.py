@@ -85,7 +85,9 @@ def events(data):
 def inspect(data):
     records = list(events(data))
     plans = [e for e in records if e["event"] == "plan"]
-    changes = sum(e["original"] != e["selected"] for e in records if e["event"] == "stack_choice")
+    choices = [e for e in records if e["event"] == "stack_choice"]
+    changes = sum(e["original"] != e["selected"] for e in choices)
+    loose = sum(e["loose"] for e in records if e["event"] == "accepted")
     used = Counter(e["item"] for e in records if e["event"] == "rescue" and e["action"] == "applied")
     end = data["end"]
     warnings = [k for k in ("errors", "gaps", "pending", "conflicts", "lost_frames") if end[k]]
@@ -98,7 +100,8 @@ def inspect(data):
         warnings.append("关卡未知")
     return dict(game=data["game"], day=data["day"], segment=data["segment"], level=data["level"],
                 plan48=data["plan48"], stack=data["stack"], inventory=data["inventory"], decisions=len(plans),
-                changes=changes, applied=dict(used), result=end["result"], accepted=end["accepted"],
+                compared=len(choices), changes=changes, applied=dict(used), result=end["result"],
+                accepted=end["accepted"], board_taps=end["accepted"]-loose, reserve_taps=loose,
                 sent=end["sent"], warnings=warnings)
 
 

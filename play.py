@@ -221,9 +221,20 @@ class Still:
     """把一张图片当成手机画面，只用于 scan。"""
 
     def __init__(self, path: Path):
-        import mirror
-
-        self.img, self.now = mirror.load(path), 0.0
+        self.now = 0.0
+        if sys.platform == "win32":
+            # Read existing offline fixtures without importing the macOS mirror APIs.
+            with Image.open(path) as image:
+                rgb = image.convert("RGB")
+                if profile := image.info.get("icc_profile"):
+                    from io import BytesIO
+                    from PIL import ImageCms
+                    rgb = ImageCms.profileToProfile(rgb, ImageCms.ImageCmsProfile(BytesIO(profile)),
+                                                    ImageCms.createProfile("sRGB"), outputMode="RGB")
+                self.img = np.array(rgb)
+        else:
+            import mirror
+            self.img = mirror.load(path)
 
     def capture(self):
         return self.img
@@ -491,7 +502,10 @@ def _run(args, phone, read, say, session, home) -> None:
                             raise ValueError("incomplete log")
                         path, report = capture.save(log, OUT, capture_key, segment)
                         print(f"本机待检查文件 {path.relative_to(OUT.parent)}，已确认 {report['accepted']} 次取牌。未上传。", flush=True)
-                        if report["errors"] or report["gaps"] or report["pending"] or report["conflicts"]:
+                        if report["lost_frames"]:
+                            print(f"本地录像有 {report['lost_frames']} 帧未写入，请单独检查决策记录。", flush=True)
+                        if (report["errors"] or report["gaps"] or report["pending"] or report["conflicts"]
+                                or report["sent"] != report["accepted"]):
                             print("记录有缺口、未核对点击或识别冲突，请单独标注。", flush=True)
                     except Exception as exc:
                         print(f"未能生成待检查文件（{type(exc).__name__}）。请在本机检查原记录，不要上传原文件。",

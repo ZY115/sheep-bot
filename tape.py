@@ -32,6 +32,19 @@ def hide_top(img: np.ndarray) -> np.ndarray:
     return out
 
 
+def video_writer(path: Path, size: tuple[int, int]):
+    """Keep the existing H.264 path when available. Never fetch an external codec."""
+    writer = cv2.VideoWriter()
+    for codec in ("avc1", "mp4v"):
+        try:
+            if writer.open(str(path), cv2.VideoWriter_fourcc(*codec), 15, size) and writer.isOpened():
+                return writer, codec
+        except cv2.error:
+            pass
+        writer.release()
+    return writer, None
+
+
 class Tape:
     """在另一个线程里存，不耽误点牌。来不及存的就丢掉，记下丢了几帧。"""
 
@@ -68,7 +81,12 @@ class Tape:
             what, a, b = job
             try:
                 if what == "图":
-                    cv2.imwrite(str(self.folder / a), cv2.cvtColor(b, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
+                    # Use pathlib for non-ASCII filenames on Windows. b has already been masked.
+                    ok, encoded = cv2.imencode(".jpg", cv2.cvtColor(b, cv2.COLOR_RGB2BGR),
+                                               [cv2.IMWRITE_JPEG_QUALITY, 85])
+                    if not ok:
+                        raise OSError("JPEG encoding failed")
+                    (self.folder / a).write_bytes(encoded.tobytes())
                 elif what == "记":
                     self._note(t=round(a, 3), **b)
                 elif self._board(b):
@@ -103,8 +121,8 @@ class Tape:
         small = small[: len(small) // 2 * 2, : small.shape[1] // 2 * 2]
         if self.video is None:
             self.size = small.shape[1::-1]
-            self.video = cv2.VideoWriter(str(self.folder / "录像.mp4"), cv2.VideoWriter_fourcc(*"avc1"), 15, self.size)
-            self._note(size=img.shape[:2], top=TOP, scale=SCALE)
+            self.video, codec = video_writer(self.folder / "录像.mp4", self.size)
+            self._note(size=img.shape[:2], top=TOP, scale=SCALE, codec=codec)
         if small.shape[1::-1] != self.size or not self.video.isOpened():
             self.lost += 1
             return
