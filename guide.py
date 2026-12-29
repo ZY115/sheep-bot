@@ -13,8 +13,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from items import NOPE, Text, bare, buttons, floor, in_wechat, spell
-from player import Halt, Stop
+from items import lit_playfield, NOPE, Text, bare, buttons, floor, in_wechat, spell
+from player import ExpiredClick, Halt, Stop
 from tape import hide_top
 from vision import Eye, Face, small
 
@@ -188,6 +188,40 @@ class Guide:
         now, was = lost.eye.look(img, learn=False), buttons(lost.canvas) if lost.canvas is not None else {}
         mixed = len(now.bar) < 7 and bool(was) and was["洗牌"][2] and not spots["洗牌"][2]
         return bool(now.faces or now.loose) and (mixed or len(now.bar) < min(6, len(lost.world.bar))) and lost.changed(now)
+
+    def next_level(self, timeout=35.0):
+        """单局模式只等待自动换关，或在两次核对后点击一次明确的下一关。"""
+        phone = self.phone
+        start, tapped, previous = phone.clock(), False, None
+        while phone.clock() - start < timeout:
+            img = phone.capture()
+            if lit_playfield(img) and self.board(img):
+                phone.sleep(.55)
+                again = phone.capture()
+                if lit_playfield(again) and self.board(again):
+                    return True
+                previous = None
+                continue
+            words = self.words(img)
+            targets = [t for t in words if re.fullmatch(
+                r"(点击)?(进入|开始|挑战|前往|去)?(下一关|第[二2]关)", t.text)
+                and .3 * len(img) < t.center[1] < .94 * len(img)]
+            if (tapped or not self.ours(img, words) or in_wechat(words) or len(targets) != 1
+                    or any(BAD.search(t.text) or COSTLY.search(t.text) or AGAIN.search(t.text) for t in words)):
+                previous = None
+            else:
+                hit = targets[0]
+                if (previous and previous.text == hit.text
+                        and max(abs(a-b) for a,b in zip(previous.center, hit.center)) < 5):
+                    try:
+                        phone.guarded_click(*hit.center)
+                    except ExpiredClick:
+                        previous = None
+                        continue
+                    tapped = True
+                previous = hit
+            phone.sleep(.28)
+        return False
 
     def reach(self, lost=None, log: Path | None = None, wait: float | None = None, mid: bool | None = False, fill: bool = True, more: bool = False) -> bool:
         """走到牌局面前。lost：上一局没有办法了的 Player，要重新开始。wait：只等这么久，也不请用户来（过了一关、等下一关的时候用）。

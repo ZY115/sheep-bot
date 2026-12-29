@@ -359,6 +359,32 @@ class Eye:
         self.fog: list[tuple[int, int]] = []  # 有暗牌但认不出是哪张的地方，每处四分之一张
         self.forget()
 
+    def reader(self, *, hidden=False):
+        """A worker must never run __setstate__ on the live Album or change caches."""
+        from copy import copy
+        eye = Eye()
+        eye.__dict__.update(self.__dict__)
+        eye.grid = copy(self.grid)
+        eye.album = copy(self.album)
+        eye.album.kinds = [k.copy() for k in self.album.kinds]
+        eye.album.whole, eye.album.count = self.album.whole.copy(), self.album.count.copy()
+        eye.album.odd = list(self.album.odd)
+        eye._names = self._names.copy()
+        eye.aside, eye.fixed = list(self.aside), list(self.fixed)
+        if hidden:
+            eye._ref = None if self._ref is None else self._ref.copy()
+            eye._piles = self._piles.copy()
+            eye._judged = {k: v.copy() for k,v in self._judged.items()}
+            eye.fog = list(self.fog)
+        return eye
+
+    def adopt_hidden(self, eye):
+        """Only called after matching the board, grid and album version."""
+        self._ref, self._field, self._sheet = eye._ref, eye._field, eye._sheet
+        self._piles, self._judged = eye._piles, eye._judged
+        self.fog, self.tone = eye.fog, eye.tone
+
+
     def forget(self) -> None:
         """下面这些都只是为了快：画面没变的地方，直接用上次的结论。"""
         self._names: dict[tuple, tuple] = {}  # 亮牌的位置 → (模板版本, 当时的样子, 图案)
@@ -432,7 +458,7 @@ class Eye:
         return [slots[k] for k in sorted(slots)]
 
     # ---- 亮牌 ----
-    def find(self, img: np.ndarray) -> list[Face]:
+    def find(self, img: np.ndarray, *, tray=None) -> list[Face]:
         """画面里所有的亮牌，不管在牌堆里还是槽里。"""
         if self.size is None:
             got = measure(img)
@@ -447,7 +473,7 @@ class Eye:
         if self.rail and b:
             t, pitch = self.rail
             faces = [f for f in faces if abs(f.center[1]-t-.63*pitch) > .34*pitch]
-            faces.extend(self.tray_faces(img))
+            faces.extend(self.tray_faces(img) if tray is None else tray)
         return [f for f in faces if not any(near(f, o) for o in self.fixed)]
 
     def _resized(self, f: Face) -> bool:
@@ -463,9 +489,9 @@ class Eye:
         # 差一两个像素也算吻合，所以合适的大小是连续的几个：包括原大小就用原大小，否则取中间那个
         return tries[good[len(good) // 2] if scales.index(1.0) not in good else scales.index(1.0)]
 
-    def look(self, img: np.ndarray, learn: bool = True) -> Frame:
+    def look(self, img: np.ndarray, learn: bool = True, *, tray=None) -> Frame:
         """learn=False 用于动画途中的画面：只认已知图案，避免把半张牌学成新图案。"""
-        faces = self.find(img)
+        faces = self.find(img) if tray is None else self.find(img, tray=tray)
         if self.grid is None:
             self.grid = fit_grid([f for f in faces if not self.bar or f.y < self.bar.y - 0.5 * f.h])
             if self.grid is None:
@@ -502,13 +528,72 @@ class Eye:
             f.sure = self.clean(img, f)
         return kind
 
+    def inset_tip(self, img, f):
+        """A compact centred taper may touch the inner margin, never the outside.
+
+        Some shapes end one row higher after grid rounding. Require a continuous
+        light row below the tip, clear side strips and three narrowing sections.
+        The caller must also establish identity with a separate icon sample.
+        """
+        x,y,w,h = map(round, (f.x,f.y,f.w,f.h))
+        if (self.cut is None or self.grid is None or w < 50 or h < 50
+                or f.fit < 2.9 or x < 0 or y < 0 or x+w > img.shape[1] or y+h > img.shape[0]):
+            return False
+        mask = cream(img[y:y+h,x:x+w], self.cut)
+        sides = mask[int(.18*h):int(.95*h)]
+        if not sides[:,1:4].all() or not sides[:,-4:-1].all():
+            return False
+        inset = max(4, round(.065*w))
+        strip = mask[:,inset:-inset]
+        edge = 1 if strip[-1].all() else 2
+        if edge == 2 and (not strip[-2].all() or strip[-1].mean() > .35):
+            return False
+        widths = []
+        for row in range(edge+1, edge+4):
+            gap = np.flatnonzero(strip[-row] == 0) + inset
+            if (len(gap)<2 or len(gap)>.27*w or gap[-1]-gap[0]+1 != len(gap)
+                    or abs((gap[-1]+gap[0]+1)/2-w/2) > .055*w):
+                return False
+            widths.append(len(gap))
+        return widths[0] < widths[1] <= widths[2] and widths[2]-widths[0] >= 3
+
+    def paired_tips(self, img, faces):
+        """Only for startup template acquisition. Require a separate intact twin."""
+        todo = [f for f in faces if not f.sure]
+        if (not 2 <= len(todo) <= 8
+                or any(f.kind >= 0 or not self.inset_tip(img,f) for f in todo)):
+            return False
+        cores = [self.album._core(self.album.crop(img, f, self.grid)) for f in todo]
+        return all(any(i != j and not near(f,g,1.) and (f.whole or g.whole)
+                       and max(f.fit,g.fit) >= 3.1 and cores[i] @ cores[j] >= .995
+                       for j,g in enumerate(todo)) for i,f in enumerate(todo))
+
+    def confirmed_tip(self, img, f):
+        """Additional evidence for a previously recognized visible target."""
+        if (not f.sure or not 0 <= f.kind < len(self.album.kinds)
+                or not self.album.whole[f.kind] or self.album.count[f.kind] < 2
+                or not self.inset_tip(img, f)):
+            return False
+        scores = self.album.similar(self.album.crop(img, f, self.grid))
+        return bool(scores[f.kind] >= .995 and int(np.argmax(scores)) == f.kind)
+
     def clean(self, img: np.ndarray, f: Face) -> bool:
         """牌面左、右、下三边的里侧全是米色，没有东西压在上面。个别图案画到了边上，也会被当成不干净。"""
         x, y, w, h = round(f.x), round(f.y), round(f.w), round(f.h)
         m = cream(img[max(0, y) : y + h, max(0, x) : x + w], self.cut)
         rows, cols = slice(int(0.18 * h), int(0.95 * h)), slice(int(0.05 * w), int(0.95 * w))
-        if min(m[rows, 1:4].mean(), m[rows, -4:-1].mean()) <= .97:
+        if m[rows, 1:4].mean() <= .97:
             return False
+        if m[rows, -4:-1].mean() <= .97:
+            # 横向取整时树桩等图案会伸入右侧第 4 列。仅在外两列完整、
+            # 缺口连续且局限于内部时复核向外平移一像素的同宽条带。
+            if (not f.whole or f.fit < 3.1 or w < 45 or m.shape != (h, w)
+                    or not m[rows, -2:].all() or m[rows, -3:].mean() <= .97):
+                return False
+            holes = np.flatnonzero(~m[rows, -4:-2].all(axis=1))
+            if (not holes.size or holes[0] == 0 or holes[-1] >= len(m[rows])-1
+                    or holes.size > .12*h or holes[-1]-holes[0]+1 != holes.size):
+                return False
         if m[-4:-1, cols].mean() > .97:
             return True
         # 有些图案的底尖会伸入内沿。只接受底部中央的局部缺口，且两行外沿都得连续。
@@ -887,6 +972,32 @@ class Eye:
 
     TOL = 16  # 像素颜色允许的误差（镜像视频流有压缩噪声）
 
+    @staticmethod
+    def lower_edges(strip, line, rough):
+        """向下的盲堆只露出深绿色厚度边。描边可能落在下一格的第一像素。"""
+        # 仅接受连续、等距、横向均匀的边，且最后一条外面已见亮背景。
+        # 保留原识别器处理的上下左右纸面、单层和被遮挡的情况。
+        if not 35 < line[3] < 86:
+            return 0
+        for i in range(8, len(line) - 5, 8):
+            band = slice(i - 6, i - 2)
+            r, g, b = strip[band].mean(axis=(0, 1))
+            if not (45 < r < 98 and 70 < g < 128 and g > r + 15 and b < 38):
+                return 0
+            edge = i - 1 + int(np.argmin(line[i-1:i+2]))
+            if (rough[band].max() > 10 or rough[edge] > 10
+                    or line[edge] > .8 * line[band].mean()):
+                return 0
+            if line[i+3:i+6].min() > 135:
+                if i == 8:
+                    # 单条边没有重复间距作证，额外要求清晰描边和紧邻的草地。
+                    r, g, b = strip[i+3:i+6].mean(axis=(0, 1))
+                    if not (155 < r < 222 and g > 215 and 95 < b < 172
+                            and line[edge] < .7 * line[band].mean()):
+                        return 0
+                return i // 8
+        return 0
+
     def pile(self, img: np.ndarray, f: Face) -> tuple[int, tuple[int, int]]:
         """盲堆：亮牌一侧有一条条等宽的边，每条是下面的一张牌。返回 (下面几张, 方向)。"""
         g = self.grid
@@ -909,6 +1020,12 @@ class Eye:
             tint = np.median(strip[1:5].reshape(-1, 3), axis=0) / np.maximum(paper, 1)
             if np.ptp(tint) < 0.1 and 0.3 < tint.mean() < 0.88 and rough[1:5].max() < 8 and line[5:9].min() < 0.7 * line[1:5].mean() and rough[5 + int(np.argmin(line[5:9]))] < 16:
                 single = (1, (dc, dr))
+            if dr == 1 and (depth := self.lower_edges(strip, line, rough)):
+                if depth == 1:
+                    single = (1, (dc, dr))
+                elif depth > best[0]:
+                    best = (depth, (dc, dr))
+                continue
             seg = line.reshape(reach, s)
             ref = np.median(seg[:3], axis=0)
             # 每条边露出的是下面那张牌的外沿，所以描边（最暗处）在远离亮牌的一侧；

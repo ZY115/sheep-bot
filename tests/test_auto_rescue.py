@@ -56,6 +56,34 @@ def test_stop_without_external_action(shop,share):
     assert game.now<75
 
 
+def test_planet_card_requires_single_assistant_and_exact_cropped_title():
+    import numpy as np
+    def line(text, x, y):
+        return Text(text, x-40, y-15, 80, 30)
+    img = np.zeros((1672,762,3), dtype=np.uint8)
+    words = [line("发送给",103,713), line(FILE,267,804), line("鱼台羊了个羊：星球",306,892),
+             line("J小程序",271,1215), line("发消息",125,1299), line("取消",252,1429), line("发送",506,1429)]
+    def hit(rows, title="羊了个羊：星球", share=True):
+        return permitted(rows, len(img), stage="confirm", share=share, img=img,
+                         read=lambda _: [line(title,42,20)])
+    assert hit(words).text == "发送"
+    assert not hit(words, share=False)
+    assert not hit(words, title="羊了个羊：星球福利")
+    assert not hit(words[:1] + [line("其他人",267,804)] + words[2:])
+    assert not hit(words + [line("其他人",450,804)])
+    assert not hit(words + [line("留言",250,1299)])
+    assert not hit(words[:3] + words[4:])
+
+
+def test_plan48_rescue_uses_hook_only_at_dead_end():
+    # 由 Windows 使用模拟手机和现有测试求解器验证道具接入，不加载 Mac 二进制。
+    phone, baseline = setup(Shop(), True)
+    player = play.Plan48Player(phone, log=None, home=None, say=SAY, on_stuck=baseline.on_stuck)
+    assert finish(player) == "won"
+    assert player.used == ["移出"] and phone.sent == [FILE]
+    assert (player.moves, player.shuffles, player.undos) == (0, 0, 0)
+
+
 def test_sixth_slot_not_always_dead():
     assert definite([0,1,2,2,3,4],[0,1,3,4])
     assert not definite([0,1,2,2,3,4],[0,2])

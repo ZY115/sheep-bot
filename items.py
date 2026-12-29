@@ -82,6 +82,17 @@ class Reader:
         return out
 
 
+def lit_playfield(img):
+    """实机牌面必须有明亮草地。道具说明框里的示例牌也会三消，不能只数图案。"""
+    h, w = img.shape[:2]
+    sample = img[int(.21*h):int(.78*h):9, int(.04*w):int(.96*w):9]
+    if not sample.size:
+        return False
+    r, g, b = cv2.split(sample)
+    green = (g > 200) & (r > 135) & (r < 231) & (b < 178) & (b > 65)
+    return bool(green.mean() >= .09)
+
+
 def buttons(img: np.ndarray) -> dict[str, tuple[float, float, bool]]:
     """三个道具按钮：{名字: (中心 x, 中心 y, 还能不能用)}。用过的整个变暗。找不到就返回空的。
 

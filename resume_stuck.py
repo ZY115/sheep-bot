@@ -25,8 +25,15 @@ class Stuck:
         self.plan = p = next(r for r in reversed(rows) if r["event"] == "plan")
         self.sit = s = p["situation"]
         self.cal = next(r for r in reversed(rows) if r["event"] == "calibration")
-        if not (rows[0]["blind"] and end["event"] == "end" and end["result"] == "lost"
-                and end["error"] == "Lost" and not end["used"] and not end["pending"]
+        # 仅允许旧版在首次移出领取过程中中断，且从未发出分享、复活或确认过道具。
+        rescue = [x for x in rows if x["event"] == "rescue"]
+        stopped_move = (end["result"] == "stopped" and end["error"] == "Stop"
+                        and [x["action"] for x in rescue] == ["item_compare", "evaluate", "try", "item_tap"]
+                        and all(x["item"] == "移出" and x["step"] == end["step"] for x in rescue[-2:])
+                        and end["step"] > 0 and not end["conflicts"] and end["first"] == 0)
+        lost = end["result"] == "lost" and end["error"] == "Lost"
+        if not (rows[0]["blind"] and end["event"] == "end" and (lost or stopped_move)
+                and not end["used"] and not end["pending"]
                 and not end["log_errors"] and not p["answer"]["options"]
                 and not end["layout"]["complete"] and end["step"] == p["step"]
                 and len(end["bar"]) == 6 and end["bar"] == s["bar"]
@@ -34,6 +41,12 @@ class Stuck:
                 and not s["moves"] and not s["shuffles"] and not s["undos"]
                 and len(s["past"]) == end["step"] == sum(s["cleared"]) + 6):
             raise Stop("记录不是未使用道具的六格死局，未接管。")
+        self.load_board(directory)
+        if not self.lit or any(s["bar"].count(k) >= 2 for _, _, k in self.lit):
+            raise Stop("原局仍能直接三消或记录缺失，未接管。")
+
+    def load_board(self, directory):
+        end, p, s = self.end, self.plan, self.sit
         self.ref = cv2.cvtColor(cv2.imread(str(directory/f"{end['step']:03d}-卡住.jpg")), cv2.COLOR_BGR2RGB)
         eye = self.eye = Eye()
         for key in ("size", "cut", "rail"):
@@ -45,8 +58,6 @@ class Stuck:
             eye.album.whole = list(map(bool, a["whole"]))
         eye.album.version = p["album_version"]
         self.lit = sorted((t["x"], t["y"], t["kind"]) for t in s["tiles"] if t["lit"])
-        if not self.lit or any(s["bar"].count(k) >= 2 for _, _, k in self.lit):
-            raise Stop("原局仍能直接三消或记录缺失，未接管。")
 
     def verify(self, img):
         if self.ref.shape == img.shape and buttons(img):
