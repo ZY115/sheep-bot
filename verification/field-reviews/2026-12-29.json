@@ -1,0 +1,90 @@
+{
+  "day": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "purpose": "diagnostic_only",
+  "training": false,
+  "format": "sheep-field-v1",
+  "independent_games": 2,
+  "packet_count": 4,
+  "games": [
+    {
+      "game": "758083ec6942",
+      "result": "stopped",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "57033b8987e18e6a9ce8ceaf01291bae072f046eef5ddc2ff2eb2a48a13e12a3"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 265,
+          "result": "stopped",
+          "accepted": 265,
+          "sent": 265,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "ca6ed2c5dc152ed4dbe4030d70fa77c7bb2876a0d14d076f32fac0b14533b629"
+        }
+      ],
+      "reported_result": "won",
+      "finish": "manual_after_stop",
+      "automatic_win": false
+    },
+    {
+      "game": "d935744c1429",
+      "result": "won",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "1bb2c3489bf3154be96f3e3eea4814930ae9698475bd9267a3be3ca426c572d7"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 270,
+          "result": "won",
+          "accepted": 270,
+          "sent": 270,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "5ac08c16203b77ef9711343e546c5b9183defae09f7243ef8e811c60054c9303"
+        }
+      ],
+      "reported_result": "won",
+      "finish": "automatic",
+      "automatic_win": true
+    }
+  ],
+  "notes": [
+    "本批含两局独立开局，每局第 01 段为第一关，第 02 段为第二关。日期按北京时间，Mac 本地采集日期为 2026-12-28。仅用于实机诊断，不参与训练。",
+    "两局都启用了 Plan48、盲堆判断与 SlotGuard 单步读盘，允许使用道具。两局均未使用道具。第二关的 SlotGuard 记录均保留原选，盲堆对照事件为零。",
+    "758083ec6942 的第二关在第 265 步停止。玩家反馈手动收尾通关，后续操作未采集。保留原始 stopped 标记，按自动运行未完成处理，不能计入自动通关或记为死局。",
+    "d935744c1429 的第二关完整记录了 270 步自动无道具通关。",
+    "result 沿用自动记录，reported_result 为玩家报告的整局结果。图案编号仅在单局内可比。"
+  ]
+}

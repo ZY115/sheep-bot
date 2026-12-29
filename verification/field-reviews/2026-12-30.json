@@ -1,0 +1,62 @@
+{
+  "day": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "purpose": "diagnostic_only",
+  "training": false,
+  "format": "sheep-field-v1",
+  "timing_format": "sheep-timing-v1",
+  "independent_games": 1,
+  "packet_count": 2,
+  "games": [
+    {
+      "game": "7550e6fbdb4a",
+      "result": "won",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "c0a625e35aa715377fd9ed39142978b92b5067f07cd68aa3da0ce6ed0a932bb2",
+          "sha256_timing": "3b2b354968621b9d3ccc9c964ac115fc4d6bb098f8f74f28496293efdbb6f7b0"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 238,
+          "result": "won",
+          "accepted": 238,
+          "sent": 238,
+          "confirmed_items": [
+            "移出",
+            "撤回",
+            "洗牌"
+          ],
+          "warnings": [
+            "conflicts"
+          ],
+          "sha256_file": "843510010d590fbbaa1f3ff360d57b557328b39010bc50c6060698f7461655f8",
+          "sha256_timing": "d5b99027b02e7e77a10be169bd3940d17cac3f013e0f29e6652a928fedb7febf"
+        }
+      ],
+      "finish": "automatic",
+      "automatic_win": true
+    }
+  ],
+  "notes": [
+    "One daily game, two stages. Keep both packets and timings out of training, tuning, selection and aggregate win-rate estimates.",
+    "Mac adaptive-2. Historical trace, not the behavior of the revised controller. Relative stage times only. Timing sidecars have identical basenames under verification/field-timing.",
+    "Stage 2 has two layout conflicts. Keep this warning. The 238 accepted events include 235 board pickups and 3 reserve returns. One undo reverses an earlier action. These are not 238 distinct tiles.",
+    "Join plans by successive P rows and accepted actions by A step. A decision may have multiple sends or no send. Group confirmation does not prove individual landing times or physical tap accuracy.",
+    "All three regular items were used. No revival. No media, user details, absolute clocks, OCR or phone coordinates are included."
+  ]
+}

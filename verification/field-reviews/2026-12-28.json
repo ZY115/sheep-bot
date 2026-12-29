@@ -1,0 +1,239 @@
+{
+  "day": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "purpose": "diagnostic_only",
+  "training": false,
+  "format": "sheep-field-v1",
+  "independent_games": 3,
+  "packet_count": 13,
+  "games": [
+    {
+      "game": "c9bdbc184f05",
+      "result": "won",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "cf0ee8530dfc24cf5a59b03f8ded4a9376b0435adf3227652ab73dcf8939a0b2"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 258,
+          "result": "won",
+          "accepted": 258,
+          "sent": 259,
+          "confirmed_items": [],
+          "warnings": [
+            "点击数不一致"
+          ],
+          "sha256_file": "6cf3c3651a41717473ff6d68a0ea38e36ebff9c3710a65bdf5fa21cac7ab6763"
+        }
+      ]
+    },
+    {
+      "game": "2ee9fab3fc0e",
+      "result": "lost",
+      "resumed": true,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "f76ac34135c07fe14904b1aec04de1a41a448fdd10b1d60bb4f5b15f1b4df1d5"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 126,
+          "result": "stopped",
+          "accepted": 126,
+          "sent": 126,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "dbe1681692486acd6698892973cf0db8df69b0ba8c0760bebbdb9fa004017dd5"
+        },
+        {
+          "segment": 3,
+          "level": 2,
+          "first": 126,
+          "last": 130,
+          "result": "stopped",
+          "accepted": 4,
+          "sent": 4,
+          "confirmed_items": [
+            {
+              "step": 126,
+              "code": "M"
+            }
+          ],
+          "warnings": [
+            "未确认完整开局"
+          ],
+          "sha256_file": "7bb72dbe45dc0136eafe28204f280e52f3124e6b964daf1aad64a268af49796a"
+        },
+        {
+          "segment": 4,
+          "level": 2,
+          "first": 130,
+          "last": 130,
+          "result": "stopped",
+          "accepted": 0,
+          "sent": 0,
+          "confirmed_items": [],
+          "warnings": [
+            "未确认完整开局"
+          ],
+          "sha256_file": "d9bbef69625cc5386fbaf8e4d8203ce585fbf590e5cd57e3a34ef9ffad551410"
+        },
+        {
+          "segment": 5,
+          "level": 2,
+          "first": 130,
+          "last": 130,
+          "result": "stopped",
+          "accepted": 0,
+          "sent": 0,
+          "confirmed_items": [],
+          "warnings": [
+            "未确认完整开局"
+          ],
+          "sha256_file": "67d41e2f76963b5e5278a3ad2d23ac4abacdda8386c1c56e5a23ca3f2bfbb1de"
+        },
+        {
+          "segment": 6,
+          "level": 2,
+          "first": 130,
+          "last": 204,
+          "result": "stopped",
+          "accepted": 74,
+          "sent": 74,
+          "confirmed_items": [
+            {
+              "step": 130,
+              "code": "S"
+            }
+          ],
+          "warnings": [
+            "未确认完整开局"
+          ],
+          "sha256_file": "571f0708fa0d1e53d35642b7f1d1ec031907c1dce2c262f9a9c6f0030bc55aaf"
+        },
+        {
+          "segment": 7,
+          "level": 2,
+          "first": 204,
+          "last": 205,
+          "result": "stopped",
+          "accepted": 1,
+          "sent": 1,
+          "confirmed_items": [
+            {
+              "step": 204,
+              "code": "U"
+            }
+          ],
+          "warnings": [
+            "未确认完整开局"
+          ],
+          "sha256_file": "2f50e70b9428c3b321ea5d1785db021ba3b2a1e9cd8b35888266ec607663e13d"
+        },
+        {
+          "segment": 8,
+          "level": null,
+          "first": 205,
+          "last": 205,
+          "result": "stopped",
+          "accepted": 0,
+          "sent": 0,
+          "confirmed_items": [],
+          "warnings": [
+            "未确认完整开局",
+            "关卡未知"
+          ],
+          "sha256_file": "6dcd5a9f0f6bdbf2c2540614f37dca5aa2bb5b543bbcc41f6d52e45e5829a1c6"
+        },
+        {
+          "segment": 9,
+          "level": null,
+          "first": 205,
+          "last": 207,
+          "result": "lost",
+          "accepted": 2,
+          "sent": 2,
+          "confirmed_items": [
+            {
+              "step": 205,
+              "code": "R"
+            }
+          ],
+          "warnings": [
+            "未确认完整开局",
+            "关卡未知"
+          ],
+          "sha256_file": "c03271b644d5cd82cf90782ab08cf61b1a222f26b9ecd219fccd2a07d9768de0"
+        }
+      ]
+    },
+    {
+      "game": "53e6f2a6e250",
+      "result": "won",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "62bb9e36a6b8ce5115343ee99bf31380e820ce4271a482fdca9dfb447b2d6290"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 258,
+          "result": "won",
+          "accepted": 258,
+          "sent": 258,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "defd302a4da54942181236d373b1dcf92acb6fcfb1f15497e5c154677e3ae489"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "按局号分组，同一局内按段号升序读取。三局均来自本机完整版，采集中途更新过界面与道具处理逻辑，不作为固定版本胜率对照。",
+    "两局通关均允许道具且未使用。53e6f2a6e250 的两关点击全部确认。c9bdbc184f05 第二关多发一次点击，重新规划后确认完成，无未决点击。",
+    "2ee9fab3fc0e 是一局分段恢复的失败样本。第 02 至 09 段均属第二关，第 08 和 09 段从复活界面接回，原包关卡号为空。第 04、05、08 段没有普通取牌。",
+    "发牌研究仅使用第一次洗牌生效前的观察。2ee9fab3fc0e 在第 06 段第 130 步确认洗牌，以 D/S 事件为界。复活点满单独发生于第 07 段第 205 步，复活生效记录在第 09 段。道具尝试与生效可能跨段。",
+    "图案编号仅在本局内比较。两份误识别演示和重复启动记录已排除。"
+  ]
+}
