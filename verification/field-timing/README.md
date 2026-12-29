@@ -2,7 +2,7 @@
 
 这里保存匿名相对时间、槽位图案序列和耗时。文件名与 [field-packets](../field-packets/) 完全对应。按 [当天清单](../field-reviews/2026-12-30.json) 里的游戏编号与分段合并，不能把两关当成两局。2026-12-30 有两局自动通关。7550e6fbdb4a 使用 adaptive-2，第二关保留两处布局冲突。4405501de940 使用 adaptive-3，第二关只使用移出，确认 237 次，未报告布局冲突。仅作诊断，排除在训练、调参、选模和总体胜率统计之外。机内画面和通信记录留在 Mac。
 
-Windows 建议从 [mac/stream-20261230 的交接说明](https://github.com/ZY115/sheep-bot/blob/mac/stream-20261230/verification/stream/2026-12-30.md) 进入，集成分支提供只读工具和 Resume 1.0.0，新数据以当天清单为准。单独取数据时用 `data/mac-field-20261230`。不要在有未提交工作的目录里切换分支。
+Windows 建议从 [mac/stream-20261230 的交接说明](https://github.com/ZY115/sheep-bot/blob/mac/stream-20261230/verification/stream/2026-12-30-speed.md) 进入，集成分支提供只读工具和 Resume 1.0.0，新数据以当天清单为准。单独取数据时用 `data/mac-field-20261230`。不要在有未提交工作的目录里切换分支。[自制关的 15 份时序](../practice-diagnostics/)独立归档，只用于点击和识别诊断。
 
 ## sheep-timing-v1
 
