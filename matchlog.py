@@ -42,8 +42,9 @@ class MatchLog:
                         "edges.py", "solver/edges.cpp", "solver/build/edges.dylib", "ponder.py",
                         "auto_rescue.py", "resume_stuck.py", "lifeline.py", "reward.py",
                         "plan48/inventory.py", "plan48/rescue.py", "plan48/terminal.py",
-                        "plan48/capture.py", "plan48/scout.py", "verification/mechanism/chance.cpp",
+                        "field_start.py", "window_stream.py", "window_stream.m", "field_policy.py", "guide.py", "plan48/capture.py", "plan48/scout.py", "verification/mechanism/chance.cpp",
                         "verification/mechanism/risk.py",
+                        "firstlook_kit/guard.py", "firstlook_kit/api.py", "firstlook_kit/returns/return_api.py",
                         "solver/decide.cpp", "solver/known.hpp", "solver/core.hpp", "solver/deal.hpp",
                         "solver/context.hpp", "solver/frontier.hpp", "solver/predict.inc"):
                 f = ROOT/rel

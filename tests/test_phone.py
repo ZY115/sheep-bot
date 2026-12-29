@@ -34,7 +34,7 @@ class Desk:
         monkeypatch.setattr(mirror, "post_click", self._click)
         monkeypatch.setattr(play.Phone, "_mouse", lambda phone: self.mouse)
 
-    def _capture(self, win, path):
+    def _capture(self, win, path, *, timeout=None):
         self.snaps += 1
         return Image.fromarray(IMG)
 

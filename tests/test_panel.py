@@ -43,7 +43,8 @@ def test_shows_progress_and_what_it_needs():
     s.take({"now": {"level": "第二关", "game": 2, "steps": 123, "left": 153, "bar": 3, "chance": "估计胜率 97.5%"}}, 1)
     s.take({"say": "  走不下去了，自动用“移出”。"}, 2)
     said = texts(s, 65)
-    assert all(t in said for t in ("第二关 · 第 2 局", "1:05", "约剩 153 张", "走了 123 步 · 槽里 3 张 · 估计胜率 97.5%", "走不下去了，自动用“移出”。"))
+    assert all(t in said for t in ("第二关 · 第 2 局", "1:05", "约剩 153 张", "走了 123 步", "走不下去了，自动用“移出”。"))
+    assert "槽里" not in said and "胜率" not in said
     assert [r.part for r in s.rows(65, 0) if r.part is not None] == [123 / 276]
     s.take({"say": "\a  只能看广告，请你自己用一次“移出”。"}, 70)
     said = texts(s, 82)

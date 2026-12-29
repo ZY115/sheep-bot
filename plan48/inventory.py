@@ -304,4 +304,7 @@ def recommend(s, a, available):
             return select(SHUFFLE,'keep_pair')
         if min(y-x for x,y in zip(before,after))>0:
             return select(UNDO,'keep_room')
+        # 两套估计有分歧，且回退没有已知消除或探牌机会。保留槽里的对子。
+        if len(set(s.bar)) < len(s.bar) and s.bar.count(s.last_kind) == 2:
+            return select(SHUFFLE, "preserve_pair")
     return a,None

@@ -288,6 +288,40 @@ def test_same_kind_underneath_is_not_a_missed_click():
     assert Player.landed(line, [7], now, {1: 3, 6: 1}) == [line[0], *line[2:]]
 
 
+@pytest.mark.parametrize("same_underneath", [False, True])
+def test_triple_must_not_accept_two_cards_still_waiting_to_fly(same_underneath):
+    """槽位没变，前两帧相同，只有第一张离开。后两张不能重复入账。"""
+    class Clock:
+        gentle = False
+        at = 0.0
+
+        def clock(self):
+            return self.at
+
+        def sleep(self, delay):
+            self.at += delay
+
+    clock = Clock()
+    p = Player(clock, moves=0, shuffles=0, undos=0)
+    trio = [Face(90*i, 100, 80, 80, 0) for i in range(3)]
+    other = Face(360, 100, 80, 80, 2)
+    bar = [Face(0, 900, 80, 80, 7)]
+    p.frame = Frame([*trio, other], bar)
+    p.taken = trio
+    p.eye.bar = bar[0]
+    p.world = type("State", (), {"bar": [7]})()
+    p.shoot = lambda: np.zeros((1, 1, 3), dtype=np.uint8)
+    p.live = lambda: True
+    p.calm = lambda *_: True
+    p.strays = lambda _: False
+    p.glance = lambda _: Frame([*trio[1:], other] if clock.at < .55 or same_underneath else [other], bar)
+    clicked = [(t, False) for t in trio]
+    verdict, _, went = p.watch(clicked)
+    assert verdict == "点中" and went == clicked
+    assert .55 <= clock.at < 1.8
+    assert (clock.at >= 1.5) == same_underneath
+
+
 def test_tile_under_a_missed_one_has_not_landed():
     """三张同图案的一起点，全都没点上：最后一张压在第一张下面，本来就看不见，不能当成三张都进了槽、又消掉了。"""
     top, other, below, bar = Face(0, 0, 80, 80, 3), Face(300, 0, 80, 80, 3), Face(45, 0, 80, 80, 3), [Face(0, 900, 80, 80, 2)]

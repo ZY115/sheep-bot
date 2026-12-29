@@ -156,13 +156,14 @@ def load(path: Path) -> np.ndarray:
     return pixels(image)
 
 
-def capture(win: Window, path: Path) -> Image.Image:
+def capture(win: Window, path: Path, *, timeout=None) -> Image.Image:
     path.parent.mkdir(exist_ok=True)
     path.unlink(missing_ok=True)
     # -l 按窗口截图（被遮挡也能截），-o 去掉阴影，这样像素能直接换算成屏幕坐标
     result = subprocess.run(
         ["screencapture", "-x", "-o", f"-l{win.id}", str(path)],
         capture_output=True,
+        timeout=timeout,
         text=True,
     )
     if result.returncode != 0 or not path.exists():

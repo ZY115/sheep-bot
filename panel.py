@@ -21,7 +21,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
-WIDTH, HEIGHT, PAD, GAP = 306, 206, 20, 12
+WIDTH, HEIGHT, PAD, GAP = 380, 512, 20, 12
 STAY = 6.0  # 打完以后停留这么久，再把终端切回来
 LINGER = 15.0  # 是你让它停的，或者你在动鼠标：不切，最后那句话多留一会儿
 
@@ -45,6 +45,105 @@ def on_screen(text: str) -> str:
     return ("\a" if keep and "\a" in text else "") + "\n".join(keep)
 
 
+def signatures(kinds):
+    import cv2
+    import numpy as np
+    samples = np.stack([cv2.resize(k[7:34, 6:34], (9, 9), interpolation=cv2.INTER_AREA)
+                        for k in kinds]).astype(np.float32).reshape(len(kinds), -1)
+    samples -= samples.mean(axis=1, keepdims=True)
+    return samples / np.maximum(np.linalg.norm(samples, axis=1, keepdims=True), 1.e-6)
+
+
+def symbol_map(album, reference):
+    """IDs are assigned in discovery order. Unfamiliar motifs stay neutral."""
+    import numpy as np
+    if reference is None or not album.kinds:
+        return []
+    similarity = signatures(album.kinds) @ reference.T
+    best = similarity.argmax(axis=1)
+    second, first = np.sort(similarity, axis=1)[:, -2:].T
+    return np.where((first >= .82) & (first - second >= .06), best, -1).tolist()
+
+
+def reference_icons():
+    import numpy as np
+    try:
+        table = np.load(Path(__file__).with_name("out") / "hud-reference.npy", allow_pickle=False)
+        if table.shape == (15, 243):
+            return table
+    except (OSError, ValueError, EOFError):
+        pass
+    return None
+
+
+
+def board_view(sit, faces, dims, target, loose):
+    """One observation, in grid units. Never send frames or inferred hidden tiles."""
+    chosen, aside = target
+    pairs = {k for k in sit.bar if sit.bar.count(k) == 2}
+    bright_ids = []
+    bright, marker, clears = [], None, 0
+    for i, f in enumerate(faces):
+        t = sit.tiles[i]
+        if not t.lit or t.x >= 1000:
+            continue
+        matches = f.sure and i != sit.held and t.kind == f.kind and f.kind in pairs
+        clears += int(matches)
+        bright_ids.append(int(f.kind) if f.sure and t.kind == f.kind else -1)
+        bright.append((int(t.x), int(t.y), int(matches)))
+        if f is chosen and not aside and f.sure:
+            marker = bright[-1][:2]
+    # Stacked reserve tops are already in faces, but deliberately excluded above.
+    clears += sum(1 for f in loose if f.sure and f.kind in pairs)
+    dark = [(int(d.col), int(d.row), int(d.depth)) for d in dims if d.kind >= 0 and d.col < 1000]
+    return dict(bright=bright, dark=dark, bright_ids=bright_ids,
+                dark_ids=[int(d.kind) for d in dims if d.kind >= 0 and d.col < 1000], clears=clears, marker=marker, aside=bool(aside),
+                unique=bool(len(sit.bar) == 6 and clears == 1 and chosen.sure
+                        and chosen.kind in pairs and (aside or marker is not None)))
+
+
+@dataclass
+class Activity:
+    """Events from accepted moves. Retries, plans and animations do not count."""
+    moves: deque = field(default_factory=lambda: deque(maxlen=180))
+    triples: deque = field(default_factory=lambda: deque(maxlen=32))
+    steps: int | None = None
+    groups: int = 0
+    bounds: tuple | None = None
+
+    def record(self, delta, stamp):
+        board = delta.get("board")
+        if board:
+            xy = board["bright"] + board["dark"]
+            if xy:
+                xs, ys = zip(*[(x, y) for x, y, _ in xy])
+                # Keep the board anchored as its edges empty out.
+                l, t, r, b = self.bounds or (min(xs), min(ys), max(xs), max(ys))
+                self.bounds = min(l, min(xs)), min(t, min(ys)), max(r, max(xs)), max(b, max(ys))
+        if "steps" not in delta:
+            return
+        steps = delta["steps"]
+        groups = delta.get("groups", self.groups)
+        if self.steps is not None and steps > self.steps:
+            count = min(steps - self.steps, 12)
+            self.moves.extend([stamp] * count)
+            self.triples.extend([stamp] * min(count, max(0, groups - self.groups)))
+        self.steps, self.groups = steps, groups
+
+    def recent(self, now):
+        return tuple(t for t in self.triples if now - 10 < t <= now)
+
+    def pace(self, now, duration):
+        if duration < 5 or not self.moves:
+            return None
+        return round(60 * sum(t > now - 30 for t in self.moves) / min(duration, 30))
+
+    def series(self):
+        # A four-move moving average, aligned with the last 30 seconds of play.
+        a = list(self.moves)
+        return [240 / max(.25, a[i] - a[i-4]) for i in range(4, len(a)) if a[i] > a[-1]-30]
+
+
 class Panel:
     """当 print 用：照样写到终端上，同时写到小窗上。win：镜像窗口，None = 不开小窗，只写终端。home：结束以后切回哪个 App。"""
 
@@ -65,9 +164,22 @@ class Panel:
         if visible := on_screen(text):
             self._send(say=visible)
 
-    def progress(self, line: str, **now) -> None:
+    def progress(self, line: str, *, observation=None, album=None, **now) -> None:
         """进展：终端上写 line，小窗上只更新数字。now 见 State.now。"""
         print(line, flush=True)
+        if self.pipe is not None and observation is not None:
+            try:
+                board = now["board"] = board_view(*observation)
+                if album is not None:
+                    if not hasattr(self, "_reference"):
+                        self._reference = reference_icons()
+                    key = (album, album.version)
+                    if key != getattr(self, "_key", None):
+                        self._icons = symbol_map(album, self._reference)
+                        self._key = key
+                    board["icons"] = self._icons
+            except (AttributeError, IndexError, TypeError, ValueError):
+                now["board"] = None
         self._send(now=now)
 
     def show(self, **now) -> None:
@@ -84,10 +196,11 @@ class Panel:
     def _send(self, **what) -> None:
         if self.pipe is None:
             return
-        data = (json.dumps(what, ensure_ascii=False) + "\n").encode()
+        what["stamp"] = time.monotonic()
         try:
+            data = (json.dumps(what, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
             whole = self.pipe.write(data) == len(data)
-        except (OSError, ValueError):
+        except (OSError, ValueError, TypeError):
             whole = False
         if not whole:  # 小窗没了，或者卡住了：不管它，接着玩
             self.pipe = None
@@ -109,7 +222,8 @@ class Row:
 
 @dataclass
 class State:
-    now: dict = field(default_factory=dict)  # level 第几关、game 第几局、steps 走了几步、left 约剩几张、bar 槽里几张、chance 估计能不能过
+    now: dict = field(default_factory=dict)
+    activity: Activity = field(default_factory=Activity)
     lines: deque = field(default_factory=lambda: deque(maxlen=5))
     ask: str = ""  # 正等着用户做什么
     asked: float = 0.0
@@ -125,6 +239,39 @@ class State:
     pending_until: float = 0.
     cleared_at: float | None = None
 
+    revealed: tuple = ()
+    rise_at: float = 0.
+    recap: tuple = ()
+    recap_at: float = 0.
+
+    def clear_board(self):
+        self.revealed = self.recap = ()
+        self.now.pop("board", None)
+        self.now.pop("board_step", None)
+
+    def observe(self, board, step, clock):
+        before, last = self.now.get("board"), self.now.get("board_step")
+        if not board:
+            self.clear_board()
+            return
+        if before and step == last:
+            return
+        self.revealed = ()
+        if before and last is not None and step == last + 1:
+            dark = {(x,y,k) for (x,y,_),k in zip(before["dark"], before.get("dark_ids", ())) if k >= 0}
+            top = {(x,y) for x,y,_ in before["bright"]}
+            self.revealed = tuple((x,y,k) for (x,y,_),k in zip(board["bright"], board.get("bright_ids", ()))
+                                  if (x,y) not in top and (x,y,k) in dark)
+            if self.revealed:
+                self.rise_at = clock
+                # Keep a readable replay while the live board continues to change.
+                if not self.recap or clock - self.recap_at >= 2.8:
+                    self.recap = (step, self.revealed)
+                    self.recap_at = clock
+        elif step is None or last is None or step < last:
+            self.recap = ()
+        self.now["board_step"] = step
+
     def take(self, message: dict, clock: float) -> None:
         if "now" in message:
             delta = message["now"]
@@ -132,7 +279,13 @@ class State:
                 self.now, self.since, self.tip, self.ask = {}, clock, "", ""
                 self.lines.clear()
                 self.cleared_at = None
+                self.pending_until = self.tip_until = 0.
+                self.clear_board()
+                self.activity = Activity()
                 self.revision += 1
+            self.activity.record(delta, message.get("stamp", clock))
+            if "board" in delta:
+                self.observe(delta["board"], delta.get("steps"), clock)
             if delta.get("won") and self.cleared_at is None:
                 self.cleared_at = clock
             if delta.get("action") in ("核对卡槽", "选牌中"):
@@ -142,19 +295,28 @@ class State:
             self.now.update(delta)
             if "steps" in message["now"]:  # 又在走了，说明不用帮忙了
                 self.ask = ""
+                self.tip = ""
         if "say" in message:
             visible = on_screen(message["say"])
             text = visible.replace("\a", "").strip()
             if "\a" in visible:
+                self.clear_board()
                 self.ask, self.asked = text, clock
             elif text:
                 self.ask = ""
                 self.lines.extend(t.strip() for t in text.split("\n") if t.strip())
-                for word, label in (("没有生效","正在重试"),("没点上","重新选牌"),("画面没跟上","等待画面"),
+                for word, label in (("正在观看复活广告","观看复活广告"),("奖励已到账","核对复活牌面"),
+                                    ("复活已生效","复活成功"),("文件传输助手","领取道具"),
+                                    ("洗牌","洗牌中"),("先移出三张","移出中"),("自动使用移出","移出中"),("自动使用撤回","撤回中"),
+                                    ("没有生效","正在重试"),("没点上","重新选牌"),("画面没跟上","等待画面"),
                                     ("和预想","核对卡槽"),("自动用","使用道具"),("复活","尝试复活"),
                                     ("弹窗","等待弹窗消失"),("失去","已暂停"),("消完","已过关")):
                     if word in text:
                         self.tip, self.tip_until = label, clock+1.6
+                        if label in ("观看复活广告", "核对复活牌面", "领取道具", "尝试复活",
+                                     "洗牌中", "移出中", "撤回中"):
+                            self.clear_board()
+                            self.now["action"] = label
                         break
         if "end" in message:
             text = on_screen(message["end"]).strip() or (self.lines[-1] if self.lines else "结束了。")
@@ -183,6 +345,21 @@ class State:
             return "出牌中"
         return self.now.get("action") or "自动出牌"
 
+    def mode(self, clock):
+        if self.ask or (self.end is not None and (not self.good or not self.now.get("won"))):
+            return "notice"
+        if self.now.get("won"):
+            return "won"
+        if self.now.get("left") is None:
+            return "wait"
+        stage = self.stage(clock)
+        if stage not in ("出牌中", "选牌中", "核对卡槽", "自动出牌") and not stage.startswith("连点"):
+            return "action"
+        board = self.now.get("board")
+        if not board:
+            return "progress"
+        return "map"
+
     def leave(self, clock: float, front: bool, mouse: tuple) -> str:
         """结束以后该做什么：“回去”= 把终端切回来，“收起”= 小窗消失，空的 = 再等等。front：镜像还在最前面。
 
@@ -208,7 +385,9 @@ class State:
         elif left is None:
             out += [Row("正在看画面……", 22, True, gap=10)]
         else:
-            facts = [f"走了 {steps} 步", f"槽里 {n.get('bar', 0)} 张", n.get("chance", "")]
+            facts = [f"走了 {steps} 步"]
+            if board := n.get("board"):
+                facts += [f"明牌 {len(board['bright'])} 张", f"已识别暗牌 {len(board['dark'])} 张"]
             out += [Row(f"约剩 {left} 张", 22, True, gap=8), Row("", 6, part=steps / max(1, steps + left), gap=8), Row(" · ".join(t for t in facts if t), 13, dim=0.85, gap=10)]
         out += [Row(t, 12, dim=0.7) for t in list(self.lines)[-3 if self.ask or self.end is not None else -5 :]]
         if self.end is None and not self.ask:
@@ -260,6 +439,17 @@ def place(win: tuple, size: tuple, area: tuple) -> tuple[float, float]:
 # ---------------------------------------------------------------- 画出来（单独的进程）
 
 
+def fit(win, area):
+    left, top, right, bottom = area
+    x, _, w, _ = win
+    room = max(right - x - w, x - left) - GAP
+    scale = min(1., room / WIDTH, (bottom - top) / HEIGHT)
+    if scale < .55:
+        return None
+    size = int(WIDTH * scale), int(HEIGHT * scale)
+    return place(win, size, area), size
+
+
 def window(pid: int, home: str, inbox: queue.Queue, picture: str = "") -> None:
     """开小窗，一直到主程序结束。inbox 里是主程序发来的话，None = 主程序结束了。picture：测试时把小窗的样子存成图片。"""
     import AppKit
@@ -277,6 +467,7 @@ def window(pid: int, home: str, inbox: queue.Queue, picture: str = "") -> None:
     reduce_motion = bool(getattr(workspace, "accessibilityDisplayShouldReduceMotion", lambda: False)())
     solid = bool(getattr(workspace, "accessibilityDisplayShouldReduceTransparency", lambda: False)())
     tween = Motion()
+    renderer = hud.Renderer()
 
     class Card(AppKit.NSView):
         def isFlipped(self):
@@ -284,7 +475,7 @@ def window(pid: int, home: str, inbox: queue.Queue, picture: str = "") -> None:
 
         def drawRect_(self, dirty):
             now = clock()
-            hud.paint(state, now, begin, tween.value(now), solid, reduce_motion)
+            renderer.draw(state, now, begin, tween.value(now), solid, reduce_motion)
 
     style = AppKit.NSWindowStyleMaskBorderless | AppKit.NSWindowStyleMaskNonactivatingPanel
     pane = AppKit.NSPanel.alloc().initWithContentRect_styleMask_backing_defer_(((0, 0), (WIDTH, HEIGHT)), style, AppKit.NSBackingStoreBuffered, False)
@@ -323,12 +514,24 @@ def window(pid: int, home: str, inbox: queue.Queue, picture: str = "") -> None:
 
     def redraw(move=False) -> None:
         if move:
+            size = WIDTH, HEIGHT
             if seen["win"]:
-                x, y = place(seen["win"], (WIDTH,HEIGHT), area(seen["win"]))
+                frame = fit(seen["win"], area(seen["win"]))
+                seen["hidden"] = frame is None
+                if frame is None:
+                    pane.orderOut_(None)
+                    return
+                (x, y), size = frame
             else:
                 _, y, right, _ = area((0,0,2,2))
                 x, y = right-WIDTH-GAP, y+GAP
-            pane.setFrameOrigin_((x,top-y-HEIGHT))
+            pane.setFrame_display_(((x, top-y-size[1]), size), False)
+            card.setFrame_(((0,0), size))
+            card.setBounds_(((0,0), (WIDTH, HEIGHT)))
+            if not solid:
+                blur.layer().setCornerRadius_(23. * size[0] / WIDTH)
+        if seen.get("hidden"):
+            return
         card.setNeedsDisplay_(True)
         if not pane.isVisible():
             pane.orderFrontRegardless()
@@ -363,11 +566,8 @@ def window(pid: int, home: str, inbox: queue.Queue, picture: str = "") -> None:
                 sound.play()
         if dirty:
             tween.update(state, now, reduce_motion)
-        scanning = (not reduce_motion and not state.ask and state.end is None
-                    and state.now.get("left") is None and not state.now.get("won")
-                    and now - (state.since if state.since is not None else begin) < 8.)
-        active = tween.active(now) or scanning
-        stamp = (state.elapsed(now, begin), state.stage(now))
+        active = renderer.active(now)
+        stamp = (state.elapsed(now, begin), state.stage(now), state.mode(now))
         if dirty or move or active or seen.get("moving") or stamp != seen.get("stamp"):
             seen.update(moving=active, stamp=stamp)
             redraw(move)
