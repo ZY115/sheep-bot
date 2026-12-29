@@ -5,8 +5,8 @@
   "training": false,
   "format": "sheep-field-v1",
   "timing_format": "sheep-timing-v1",
-  "independent_games": 1,
-  "packet_count": 2,
+  "independent_games": 2,
+  "packet_count": 4,
   "games": [
     {
       "game": "7550e6fbdb4a",
@@ -50,13 +50,52 @@
       ],
       "finish": "automatic",
       "automatic_win": true
+    },
+    {
+      "game": "4405501de940",
+      "result": "won",
+      "resumed": false,
+      "training": false,
+      "stage2_start": 2,
+      "segments": [
+        {
+          "segment": 1,
+          "level": 1,
+          "first": 0,
+          "last": 18,
+          "result": "won",
+          "accepted": 18,
+          "sent": 18,
+          "confirmed_items": [],
+          "warnings": [],
+          "sha256_file": "9b998531e92099171fe9746eeae5ac827d363eaa0206916f810730d4125b436e",
+          "sha256_timing": "ca507a343c505ccce189733933c2c6b8d3077ff12100e4c0d577829a919c7bd9"
+        },
+        {
+          "segment": 2,
+          "level": 2,
+          "first": 0,
+          "last": 237,
+          "result": "won",
+          "accepted": 237,
+          "sent": 237,
+          "confirmed_items": [
+            "移出"
+          ],
+          "warnings": [],
+          "sha256_file": "f1feeb6c1a1dd3e3f7d901d2b6f2f46285ef38e8ab165377cd085b06a72bea5c",
+          "sha256_timing": "8f7300906d1ac55e0b7ce19dbea2157787b489ddc868e6a311347e3fdebf603d"
+        }
+      ],
+      "finish": "automatic",
+      "automatic_win": true
     }
   ],
   "notes": [
-    "One daily game, two stages. Keep both packets and timings out of training, tuning, selection and aggregate win-rate estimates.",
-    "Mac adaptive-2. Historical trace, not the behavior of the revised controller. Relative stage times only. Timing sidecars have identical basenames under verification/field-timing.",
-    "Stage 2 has two layout conflicts. Keep this warning. The 238 accepted events include 235 board pickups and 3 reserve returns. One undo reverses an earlier action. These are not 238 distinct tiles.",
-    "Join plans by successive P rows and accepted actions by A step. A decision may have multiple sends or no send. Group confirmation does not prove individual landing times or physical tap accuracy.",
-    "All three regular items were used. No revival. No media, user details, absolute clocks, OCR or phone coordinates are included."
+    "Two daily games with two stages each, all diagnostic only. Exclude all four packets and their timings from training, tuning, model selection and aggregate win rates.",
+    "7550e6fbdb4a used adaptive-2. Stage 2 has two layout conflicts and used move, undo and shuffle. Its 238 confirmations include 235 board pickups and 3 returns, with one undo.",
+    "4405501de940 used adaptive-3 / inventory-v2 at 4a0f948. Stage 2 used only move. Its 237 confirmations include 234 board pickups and 3 returns. No layout warnings or missing events reported.",
+    "Timing files use relative stage clocks and have identical basenames under verification/field-timing. Join plans by successive P rows and confirmed actions by A step.",
+    "A decision may have multiple sends or no send. A group confirmation does not prove individual landing times or physical accuracy. Neither game used revival. No media, user details, absolute clocks, OCR or phone coordinates are included."
   ]
 }

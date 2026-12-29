@@ -1,8 +1,8 @@
 # 按局核对画面和点击时序
 
-这里保存匿名相对时间、槽位图案序列和耗时。文件名与 [field-packets](../field-packets/) 完全对应。按 [当天清单](../field-reviews/2026-12-30.json) 里的游戏编号与分段合并，不能把两关当成两局。2026-12-30 样本来自 Mac 的 adaptive-2，一局自动通关，第二关保留两处布局冲突。仅作诊断，排除在训练、调参、选模和总体胜率统计之外。机内画面和通信记录留在 Mac。
+这里保存匿名相对时间、槽位图案序列和耗时。文件名与 [field-packets](../field-packets/) 完全对应。按 [当天清单](../field-reviews/2026-12-30.json) 里的游戏编号与分段合并，不能把两关当成两局。2026-12-30 有两局自动通关。7550e6fbdb4a 使用 adaptive-2，第二关保留两处布局冲突。4405501de940 使用 adaptive-3，第二关只使用移出，确认 237 次，未报告布局冲突。仅作诊断，排除在训练、调参、选模和总体胜率统计之外。机内画面和通信记录留在 Mac。
 
-Windows 建议从 [mac/stream-20261230 的交接说明](https://github.com/ZY115/sheep-bot/blob/mac/stream-20261230/verification/stream/2026-12-30.md) 进入，该分支已包含这些数据、只读工具和 Resume 1.0.0。单独取数据时用 `data/mac-field-20261230`。不要在有未提交工作的目录里切换分支。
+Windows 建议从 [mac/stream-20261230 的交接说明](https://github.com/ZY115/sheep-bot/blob/mac/stream-20261230/verification/stream/2026-12-30.md) 进入，集成分支提供只读工具和 Resume 1.0.0，新数据以当天清单为准。单独取数据时用 `data/mac-field-20261230`。不要在有未提交工作的目录里切换分支。
 
 ## sheep-timing-v1
 
@@ -15,6 +15,7 @@ Windows 建议从 [mac/stream-20261230 的交接说明](https://github.com/ZY115
 | `accepted` | `[d,n,t]` | 对应牌面文件的 A 行。一批可在同一时刻集中确认。用作进度，不能当作每张落地时间 |
 | `observed` | `[d,t,判定,发送数,匹配数]` | 在确认前观察一批。与 sent 和 accepted 分别查漏 |
 | `checks` | `[d,原因,核对耗时,普通求解耗时,画面变化,并行预读]` | 可能包含后来作废的结果。核对与求解可重叠，不能把各项求和当整局耗时 |
+| `readbacks` | [d,t,原因,等待毫秒或 null] | adaptive-3 新增。unchanged、uncertain、alignment 记录首次否决。ready 计额外等待，已计入核对耗时。旧版缺此项 |
 | `deferred` | `[d,t,拒点原因]` | 目标、槽序、遮挡等点前检查未通过。没有发出时不能记作漏点 |
 | `captures` | `[t,d,来源,阶段,读帧耗时,帧龄或null]` | stream 读帧可包含等新帧，帧龄从采集到消费估算。没有原始像素或实体编号 |
 | `trays` | `[t,[从左到右的图案编号]]` | 可选。-1 表示未知。动画时可短暂为残行。与 captures 按时序关联，不按行号对齐 |
