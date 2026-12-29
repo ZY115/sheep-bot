@@ -17,10 +17,11 @@ from plan48.capture import ITEMS, checksum, number, packet, vector
 from plan48.field import inspect, require
 
 SCHEMA = "sheep-timing-v1"
-POLICIES = ("adaptive-1", "adaptive-2", "adaptive-3")
+POLICIES = ("adaptive-1", "adaptive-2", "adaptive-3", "adaptive-4", "adaptive-5", "adaptive-6", "adaptive-7", "adaptive-8", "adaptive-9", "adaptive-10", "adaptive-11", "adaptive-12", "adaptive-13")
+READBACK_POLICIES = POLICIES[2:]
 REASONS = ("other", "5", "6", "triple")
-PHASES = ("independent", "animation", "field_chain", "tile_live", "tile_async",
-          "tight_live", "through_clear", "tight_retry", "bridge_live", "item_return")
+PHASES = ("independent", "animation", "field_chain", "source_live", "tile_live", "tile_async",
+          "tight_live", "through_clear", "tight_retry", "bridge_live", "bridge_wait", "item_return")
 DEFERRALS = ("tray", "covered", "target", "last_slot", "unverified_fifth", "changed_board")
 RESULTS = ("看清", "点中", "漏点", "没点中", "离开", "有出入", "换关", "被挡住", "没有反应")
 ITEM_REASONS = ("solver","early","second_clear","setup_move","setup_shuffle","move_route",
@@ -80,7 +81,7 @@ def export(events, data, raw, tape=None):
                packet_sha256=sha256(raw).hexdigest(), policy=choice(controller["policy"], POLICIES),
                duration_ms=elapsed(events[-1]["elapsed_ms"]))
     # Older archived v1 timing files predate the separate inventory tag.
-    if out["policy"]=="adaptive-3" and checked["inventory"]:
+    if out["policy"] in READBACK_POLICIES and checked["inventory"]:
         policy, = (e["name"] for e in events if e["event"]=="item_policy")
         out["item_policy"] = choice(policy, ("inventory-v1","inventory-v2"))
     plans, sends, accepts, items, checks = [], [], [], [], []
@@ -137,13 +138,17 @@ def export(events, data, raw, tape=None):
                 age = elapsed(e["frame_age_ms"])
                 ages.append(age)
             captures.append([t,d,backend,phase,cost,age])
-        elif tag in ("origin_scan", "verified_reveal"):
+        elif tag in ("origin_scan", "verified_reveal", "source_accepted"):
             stats[tag] += number(e["count"], 0, 9999)
         elif tag in ("discarded", "chain_cancelled", "tray_seated", "tray_retry", "late_reveal",
-                      "item_stable", "reserve_recheck"):
+                      "item_stable", "reserve_recheck", "bridge_retry", "exposed_tip",
+                      "debris_release", "shift_release", "video_pause", "set_wait", "tap_cancelled",
+                      "source_sent", "source_recheck", "source_disagreement", "tray_effect", "moving_only", "source_held", "tray_motion", "covered_reveal", "bounded_group", "chain_recovered",
+                      "lane_ready", "planned_target", "source_retry", "partial_reveal", "origin_retry", "origin_recovered",
+                      "incoming_wait", "incoming_clear", "tap_refreshed", "neighbor_wait"):
             stats[tag] += 1
     require(not timings)
-    if out["policy"]=="adaptive-3":
+    if out["policy"] in READBACK_POLICIES:
         out["readbacks"] = readbacks
     def samples(values):
         return dict(count=len(values), p50_ms=quantile(values,.5), p90_ms=quantile(values,.9))
@@ -164,7 +169,7 @@ def verify(side, raw):
     checked = inspect(data)
     require(all(side[k] == checked[k] for k in ("game", "segment")))
     require(side["stage"] == checked["level"])
-    if side["policy"]=="adaptive-3" and checked["inventory"]:
+    if side["policy"] in READBACK_POLICIES and checked["inventory"]:
         choice(side["item_policy"], ("inventory-v1","inventory-v2"))
     require(len(side["sent"]) == checked["sent"])
     require([step for _,step,_ in side["accepted"]] == [r[1] for r in data["rows"] if r[0]=="A"])
@@ -213,6 +218,36 @@ def prefix(side,n):
                 between=gap(between))
 
 
+def time_parts(side):
+    """Partition the clock between sent events. Nested capture/compute times are not added."""
+    sent = side["sent"]
+    if not sent:
+        return {"no_contact": side["duration_ms"]}
+    observed = {d:t for d,t,*_ in side["observed"]}
+    plans = {d:t for d,_,t in side["plans"]}
+    items = [(plans[d],t) for d,_,t,tag,_ in side["items"] if tag=="applied" and d in plans]
+    parts = Counter(start_to_first=sent[0][1], last_to_end=side["duration_ms"]-sent[-1][1])
+    for (d,start),(other,stop) in zip(sent,sent[1:]):
+        if d==other:
+            parts["within_group"] += stop-start
+            continue
+        ready, plan = observed.get(d), plans.get(other)
+        if ready is None or plan is None or not start<=ready<=plan<=stop:
+            parts["unclassified"] += stop-start
+            continue
+        parts["to_observation"] += ready-start
+        parts["plan_to_contact"] += stop-plan
+        # Only carve out contained item windows, once even if they overlap.
+        cursor = ready
+        for left,right in sorted(items):
+            if ready<=left<=right<=plan:
+                parts["items"] += max(0,right-max(cursor,left))
+                cursor = max(cursor,right)
+        parts["to_next_plan_including_items"] += plan-ready
+    parts["to_next_plan"] = parts.pop("to_next_plan_including_items",0)-parts["items"]
+    return {k:round(v,3) for k,v in parts.items()}
+
+
 def summary(side):
     duration = side["duration_ms"]
     sent = side["sent"]
@@ -234,6 +269,7 @@ def summary(side):
     for _,why,t,*_ in side["checks"]:
         checks[why].append(t)
     return dict(stage=side["stage"], policy=side["policy"], elapsed_ms=duration, accepted=len(accepted),
+                time_parts_ms=time_parts(side),
                 target_six_ms=round(len(accepted)*1000/6,3),
                 required_speedup=round(duration*.006/len(accepted),4) if accepted else None,
                 item_windows_ms=rescue,

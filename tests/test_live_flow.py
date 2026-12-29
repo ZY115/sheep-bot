@@ -104,7 +104,21 @@ def test_ordered_two_sets_keep_the_solver_prefix(live_pairs):
     assert p.burst(line,False)==4
     a.line=[0,1,3,6]
     line=p.guarded_line(a,fs,s)[0]
+    assert [fs.index(f) for f,_ in line]==a.line and p.burst(line,False)==4
+    # Every subset can be delivered as a prefix of one of these orders.
+    for order in set(permutations(f.kind for f,_ in line)):
+        row=s.bar.copy()
+        for k in order:
+            assert len(row)<6 or row.count(k)==2
+            row=solver.push(row,k)
+            assert len(row)<=6 and len(set(row))<6
+    p.source_enabled=False
+    line=p.guarded_line(a,fs,s)[0]
     assert len(line)<4
+    p.source_enabled=True
+    p.world.bar=s.bar=[0,1,2,3]
+    a.line=[0,3,6]
+    assert len(p.guarded_line(a,fs,s)[0])<3
     ph.m.post_click.assert_not_called()
 
 

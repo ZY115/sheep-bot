@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from firstlook_kit.guard import SlotGuard
 import play
 import solver
-from vision import Face, Frame, Grid, near
+from vision import Dim, Face, Frame, Grid, near
 
 
 def proposal(event):
@@ -30,7 +30,10 @@ def proposal(event):
     p = play.LiveChainPlayer(phone, log=None, home=None, say=lambda _: None)
     p.require_board = True
     p.slot_guard = SlotGuard()
-    p.world = SimpleNamespace(bar=list(sit.bar))
+    p.world = SimpleNamespace(bar=list(sit.bar), held=None if sit.held<0 else sit.held,
+                              buried=bool(any(sit.out)))
+    p.dims = [Dim(**d) for d in event.get("dims",())]
+    p.eye.fog = list(sit.fog)
     p.eye.grid = Grid(**event["grid"])
     p.eye.rail, p.eye.bar = (0,1), Face(0,0,1,1)
     fs = [Face(**o) for o in event["faces"]]
@@ -49,7 +52,8 @@ def proposal(event):
     assert all(t.lit and t.pile<=0 and t.x<1000 and t.kind==fs[i].kind>=0 and
                fs[i].sure and p.eye.cell(fs[i])==(t.x,t.y) for i in ids for t in [sit.tiles[i]])
     assert all(i in {o.tile for o in ans.options} for i in ids[len(ans.line):])
-    assert len(sit.bar) + len(group) <= 7
+    if len(sit.bar)+len(group)>7:
+        assert p.extended_prefix and ids==ans.line[:len(ids)]
     for order in set(permutations(f.kind for f,_ in group)):
         # Covers every subset in every order, since each is a prefix.
         tray=list(sit.bar)

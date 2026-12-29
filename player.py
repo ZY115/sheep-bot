@@ -102,6 +102,7 @@ class Player:
     preview = preview_job = reader = None
     video_retry_at = 0
     confirmed_canvas = None
+    awaiting_set = False
     recovery_left = 0
 
     def __init__(
@@ -174,6 +175,7 @@ class Player:
         self.response_times = deque(maxlen=24)
         self.clear_times = deque(maxlen=24)
         self.empty_tray = None
+        self.landing_frame = None
         self.last_landing = None
         self.estimate_at = None
         self.sober: tuple = ()  # 上次是在什么时候为了用道具又仔细看了一遍
@@ -347,6 +349,20 @@ class Player:
             self.tape.tell(self.at, bar=row)
         return faces
 
+    def stream_stamp(self):
+        if getattr(self.phone,"last_capture",None) == "stream":
+            stream = getattr(self.phone,"stream",None)
+            token = getattr(stream,"token",None)
+            if type(token) is int and token>0:
+                return stream, token
+        return None
+
+    def debris_release(self, last, old, previous, now, img, stamp):
+        return False
+
+    def read_shift(self, img, tray, prior):
+        return None, None
+
     def glance(self, img: np.ndarray, *, tray=None) -> Frame:
         """动画途中的一眼：只认已知图案。顺便记下槽里有什么，以后可以量动画多快。"""
         # 只复用当前帧刚测得的几何位置。仍由 look 核对整盘和每张牌的图案。
@@ -360,7 +376,59 @@ class Player:
                 before = names(now.bar)
                 if before.count(kind) == 3:
                     self.last_landing = (kind, since, [v for v in before if v != kind])
+                    self.landing_frame = self.last_landing, self.stream_stamp(), tuple(before)
         return now
+
+    def exposed_tip(self, img, frame):
+        """Only a newly exposed or opening taper. This never authorizes a press."""
+        if (not self.require_board or self.slot_guard is None
+                or not self.paced or self.phone.gentle or self.recalled or self.recovery_left
+                or self.pending or self.used or not isinstance(self.eye,Eye)
+                or self.eye.grid is None or frame.loose or len(frame.faces)<4
+                or any(not f.sure and f.kind >= 0 for f in frame.faces)
+                or not lit_playfield(img) or not buttons(img)):
+            return False
+        new = [f for f in frame.faces if f.kind < 0]
+        tips = [f for f in new if not f.sure]
+        if (len(tips)!=1 or not tips[0].whole or tips[0].fit<3.0
+                or not self.eye.inset_tip(img,tips[0],peers=frame.faces)):
+            return False
+        if self.world is None:
+            return (not self.eye.album.kinds and not self.taken and not frame.bar
+                    and self.eye.matching_rim(img,tips[0],frame.faces))
+        return (bool(self.taken) and self.eye.rail is not None and bool(self.eye.album.kinds)
+                and names(frame.bar)==self.world.bar and self.aligned(frame.bar,img.shape[1])
+                and len(new)<=4
+                and all(f.whole and f.fit >= 3.1 and self.eye.cell(f) not in self.pile_cells
+                        and any(near(f,t,1.) for t in self.taken) for f in new)
+                and all(t.sure and t.kind >= 0 and not among(t,frame.faces)
+                        for t in self.taken)
+                and not self.reveal_pending(frame))
+
+    def same_exposure(self, before, base, img, frame):
+        return (same(base,frame) and self.calm(before,img) and self.exposed_tip(img,frame)
+                and all(self.still(before,img,self.inside(f)) for f in frame.faces)
+                and all(among(f,[o for o in frame.faces if not o.sure])
+                        for f in base.faces if not f.sure))
+
+    def learn_exposure(self, img, base):
+        # Two newly visible shapes can be too similar for the classifier.
+        # Stage the update on a private album, then check the whole frame
+        # against the resulting templates before changing the live reader.
+        trial = self.eye.reader()
+        learned = self.timed("vision", trial.look, img)
+        if (learned.loose or len(learned.faces) != len(base.faces)
+                or names(learned.bar) != names(base.bar)
+                or not all(o.sure and o.kind >= 0 for o in (*learned.faces,*learned.bar))
+                or not all(any(near(o, f, .06) and (f.kind < 0 or o.kind == f.kind)
+                               for o in learned.faces) for f in base.faces)):
+            return None
+        trial._names.clear()
+        checked = self.timed("vision", trial.look, img, learn=False)
+        if not same(learned, checked) or not all(o.sure for o in (*checked.faces,*checked.bar)):
+            return None
+        self.eye.album = trial.album
+        return checked
 
     def study(self, img: np.ndarray) -> tuple[np.ndarray, Frame]:
         """停稳了的画面：认牌，没见过的图案学下来。返回 (画面, 牌)。
@@ -368,6 +436,7 @@ class Player:
         有认不准的，多半是“只剩一半了”之类的提示条、飘着的雪花压着牌，等它走开再认；也可能真的是两种很像的图案，过几秒还是那样就学下来。最多等 5 秒。
         """
         begin, first, album = self.phone.clock(), img, self.eye.album
+        exposure = None
         clean: list[Face] = []  # 每张牌只要有一眼是干净的，就算认准了：雪花不会一直压着同一张
         while True:
             album.now = self.phone.clock()
@@ -376,6 +445,30 @@ class Player:
             # 开局有底尖贴边的图案。只加快首次学习，不能据此直接出牌。
             clean += [f for f in cards if f.sure and not among(f, clean)]
             ready = late or all(among(f, clean) for f in cards)
+            if not ready and self.exposed_tip(img,frame):
+                if exposure is None:
+                    # First full frame, then an independent read after the normal pause.
+                    exposure = img, frame
+                elif self.same_exposure(*exposure,img,frame):
+                    self.check_identity(img)
+                    # Require a further settled full image before updating any template.
+                    check = self.settle(1.)
+                    last = self.timed("vision",self.eye.look,check,learn=False)
+                    self.check_identity(check)
+                    if (self.same_exposure(*exposure, check, last) and self.calm(img, check)
+                            and (learned := self.learn_exposure(check, last)) is not None):
+                        if self.trace:
+                            self.trace.event("exposed_tip", reads=3,
+                                             wait_ms=round((self.phone.clock()-begin)*1000,2))
+                        self.strange = []
+                        return check, learned
+                    exposure = None
+                    img = check
+                    continue
+                else:
+                    exposure = img, frame
+            else:
+                exposure = None
             if (not ready and self.require_board and self.world is None
                     and not frame.loose and not frame.bar and not album.kinds
                     and img is not first and isinstance(self.eye, Eye)
@@ -777,6 +870,9 @@ class Player:
     def overlap_fifth(self, sit):
         return False
 
+    def wait_for_set(self, sit, faces, answer):
+        return False
+
     def bridge_head(self, sit, faces, answer):
         return False
 
@@ -785,6 +881,18 @@ class Player:
 
     def feedback(self, sent, accepted, verdict):
         pass
+
+    def source_ready(self):
+        return False
+
+    def source_head(self, sit, faces, answer):
+        return False
+
+    def on_source_left(self, clicked, origins, clear, old, img):
+        pass
+
+    def tray_effect(self, img, sample, f, loose):
+        return False
 
     def search_budget(self, sit):
         return self.rollouts
@@ -840,22 +948,30 @@ class Player:
             job = pool.submit(self.ask, sit, self.seconds * (3 if busy and three else 1), review)
             # 槽里牌多，或者好久没有仔细核对过了：一边想，一边看动画放完没有
             # 五格以上先核算每一张在途牌。只有下一手通过证明才允许提前看目标。
-            # 在途的三消始终按未腾出空间计。第七张只限同一组的最后一张。
+            # 已经逐张证实离开原位的牌按游戏规则入账。其余仍走物理槽复核。
             prepared = self.phone.clock()
+            posted = self.source_ready()
+            ready = posted and self.source_head(sit, faces, job.result())
             fifth = (self.slot_guard is None and self.paced and len(self.world.bar) == 5 and self.eye.bar and not self.recalled
                      and not self.clearing and not self.settled and not self.phone.gentle and
                      not self.slow("接着点") and self.hurried < HURRY and not self.strange)
-            if self.slot_guard is not None and review is None and self.overlap_fifth(sit):
+            group_wait = (not posted and self.slot_guard is not None and review is None and not self.settled
+                          and not three and len(sit.bar) in (4,5)
+                          and self.wait_for_set(sit, faces, job.result()))
+            if not posted and not group_wait and self.slot_guard is not None and review is None and self.overlap_fifth(sit):
                 fifth = self.bridge_head(sit, faces, job.result())
             self.guard_next = bool(fifth)
-            careful = (len(self.world.bar) >= 5 and not fifth) or self.hurried >= HURRY
+            careful = (group_wait or (posted and not ready) or
+                       (len(self.world.bar) >= 5 and not fifth) or self.hurried >= HURRY)
+            self.awaiting_set = group_wait
             try:
                 crossing = (busy and not careful and len(three) == 1 and len(sit.bar) == 3
                             and self.slot_guard is not None and self.review_mode == "off"
                             and self.continue_clear(sit, faces, job.result()))
                 before_check = self.phone.clock()
-                new = self.confirm(brief=not careful) if (busy or careful) and not (crossing or fifth) else None
+                new = self.confirm(brief=not careful) if (busy or careful) and not (crossing or fifth or ready) else None
             finally:
+                self.awaiting_set = False
                 check, record = review.stop() if review else (None, None)
             after_check = self.phone.clock()
             answer = job.result()
@@ -864,7 +980,7 @@ class Player:
                                  sixth_overlap=bool(fifth and len(sit.bar)==6),
                                  confirm_ms=round(1000*(after_check-before_check), 2),
                                  remaining_solver_ms=round(1000*(before_check-prepared+self.phone.clock()-after_check), 2),
-                                 changed=new is not None, crossing=bool(crossing))
+                                 changed=new is not None, crossing=bool(crossing), source_ready=bool(ready))
         if record:
             selected = choose(sit, answer, check) if (check is not None and new is None
                                                       and self.review_mode == "live") else answer
@@ -1075,12 +1191,17 @@ class Player:
         return out
 
     _origin_frames = ()
+    _confirmed_repeats = 0
 
     def confirmed_reveal(self, f, now):
         return False
 
+    def still_covered(self, predicted, now):
+        return False
+
     def read_exposed(self, frames):
         self._origin_frames = frames
+        self._confirmed_repeats = 0
         try:
             return self.uncovered()
         finally:
@@ -1106,12 +1227,35 @@ class Player:
         cell = self.eye.cell
         return bool(self.opened({cell(f) for f in now.faces}, [cell(f) for f in self.taken]))
 
+    def fixed_faces(self, now):
+        """A click can uncover new cards, never move or rename a neighbour.
+
+        missing() deliberately tolerates a quarter-tile error during flight.
+        A stitched board must pass this stricter test before learning a new
+        pattern or passing any coordinates to World.see().
+        """
+        if (not self.require_board or self.slot_guard is None or not self.pending
+                or any(loose for _,loose in self.pending)):
+            return True
+        picked = [f for f,_ in self.pending]
+        for f in self.frame.faces:
+            if not f.sure or f.kind<0 or among(f,picked):
+                continue
+            nearby = [o for o in now.faces if near(f,o)]
+            if len(nearby)!=1 or not nearby[0].sure or not among(f,nearby):
+                if self.trace and getattr(self, "_held_at", None)!=self.steps:
+                    self.trace.event("neighbor_wait")
+                    self._held_at = self.steps
+                self.strange = []
+                return False
+        return True
+
     def uncovered(self) -> Frame | None:
         """canvas 上，刚点掉的牌原来的地方都已经是新画面、而且看清了，就返回上面的牌。看清了就能接着想，不用等飞着的牌。"""
         if any(need for *_, need in self.dirty):
             return None
         now, cell = self.timed("vision", self.eye.look, self.canvas, learn=False), self.eye.cell
-        if self.reserve_moved(now):
+        if self.reserve_moved(now) or not self.fixed_faces(now):
             return None
         # 飞牌可连续两帧停在网格上，甚至已经飞出原格一整行。
         # 除了原本就存在的相邻牌，同图案一律等落槽再认。
@@ -1122,16 +1266,34 @@ class Player:
                               for t,_ in self.pending)]
             if any(not self.confirmed_reveal(o,now) for o in repeats):
                 return None
-            if repeats and self.trace:
-                self.trace.event("verified_reveal", count=len(repeats))
+            # A deeper tile can still block the whole read. Count the
+            # confirmation once, after the other visibility gates pass.
+            self._confirmed_repeats = len(repeats)
         lit = {cell(f) for f in now.faces}
-        if self.opened(lit, [cell(f) for f in self.taken]):  # 应该已经亮了的还没亮，就是画面还没变完；有认不出的也一样
+        predicted = self.opened(lit, [cell(f) for f in self.taken])
+        if predicted and not self.still_covered(predicted,now):
             return None
         old, self.strange = self.strange, [f for f in now.faces + now.loose if f.kind < 0 or not f.sure]
         if self.strange:  # 没见过的图案：重新贴过一遍还在那里、还是干干净净的一整张，就学下来
             if not all(f.sure for f in self.strange) or len(old) != len(self.strange) or not all(f.whole and any(near(f, o, 0.06) for o in old) for f in self.strange):
                 return None
-            now, self.strange = self.timed("vision", self.eye.look, self.canvas), []
+            if self.require_board and self.slot_guard is not None:
+                # Learning can itself change a near-match. Commit the album
+                # only if the candidate still respects every unchanged card.
+                trial = self.eye.reader()
+                before = now
+                now = self.timed("vision", trial.look, self.canvas)
+                if (not self.fixed_faces(now) or self.reserve_moved(now)
+                        or len(before.faces)!=len(now.faces)
+                        or any(f.kind<0 or not f.sure for f in now.faces)
+                        or not all(any(near(f,o,.06) and (f.kind<0 or o.kind==f.kind)
+                                       for o in now.faces) for f in before.faces)):
+                    self.strange = []
+                    return None
+                self.eye.album = trial.album
+            else:
+                now = self.timed("vision", self.eye.look, self.canvas)
+            self.strange = []
         return now if lit or now.loose else None
 
     def crowding(self) -> list[int]:
@@ -1150,8 +1312,9 @@ class Player:
         原槽加上整组刚好七张。少中任何一下，最多到六格。全中时无论先后，
         第七张都恰好凑成三张。先排除在途三消、未确认牌面、重复目标和道具牌。
         """
-        if (not self.paced or self.clearing or self.recalled or self.phone.gentle
-                or not (self.settled or self.guard_next) or self.strange
+        posted = self.source_ready()
+        if (not self.paced or (self.clearing and not posted) or self.recalled or self.phone.gentle
+                or not (self.settled or self.guard_next or posted) or self.strange
                 or len(group) not in (2, 3) or len(self.world.bar) + len(group) != 7):
             return False
         kind = group[0][0].kind
@@ -1197,11 +1360,28 @@ class Player:
                 self.naps[way] = self.steps + nap, 2 * nap
                 self.pace[way].clear()
 
+    def pause_video(self):
+        # Only for an unissued press. Actual misses keep the independent
+        # contact recovery state and require multiple fully settled receipts.
+        count = 3 if self.steps-getattr(self,"_last_video_fault",-99) <= 2 else 1
+        self._last_video_fault = self.steps
+        self.video_retry_at = max(self.video_retry_at,self.steps+count)
+        if self.trace:
+            self.trace.event("video_pause", steps=count)
+
+    def compact_target(self, f, sample, tight):
+        return not tight
+
+    def can_refresh(self, sample, f, loose):
+        return False
+
     def press(self, group: list, img: np.ndarray) -> list:
         """一口气点完这几张，img 是刚看到的画面。从第二张起，点之前瞄一眼，和想的不一样就先不点；第一张要是想了很久，也先瞄一眼。返回真的点了的几张。"""
         self.pending, self.looks, self.hits, bar = [], [], [], self.world.bar
         self.fading = {k for k, _ in self.clearing}
-        for f, loose in group:
+        remaining, expired_sample = deque(group), None
+        while remaining:
+            f, loose = remaining.popleft()
             if self.pending and self.paced and not self.phone.gentle:
                 # 截图变快也不压缩到手机来不及接收两击。只在刚漏过时加大间隔。
                 gap = self.tail_gap if self.steps < self.tail_until else .028
@@ -1216,6 +1396,14 @@ class Player:
             if self.require_board or self.guard_next or self.pending or hidden or tight or self.phone.clock() - self.at > 0.25:
                 img, check, sample = self.read_tile(f, loose)
                 self.check_identity(img)
+                if expired_sample is not None and not self.pending and (
+                        sample is None or sample.stream is not expired_sample.stream
+                        or sample.token<=expired_sample.token
+                        or check is None or not buttons(img)
+                        or not self.still(self.canvas,img,self.inside(f),.002)
+                        or not self.can_refresh(expired_sample,f,loose)):
+                    self.pause_video()
+                    break
                 if self.require_board and not lit_playfield(img):
                     if self.trace:
                         self.trace.event("board_rejected", phase="press")
@@ -1226,7 +1414,7 @@ class Player:
                         check = self.timed("vision", self.eye.look, img, learn=False)
                     pool = check.loose if loose else check.faces
                     reason = None
-                    if self.covered_up(img):
+                    if self.covered_up(img) and not self.tray_effect(img, sample, f, loose):
                         reason = "covered"
                     elif not among(f, [o for o in pool if o.sure]):
                         reason = "target"
@@ -1240,7 +1428,10 @@ class Player:
                         reason = "last_slot"
                     if reason:
                         if sample is not None:
-                            self.video_retry_at = self.steps + 3
+                            # An obscured picture is not a missed contact. Require a
+                            # successful slow step, then let the next decision try
+                            # the full live checks again. Repeated failures back off.
+                            self.pause_video()
                         self.guard_next = False  # 当前候选已拒绝，下一手重新判断。
                         if self.trace:
                             self.trace.event("tap_deferred", hidden=hidden, slots=len(bar),
@@ -1279,7 +1470,8 @@ class Player:
             if self.require_board:
                 try:
                     if (self.short_taps and callable(getattr(type(self.phone), "tile_click", None))
-                            and len(group) == 1 and f.sure and not tight and not hidden and not loose
+                            and len(group) == 1 and f.sure and not hidden and not loose
+                            and self.compact_target(f,sample,tight)
                             and self.eye.cell(f) not in self.pile_cells and len(self.frame.faces) > 3
                             and self.local_checks() and not self.balked):
                         self.timed("tap", self.phone.tile_click, *f.center, sample)
@@ -1300,12 +1492,24 @@ class Player:
                         self.looks.pop()
                         self.marks.pop()
                         self.slots.hits.pop()
-                        self.video_retry_at = self.steps + 3
+                        refresh = (expired and expired_sample is None and not self.pending
+                                   and self.can_refresh(sample,f,loose))
+                        if not refresh:
+                            self.pause_video()
                         self.timed("store", self.store)
                         if self.trace:
-                            self.trace.event("tap_cancelled", reason="expired_video" if expired else "focus_changed", sent=False)
+                            self.trace.event("tap_cancelled", reason="expired_video" if expired else "focus_changed",
+                                             sent=False,refresh=refresh,**self.contact_timing())
                         if not expired:
                             raise
+                        if refresh:
+                            # No mouse event has been sent. The only retry is
+                            # the very same head with a new live sample and
+                            # the complete set of checks, including focus.
+                            expired_sample = sample
+                            bar = had
+                            remaining.appendleft((f,loose))
+                            continue
                         break  # run 会重新核对全盘并重新选牌
                     # 通知收起后，只有同一局面、同一张牌才可以重新发出这次未送出的点击。
                     fresh = self.phone.capture()
@@ -1322,10 +1526,20 @@ class Player:
                 self.tape.tell(click_time, click=[round(v, 1) for v in f.center], kind=f.kind, had=had)
             if self.trace:
                 bridged = getattr(self, "bridge", None) is not None
+                if expired_sample is not None and len(self.pending)==1:
+                    self.trace.event("tap_refreshed")
+                if getattr(self, "dispatch_receipt", None):
+                    self.trace.event("source_sent", before=len(had), after=len(bar),
+                                     through_clear=bool(self.fading), batch=len(group))
                 self.trace.event("sent", face=f, center=f.center, cross_clear=bool(getattr(self,"crossing",None)),
-                                 fifth_sent=bridged and len(had)==5, sixth_sent=bridged and len(had)==6)
+                                 fifth_sent=bridged and len(had)==5, sixth_sent=bridged and len(had)==6,
+                                 **self.contact_timing())
             self.hits.append(self.tapped)
         return self.pending
+
+    def contact_timing(self):
+        data = getattr(self.phone,"contact_timing",None)
+        return data if isinstance(data,dict) else {}
 
     @staticmethod
     def early(samples, fallback):
@@ -1380,11 +1594,16 @@ class Player:
         first = max(.004, min(.15, self.early(self.response_times, .126) - self.frame_delay - .05))
         changed, sampled = None, False
         check_origin = (paced and not final and 1 <= len(clicked) <= 6
-                        and len(self.looks) == len(clicked) and not tops
+                        and len(self.looks) == len(clicked)
+                        and (not tops or len(clicked)==1 and getattr(self,"source_anchor",None) is not None)
                         and all(not loose and f.sure for f, loose in clicked)
                         and self.local_checks())
         skipped = 0
         origins = deque(maxlen=6)
+        # Identical stream repeats are not extra evidence. Keep the last
+        # distinct live observations separately for the source comparison.
+        source_views = deque(maxlen=2)
+        retry_started = None
         while (waited := self.phone.clock() - begin) < patience:
             delay = .01 if quick and waited < 2 else max(.1, .3 - waited)
             if paced and waited < 1:
@@ -1451,8 +1670,10 @@ class Player:
                 if (not empty or not stream or not token or getattr(self.phone,"last_capture",None) != "stream"
                         or origins and (stream is not origins[-1][1] or token <= origins[-1][2])):
                     origins.clear()
+                    source_views.clear()
                 else:
                     origins.append((self.at, stream, token, img, now))
+                    source_views.append(origins[-1])
             if paced and changed is None and empty:
                 changed = waited
             if paced and gone and not sampled and changed is not None and changed < .55:
@@ -1488,9 +1709,27 @@ class Player:
                       and not (clears and waited < 1.5
                                and any(there(t, clear.faces + clear.loose) for t, _ in clicked))
                       and not (after and among(after, clear.faces + clear.loose))):
-                    self.pasted = []
                     if self.require_board and getattr(self.phone, "stream", None) is not None:
+                        if check_origin:
+                            retry = self.on_source_left(clicked, source_views, clear, old, img)
+                            if retry in ("reserve","covered"):
+                                # One uncertain frame needn't force a full tray
+                                # animation. Re-run every check on the next
+                                # live pair, never dispatch from this image.
+                                if retry_started is None:
+                                    retry_started = waited
+                                    if self.trace:
+                                        self.trace.event("origin_retry", reason=retry)
+                                if waited - retry_started < .18:
+                                    last, old = now, img
+                                    continue
+                            elif retry_started is not None and self.trace and getattr(self,"source_proof",None):
+                                self.trace.event("origin_recovered",
+                                                 elapsed_ms_wait=round(1000*(waited-retry_started),2))
                         self.confirmed_canvas = self.canvas, self.eye.album.version, clear
+                    self.pasted = []
+                    if self.trace and self._confirmed_repeats:
+                        self.trace.event("verified_reveal", count=self._confirmed_repeats)
                     return "看清", self.canvas, clicked
                 elif not any(need for *_, need in self.dirty):  # 贴上了却没看清，可能是动画卡了一下，等会儿重新贴
                     self.dirty, self.pasted = self.dirty + self.pasted, []
@@ -1589,8 +1828,14 @@ class Player:
             self.say(f"  槽里和预想的不一样：预想 {self.world.bar}，看到 {got}，按看到的继续。")
             if sorted(got) == sorted(self.world.bar):  # 只是排得不一样：后来的牌落下时，凑齐的三张还占着地方
                 self.slots.distrust()
+        if (self.strange and got == self.world.bar and not now.loose and now.faces
+                and all(o.sure and o.kind>=0 for o in (*now.faces,*now.bar))
+                and self.eye.rail and self.aligned(now.bar,img.shape[1])):
+            # The fully validated frame supersedes unknowns from the old
+            # stitched view. Do not penalize the following decision for them.
+            self.strange = []
         self.world.bar, self.settled, self.hurried, self.clearing = got, True, 0, []
-        self.last_landing = None
+        self.landing_frame = self.last_landing = None
         self.slots.judge()
         self.keep(img)
 
@@ -1631,7 +1876,8 @@ class Player:
                 or self.guard_next or not self.local_checks() or not self.live()
                 or getattr(self.phone, "last_capture", None) != "stream" or old.shape != img.shape
                 or last.loose or now.loose or not self.slots.hits
-                or len(self.slots.hits) != len(self.taken) or len(self.world.bar) not in (5,6)):
+                or len(self.slots.hits) != len(self.taken)
+                or (len(self.world.bar) not in (5,6) and not (self.awaiting_set and len(self.world.bar)==4))):
             return False
         want = self.slots.hits[0][2]
         for (_,kind,had),f in zip(self.slots.hits,self.taken):
@@ -1725,11 +1971,13 @@ class Player:
         # sleep-until-estimated-fade before looking at the actual tray.
         delay = .016 if screen_tray else 0.
         prior_stream = False
+        previous = None
+        prior_shift = None
         first_veto = None
         while not self.settled and not (brief and not self.crowding()):
             img, waited = self.next_animation(delay), self.phone.clock() - begin
             self.soothe(waited)
-            tray = None
+            tray = shifted = None
             if screen_tray and waited < 1.2 and self.phone.stream is not None:
                 tray = self.timed("tray", self.tray_only, img)
                 shown = names(tray)
@@ -1744,16 +1992,29 @@ class Player:
                     self.tray_sample(img, tray)
                     last = old = None
                     delay = .016
-                    continue
-            now = self.glance(img) if tray is None else self.glance(img, tray=tray)
+                    if brief and not drifting:
+                        shifted, prior_shift = self.read_shift(img, tray, prior_shift)
+                    else:
+                        prior_shift = None
+                    if shifted is None:
+                        continue
+            prior_shift = None
+            if shifted is not None:
+                now = shifted
+            else:
+                now = self.glance(img) if tray is None else self.glance(img, tray=tray)
             # 飞着的牌会盖住槽里的牌，所以要连续两眼一样。万一画面上有个东西一直在动，也不能一直等下去
             release = paced and brief and last is not None and self.released(last, old, now, img)
             still = last is not None and same(last, now) and (self.calm(old, img) or waited > 1.5)
+            stamp = self.stream_stamp() if screen_tray else None
+            debris = (not still and not release and brief and last is not None and stamp and previous
+                      and self.debris_release(last,old,previous,now,img,stamp))
+            previous = stamp
             seated = (screen_tray and not brief and not still and last is not None
                       and prior_stream and self.seated(last, old, now, img))
             last, old = now, img
             prior_stream = screen_tray and getattr(self.phone,"last_capture",None) == "stream"
-            ready = (still or release or seated) and names(now.bar) == self.world.bar
+            ready = (still or release or debris or seated or shifted is not None) and names(now.bar) == self.world.bar
             matches = ready and same(self.frame, now, bar=False)
             if ready and self.require_board and self.slot_guard is not None:
                 # same() checks labels and geometry. An icon can already
@@ -1783,6 +2044,10 @@ class Player:
                     self.trace.event("readback_ready", extra_ms=round(1000*(waited-first_veto),2))
                 if seated and self.trace:
                     self.trace.event("tray_seated", slots=len(now.bar), elapsed=round(waited,3))
+                if debris and self.trace:
+                    self.trace.event("debris_release", slots=len(now.bar), kind=self.clearing[-1][0])
+                if shifted is not None and self.trace:
+                    self.trace.event("shift_release", slots=len(now.bar), kind=self.clearing[-1][0])
                 if release and not still and self.trace:
                     self.trace.event("release", slots=len(now.bar), kind=self.clearing[-1][0])
                 if paced and len(self.clearing) == 1 and not self.slots.hold:
@@ -1794,7 +2059,7 @@ class Player:
                 seen = (*now.faces, *now.bar, *now.loose)
                 trained = paced and all(0 <= f.kind < len(album.count) and album.count[f.kind] >= 8
                                         and album.whole[f.kind] for f in seen)
-                if not seated and not trained and all(f.sure for f in seen):
+                if shifted is None and not debris and not seated and not trained and all(f.sure for f in seen):
                     self.timed("vision", self.eye.look, img)  # 停稳了的画面，可以拿来更新图案
                 self.frame.bar = now.bar
                 break

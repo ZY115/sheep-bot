@@ -13,6 +13,7 @@ import re
 import threading
 import warnings
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 import cv2
@@ -50,31 +51,49 @@ class Text:
 class Reader:
     """系统自带的文字识别。装好后第一次用要准备半分钟左右，所以一建好就在后台先读一张小图热身。"""
 
+    _startup = threading.Lock()
+    _worker = None
+
     def __init__(self):
-        self._warm = threading.Thread(target=self._read, args=(np.full((64, 64, 3), 255, np.uint8),), daemon=True)
-        self._warm.start()
+        # PyObjC resolves Quartz symbols lazily. Concurrent initial reads
+        # can race while resolving CGImageCreate. Warm once per process.
+        cls = type(self)
+        with cls._startup:
+            if cls._worker is None:
+                image = np.full((64,64,3),255,np.uint8)
+                worker = threading.Thread(target=self._read, args=(image,), daemon=True)
+                worker.start()
+                cls._worker = worker
+            self._warm = cls._worker
 
     def __call__(self, img: np.ndarray) -> list[Text]:
         self._warm.join()
         return self._read(img)
 
     @staticmethod
-    def _read(img: np.ndarray) -> list[Text]:
+    @cache
+    def _vision():
         import objc
-        import Quartz
 
         vision: dict = {}
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             objc.loadBundle("Vision", vision, bundle_path="/System/Library/Frameworks/Vision.framework")
+        return vision["VNRecognizeTextRequest"], vision["VNImageRequestHandler"]
+
+    @classmethod
+    def _read(cls, img: np.ndarray) -> list[Text]:
+        import Quartz
+
+        request, handler = cls._vision()
         h, w = img.shape[:2]
         data = Quartz.CGDataProviderCreateWithCFData(np.dstack([img, np.full((h, w), 255, np.uint8)]).tobytes())
         space = Quartz.CGColorSpaceCreateWithName(Quartz.kCGColorSpaceSRGB)
         picture = Quartz.CGImageCreate(w, h, 8, 32, 4 * w, space, Quartz.kCGImageAlphaNoneSkipLast, data, None, False, Quartz.kCGRenderingIntentDefault)
-        job = vision["VNRecognizeTextRequest"].alloc().init()
+        job = request.alloc().init()
         job.setRecognitionLevel_(0)  # 0 = 准确。快速的那种不认识中文
         job.setRecognitionLanguages_(["zh-Hans", "en-US"])
-        vision["VNImageRequestHandler"].alloc().initWithCGImage_options_(picture, None).performRequests_error_([job], None)
+        handler.alloc().initWithCGImage_options_(picture, None).performRequests_error_([job], None)
         out = []
         for line in job.results() or []:
             b, text = line.boundingBox(), str(line.topCandidates_(1)[0].string())

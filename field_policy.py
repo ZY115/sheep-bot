@@ -61,6 +61,92 @@ def safe_window(base, airborne, upcoming):
     return size <= 6 or all(counts[k] == 3 for k in moving)
 
 
+def bounded_group(base, upcoming):
+    """Upper bound for every subset, prefix and order of up to six clicks.
+
+    Only for an agreed or source-confirmed base. Accepted triples clear
+    immediately. For each kind the worst possible residue is therefore at
+    most two, and never more than the total available of that kind. If their
+    sum is at most six, a full seventh slot cannot survive any prefix. Also
+    exclude six distinct icons even when their sum fits. No timing premise.
+    """
+    if not 1<=len(upcoming)<=6 or len(base)>6 or any(n>2 for n in Counter(base).values()):
+        return False
+    counts=Counter((*base,*upcoming))
+    return (len(counts)<6 and all(type(k) is int and k>=0 for k in counts)
+            and sum(min(2,n) for n in counts.values())<=6)
+
+
+def below_flight(previous, target):
+    """A lower target in the first tile or two of a descending sprite."""
+    x,y = previous.center
+    u,v = target.center
+    return .55*previous.h <= v-y <= 1.8*previous.h and abs(u-x) < .75*previous.w
+
+
+def possible_pass(previous, target):
+    """Coarse rejection filter for looking upstream of the next target."""
+    x,y = previous.center
+    u,v = target.center
+    return (v-y >= .55*previous.h and abs(u-x)<=previous.w+1.15*(v-y))
+
+
+def approaching(previous, moving, target):
+    """Motion extrapolation is only a veto, never evidence of a click.
+
+    Match an observed moving face to a possible source. Its centre can
+    cross the destination between the latest image and phone touch-down.
+    Work in face units. No assumed insertion slot or absolute frame rate.
+    """
+    x,y = previous.center
+    a,b = moving.center
+    u,v = target.center
+    rise = b-y
+    remaining = v-b
+    if (moving.kind not in (-1,previous.kind) or not possible_pass(previous,target)
+            or rise < .25*previous.h or not -.48*target.h <= remaining <= 3.1*target.h
+            or abs(a-x)>1.15*rise+.15*previous.w):
+        return False
+    projected = a+(a-x)*max(0.,remaining)/rise
+    return (abs(projected-u)<.82*target.w
+            or abs(a-u)<.60*target.w and remaining<.8*target.h)
+
+
+def order_extras(faces, chosen, extra, *, rail=None, base=()):
+    """Order only interchangeable additions. Retain the solver's full prefix."""
+    def score(order):
+        row = [*chosen,*order]
+        start = len(row)-len(order)
+        direct = sum((3 if j==i-1 else 1) for i in range(start,len(row))
+                     for j in range(max(0,i-2),i) if below_flight(faces[row[j]],faces[row[i]]))
+        if not rail:
+            return direct,0
+        # Estimate paths only to break ties between interchangeable orders.
+        # Actual insertions can shift. The next live frame has the final veto.
+        cx,ty,pitch = rail
+        tray = list(base)
+        crossings = 0
+        for j,idx in enumerate(row):
+            f = faces[idx]
+            x,y = f.center
+            slot = len(tray)-tray[::-1].index(f.kind) if f.kind in tray else len(tray)
+            tx = cx+(slot-3)*pitch
+            tray = push(tray,f.kind)
+            if ty<=y:
+                continue
+            for i in range(max(j+1,start),min(j+5,len(row))):
+                u,v = faces[row[i]].center
+                gap = i-j
+                if not max(.55,.75*gap-1.)*f.h <= v-y <= (1.6*gap+.5)*f.h:
+                    continue
+                distance = abs(x+(tx-x)*(v-y)/(ty-y)-u)/f.w
+                crossings += max(0.,1.-distance)/(i-start+1)
+        return direct,crossings
+    if len(extra)<2 or len(extra)>3 or len({faces[j].kind for j in extra})!=1:
+        return extra
+    return min(permutations(extra),key=score)
+
+
 def flight_history(hits, taken, current, clearing):
     """Rebuild from the last agreed tray. Never derive a slot from a timer."""
     if not hits or len(hits) != len(taken):
@@ -136,6 +222,19 @@ class FlightBridge:
             # The only allowed seventh is the last of this very set.
             return self.expected.count(kind)==2 and all(k==kind for k in self.moving)
         return True
+
+    def obscured(self, row):
+        """Allows another observation only. No claim that a press arrived."""
+        if not row or any(k<0 for k in row):
+            return False
+        for order in permutations(self.moving):
+            projected = list(self.base)
+            for k in order:
+                projected = push(projected,k)
+            pending = iter(projected)
+            if 0<=len(projected)-len(row)<=2 and all(k in pending for k in row):
+                return True
+        return False
 
     def observed(self, row):
         # At most 3! orders. An obscured stable base, a foreign icon, a
@@ -223,6 +322,7 @@ class BoardHeader:
     level: tuple | None
     area: tuple = ()
     patch: object = None
+    custom_id: str | None = None
 
     @classmethod
     def identify(cls, img, stage, read):
@@ -249,7 +349,7 @@ class BoardHeader:
         patch = cv2.cvtColor(img[box],cv2.COLOR_RGB2GRAY)
         if not (.02 < (patch > 175).mean() < .60 and (patch < 65).mean() > .30):
             return None
-        return cls(None, box, patch)
+        return cls(None, box, patch, re.search(r"[0-9]+",t.text).group())
 
     def matches(self, img, stage):
         if self.level is not None:

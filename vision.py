@@ -528,7 +528,7 @@ class Eye:
             f.sure = self.clean(img, f)
         return kind
 
-    def inset_tip(self, img, f):
+    def inset_tip(self, img, f, *, peers=()):
         """A compact centred taper may touch the inner margin, never the outside.
 
         Some shapes end one row higher after grid rounding. Require a continuous
@@ -546,6 +546,9 @@ class Eye:
         inset = max(4, round(.065*w))
         strip = mask[:,inset:-inset]
         edge = 1 if strip[-1].all() else 2
+        if (edge==2 and peers and f.whole and f.fit>=3.0
+                and self.matching_rim(img,f,peers)):
+            edge = 1
         if edge == 2 and (not strip[-2].all() or strip[-1].mean() > .35):
             return False
         widths = []
@@ -556,6 +559,35 @@ class Eye:
                 return False
             widths.append(len(gap))
         return widths[0] < widths[1] <= widths[2] and widths[2]-widths[0] >= 3
+
+    @staticmethod
+    def matching_rim(img, f, peers):
+        """Only for template acquisition. Match the antialiased last row
+        and the two rows below it to two other intact, separate faces.
+        """
+        def sample(o):
+            x,y,w,h = map(round,(o.x,o.y,o.w,o.h))
+            return img[y+h-1:y+h+2,x+5:x+w-5]
+        rim = sample(f)
+        if rim.shape != (3,round(f.w)-10,3) or np.ptp(rim,axis=1).max()>32:
+            return False
+        mean = rim.mean(axis=1)
+        if (mean[0,1]<203 or mean[0,2]<128 or mean[0,2]-mean[2,2]<34
+                or mean[2,1]-mean[2,0]<12):
+            return False
+        support = []
+        for o in peers:
+            if (not o.sure or not o.whole or o.fit<3.0 or near(o,f,1.)
+                    or any(near(o,p,1.) for p in support)):
+                continue
+            other = sample(o)
+            if rim.shape == other.shape:
+                diff = cv2.absdiff(rim,other)
+                if diff.mean()<=11 and diff.max()<=32:
+                    support.append(o)
+                    if len(support)==2:
+                        return True
+        return False
 
     def paired_tips(self, img, faces):
         """Only for startup template acquisition. Require a separate intact twin."""

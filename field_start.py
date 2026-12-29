@@ -1,6 +1,7 @@
 """Mac single-game launcher. Configuration checks never connect to the mirror."""
 from pathlib import Path
 import os
+import re
 import sys
 
 import play
@@ -16,6 +17,18 @@ def config():
                  args.slot_guard, args.field_rescue, args.auto_rescue, args.share_self, args.auto_revive, args.revive_ad))
             or args.no_items or args.tries != 1 or args.resume_stuck or args.steps is not None):
         raise Stop("启动参数不完整，未连接手机。")
+    return args
+
+
+def practice_config(number):
+    """One preselected player board. No navigation, daily play or item grants."""
+    if not re.fullmatch(r"[0-9]{3,10}",number):
+        raise Stop("请指定正确的自制关编号。")
+    args = config()
+    args.practice_id = number
+    args.share_self = args.auto_revive = args.revive_ad = args.auto_rescue = False
+    args.no_items = True
+    args.move_out = args.shuffle = args.undo = 0
     return args
 
 
@@ -40,6 +53,9 @@ def main():
     os.umask(0o077)
     if sys.argv[1:] == ["--check"]:
         prepare()
+        return
+    if len(sys.argv)==3 and sys.argv[1]=="--practice-only":
+        play.cmd_go(practice_config(sys.argv[2]))
         return
     if sys.argv[1:] or not sys.stdin.isatty():
         raise Stop("请从桌面打开启动器。")

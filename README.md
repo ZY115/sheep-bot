@@ -1,6 +1,6 @@
 # Sheep Bot · 盲打求解与离线研究
 
-**当前集成版 adaptive-3**　[本次通关数据、视频流时序和 Windows 复现步骤](verification/stream/2026-12-30.md) · [Windows Resume 1.0.0](resume_kit/README.md)。这局记录来自 adaptive-2。新版改了画面核对、连点衔接和常规道具选择，实机速度和通关率待验证。Resume 保留独立的单张确认流程，当前桌面入口没有让它接管连点。
+**当前集成版 adaptive-13**　[两局官方通关、Mac 自制关实测和 Windows 交接](verification/stream/2026-12-30-speed.md) · [Windows Resume 1.0.0](resume_kit/README.md)。官方两局分别使用 adaptive-2 和 adaptive-3。adaptive-13 在叠牌自制关实测，69 张自制关的最快实测来自 adaptive-12，每日关速度与胜率仍待实测。Resume 保留独立的单张确认流程，当前桌面入口没有让它接管连点。
 
 **Mac 统一入口**　双击桌面的 [羊了个羊·自动通关.command](羊了个羊·自动通关.command)。把 iPhone 镜像停在发牌完成的新局，阅读当局权限后按回车。移动鼠标可停。官方关和自制关都走 Plan48、盲堆评估、[逐张槽位检查](firstlook_kit/FIELD.md)、视频复核、立体透视和本机记录。程序不按关卡编号选择算法。
 
@@ -9,17 +9,19 @@
 
 **按牌面调整速度**　先采用求解器与安全检查确认的首选，保留可执行的原有路线。没有完整解且未用道具时，可用当次已经列出的独立亮牌补齐整组。可补齐的组合较多时，比较下次已知消除能释放的槽位、可选消除的种类和能揭开的已知牌。只对原本就可点击的牌发出动作。没有拿到真实新帧的下层牌不能点。每批最多 6 张，发生漏点或识别中断后按本局核对结果逐级恢复。已给出完整路线、遇到翻堆和道具改选时不插入其他选择。
 
-**紧槽处理**　从最后一次核实的槽序重建最多三张在途牌。按预计占用五格时，符合安全条件的配对或消除可提前衔接一张。预计占用六格时，只允许补齐正在飞入的同一组。要求漏点或落槽顺序改变都安全，求解器原选、槽位检查、新帧全盘、牌位和目标一致。未确认的三消持续计入占用。槽位动画只缺一两张时短暂重读，完整复核通过才点，翻堆和暂存牌保留独立取图。若第六格将形成六种单牌，先检查另有第三张的配对选择，仍不安全时按本局权限评估道具或停止。五格提前移出仍须确认能带来新的消除路线。
+**点击生效后继续**　同一视频流里，松手后至少两张不同画面都显示原牌离开、原位置四块区域确实改变且稳定，同时复核新亮牌、没点过的邻牌和完整的点击顺序。证据充分时，按确认次序立即更新逻辑卡槽，第三张立刻抵消，原来的牌还在飞也能继续。单纯发出鼠标事件不会计入。历史和真实槽位继续保留，定期对账。若核对时牌型不一致，本关停用这条加速路径。可用 `SHEEP_FIELD_RECEIPTS=0` 单独关闭。
 
-**推演与记录**　等待三消时根据本局实测推演耗时和腾位时间估算余量。复杂局面有余量时把请求预算从 240 提至 480 或 960，固定策略分支可能提前结束。按 `search_budget` 的实测次数和时间核对。分段计时看 `decision_timing`，连点及降速看 `field_chain` 和 `tempo`，五六格衔接看 `sent.fifth_sent` 和 `sent.sixth_sent`，短重读取图看 `tray_retry`，双帧确认看 `tray_seated`。以 `sent` 和 `accepted` 为准。补牌和预算调整都可能影响后手，与 Windows 固定预算对照分开统计。环境变量 `SHEEP_FIELD_LINKS=0` 可关闭组合出牌、五六格提前衔接和动态预算。
+**槽位和遮挡**　扩展连点仅沿用求解器原顺序，验证漏掉任意部分、任意顺序落槽都不会留下七格占满的状态。五六格、盲堆、同图案新牌、道具和终局保留各自的检查。没有充分离位证据时，仍按真实槽序、在途记录和消除状态核验。飞牌可能经过下一张时，优先改排可互换的同类补牌，或换新帧继续核实。预测轨迹只能阻止出手。每张都要核实目标和镜像焦点。视频帧在按下前过期，且明确整组还没有发出点击时，允许在同一局面换帧重验第一张一次。
+
+**推演与记录**　等待三消时根据本局实测推演耗时和腾位时间估算余量。复杂局面有余量时把请求预算从 240 提至 480 或 960，固定策略分支可能提前结束。按 `search_budget` 的实测次数和时间核对。分段计时看 `decision_timing`，连点及降速看 `field_chain` 和 `tempo`，五六格衔接看 `sent.fifth_sent` 和 `sent.sixth_sent`，短重读取图看 `tray_retry`，双帧确认看 `tray_seated`。跟踪新路径还要看 `source_accepted`、`source_sent`、`neighbor_wait`、`tap_cancelled` 和 `tap_refreshed`。以 `sent` 和 `accepted` 为准。补牌和预算调整都可能影响后手，与 Windows 固定预算对照分开统计。环境变量 `SHEEP_FIELD_LINKS=0` 可关闭组合出牌、五六格提前衔接和动态预算。
 
 **侧边小窗**　立体透视按牌堆网格坐标持续绘制明牌和已识别暗牌。下层合并展示局部可辨认的暗牌，不推测完全不可见的底牌。连续两次读盘、已确认步数恰好增加一步、暗牌转明时位置与图案一致，才显示绿色升起动画。下方回看保留至少 2.8 秒，遇到换关、救场或接管会清空。按本局图案模板对应本机的图标索引（out/hud-reference.npy），没有可靠对应时保留中性牌块。小窗独立绘制，支持减少动态效果，空间不足时缩放或隐藏。
 
-**窗口视频流**　Mac 完整版优先用 ScreenCaptureKit 读取镜像单窗口，只保留最新完整帧，点击后丢弃旧帧。飞牌、落槽与普通明牌复核优先走视频流，读盘时最多异步预识别一帧。动画初期，牌心未变或槽位未对齐时先检查局部，局部结果只能继续等待，不能放行点击。普通单张明牌可缩短按压，偶发漏点后重读全盘，重新决定并连续核准 2 张后恢复连点。重复漏点时提高到 4 或 8 张，落槽不符时至少核准 8 张。恢复后近期有漏点则保留较长按压。图案模板或牌面变化、帧过期、漏点都触发重读。提前读盘时，若发现与刚点牌同图案的新牌，即使已经偏移一整行，也要等落槽再确认。五六格可用新视频帧完整复读全盘，过期或有疑问就回退独立复核。三消未结束、盲堆顶与移出区保留额外检查。连点中的后续目标使用松手后的新帧，原位、亮度、图案、帧时间、遮挡和窗口焦点全部通过才可发出。转发、广告等外部界面不使用预读。启动对照未通过、画面静止或超时时自动回退，结束时关闭采集。可用 `SHEEP_CAPTURE=quartz ./羊了个羊·自动通关.command` 临时关闭视频流。对局日志的 frame 事件含 backend、capture_ms、phase 及视频帧 frame_age_ms，供实机复核。单窗口流需 macOS 14.2 或以上和本机编译工具。
+**窗口视频流**　Mac 完整版优先用 ScreenCaptureKit 读取镜像单窗口，只保留最新完整帧。后续目标使用上次松手后的新帧。开局标定、敏感操作或证据不足时独立复核，读盘时最多异步预识别一帧。仅有局部运动不能确认命中。新牌与刚点出的牌同图案时，需要先前暗牌位置与多帧清晰证据，否则等实体卡槽核实。学习新图案前先检查邻牌，避免把错位图像写入模板。偶发漏点后重读全盘，连续核准 2 张后逐级恢复。重复漏点提高到 4 或 8 张，槽位不符时至少核准 8 张。转发、广告等外部界面不使用预读。启动对照未通过、画面静止或超时会回退，退出时关闭采集。单窗口流需 macOS 14.2 或以上和本机编译工具。可用 `SHEEP_CAPTURE=quartz ./羊了个羊·自动通关.command` 临时关闭视频流。
 
 用 `./羊了个羊·自动通关.command --check` 检查安装，不连接手机。官方记录在 `out/runs/`。完整版在每关结束、原记录关闭后生成 `out/field-review/` 牌面和 `out/field-timing/` 同名时序文件，仅存本机。时序导出失败不重试任何游戏操作。自制关只在 `out/practice/` 保存原始记录。完整版与无分享、无复活的对照组分开分析，以原始记录的权限和实际道具事件为准。接续和半局数据单列，采集程序不会填充未知底牌。
 
-Windows 待验证命令为 `python -m pytest -q tests/test_stream_daily.py tests/test_window_stream.py tests/test_field_start.py tests/test_field_ui.py tests/test_field_guard_ui.py tests/test_live_hud.py tests/test_capture_round.py tests/test_player.py tests/test_auto_rescue.py tests/test_reward.py tests/test_inventory.py tests/test_tape.py tests/test_panel.py`。实机重点核对三消后是否残留旧牌、翻堆是否等到新顶牌、道具分享后是否确认生效及广告返回后的四格。
+Windows 待验证命令为 `python -m pytest -q tests/test_stream_speed.py tests/test_stream_daily.py tests/test_window_stream.py tests/test_field_start.py tests/test_field_ui.py tests/test_field_guard_ui.py tests/test_live_hud.py tests/test_capture_round.py tests/test_player.py tests/test_auto_rescue.py tests/test_reward.py tests/test_inventory.py tests/test_tape.py tests/test_panel.py`。实机重点核对三消后是否残留旧牌、翻堆是否等到新顶牌、道具分享后是否确认生效及广告返回后的四格。
 
 **2026-12-28 Mac 采集版** · [安装与收集一局](plan48/CAPTURE.md) · [Plan48采集这一局.command](Plan48采集这一局.command) · [发牌结构和盲堆试验](verification/mechanism/README.md)。采集入口可选原版、盲堆试验和常规道具规划。每次只启动一局，待检查数据留在本机。
 
