@@ -1,0 +1,194 @@
+{
+  "algorithm_sha256": "6e153e4f8b77ba8ce712f071473edb18d5b61b1e99c3612d45426a455291ab20",
+  "columns": "For each sensor the two entries refer to the first and third historical deal. Each entry is [clears, runs]. Repetitions are not independent.",
+  "data": {
+    "guard_check": "b1c7fe69e67a2aa79a2a9e6c29a4d10f8bd07dbaeb830c1a237f300899c6ca2c",
+    "guard_replay": "6caa1732e569edf049596aaafe0fc6669081e54c6d9818e4fd04bb39b1af3079",
+    "kit_field": "987841153dd44997e983e7fa4686db4d92f9f923d3d61dae3c141d7e1086cfec",
+    "kit_replay": "486d20e0e81e34a076f43d5bcd6587dbf1c5cea0ae822913ab7e0c47fdd39369"
+  },
+  "jobs": 1,
+  "protocol": "Two visibility settings, one no-item trial per setting, three fixed shuffle streams for MUS, no revival. Review pauses count as failures.",
+  "recorded_frames": {
+    "defer": 6,
+    "keep": 468,
+    "review": 1
+  },
+  "research_base": "1e3fc146c465efb5c7f28cb57c8a4c2cf1772089",
+  "results": {
+    "One": {
+      "MUS": {
+        "broad": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "tight": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "none": {
+        "broad": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tight": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "OneFlex": {
+      "MUS": {
+        "broad": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "tight": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "none": {
+        "broad": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tight": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "SlotGuard": {
+      "MUS": {
+        "broad": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "tight": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "none": {
+        "broad": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tight": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "2 complete historical deals on one layout. Conditional Windows simulation. No live game or Mac execution.",
+  "simulated_guard_actions": {
+    "keep": 4113
+  },
+  "source_package": "01ed117ec3a574c40f56be7ab0cbf02f7152af34",
+  "toolchain": {
+    "backend": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math"
+    ],
+    "millis": 0,
+    "policy": "6d7a0c8052d4855be33c502fbfa6b0370be0052a3f70e4766a6097c30f1b9323",
+    "python": "3.12.14",
+    "rollouts": 240,
+    "salt": [
+      326191003,
+      361333007,
+      506680007
+    ],
+    "threads": 1
+  },
+  "verification": {
+    "replace": 20209,
+    "reserve_pick": 7654,
+    "review": 3119,
+    "two_tap_cases": 23328
+  }
+}
