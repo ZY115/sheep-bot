@@ -1,7 +1,7 @@
 """Public-board decisions only. No device, level database or hidden deal input."""
 from collections import Counter
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, permutations
 import re
 
 import cv2
@@ -20,6 +20,11 @@ class Rhythm:
 
     def feedback(self, requested, sent, accepted, verdict):
         previous = self.cap
+        if not sent and not accepted and verdict == "复核":
+            # No contact reached the phone. This is a vision retry, not a
+            # measurement of how many touches the phone can deliver.
+            self.streak = 0
+            return False
         if verdict in ("漏点", "没点中", "有出入") or sent != accepted:
             self.cap, self.streak = 2, 0
         elif requested > sent:
@@ -29,6 +34,14 @@ class Rhythm:
             if self.streak >= 2:
                 self.cap, self.streak = min(6, self.cap + 2), 0
         return previous != self.cap
+
+
+def partial_tray(shown, expected):
+    """Only one or two missing symbols in order. This permits waiting, never a tap."""
+    if not 5 <= len(expected) <= 6 or not 0 < len(expected)-len(shown) <= 2:
+        return False
+    pending = iter(expected)
+    return all(k >= 0 and k in pending for k in shown)
 
 
 def safe_window(base, airborne, upcoming):
@@ -88,6 +101,55 @@ def safe_bridge(old, current, kind):
         return False
     return all(len(after) <= 5 or (len(after) == 6 and len(set(after)) < 6)
                for after in (push(list(old), kind), push(current, kind)))
+
+
+@dataclass(frozen=True)
+class FlightBridge:
+    """A single next action with five or six occupied slots, no pending clear.
+
+    A missing or reordered delivery must leave a safe physical prefix.
+    No disappearing triple is treated as available space. The possible
+    partial rows are evidence for checking a frame, never a new game state.
+    """
+    base: tuple
+    moving: tuple
+    expected: tuple
+
+    @classmethod
+    def from_hits(cls, hits, taken, current):
+        if len(current) not in (5,6) or not 1 <= len(taken) <= 3:
+            return None
+        history = flight_history(hits, taken, current, [])
+        if not history:
+            return None
+        base, moving = history
+        if len(current) == 6 and (len(set(moving)) != 1 or current.count(moving[0]) != 2):
+            return None
+        if any(k < 0 for k in current) or len(set(current)) >= 6:
+            return None
+        return cls(tuple(base), tuple(moving), tuple(current))
+
+    def permits(self, kind):
+        if kind not in self.expected or not safe_window(self.base,self.moving,[kind]):
+            return False
+        if len(self.expected)==6:
+            # The only allowed seventh is the last of this very set.
+            return self.expected.count(kind)==2 and all(k==kind for k in self.moving)
+        return True
+
+    def observed(self, row):
+        # At most 3! orders. An obscured stable base, a foreign icon, a
+        # fourth of a kind or a reordered base always forces reconciliation.
+        amount = len(row) - len(self.base)
+        if not 0 <= amount <= len(self.moving):
+            return False
+        for order in permutations(self.moving, amount):
+            projected = list(self.base)
+            for k in order:
+                projected = push(projected,k)
+            if row == projected:
+                return True
+        return False
 
 
 def projected_sets(s, chosen, options, eligible, kind, need, *, alternatives=48):
@@ -200,4 +262,3 @@ class BoardHeader:
         delta = cv2.absdiff(cv2.cvtColor(area, cv2.COLOR_RGB2GRAY),self.patch)
         # A digit changing locally matters even when most of the title is identical.
         return float(delta.mean()) < 4 and not np.any(cv2.blur(delta,(7,7)) > 55)
-

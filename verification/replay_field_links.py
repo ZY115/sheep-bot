@@ -307,4 +307,3 @@ if __name__=="__main__":
     options=args.parse_args()
     for folder in options.folders:
         print(json.dumps(inspect(folder, options.shots),ensure_ascii=False))
-

@@ -151,4 +151,3 @@ def test_dynamic_album_numbers_and_neutral_unknown():
     kinds = list(np.random.default_rng(12).random((15,40,40,3),dtype=np.float32))
     reference = signatures(kinds)
     assert symbol_map(NS(kinds=[kinds[7],kinds[0],kinds[1]*0]),reference) == [7,0,-1]
-

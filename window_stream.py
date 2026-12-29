@@ -100,4 +100,3 @@ def aligned(video, reference):
         return False
     delta = np.abs(a.astype(np.int16) - b)
     return bool(delta.mean() < 5 and np.mean(delta.max(axis=2) > 30) < .055)
-

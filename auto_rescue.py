@@ -10,7 +10,9 @@ import numpy as np
 import solver
 from items import (AD, FILE, NAMES, OTHER, PAY, PICKER, SHARE, Helper, buttons,
                    choose, floor, in_wechat, lit_playfield)
-from player import ExpiredClick, Lost, Stop, names
+from player import ExpiredClick, Lost, Stop, among, names
+from vision import Frame
+from world import overlap
 
 CLOSE = re.compile(r"关闭|取消|暂时不用|暂不使用|不用了|不[，,]?谢谢|下次再说|[×✕✖╳⨯xX]")
 GAME = re.compile(r"羊了个羊|羊了個羊")
@@ -716,6 +718,31 @@ class AutoRescue(Helper):
                            for f in now.faces)
             return True
         return False
+
+    def stable_return(self, name, img):
+        """Observation only. Never retries an item, share, ad or game action."""
+        p = self.player
+        if (name not in ("移出", "撤回", "洗牌") or not self.clear(img)
+                or not p.eye.rail or p.pending or p.clearing):
+            return None
+        p.check_identity(img)
+        now = p.timed("vision", p.eye.look, img, learn=False)
+        if (not p.changed(now) or not now.faces or len(now.bar)>6
+                or not p.aligned(now.bar,img.shape[1])
+                or not all(o.sure and o.kind>=0 for o in (*now.faces,*now.loose,*now.bar))
+                or not self.effect_matches(name,now,img)):
+            return None
+        # The reserve and every unrelated board position must survive
+        # undo. A new loose card up on the board is not a reserve return.
+        if name == "撤回":
+            last = p.world.last
+            if (not last or not last.spot or not p.same(Frame([],[],p.frame.loose),Frame([],[],now.loose))
+                    or any(not among(f,now.faces) and not overlap(p.eye.cell(f),(last.spot.x,last.spot.y))
+                           for f in p.frame.faces)):
+                return None
+        if name == "移出" and (p.frame.loose or not p.same(Frame(p.frame.faces,[]),Frame(now.faces,[]))):
+            return None
+        return now
 
     def returned_image(self, name, img):
         """道具只执行一次。动画或浮层再次出现时，只取新帧，不重新进入领取流程。"""

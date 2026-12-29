@@ -33,7 +33,7 @@ def prepare():
     window_stream.prepare()
     print("窗口流组件已加载，未启动采集。")
     play.prepare_plan48(config())
-    print("已核对单局配置、识别组件、道具规划和采集模块。未连接手机。")
+    print(f"{play.LIVE_POLICY} 已核对单局配置、识别组件、道具规划和采集模块。未连接手机。")
 
 
 def main():
@@ -44,8 +44,8 @@ def main():
     if sys.argv[1:] or not sys.stdin.isatty():
         raise Stop("请从桌面打开启动器。")
     config()
-    print("""
-  羊了个羊   /   自动通关
+    print(f"""
+  羊了个羊   /   自动通关   ·   {play.LIVE_POLICY}
   ─────────────────────────────────────────────
   Plan48 + SlotGuard   ·   自适应连点   ·   盲堆判断
   视频流逐张复核   ·   立体透视   ·   自动救场   ·   本机记录

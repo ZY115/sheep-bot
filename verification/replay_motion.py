@@ -13,27 +13,27 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from player import Player
-from vision import Face
-from field_policy import flight_history, safe_window
+from vision import Face, near
+from player import among
+from field_policy import FlightBridge, flight_history, safe_window
 from solver import push
 
 
 def pace(events):
-    """Fixed full five-second windows from the first dispatch to the
-    last acceptance. Count confirmations, including periods of no progress."""
+    """Full five-second bins from stage start, identical to stream_timing.
+    Count confirmations, including periods of no progress."""
     sent = [e for e in events if e["event"] == "sent"]
     accepted = [e["elapsed_ms"] for e in events if e["event"] == "accepted"]
     if not accepted or not sent or not accepted[-1]:
         return {}
-    origin = sent[0]["elapsed_ms"]
-    elapsed = accepted[-1] - origin
+    elapsed = events[-1]["elapsed_ms"]
     whole = int(elapsed // 5000)
-    counts = Counter(int((t - origin)//5000) for t in accepted)
+    counts = Counter(int(t//5000) for t in accepted)
     windows = [counts[i]/5 for i in range(whole)]
     gaps = [b['elapsed_ms']-a['elapsed_ms'] for a,b in zip(sent,sent[1:])
             if a['decision'] != b['decision']]
     return dict(sent=len(sent),accepted=len(accepted),
-                from_start=round(1000*len(accepted)/accepted[-1],3),
+                from_start=round(1000*len(accepted)/elapsed,4),
                 full_windows=whole, at_goal=sum(v>=6 for v in windows),
                 window_min=min(windows,default=None), window_max=max(windows,default=None),
                 between_p90_ms=round(float(np.percentile(gaps,90))) if gaps else None,
@@ -46,14 +46,42 @@ def pace(events):
 
 
 
+def bridge_head(plan, hits, taken, current):
+    """Structural eligibility only. The clip cannot supply a new live press frame."""
+    bridge = FlightBridge.from_hits(hits,taken,current)
+    if not bridge or not plan:
+        return False
+    s,answer = plan["situation"],plan["answer"]
+    faces=[Face(**f) for f in plan["faces"]]
+    if (not answer["line"] or not answer["options"] or any(s["out"])
+            or s["held"]>=0 or s["bar"]!=current or len(faces)<=4):
+        return False
+    i=answer["line"][0]
+    if not 0<=i<min(len(faces),len(s["tiles"])):
+        return False
+    f,t=faces[i],s["tiles"][i]
+    return (t["lit"] and t["pile"]<=0 and t["x"]<1000 and f.kind==t["kind"]
+            and all(o.sure and o.kind>=0 for o in faces) and bridge.permits(f.kind)
+            and not any(near(o,f,1.) or among(o,faces) for o in taken))
+
+
 def window_stats(events):
     hits, taken, clears = [], [], []
     row = None
+    spent = False
     stats = Counter()
     plans={e['decision']: e for e in events if e['event']=='plan'}
     for e in events:
         event = e['event']
+        if event=='rescue' and e['action']=='applied':
+            spent=True
+            hits,taken,clears=[],[],[]
         if event == 'decision_timing':
+            if (not spent and not clears and row and hits and not e["changed"] and e["confirm_ms"]>1
+                    and not e.get("fifth_overlap") and not e.get("sixth_overlap")
+                    and bridge_head(plans.get(e["decision"]),hits,taken,row)):
+                stats[f"possible_after_{len(row)}"]+=1
+                stats["original_bridge_wait_us"]+=round(e["confirm_ms"]*1000)
             if e['reason']=='triple' and e['confirm_ms']>1 and not e['changed'] and hits and row:
                 history = flight_history(hits,taken,row,clears)
                 if history and len(row) in (3,4):
@@ -238,4 +266,3 @@ if __name__=='__main__':
     parser.add_argument('folders',nargs='+',type=Path)
     for p in parser.parse_args().folders:
         print(json.dumps(inspect(p)))
-

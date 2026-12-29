@@ -33,14 +33,17 @@ from PIL import Image, ImageDraw
 
 import solver
 from guide import Guide, stage
-from field_policy import BoardHeader, Rhythm, fifth_base, safe_bridge, projected_sets, safe_window, flight_history
-from items import Helper, Reader, buttons
+from field_policy import (BoardHeader, Rhythm, FlightBridge, projected_sets,
+                          safe_window, flight_history, partial_tray)
+from items import Helper, Reader, buttons, lit_playfield
 from panel import Panel
 from player import Blocked, ExpiredClick, Halt, Lost, NoBoard, Player, Stop, among
 from vision import TILE, Eye, Frame, near, small
 from world import Shelf
 
 HERE = Path(__file__).resolve().parent
+LIVE_POLICY = "adaptive-3"
+ITEM_POLICY = "inventory-v2"
 OUT = HERE / "out"
 DATA = HERE / "layouts"  # 记住的布局、槽的位置和上次的进度
 
@@ -564,6 +567,7 @@ class LiveChainPlayer(Plan48Player):
     item_replanned = False
     board_header = None
     bridge = None
+    bridge_target = None
     requested = 1
     crossing = None
 
@@ -796,21 +800,37 @@ class LiveChainPlayer(Plan48Player):
 
 
     def overlap_fifth(self, sit):
-        self.bridge = None
-        if (not self.chain_enabled or len(sit.bar) != 5 or self.settled or self.clearing
+        self.bridge = self.bridge_target = None
+        if (not self.chain_enabled or len(sit.bar) not in (5,6) or self.settled or self.clearing
                 or self.pending or self.used or sit.held >= 0 or any(sit.out)
                 or self.balked or not self.short_taps or self.slow("接着点")
-                or len(self.taken) != 1 or not self.local_checks()
+                or not self.local_checks() or sit.bar != self.world.bar
+                or self.slow("一口气") or any(self.brisk)
                 or len(self.frame.faces) <= 4 or self.hurried >= 9
                 or not all(o.sure and o.kind >= 0 for o in self.frame.faces)):
             return False
-        old = fifth_base(self.slots.hits, sit.bar)
-        if (old is None or self.taken[0].kind != self.slots.hits[0][1]
-                or not any(t.lit and t.kind in sit.bar and t.x < 1000 and t.pile <= 0
-                           for t in sit.tiles)):
+        bridge = FlightBridge.from_hits(self.slots.hits, self.taken, sit.bar)
+        if (not bridge or not any(t.lit and t.kind in sit.bar and t.x < 1000 and t.pile <= 0
+                                  for t in sit.tiles)):
             return False
-        self.bridge = old
+        self.bridge = bridge
         return True
+
+    def bridge_head(self, sit, faces, answer):
+        # Do not skip the normal confirmation when the actual solver
+        # head cannot take this path. In particular a no-move answer
+        # must never enter item evaluation with unsettled tiles.
+        i = answer.line[0] if answer.line else None
+        if (answer.options and type(i) is int and 0 <= i < min(len(sit.tiles),len(faces))
+                and self.bridge and sit.tiles[i].lit and sit.tiles[i].pile <= 0
+                and sit.tiles[i].x < 1000 and faces[i].kind == sit.tiles[i].kind
+                and self.eye.cell(faces[i]) == (sit.tiles[i].x,sit.tiles[i].y)
+                and any(faces[i] is face for face in self.frame.faces)
+                and self.ordinary(faces[i],False) and self.bridge.permits(faces[i].kind)
+                and not any(near(faces[i],old,1.) for old in self.taken)):
+            return True
+        self.bridge = None
+        return False
 
     def bridge_check(self, img, now, f):
         if self.bridge is None:
@@ -818,12 +838,12 @@ class LiveChainPlayer(Plan48Player):
         # This comes from the live post-release image, not the stitched board.
         observed = [o.kind for o in now.bar]
         return (self.guard_next and self.local_checks() and not self.clearing
-                and self.bridge == fifth_base(self.slots.hits, self.world.bar)
-                and safe_bridge(self.bridge, self.world.bar, f.kind)
-                and observed in (list(self.bridge), self.world.bar)
+                and self.bridge == FlightBridge.from_hits(self.slots.hits,self.taken,self.world.bar)
+                and self.bridge.permits(f.kind) and self.bridge.observed(observed)
                 and self.aligned(now.bar, img.shape[1]) and not now.loose
-                and not self.missing(self.frame, [], now)
-                and all(o.sure and among(o, self.frame.faces) for o in now.faces)
+                and self.same(self.frame,now,bar=False) and among(f,now.faces)
+                and all(o.sure and o.kind >= 0 for o in now.faces)
+                and not any(among(old,now.faces) or near(f,old,1.) for old in self.taken)
                 and self.eye.clean(img, replace(f)) and buttons(img))
 
     def feedback(self, sent, accepted, verdict):
@@ -833,7 +853,7 @@ class LiveChainPlayer(Plan48Player):
                              matched=accepted, cap=self.rhythm.cap, adjusted=changed,
                              verdict=verdict)
         self.requested = 1
-        self.bridge = self.crossing = None
+        self.bridge = self.bridge_target = self.crossing = None
 
     def burst(self, line, final):
         # Equal independent faces can occupy at most six slots, including
@@ -884,11 +904,13 @@ class LiveChainPlayer(Plan48Player):
         if self.bridge is not None:
             # Only a confirmed ordinary head can cross this observation.
             # All other choices first reconcile, then solve again.
-            if (self.item_replanned or status != "keep" or len(line) != 1 or
-                    not self.ordinary(*line[0]) or not safe_bridge(self.bridge, sit.bar, line[0][0].kind)):
-                self.bridge = None
+            if (not self.guard_next or self.item_replanned or status != "keep" or len(line) != 1 or
+                    not self.ordinary(*line[0]) or not self.bridge.permits(line[0][0].kind)):
+                self.bridge = self.bridge_target = None
                 self.guard_next = False
                 return [], None, "defer"
+            f = line[0][0]
+            self.bridge_target = (self.frame, self.steps, f, f.kind, f.center, self.phone.stream)
         if (not self.chain_enabled or self.item_replanned or status != "keep" or len(line) != 1
                 or not self.short_taps or not self.local_checks()
                 or self.pending or self.balked or self.guard_next or self.recovery_left
@@ -992,6 +1014,20 @@ class LiveChainPlayer(Plan48Player):
     def press(self, group, img):
         if self.slot_guard is None:
             return super().press(group, img)
+        if self.bridge is not None:
+            # A proof for one target is never valid for its neighbour,
+            # even with the same symbol. Consume this plan only once.
+            plan, self.bridge_target = self.bridge_target, None
+            if not plan:
+                return []
+            frame, step, f, kind, center, stream = plan
+            if (not self.guard_next or self.pending or self.settled or self.used or self.clearing
+                    or self.frame is not frame or self.steps != step or self.phone.stream is not stream
+                    or len(group) != 1 or group[0][1] or f is not group[0][0]
+                    or f.kind != kind or f.center != center or not self.ordinary(f,False)
+                    or not self.local_checks()):
+                self.guard_next = False
+                return []
         if self.crossing and (len(group) != 1 or group[0][1] or not self.crossing_ok(group[0][0])):
             return []
         plan, self.linked = self.linked, ()
@@ -1018,8 +1054,91 @@ class LiveChainPlayer(Plan48Player):
             self.phone._tile_only = old_mode
             self.phone.compact_pulse = old_pulse
 
+    def tight_sample(self, f):
+        """Briefly follow a bouncing tray without giving up a verified board.
+
+        A partial tray just buys another read. The last sample has to pass
+        the entire normal check itself. No splicing the tray onto an older
+        target, no retries of a dispatched press.
+        """
+        stream = self.phone.stream
+        before = self.phone.clock()
+        token = None
+        for attempt in range(8):
+            if (self.phone.stream is not stream or self.phone.clock()-before >= .145
+                    or not self.local_checks()):
+                break
+            sample = self.timed("capture", self.phone.sample_tile, wait_ms=17)
+            if (sample is None or sample.stream is not stream or not self.phone.usable(sample)
+                    or (token is not None and sample.token <= token)):
+                break
+            token = sample.token
+            img = sample.img
+            now = self.timed("vision", self.eye.look, img, learn=False)
+            if (now.loose or not self.same(self.frame, now, bar=False)
+                    or not all(o.sure and o.kind >= 0 for o in now.faces)
+                    or not among(f,now.faces) or not buttons(img)
+                    or not self.still(self.canvas,img,self.inside(f),.05)):
+                break
+            seen = [o.kind for o in now.bar]
+            if seen == self.world.bar and self.aligned(now.bar, img.shape[1]):
+                if not self.phone.usable(sample, latest=False, limit=28):
+                    break
+                self.phone.use_tile(sample)
+                phase = "tight_retry" if attempt else "tight_live"
+                self.record_frame(img, self.phone.clock(), sample.duration, phase=phase)
+                if attempt and self.trace:
+                    self.trace.event("tray_retry", reads=attempt+1, slots=len(seen),
+                                     elapsed_ms_wait=round((self.phone.clock()-before)*1000,2))
+                return img,now,sample
+            if (self.phone.clock()-self.tapped > 1.2 or self.covered_up(img)
+                    or not all(o.sure for o in now.bar)
+                    or not (seen == self.world.bar or partial_tray(seen,self.world.bar))):
+                break
+        return None
+
+    def recheck_independent(self, img, f, loose):
+        """Piles, reserve and fallback reads keep an independent final image.
+
+        A tightly bounded retry handles a transient hole in the tray without
+        throwing out the decision. The first non-tray discrepancy invalidates
+        the candidate. Never substitute a video crop for the required read.
+        """
+        started = self.phone.clock()
+        for attempt in range(3):
+            self.check_identity(img)
+            now = self.timed("vision", self.eye.look, img, learn=False)
+            seen = [o.kind for o in now.bar]
+            if (not lit_playfield(img) or not buttons(img) or self.covered_up(img)
+                    or not self.same(self.frame,now,bar=False)
+                    or not all(o.sure and o.kind>=0 for o in (*now.faces,*now.loose,*now.bar))
+                    or not among(f,now.loose if loose else now.faces)
+                    or not self.still(self.canvas,img,self.inside(f),.05)):
+                return img,Frame([],[]),None
+            if seen == self.world.bar and self.aligned(now.bar,img.shape[1]):
+                if attempt and self.trace:
+                    self.trace.event("tray_retry", reads=attempt+1, slots=len(seen),
+                                     independent=True, elapsed_ms_wait=round((self.phone.clock()-started)*1000,2))
+                return img,now,None
+            if ((seen != self.world.bar and not partial_tray(seen,self.world.bar))
+                    or attempt==2 or self.phone.clock()-started>=.11):
+                # A genuine row mismatch is reported as such by press().
+                # A shifted complete row must also remain non-executable.
+                return img,now if seen!=self.world.bar else Frame([],[]),None
+            img = self.shoot()
+
     def read_tile(self, f, loose):
         if not self.linking or not self.pending:
+            if self.bridge is not None and self.guard_next and not loose and self.local_checks():
+                sample = self.timed("capture", self.phone.sample_tile, wait_ms=18)
+                if sample is not None and self.phone.usable(sample):
+                    now = self.timed("vision", self.eye.look, sample.img, learn=False)
+                    if self.phone.usable(sample, latest=False, limit=28):
+                        self.phone.use_tile(sample)
+                        img = self.record_frame(sample.img,self.phone.clock(),sample.duration,phase="bridge_live")
+                        return img,now,sample  # still subject to bridge_check and the press-time guard
+                # Do not transfer an in-flight proof to a different source.
+                return self.shoot(), Frame([], []), None
             if (self.crossing or (self.clearing and not loose and self.rolling()
                     and len(self.world.bar) < 5 and self.ordinary(f,loose))):
                 read = self.through_clear(f)
@@ -1032,18 +1151,18 @@ class LiveChainPlayer(Plan48Player):
             if (not loose and 5 <= len(self.world.bar) <= 6 and self.settled
                     and not self.balked and not self.clearing and not self.guard_next
                     and self.local_checks() and self.ordinary(f, loose)):
-                sample = self.timed("capture", self.phone.sample_tile, wait_ms=12)
-                if sample is not None and self.phone.usable(sample):
-                    now = self.timed("vision", self.eye.look, sample.img, learn=False)
-                    if (not now.loose and [o.kind for o in now.bar] == self.world.bar
-                            and self.aligned(now.bar, sample.img.shape[1])
-                            and not self.missing(self.frame, [], now)
-                            and all(o.sure and among(o, self.frame.faces) for o in now.faces)
-                            and buttons(sample.img) and self.phone.usable(sample, latest=False, limit=28)):
-                        self.phone.use_tile(sample)
-                        self.record_frame(sample.img, self.phone.clock(), sample.duration, phase="tight_live")
-                        return sample.img, now, sample
-            return super().read_tile(f, loose)
+                read = self.tight_sample(f)
+                if read is not None:
+                    return read
+            img,now,sample = super().read_tile(f,loose)
+            if (sample is None and now is None and self.require_board and self.slot_guard is not None
+                    and self.paced and self.eye.rail and self.settled and len(self.world.bar) in (5,6)
+                    and not self.clearing and not self.pending and not self.guard_next
+                    and not self.recalled and not self.balked and not self.recovery_left
+                    and not self.missed_single and not self.phone.gentle and self.lit(f)
+                    and self.phone.stream is not None and 0<=self.phone.clock()-self.tapped<1.2):
+                return self.recheck_independent(img,f,loose)
+            return img,now,sample
         # Every target must still be present, independently recognizable
         # and unchanged on a new post-release frame. In a complete set the
         # other tile identities cannot change our immediate choice. In an
@@ -1199,9 +1318,9 @@ def _run(args, phone, read, say, session, home) -> None:
                 player.trace.event("policy", name=POLICY, selection=LOCK, binary=session.fingerprint,
                                    threads=1, area=1, review="off")
                 player.trace.event("controller", mode="single" if custom else "daily",
-                                   policy="adaptive-2", items=bool(player.on_stuck))
+                                   policy=LIVE_POLICY, items=bool(player.on_stuck))
                 if planned and not custom:
-                    player.trace.event("item_policy", name="inventory-v1", rollouts=240, threads=1)
+                    player.trace.event("item_policy", name=ITEM_POLICY, rollouts=240, threads=1)
                 if player.slot_guard is not None:
                     limit = LiveChainPlayer.chain_limit if planned and player.chain_enabled else 1
                     player.trace.event("slot_guard_policy", name="SlotGuard", max_taps=limit,
@@ -1265,6 +1384,16 @@ def _run(args, phone, read, say, session, home) -> None:
                     except Exception as exc:
                         print(f"未能生成待检查文件（{type(exc).__name__}）。请在本机检查原记录，不要上传原文件。",
                               file=sys.stderr, flush=True)
+                    else:
+                        # Never do timing export in the frame/click loop. A
+                        # diagnostic failure cannot retry an action or a level.
+                        if planned and player.slot_guard is not None:
+                            try:
+                                from verification.stream_timing import save_local
+                                save_local(log,OUT,path)
+                            except Exception as exc:
+                                print(f"已保留牌面记录，时序文件未生成（{type(exc).__name__}）。",
+                                      file=sys.stderr,flush=True)
             if result not in ("blocked", "revived", "broken") and player.steps:
                 print(f"这一关共走 {player.steps} 步，用了 {phone.clock() - since:.0f} 秒，记录在 {log.relative_to(HERE)}", flush=True)
                 if result == "won":

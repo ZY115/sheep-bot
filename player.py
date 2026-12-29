@@ -442,9 +442,18 @@ class Player:
         area = self.field(img)
         return bool(gap[area.start // 4 : area.stop // 4].mean() > 0.06)
 
-    def settle(self, limit: float = 4.0, quiet: float = 0.12) -> np.ndarray:
+    def settle(self, limit: float = 4.0, quiet: float = 0.12, *, item=None) -> np.ndarray:
         """等画面停稳：连着 quiet 秒没有东西在动。"""
         last, waited, still = self.shoot(), 0.0, 0.0
+        # Some low-time boards flash behind stationary cards. Only after
+        # the UI has returned, allow THREE independently read, identical
+        # item effects instead of waiting for the whole background to stop.
+        # Keep the original path for manual use, ordinary play and revival.
+        verify = (getattr(self.on_stuck, "stable_return", None)
+                  if item in ("移出", "撤回", "洗牌") and self.require_board
+                  and self.slot_guard is not None else None)
+        anchor = verify(item, last) if verify else None
+        anchor_img, repeats = last, 0
         while waited < limit:
             self.timed("wait", self.phone.sleep, 0.12)
             waited += 0.12
@@ -452,6 +461,18 @@ class Player:
             still = still + 0.12 if self.calm(last, img) else 0.0
             if still > quiet - 0.01:
                 return img
+            if verify:
+                observed = verify(item, img)
+                if (observed is not None and anchor is not None and same(anchor,observed)
+                        and all(self.still(anchor_img,img,self.inside(f))
+                                for f in (*observed.faces,*observed.bar,*observed.loose))):
+                    repeats += 1
+                    if repeats >= 2:
+                        if self.trace:
+                            self.trace.event("item_stable", item=item, samples=repeats+1)
+                        return img
+                else:
+                    anchor,anchor_img,repeats = observed,img,0
             last = img
         return last
 
@@ -756,6 +777,9 @@ class Player:
     def overlap_fifth(self, sit):
         return False
 
+    def bridge_head(self, sit, faces, answer):
+        return False
+
     def bridge_check(self, img, now, f):
         return True
 
@@ -815,27 +839,29 @@ class Player:
         with ThreadPoolExecutor(1) as pool:
             job = pool.submit(self.ask, sit, self.seconds * (3 if busy and three else 1), review)
             # 槽里牌多，或者好久没有仔细核对过了：一边想，一边看动画放完没有
-            # 第五格以后如果仍有一个绝对空位，且没有三消在途，可以先走一张。
-            # 后续只能是原先已成对的第三张，仍须通过 burst / press 的逐张检查。第六格必须核账。
+            # 五格以上先核算每一张在途牌。只有下一手通过证明才允许提前看目标。
+            # 在途的三消始终按未腾出空间计。第七张只限同一组的最后一张。
+            prepared = self.phone.clock()
             fifth = (self.slot_guard is None and self.paced and len(self.world.bar) == 5 and self.eye.bar and not self.recalled
                      and not self.clearing and not self.settled and not self.phone.gentle and
                      not self.slow("接着点") and self.hurried < HURRY and not self.strange)
-            fifth = fifth or self.overlap_fifth(sit)
+            if self.slot_guard is not None and review is None and self.overlap_fifth(sit):
+                fifth = self.bridge_head(sit, faces, job.result())
             self.guard_next = bool(fifth)
             careful = (len(self.world.bar) >= 5 and not fifth) or self.hurried >= HURRY
-            prepared = self.phone.clock()
             try:
                 crossing = (busy and not careful and len(three) == 1 and len(sit.bar) == 3
                             and self.slot_guard is not None and self.review_mode == "off"
                             and self.continue_clear(sit, faces, job.result()))
                 before_check = self.phone.clock()
-                new = self.confirm(brief=not careful) if (busy or careful) and not crossing else None
+                new = self.confirm(brief=not careful) if (busy or careful) and not (crossing or fifth) else None
             finally:
                 check, record = review.stop() if review else (None, None)
             after_check = self.phone.clock()
             answer = job.result()
             if self.trace and self.slot_guard is not None:
-                self.trace.event("decision_timing", reason=self.check_for, fifth_overlap=bool(fifth),
+                self.trace.event("decision_timing", reason=self.check_for, fifth_overlap=bool(fifth and len(sit.bar)==5),
+                                 sixth_overlap=bool(fifth and len(sit.bar)==6),
                                  confirm_ms=round(1000*(after_check-before_check), 2),
                                  remaining_solver_ms=round(1000*(before_check-prepared+self.phone.clock()-after_check), 2),
                                  changed=new is not None, crossing=bool(crossing))
@@ -1060,11 +1086,33 @@ class Player:
         finally:
             self._origin_frames = ()
 
+    def reserve_moved(self, now):
+        """A normal tap cannot move an untouched board tile to the reserve.
+
+        During the lifting animation an adjacent tile can shift a few pixels.
+        Missing() deliberately tolerates that shift, but location alone does
+        not establish *which* row a tile belongs to. Never learn that crop as
+        a new reserve tile. An actual item goes through catch_up separately.
+        """
+        if not self.require_board or self.slot_guard is None or not now.loose:
+            return False
+        return any(not any(near(f, old, .10) for old in self.frame.loose)
+                   for f in now.loose)
+
+    def reveal_pending(self, now):
+        """The full-frame fallback must honor the same opening as the mosaic."""
+        if not self.require_board or self.slot_guard is None or not self.dims or not self.taken:
+            return False
+        cell = self.eye.cell
+        return bool(self.opened({cell(f) for f in now.faces}, [cell(f) for f in self.taken]))
+
     def uncovered(self) -> Frame | None:
         """canvas 上，刚点掉的牌原来的地方都已经是新画面、而且看清了，就返回上面的牌。看清了就能接着想，不用等飞着的牌。"""
         if any(need for *_, need in self.dirty):
             return None
         now, cell = self.timed("vision", self.eye.look, self.canvas, learn=False), self.eye.cell
+        if self.reserve_moved(now):
+            return None
         # 飞牌可连续两帧停在网格上，甚至已经飞出原格一整行。
         # 除了原本就存在的相邻牌，同图案一律等落槽再认。
         if self.require_board:
@@ -1273,7 +1321,9 @@ class Player:
             if sample is not None and self.tape:
                 self.tape.tell(click_time, click=[round(v, 1) for v in f.center], kind=f.kind, had=had)
             if self.trace:
-                self.trace.event("sent", face=f, center=f.center, cross_clear=bool(getattr(self,"crossing",None)), fifth_sent=getattr(self, "bridge", None) is not None)
+                bridged = getattr(self, "bridge", None) is not None
+                self.trace.event("sent", face=f, center=f.center, cross_clear=bool(getattr(self,"crossing",None)),
+                                 fifth_sent=bridged and len(had)==5, sixth_sent=bridged and len(had)==6)
             self.hits.append(self.tapped)
         return self.pending
 
@@ -1315,6 +1365,7 @@ class Player:
         clears = len(want) < len(bar) + len(clicked)
         tops = [f for f, loose in clicked if not loose and self.pile_cells and self.eye.cell(f) in self.pile_cells]
         waiting_top = False
+        held_reveal = held_reserve = False
         switching=False
         if final and not want and self.paced and self.canvas is not None:
             from guide import stage
@@ -1361,10 +1412,14 @@ class Player:
                     # 只在目标全部离开、其余牌齐全、槽的图案和顺序完全吻合时接受。
                     check = self.glance(img)
                     present = check.faces + check.loose
-                    if (names(check.bar)==want and present and not any(there(t,present) for t,_ in clicked)
+                    if (names(check.bar)==want and present and not self.reserve_moved(check)
+                            and not any(there(t,present) for t,_ in clicked)
+                            and (waited >= 1.5 or not self.reveal_pending(check))
                             and not self.missing(self.frame,self.taken,check) and not self.strays(check)):
                         return "点中", img, clicked
-                if last is not None and want != bar and names(last.bar) == want and empty and not self.missing(self.frame, self.taken, last) and not self.strays(last):
+                if (last is not None and want != bar and names(last.bar) == want and empty
+                        and not self.reserve_moved(last) and (waited >= 1.5 or not self.reveal_pending(last))
+                        and not self.missing(self.frame, self.taken, last) and not self.strays(last)):
                     return "点中", img, clicked
                 continue
             if check_origin and waited < .32 and last is None and self.phone.stream is not None:
@@ -1442,6 +1497,11 @@ class Player:
             still, last, old = last is not None and same(last, now) and (self.calm(old, img) or waited > 1.5), now, img
             if not still:
                 continue
+            if self.reserve_moved(now):
+                if not held_reserve and self.trace:
+                    self.trace.event("reserve_recheck", slots=len(bar))
+                held_reserve = True
+                continue
             if gap:
                 verdict, patience = "被挡住", PATIENCE  # 弹窗、通知之类，等它消失
                 continue
@@ -1457,6 +1517,20 @@ class Player:
                         and here and not gone):
                     # Need two frames with stable changed origins, just like
                     # the quick path. Do not learn a still-moving old target.
+                    continue
+                # With three identical picks the tray may be unchanged both
+                # before AND after landing. Don't retire their origins on a
+                # quiet animation frame while a known lower tile is missing.
+                # A fallible dim prediction only delays this fallback, never
+                # the fast path once the actual new layer has been identified.
+                if (not final and here and waited < 1.5 and self.reveal_pending(now)):
+                    if not held_reveal and self.trace:
+                        self.trace.event("late_reveal", group=len(clicked))
+                    held_reveal = True
+                    continue
+                if (self.require_board and self.slot_guard is not None and clears and want == bar
+                        and here and not final and waited < 1.5
+                        and not any(n > bar.count(k) for k, counts in seen.items() for n in counts)):
                     continue
                 if self.strays(now) and waited < STALL:
                     continue
@@ -1596,6 +1670,21 @@ class Player:
         matches = cv2.inRange(wood, tuple(c-17 for c in color), tuple(c+17 for c in color))
         return cv2.countNonZero(matches) >= .999 * matches.size
 
+    def unchanged_clear_in_flight(self):
+        """Two quiet frames of the *original* tray cannot prove a triple flew.
+
+        This is a veto only. A read of an arriving icon or expiration of
+        the normal animation guard still needs full board reconciliation.
+        """
+        if (self.slot_guard is None or not self.require_board or not self.clearing
+                or not self.slots.hits or self.slots.hits[0][2] != self.world.bar
+                or self.phone.clock()-self.tapped >= 1.5):
+            return False
+        first = self.slots.hits[0][0]
+        return any(not any(t > first and sum(k == kind for _,k in row) > self.world.bar.count(kind)
+                           for t,row in self.slots.rows)
+                   for kind,_ in self.clearing)
+
     def confirm(self, brief: bool = False) -> np.ndarray | None:
         """等动画放完，核对一下。都和预想的一样就返回 None；不一样就按看到的改正，返回新画面。
 
@@ -1636,6 +1725,7 @@ class Player:
         # sleep-until-estimated-fade before looking at the actual tray.
         delay = .016 if screen_tray else 0.
         prior_stream = False
+        first_veto = None
         while not self.settled and not (brief and not self.crowding()):
             img, waited = self.next_animation(delay), self.phone.clock() - begin
             self.soothe(waited)
@@ -1663,7 +1753,34 @@ class Player:
                       and prior_stream and self.seated(last, old, now, img))
             last, old = now, img
             prior_stream = screen_tray and getattr(self.phone,"last_capture",None) == "stream"
-            if (still or release or seated) and same(self.frame, now, bar=False) and names(now.bar) == self.world.bar:
+            ready = (still or release or seated) and names(now.bar) == self.world.bar
+            matches = ready and same(self.frame, now, bar=False)
+            if ready and self.require_board and self.slot_guard is not None:
+                # same() checks labels and geometry. An icon can already
+                # have the right label while the fade still covers part of
+                # it. This also occurs with reserve tiles, when the tray-only
+                # fast path is disabled. An uncertain label is not a receipt.
+                veto = None
+                if self.unchanged_clear_in_flight():
+                    veto = "unchanged"
+                elif matches and not all(f.sure and f.kind>=0 for f in (*now.faces,*now.bar,*now.loose)):
+                    veto = "uncertain"
+                elif matches and self.eye.rail and not self.aligned(now.bar,img.shape[1]):
+                    veto = "alignment"
+                if veto:
+                    if first_veto is None:
+                        first_veto = waited
+                        if self.trace:
+                            self.trace.event("readback_held", reason=veto, slots=len(now.bar))
+                    if waited>PATIENCE:
+                        raise Blocked("槽位或图案仍未看清，未继续点击。")
+                    delay = .016 if waited<1.6 else .1
+                    if veto!="unchanged":
+                        last = old = None
+                    continue
+            if matches:
+                if self.trace and first_veto is not None:
+                    self.trace.event("readback_ready", extra_ms=round(1000*(waited-first_veto),2))
                 if seated and self.trace:
                     self.trace.event("tray_seated", slots=len(now.bar), elapsed=round(waited,3))
                 if release and not still and self.trace:
@@ -1686,7 +1803,10 @@ class Player:
                 self.note(img, "-停止", verdict="被挡住" if gap else "一直在动", bar=self.world.bar)
                 raise Blocked(BLOCKED if gap else "画面一直停不下来")
             # 和预想的不一样，就要有把握不是镜像卡住了
-            if still and self.live() and not gap and (waited > STALL or not self.strays(now)) and (names(now.bar) == self.world.bar or waited > 3 and resting(names(now.bar)) and not self.lacking(self.world.bar, now)):
+            if (still and self.live() and not gap and not self.reserve_moved(now)
+                    and (waited > STALL or not self.strays(now))
+                    and (names(now.bar) == self.world.bar
+                         or waited > 3 and resting(names(now.bar)) and not self.lacking(self.world.bar, now))):
                 img, now = self.study(img)
                 self.agree(img, now)
                 self.world.see(self.eye, now)
@@ -1858,12 +1978,13 @@ class Player:
         item = self.on_stuck(self, self.advice[0] if self.advice else "") if self.on_stuck else None
         if item is None:
             raise Lost("走不下去了：槽只剩一格，没有能消除的牌。")
-        img, begin = self.settle(quiet=0.5), self.phone.clock()
+        settled_item = dict(item=item) if auto and item and self.require_board and self.slot_guard is not None else {}
+        img, begin = self.settle(quiet=0.5, **settled_item), self.phone.clock()
         if item is False:
             return img
         while item and not self.changed(self.timed("vision", self.eye.look, img, learn=False)) and self.phone.clock() - begin < 4:  # 按钮先变暗，牌面过一会儿才换
             self.timed("wait", self.phone.sleep, 0.2)
-            img = self.settle(quiet=0.5)
+            img = self.settle(quiet=0.5, **settled_item)
         if auto and item and self.require_board:
             img = self.on_stuck.returned_image(item, img)
         img, now = self.study(img)
