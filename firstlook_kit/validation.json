@@ -1,0 +1,430 @@
+{
+  "base_for_host": "00aa1d82a1f53048417b7f30882a1a6a0bf967b8",
+  "build": {
+    "apple_arm64": {
+      "compiler": "Zig 0.15.2 c++",
+      "executed": false,
+      "flags": [
+        "-target",
+        "aarch64-macos",
+        "-std=c++20",
+        "-O3",
+        "-dynamiclib",
+        "-fPIC",
+        "-fvisibility=hidden"
+      ],
+      "linked_exports": [
+        "_closure_table",
+        "_context_score",
+        "_observe_depth",
+        "_returns_table"
+      ],
+      "sha256": "21e944e95c6f4a33c39216017143ddf84eca439867eed197eac75d436091f71c"
+    },
+    "windows": {
+      "binary": "307e34b39546adf82749fccc7eb8e6bed96f62bf4d8be28e629e1beba37b0bef",
+      "compiler": "clang version 20.1.2 (https://github.com/ziglang/zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)",
+      "flags": [
+        "-target",
+        "x86_64-windows-gnu",
+        "-mcpu=x86_64_v3",
+        "-std=c++20",
+        "-O3",
+        "-fno-sanitize=all",
+        "-s",
+        "-shared"
+      ],
+      "host": "win32",
+      "machine": "AMD64"
+    }
+  },
+  "contract": {
+    "audit": "1f626747dcdf3a46aae861ea5863a13e22027b0947edb8bda9fde4ad3db01123",
+    "calls": {
+      "defer": 15,
+      "keep": 5,
+      "replace": 1,
+      "review": 4
+    },
+    "of_which_reserve": 23328,
+    "small_transitions": 58320
+  },
+  "parity": {
+    "audit": "8191c1dc31426a58d2d5ef90072c776ed4fc057dd1583d97da1d2f5d6b6d9efb",
+    "backend": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+    "base": "1e3fc146c465efb5c7f28cb57c8a4c2cf1772089",
+    "binary": "307e34b39546adf82749fccc7eb8e6bed96f62bf4d8be28e629e1beba37b0bef",
+    "case_range": [
+      0,
+      4608,
+      32
+    ],
+    "counts": {
+      "changed": 9610,
+      "games": 144,
+      "guarded": 5,
+      "late": 8670,
+      "ordinary": 26517,
+      "protected": 67,
+      "requests": 26829,
+      "reserve": 213,
+      "route": 8807,
+      "same_color": 1100,
+      "wins": 74
+    },
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math"
+    ],
+    "jobs": 1,
+    "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+    "packaged": {
+      "__init__.py": "53e36e657227b098cfc762bf8cdb835f740466a31ad3d96ff6b7209c6536c710",
+      "__main__.py": "a36e44cf817d3bde2f9b85e1f0a22d4346daf531dfdbf5c36a82f803a2a94a2a",
+      "_native.py": "4c28e803a8b0ac359fd278ea791853edf8fdd1ac5cd07aa6a2664c18e13f58d6",
+      "api.py": "8f6936eada55c36caf4b3b01616107cdc7c703d0e2671023b2c4bda5e94e1c52"
+    },
+    "python": "3.12.14",
+    "rollouts": 240,
+    "scope": "Every 32nd deal in the locked study. Original OneFlex actions continued for equality checks, including proposals flagged for review.",
+    "source": "285aa51ae05ed77f26edd91633e5221b24bcafef0d0f6e879a925effbe008429",
+    "threads": 1,
+    "toolchain": "Zig 0.15.2"
+  },
+  "scope": "Windows synthetic games. Original policies before the review guard. No game client or Mac runtime tests.",
+  "study": {
+    "arms": {
+      "adCarry": {
+        "all_certified": {
+          "groups": [
+            "braid",
+            "harder",
+            "path",
+            "triples"
+          ],
+          "n": 2048,
+          "wins": 873
+        },
+        "groups": {
+          "braid": 229,
+          "harder": 191,
+          "islands": 146,
+          "packet": 117,
+          "path": 194,
+          "remix": 188,
+          "stages": 188,
+          "triples": 259,
+          "urn": 120
+        },
+        "items": {
+          "M": 3820,
+          "R": 0,
+          "S": 3327,
+          "U": 3114
+        },
+        "n": 4608,
+        "no_return": 171,
+        "sha256": "71a1748dfefca788f115f6d42c05a2f32aca66ab514dcf5830acb0674c2ec403",
+        "six_total": 569,
+        "win": 1632
+      },
+      "adFlexible": {
+        "all_certified": {
+          "groups": [
+            "braid",
+            "harder",
+            "path",
+            "triples"
+          ],
+          "n": 2048,
+          "wins": 1407
+        },
+        "groups": {
+          "braid": 364,
+          "harder": 327,
+          "islands": 242,
+          "packet": 228,
+          "path": 328,
+          "remix": 302,
+          "stages": 281,
+          "triples": 388,
+          "urn": 241
+        },
+        "items": {
+          "M": 2845,
+          "R": 0,
+          "S": 2180,
+          "U": 2053
+        },
+        "n": 4608,
+        "no_return": 110,
+        "sha256": "75d12f152b9aeba03c3fc8dd3c2daad16c85084d3556f4cb8ba7f5064d3019d7",
+        "six_total": 357,
+        "win": 2701
+      },
+      "adOne": {
+        "all_certified": {
+          "groups": [
+            "braid",
+            "harder",
+            "path",
+            "triples"
+          ],
+          "n": 2048,
+          "wins": 895
+        },
+        "groups": {
+          "braid": 231,
+          "harder": 200,
+          "islands": 144,
+          "packet": 123,
+          "path": 197,
+          "remix": 188,
+          "stages": 185,
+          "triples": 267,
+          "urn": 119
+        },
+        "items": {
+          "M": 3805,
+          "R": 0,
+          "S": 3316,
+          "U": 3089
+        },
+        "n": 4608,
+        "no_return": 183,
+        "sha256": "386657649ad87538abf807eb91ff837f2426c1fe98fb4987b0c4109e27ef1223",
+        "six_total": 570,
+        "win": 1654
+      },
+      "adOneFlex": {
+        "all_certified": {
+          "groups": [
+            "braid",
+            "harder",
+            "path",
+            "triples"
+          ],
+          "n": 2048,
+          "wins": 1464
+        },
+        "groups": {
+          "braid": 386,
+          "harder": 340,
+          "islands": 246,
+          "packet": 235,
+          "path": 337,
+          "remix": 307,
+          "stages": 292,
+          "triples": 401,
+          "urn": 254
+        },
+        "items": {
+          "M": 2718,
+          "R": 0,
+          "S": 2100,
+          "U": 1913
+        },
+        "n": 4608,
+        "no_return": 112,
+        "sha256": "285aa51ae05ed77f26edd91633e5221b24bcafef0d0f6e879a925effbe008429",
+        "six_total": 369,
+        "win": 2798
+      }
+    },
+    "paired_percentage_points_by_shape": [
+      {
+        "child": "adFlexible",
+        "ci95": [
+          20.66449,
+          25.73308
+        ],
+        "lost": 181,
+        "net": 1069,
+        "parent": "adCarry",
+        "pp": 23.19878,
+        "rescued": 1250,
+        "same_path": 0,
+        "shapes": 512
+      },
+      {
+        "child": "adOneFlex",
+        "ci95": [
+          22.23522,
+          27.41756
+        ],
+        "lost": 183,
+        "net": 1144,
+        "parent": "adOne",
+        "pp": 24.82639,
+        "rescued": 1327,
+        "same_path": 0,
+        "shapes": 512
+      }
+    ],
+    "primary": "adFlexible vs adCarry",
+    "runtime": {
+      "backend": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+      "compiler": "Zig 0.15.2",
+      "flags": [
+        "c++",
+        "-target",
+        "x86_64-windows-gnu",
+        "-mcpu=x86_64_v3",
+        "-std=c++20",
+        "-O3",
+        "-fno-sanitize=all",
+        "-s",
+        "-ffast-math"
+      ],
+      "jobs": 16,
+      "millis": 0,
+      "policy": "6d7a0c8052d4855be33c502fbfa6b0370be0052a3f70e4766a6097c30f1b9323",
+      "python": "3.12.14",
+      "rollouts": 240,
+      "threads": 1
+    },
+    "seal": "c0393e71d185d38f16b0c8d17a9ff35e4540aeca2f2a3c7f88ef0c7c3684831f",
+    "secondary": "adOneFlex vs adOne",
+    "settings": {
+      "adCarry": {
+        "args_sha256": "325e45e179b236dfa0ccbd74790fb5fe253caa944079558ff1c1e536f2504c1a",
+        "files": "16c562e3006ffd982b44ff6b7b4099e22bc75e5fc6b53ef1a13f1def39e8eda5",
+        "head": "43b2592e994361d8cede5ed672f4617ef72a0dc5",
+        "label": "adCarry carry --mask limited --signal noisy Carry",
+        "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+        "mask": "limited",
+        "suite": "panelA"
+      },
+      "adFlexible": {
+        "args_sha256": "6474c94af7d989e9ef5d4ea545eb89abb47f36ad9f66d3bf9d1791c8545fb5f7",
+        "files": "16c562e3006ffd982b44ff6b7b4099e22bc75e5fc6b53ef1a13f1def39e8eda5",
+        "head": "66e51d4f388bd31bf03b6ca941f172312857d8ca",
+        "label": "adFlexible carry --mask limited --signal noisy Flexible",
+        "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+        "mask": "limited",
+        "suite": "panelA"
+      },
+      "adOne": {
+        "args_sha256": "10f57ad6d76e3f7577bc227bfcb7b106ad5aec635eb656b367a34bee041f78e6",
+        "files": "16c562e3006ffd982b44ff6b7b4099e22bc75e5fc6b53ef1a13f1def39e8eda5",
+        "head": "6fd3f9a064056ae2d3a25b89206c089b039ab8af",
+        "label": "adOne carry --mask limited --signal noisy One",
+        "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+        "mask": "limited",
+        "suite": "panelA"
+      },
+      "adOneFlex": {
+        "args_sha256": "8efa50d8f1c76cc8b381d3dc083aa8186a16bc89e0d393dc147819aacd202cea",
+        "files": "16c562e3006ffd982b44ff6b7b4099e22bc75e5fc6b53ef1a13f1def39e8eda5",
+        "head": "bcf2f1f722b9063b2baa7fa2ae3de2cf770e2b91",
+        "label": "adOneFlex carry --mask limited --signal noisy OneFlex",
+        "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+        "mask": "limited",
+        "suite": "panelA"
+      }
+    },
+    "verified": {
+      "certified": [
+        "braid",
+        "harder",
+        "path",
+        "triples"
+      ],
+      "decks": 4608,
+      "families": [
+        "urn",
+        "path",
+        "remix",
+        "triples",
+        "braid",
+        "packet",
+        "stages",
+        "islands",
+        "harder"
+      ],
+      "first": 2800040000,
+      "head": "dc0f0933be46227568bf87e0033b835b55ee0395",
+      "jobs": 16,
+      "manifest": "0e21cb62a0ef4d90a3d7d93d085acc4c3e2f2575e9e44327d09873891769ef70",
+      "peak": {
+        "6": 512
+      },
+      "prior_shapes": 12896,
+      "sensors": [
+        "tight",
+        "broad"
+      ],
+      "shapes": 512,
+      "sizes": {
+        "168": 18,
+        "171": 19,
+        "174": 18,
+        "177": 14,
+        "180": 25,
+        "183": 20,
+        "186": 20,
+        "189": 18,
+        "192": 22,
+        "195": 17,
+        "198": 21,
+        "201": 10,
+        "204": 9,
+        "207": 17,
+        "210": 11,
+        "213": 15,
+        "216": 7,
+        "219": 14,
+        "222": 13,
+        "225": 8,
+        "228": 7,
+        "231": 9,
+        "234": 5,
+        "237": 13,
+        "240": 9,
+        "243": 5,
+        "246": 10,
+        "249": 8,
+        "252": 7,
+        "255": 6,
+        "258": 12,
+        "261": 7,
+        "264": 5,
+        "267": 16,
+        "270": 6,
+        "273": 10,
+        "276": 9,
+        "279": 7,
+        "282": 5,
+        "285": 12,
+        "288": 7,
+        "291": 12,
+        "294": 9
+      },
+      "stacks": {
+        "0": 130,
+        "1": 116,
+        "2": 123,
+        "3": 143
+      },
+      "styles": [
+        "drift",
+        "rings",
+        "ledge",
+        "bands"
+      ],
+      "threads": 1,
+      "widths": [
+        "compact",
+        "wide"
+      ]
+    }
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,11 @@
+{
+  "adviser/context.f32": "21f652f359bb7480ad30836cd6cb29fc018b61b4b5c16617f235935b11b08abb",
+  "adviser/feature_entry.cpp": "a12ffa9911ff1a872288cb9bca386d4af17eeed6317f473ee0711fbfda46740a",
+  "adviser/reader.py": "cad62580697ad6ff4642a2e9988943036a1ddba257a052535f7fe1133ed83c9f",
+  "bottleneck/context.cpp": "30c00cfadcd45cbbbc722bb486b7be4ff5e9d6dde8ab89d001922a94525b0375",
+  "closures/peaks.cpp": "cd876f1af0d6465cf76ec6bd1354f7ead4d5ca4c4b3384a6fb73fd87b3dc30f3",
+  "partial/tower.cpp": "b8ddb9f8bbca5f5bd912ca9b443ade64e7f826b6a9fc54326e756546de1c9aeb",
+  "reach.hpp": "c77430d81e6e4ada122af2a4c2b2113f4a47618f486bb7760abaa45f9f466bd0",
+  "returns/match_pairs.cpp": "9f11503fe09c2d8919f567f21c14ed5d8abd56c4adb58c2846cbec3fb69f4c1f",
+  "returns/return_api.py": "5243bbf132033ea889dfc3554372a41abcf3929ddc0bde045cd732182e4e60df"
+}
