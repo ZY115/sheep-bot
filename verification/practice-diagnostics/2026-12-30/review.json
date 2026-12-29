@@ -1,0 +1,638 @@
+{
+  "day": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "purpose": "practice_diagnostic_only",
+  "training": false,
+  "official": false,
+  "items": false,
+  "press_only": true,
+  "games": [
+    {
+      "game": "f05c69185645",
+      "layout": "A",
+      "trial": "A1",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-4",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 0,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "0009a110d07373866cad20dc1c9cc0977da048f7e36b8ef99c1b714885248d1a",
+        "play.py": "02abfed81818d7d010f8ce33be6b331dbc73fa5c4e71465be5f59180fdcda3fc",
+        "vision.py": "570352b7327b1b4faa6de717835dba40a677b3c6316fb9f1a5bffb45f34ac546",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "090c3363d5355f31d40cbec42d8caf989debc56f0c5b35b88e70e39088f31979"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 45,
+          "accepted": 45,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "b2c230dbb02b844ca6d64bc5fc0d742dac88743aaa4b9c640fa9c853abe3703f",
+          "sha256_timing": "821630ba4a7a5d8852b3e4cc3dbb5b134fbba3dd4932552b20a3905d258fc65e"
+        }
+      ]
+    },
+    {
+      "game": "0e78ea8e247a",
+      "layout": "A",
+      "trial": "A2",
+      "effects": false,
+      "training": false,
+      "policy": "adaptive-4",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 0,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "6c6afb142db4ce33a76adc654272a4c2473dfa43d6d49cd24912aabca7387dff",
+        "play.py": "4496307c662fd39ad275936b56dd3e65572065230790820cc8ab0c5cb5c9ab3a",
+        "vision.py": "570352b7327b1b4faa6de717835dba40a677b3c6316fb9f1a5bffb45f34ac546",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "090c3363d5355f31d40cbec42d8caf989debc56f0c5b35b88e70e39088f31979"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 84,
+          "accepted": 84,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "edbf1c5aa47dcd4d4f359bdd36bcc1c23fd9a72b9ca84e66da372c44ecc3a69a",
+          "sha256_timing": "3d9daffe2d1336bec88a6353c9aafaf0444fc9677182e9b0064e804539b3485e"
+        }
+      ]
+    },
+    {
+      "game": "b728e1703c70",
+      "layout": "A",
+      "trial": "A3",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-4",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 0,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "89f7686e0f16a93a2b9962092cca43c41cfddafe7e23801fa2f71531bd4309bc",
+        "play.py": "0804545b53cae5c2a0a4cff3fdff6dcab7c39f7c4e9558184b864331822f31f1",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 72,
+          "accepted": 72,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "9c7dcfee79617e4f7915b5fdbf936181f57c497e7f75215b53a334c9e658d914",
+          "sha256_timing": "b494da75113712a8637ca23f5d919ef564c59e24716deafdb76bc172b0826cc9"
+        }
+      ]
+    },
+    {
+      "game": "45eb70e0af08",
+      "layout": "A",
+      "trial": "A4",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-4",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 0,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "56d1167ee6cafe6baf245e207acff236cf1c788514e03690c1e29ab4993be8b2",
+        "play.py": "d5c47a7642fdf922baf02036a5bf7f0c76645f06a27e525315b91f583506a3e3",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "4d9630f779820f44df82ae3b64f02d4a6492d17007c4303e655d5d3eb5e574f4"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 75,
+          "accepted": 75,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "4d84080751ddb5cae8d6abe8529c78225847f7efbb75c8c8d6e33e4123e21b53",
+          "sha256_timing": "98428c8b3480f03e990b7b3237969a07d46c9a559c098a2d13b4615bb15d9219"
+        }
+      ]
+    },
+    {
+      "game": "576e53176b3d",
+      "layout": "A",
+      "trial": "A5",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-5",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 1,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "159163d5a13da6f73a40f771d7c44e7630cd6096b017e2ff7123a9fdd88da307",
+        "play.py": "29dd21c0ce55968212773d2f7fbb1af4cdf1e0833644a4a11602fbd7d42e4f57",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "4d9630f779820f44df82ae3b64f02d4a6492d17007c4303e655d5d3eb5e574f4"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 78,
+          "accepted": 78,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "82598f94cd6549fa3282ed461d7d5f2504d4ed20dbc2a772989f0520174b8715",
+          "sha256_timing": "caa0fe2d268d79cdbc4a67b2cef0feaea00ab2ec5dc3489065b8e21a2d813f2c"
+        }
+      ]
+    },
+    {
+      "game": "8ee6b574ca09",
+      "layout": "A",
+      "trial": "A6",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-6",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 25,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "1abc87a28c7f9f79c0a7de4582dbdbbd0d14291c07b900919fa1230a0dd09cbd",
+        "play.py": "bd8ca70e622aeee790eb8f638462e899b5148d5c4a0dd57cfc64ebf9d2db8d27",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "8f5b9d39d01d555798a4d849d1ba0b4887da6f2018518fd7472a6787d01393a0",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "1b3ae45b9b8c93305bd7a5ad42baed18a1d610389d783ef73ef9b7e4d6d1815d"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 78,
+          "accepted": 78,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "88d9a4479f387bb6beca534faaa5428f6aa9e6f5221e6007378330338d639259",
+          "sha256_timing": "5e83b1157fc90b59ca9b7bce12ff890ef3d20a7b695ffcbfec08f474a0c4955c"
+        }
+      ]
+    },
+    {
+      "game": "8b6a824902ab",
+      "layout": "A",
+      "trial": "A7",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-7",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 21,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "f44746299d10f01e5d87ec97c398b5bb4550d92023bea930ccfe2460f1f55d1f",
+        "play.py": "598b93e0ff8b182fd3cb24a56f3aa159110c419e393d9390f9ece63014f0abe2",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c7c54e7e894cd89b21895ee7abb2802d4db6fc7979bec31da8971679b3ee56b",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "1b3ae45b9b8c93305bd7a5ad42baed18a1d610389d783ef73ef9b7e4d6d1815d"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 45,
+          "accepted": 45,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "641e27c090b7e0d991cc5ac788cfc02d3c330cbd593ee46d69bc3d152bfad079",
+          "sha256_timing": "0808d5fd9d542630651b2962600ab01d2270213368b6ffc3c79264a62e1b68b3"
+        }
+      ]
+    },
+    {
+      "game": "7613ba6c6a86",
+      "layout": "B",
+      "trial": "B1",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-7",
+      "misses": 1,
+      "layout_conflicts": 0,
+      "game_seconds": 51,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 10,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "f44746299d10f01e5d87ec97c398b5bb4550d92023bea930ccfe2460f1f55d1f",
+        "play.py": "598b93e0ff8b182fd3cb24a56f3aa159110c419e393d9390f9ece63014f0abe2",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c7c54e7e894cd89b21895ee7abb2802d4db6fc7979bec31da8971679b3ee56b",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "1b3ae45b9b8c93305bd7a5ad42baed18a1d610389d783ef73ef9b7e4d6d1815d"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 70,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "点击数不一致",
+            "关卡未知"
+          ],
+          "sha256_file": "001cee481d80ae52a542583575dce1a5a445bff3a46e0281d269dbec9fe42fa3",
+          "sha256_timing": "009481c19548b3687e36882c1f3d7bb8cba71f2cb0851322a1e8a5b3fd20ced7"
+        }
+      ]
+    },
+    {
+      "game": "936f164f2732",
+      "layout": "B",
+      "trial": "B2",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-8",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": 37,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 20,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "f44746299d10f01e5d87ec97c398b5bb4550d92023bea930ccfe2460f1f55d1f",
+        "play.py": "be4ac92f3e598bb6388c2b24c579906ed2603cd4dc54b65ad9d179b3ff587a79",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "06715cd202de124fb82fc2a2d7c662915392030a58ec92708ca332f8f4ea2c4c",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 69,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "23410034d8bc5c49110614a05d510c960413b4519cffc5892bf6df24bd7ba2cc",
+          "sha256_timing": "22da14bf0e0da586c029e942b8b2645f81f838423e35fcd6b2d675ef443f812c"
+        }
+      ]
+    },
+    {
+      "game": "12dbee625bf0",
+      "layout": "B",
+      "trial": "B3",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-9",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": 37,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 40,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "f44746299d10f01e5d87ec97c398b5bb4550d92023bea930ccfe2460f1f55d1f",
+        "play.py": "3e1c07943e8779e653ae4c21dbc10ec73bcc52fe49bc50244c4dbc19b42722a5",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "06715cd202de124fb82fc2a2d7c662915392030a58ec92708ca332f8f4ea2c4c",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 69,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "868795295c0ae4f17fa0ccdf6bde660cfcf9725a37c970fc61efb1fac8e452e0",
+          "sha256_timing": "497ef1aff2aa0e3875689adbd3bbfcf810c9722d8401e51636c09de3791e1f28"
+        }
+      ]
+    },
+    {
+      "game": "914f3660f000",
+      "layout": "B",
+      "trial": "B4",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-10",
+      "misses": 1,
+      "layout_conflicts": 0,
+      "game_seconds": 33,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 45,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "1f5031317aa43d3108c549573069ab3182804e8eff24a7b092eb0c8d5a2bb07b",
+        "play.py": "a1e6583f215120d3a0bc4439ec35cb74cf974f5b1f99b29227473c84710b1583",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "06715cd202de124fb82fc2a2d7c662915392030a58ec92708ca332f8f4ea2c4c",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 70,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "点击数不一致",
+            "关卡未知"
+          ],
+          "sha256_file": "9b710fad3b44853b31fd7d76c08c7f27058f58ce75a171e052c1fa76c2b899bd",
+          "sha256_timing": "8ac627e0614833345ff678a50cb24bfa41bfaf8b05d1732ec30177f1c85af4bb"
+        }
+      ]
+    },
+    {
+      "game": "0f00df2ee42c",
+      "layout": "B",
+      "trial": "B5",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-11",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": 30,
+      "press_timing": {},
+      "extra_counts": {
+        "source_during_clear": 47,
+        "refresh_success": 0
+      },
+      "source_sha256": {
+        "player.py": "1f5031317aa43d3108c549573069ab3182804e8eff24a7b092eb0c8d5a2bb07b",
+        "play.py": "82fd187fc25d4f53531ad965da1cb2ab92b73c73554a40fe61a87654c03c7019",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c88df76ad2123bb3a98908e53b032117febe07b156b84bb6f29510781b3c66f",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 69,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "27ef99d7fe69dc0a422368d12a1f6b61839014bfef5259a0f9ca382a072e517e",
+          "sha256_timing": "d95fc3a17d65096b3e5cc745e062738e71a370e50e918c3b61f3c6ba1dda3346"
+        }
+      ]
+    },
+    {
+      "game": "192c234bec49",
+      "layout": "B",
+      "trial": "B6",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-12",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": 26,
+      "press_timing": {
+        "permission_ms": {
+          "n": 69,
+          "p50": 0.005,
+          "p90": 0.006,
+          "maximum": 6.727
+        },
+        "focus_ms": {
+          "n": 69,
+          "p50": 8.281,
+          "p90": 15.035,
+          "maximum": 77.936
+        },
+        "pulse_ms": {
+          "n": 69,
+          "p50": 36.682,
+          "p90": 50.438,
+          "maximum": 85.709
+        }
+      },
+      "extra_counts": {
+        "source_during_clear": 49,
+        "refresh_success": 2
+      },
+      "source_sha256": {
+        "player.py": "f27082e8998475647618133dd7bd36539e52ae100243db7e7001b53e3642896f",
+        "play.py": "9b99c63390ecf7f36521aece13723d11ec6f3905d3d2d063fdf351daf8beff75",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c88df76ad2123bb3a98908e53b032117febe07b156b84bb6f29510781b3c66f",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 69,
+          "accepted": 69,
+          "result": "won",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "84caa9fe53c0ea2b6341bc3c7a60d743810471576ff36636ee8329da2cd45690",
+          "sha256_timing": "099be97c3a40c916b7e2ba9baefa06c82587ff8b98fd30cab4d45af9c164c217"
+        }
+      ]
+    },
+    {
+      "game": "f45fc8f56fc6",
+      "layout": "A",
+      "trial": "A8",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-12",
+      "misses": 0,
+      "layout_conflicts": 1,
+      "game_seconds": null,
+      "press_timing": {
+        "permission_ms": {
+          "n": 54,
+          "p50": 0.005,
+          "p90": 0.007,
+          "maximum": 6.744
+        },
+        "focus_ms": {
+          "n": 54,
+          "p50": 6.222,
+          "p90": 14.724,
+          "maximum": 20.997
+        },
+        "pulse_ms": {
+          "n": 54,
+          "p50": 48.983,
+          "p90": 62.428,
+          "maximum": 83.503
+        }
+      },
+      "extra_counts": {
+        "source_during_clear": 23,
+        "refresh_success": 1
+      },
+      "source_sha256": {
+        "player.py": "f27082e8998475647618133dd7bd36539e52ae100243db7e7001b53e3642896f",
+        "play.py": "9b99c63390ecf7f36521aece13723d11ec6f3905d3d2d063fdf351daf8beff75",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c88df76ad2123bb3a98908e53b032117febe07b156b84bb6f29510781b3c66f",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 54,
+          "accepted": 54,
+          "result": "stopped",
+          "warnings": [
+            "conflicts",
+            "关卡未知"
+          ],
+          "sha256_file": "46649a0b7f4cde5eea63e7fcc4c3c89afda07a4ee9581cfa19466f2c244bb8c9",
+          "sha256_timing": "8b107329fb096a4175a6fe823382d47508122f0bd52dcd89c4f4478e659d5474"
+        }
+      ]
+    },
+    {
+      "game": "c544ade22f1d",
+      "layout": "A",
+      "trial": "A9",
+      "effects": true,
+      "training": false,
+      "policy": "adaptive-13",
+      "misses": 0,
+      "layout_conflicts": 0,
+      "game_seconds": null,
+      "press_timing": {
+        "permission_ms": {
+          "n": 75,
+          "p50": 0.005,
+          "p90": 0.007,
+          "maximum": 6.34
+        },
+        "focus_ms": {
+          "n": 75,
+          "p50": 8.095,
+          "p90": 13.541,
+          "maximum": 19.057
+        },
+        "pulse_ms": {
+          "n": 75,
+          "p50": 46.533,
+          "p90": 67.258,
+          "maximum": 86.881
+        }
+      },
+      "extra_counts": {
+        "source_during_clear": 39,
+        "refresh_success": 3
+      },
+      "source_sha256": {
+        "player.py": "704c5ca72858e77e0d6e4848c75eac50b29ab41ac692cd29e27bc5b58fe9a442",
+        "play.py": "578e1856ff622ed89225778250772815855ccdd4ec99ac9b0980a495af660342",
+        "vision.py": "e807ae998096f236807f395ef5917839c7b8bc1718db267bcf68a8b68e9d0031",
+        "field_policy.py": "4c88df76ad2123bb3a98908e53b032117febe07b156b84bb6f29510781b3c66f",
+        "items.py": "36d48b64ca809e29004effd75be19524ff72aba0fbc297c46c144bc16cb1d559",
+        "tray_motion.py": "60a660e846959a15043c372b0c6370cdb02cf5df2d969e5857a286bcf6f1e9e0"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "level": null,
+          "sent": 75,
+          "accepted": 75,
+          "result": "stopped",
+          "warnings": [
+            "关卡未知"
+          ],
+          "sha256_file": "d56987552164129fcf1ce5297ea2f563e8e1e14d4682c75fa07b86229e0c8a0a",
+          "sha256_timing": "f8c44b17a7c02ff426aa6bea61c98709edc0bb6239358e11ea936cd859664b0d"
+        }
+      ]
+    }
+  ]
+}
