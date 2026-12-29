@@ -1,5 +1,7 @@
 # Sheep Bot · 盲打求解与离线研究
 
+**当前集成版 adaptive-3**　[本次通关数据、视频流时序和 Windows 复现步骤](verification/stream/2026-12-30.md) · [Windows Resume 1.0.0](resume_kit/README.md)。这局记录来自 adaptive-2。新版改了画面核对、连点衔接和常规道具选择，实机速度和通关率待验证。Resume 保留独立的单张确认流程，当前桌面入口没有让它接管连点。
+
 **Mac 统一入口**　双击桌面的 [羊了个羊·自动通关.command](羊了个羊·自动通关.command)。把 iPhone 镜像停在发牌完成的新局，阅读当局权限后按回车。移动鼠标可停。官方关和自制关都走 Plan48、盲堆评估、[逐张槽位检查](firstlook_kit/FIELD.md)、视频复核、立体透视和本机记录。程序不按关卡编号选择算法。
 
 - 官方关根据当局授权使用移出、撤回、洗牌和复活。分享只向自己的微信文件传输助手发本游戏卡片，最多一次复活广告。
@@ -7,25 +9,25 @@
 
 **按牌面调整速度**　先采用求解器与安全检查确认的首选，保留可执行的原有路线。没有完整解且未用道具时，可用当次已经列出的独立亮牌补齐整组。可补齐的组合较多时，比较下次已知消除能释放的槽位、可选消除的种类和能揭开的已知牌。只对原本就可点击的牌发出动作。没有拿到真实新帧的下层牌不能点。每批最多 6 张，发生漏点或识别中断后按本局核对结果逐级恢复。已给出完整路线、遇到翻堆和道具改选时不插入其他选择。
 
-**紧槽处理**　第五张在途时，只有从已核实的四格出发、唯一一张牌已离开、下一张能配对或消除、实时画面和槽位通过检查，才允许提前衔接一张。第六格必须核账，未确认的三消持续计入占用。连续两帧确认牌堆、图案、槽序、横纵位置和点击记录一致后，可以跳过剩余装饰动画。若第六格将形成六种单牌，先检查另有第三张的配对选择，仍不安全时按本局权限评估道具或停止。五格提前移出仍须确认能带来新的消除路线。
+**紧槽处理**　从最后一次核实的槽序重建最多三张在途牌。按预计占用五格时，符合安全条件的配对或消除可提前衔接一张。预计占用六格时，只允许补齐正在飞入的同一组。要求漏点或落槽顺序改变都安全，求解器原选、槽位检查、新帧全盘、牌位和目标一致。未确认的三消持续计入占用。槽位动画只缺一两张时短暂重读，完整复核通过才点，翻堆和暂存牌保留独立取图。若第六格将形成六种单牌，先检查另有第三张的配对选择，仍不安全时按本局权限评估道具或停止。五格提前移出仍须确认能带来新的消除路线。
 
-**推演与记录**　等待三消时根据本局实测推演耗时和腾位时间估算余量。复杂局面有余量时把请求预算从 240 提至 480 或 960，固定策略分支可能提前结束。按 `search_budget` 的实测次数和时间核对。分段计时看 `decision_timing`，连点及降速看 `field_chain` 和 `tempo`，第五格衔接看 `sent.fifth_sent`，双帧确认看 `tray_seated`。以 `sent` 和 `accepted` 为准。补牌和预算调整都可能影响后手，与 Windows 固定预算对照分开统计。环境变量 `SHEEP_FIELD_LINKS=0` 可关闭组合出牌、第五格衔接和动态预算。
+**推演与记录**　等待三消时根据本局实测推演耗时和腾位时间估算余量。复杂局面有余量时把请求预算从 240 提至 480 或 960，固定策略分支可能提前结束。按 `search_budget` 的实测次数和时间核对。分段计时看 `decision_timing`，连点及降速看 `field_chain` 和 `tempo`，五六格衔接看 `sent.fifth_sent` 和 `sent.sixth_sent`，短重读取图看 `tray_retry`，双帧确认看 `tray_seated`。以 `sent` 和 `accepted` 为准。补牌和预算调整都可能影响后手，与 Windows 固定预算对照分开统计。环境变量 `SHEEP_FIELD_LINKS=0` 可关闭组合出牌、五六格提前衔接和动态预算。
 
 **侧边小窗**　立体透视按牌堆网格坐标持续绘制明牌和已识别暗牌。下层合并展示局部可辨认的暗牌，不推测完全不可见的底牌。连续两次读盘、已确认步数恰好增加一步、暗牌转明时位置与图案一致，才显示绿色升起动画。下方回看保留至少 2.8 秒，遇到换关、救场或接管会清空。按本局图案模板对应本机的图标索引（out/hud-reference.npy），没有可靠对应时保留中性牌块。小窗独立绘制，支持减少动态效果，空间不足时缩放或隐藏。
 
 **窗口视频流**　Mac 完整版优先用 ScreenCaptureKit 读取镜像单窗口，只保留最新完整帧，点击后丢弃旧帧。飞牌、落槽与普通明牌复核优先走视频流，读盘时最多异步预识别一帧。动画初期，牌心未变或槽位未对齐时先检查局部，局部结果只能继续等待，不能放行点击。普通单张明牌可缩短按压，偶发漏点后重读全盘，重新决定并连续核准 2 张后恢复连点。重复漏点时提高到 4 或 8 张，落槽不符时至少核准 8 张。恢复后近期有漏点则保留较长按压。图案模板或牌面变化、帧过期、漏点都触发重读。提前读盘时，若发现与刚点牌同图案的新牌，即使已经偏移一整行，也要等落槽再确认。五六格可用新视频帧完整复读全盘，过期或有疑问就回退独立复核。三消未结束、盲堆顶与移出区保留额外检查。连点中的后续目标使用松手后的新帧，原位、亮度、图案、帧时间、遮挡和窗口焦点全部通过才可发出。转发、广告等外部界面不使用预读。启动对照未通过、画面静止或超时时自动回退，结束时关闭采集。可用 `SHEEP_CAPTURE=quartz ./羊了个羊·自动通关.command` 临时关闭视频流。对局日志的 frame 事件含 backend、capture_ms、phase 及视频帧 frame_age_ms，供实机复核。单窗口流需 macOS 14.2 或以上和本机编译工具。
 
-用 `./羊了个羊·自动通关.command --check` 检查安装，不连接手机。官方记录在 `out/runs/`，筛选后的数据在 `out/field-review/`。自制关只在 `out/practice/` 保存原始记录。完整版与无分享、无复活的对照组分开分析，以原始记录的权限和实际道具事件为准。接续和半局数据单列，采集程序不会填充未知底牌。
+用 `./羊了个羊·自动通关.command --check` 检查安装，不连接手机。官方记录在 `out/runs/`。完整版在每关结束、原记录关闭后生成 `out/field-review/` 牌面和 `out/field-timing/` 同名时序文件，仅存本机。时序导出失败不重试任何游戏操作。自制关只在 `out/practice/` 保存原始记录。完整版与无分享、无复活的对照组分开分析，以原始记录的权限和实际道具事件为准。接续和半局数据单列，采集程序不会填充未知底牌。
 
-Windows 待验证命令为 `python -m pytest -q tests/test_window_stream.py tests/test_field_start.py tests/test_field_ui.py tests/test_field_guard_ui.py tests/test_live_hud.py tests/test_capture_round.py tests/test_player.py tests/test_auto_rescue.py tests/test_reward.py tests/test_inventory.py tests/test_tape.py tests/test_panel.py`。实机重点核对三消后是否残留旧牌、翻堆是否等到新顶牌、道具分享后是否确认生效及广告返回后的四格。
+Windows 待验证命令为 `python -m pytest -q tests/test_stream_daily.py tests/test_window_stream.py tests/test_field_start.py tests/test_field_ui.py tests/test_field_guard_ui.py tests/test_live_hud.py tests/test_capture_round.py tests/test_player.py tests/test_auto_rescue.py tests/test_reward.py tests/test_inventory.py tests/test_tape.py tests/test_panel.py`。实机重点核对三消后是否残留旧牌、翻堆是否等到新顶牌、道具分享后是否确认生效及广告返回后的四格。
 
 **2026-12-28 Mac 采集版** · [安装与收集一局](plan48/CAPTURE.md) · [Plan48采集这一局.command](Plan48采集这一局.command) · [发牌结构和盲堆试验](verification/mechanism/README.md)。采集入口可选原版、盲堆试验和常规道具规划。每次只启动一局，待检查数据留在本机。
 
-**本分支的 Mac 试用入口为 [Plan48盲打这一局.command](Plan48盲打这一局.command)**。先执行 `./run-adaptive prepare-plan48` 校验模型并编译，这一步不会连接手机或点击。原版入口保持不变。详见 [Mac 试用步骤](plan48/README.md) 和 [Windows 研究交接](verification/study/README.md)。
+**历史试用入口**　[Plan48盲打这一局.command](Plan48盲打这一局.command)。先执行 `./run-adaptive prepare-plan48` 校验模型并编译，这一步不会连接手机或点击。原版入口保持不变。详见 [Mac 试用步骤](plan48/README.md) 和 [Windows 研究交接](verification/study/README.md)。
 
 **[Windows 开发计划](DEVELOPMENT.md)** · [问题与改进方向及盲打上限分析](问题与改进方向.md) · [两台机器的基准数据](benchmark/README.md) · [实机复盘](隐藏牌与救场.md)
 
-Windows 负责全部离线试验、训练和性能测试，Mac 负责实际游戏中的识别、决策和点击。两边用 Git 同步同一套 C++20 求解器和经过验证的模型。离线跑分不要求登录游戏。
+Windows 负责求解试验、训练、性能跑分和批量胜率回归，Mac 负责实机识别、决策和点击，可用已有记录核对交互与时序。两边用 Git 同步同一套 C++20 求解器和经过验证的模型。离线跑分不要求登录游戏。
 
 ## 先跑一份可比较的基准
 
@@ -73,5 +75,5 @@ python -B verification/blind/verify_results.py
 
 - 两台机器同步源码、模型、参数、合成牌和已经审阅过的汇总。实机日志、截图、录像、虚拟环境、个人配置、凭据及临时构建目录由 `.gitignore` 排除。测试目录自带固定的匿名牌面样张和模拟数据。
 - 新算法在分支上开发。切换机器前提交并推送，另一台机器先拉取同一分支。改动求解或模型时按跑分说明更新指纹、构建程序并记录新的基准，保留旧提交作为对照。
-- 离线回归放在 Windows。依赖 Apple 系统 OCR、镜像和录像服务的功能保留已有记录，缺少对应环境时标记为未验证。实机运行仍在 Mac。
+- 算法回归放在 Windows。Mac 可用已有记录和模拟窗口验证采集、交互及点击保护。需要真实镜像、分享或奖励界面才能确认的行为单独列出，保留当局授权边界。
 - 较早的 [verification](verification/README.md) 脚本有些需要相邻的 `sheep-bot-fast` 源码。当前跨平台跑分和本轮证据核验独立运行。
