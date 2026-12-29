@@ -90,7 +90,7 @@ class PlannedRescue(AutoRescue):
             if item:
                 self.event("save_last_item", item=item, bar=sit.bar)
                 raise Stop(f"按当前牌面，最后一次{item}也无法在满槽前消除，保留道具并停止。")
-        adjusted, reason = inventory.recommend(sit, raw, usable)
+        adjusted, reason = inventory.recommend(sit, raw, usable, used=player.used)
         if reason == "keep_room":
             self.say("撤回能多留一个空格，回盘后重新比较洗牌和消除。")
         elif reason in ("keep_pair", "preserve_pair"):

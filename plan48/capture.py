@@ -95,7 +95,7 @@ def packet(events, day, game, segment):
         elif tag == "policy":
             data["plan48"] = e["name"] == POLICY
         elif tag == "item_policy":
-            data["inventory"] = e["name"] == "inventory-v1"
+            data["inventory"] = e["name"] in ("inventory-v1", "inventory-v2")
         elif tag == "stack_policy":
             data["stack"] = e["name"] == "stack-v1"
         elif tag == "stack_choice":

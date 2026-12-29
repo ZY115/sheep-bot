@@ -228,10 +228,11 @@ def prepare(s, a, available):
     if (len(s.bar)!=5 or not a.options or not a.line or a.options[0].route_moves>=0 or a.options[0].win>=.999
             or lifeline.routes(s) or not {MOVE,SHUFFLE}&available):
         return a,None
-    ranked={}
+    ranked, after = {}, {}
     for o in a.options:
         i=o.tile
-        if i<0 or i==s.held or not s.tiles[i].lit or s.tiles[i].x>=1000:
+        if (not 0 <= i < len(s.tiles) or i==s.held or not s.tiles[i].lit
+                or s.tiles[i].x>=1000 or s.tiles[i].kind<0):
             continue
         q=project(s,[i])
         if q is None or len(q.bar)!=6:
@@ -240,10 +241,28 @@ def prepare(s, a, available):
             ranked[i]=continuations(move_left(q))[0]
         else:
             ranked[i]=len(q.bar)-len(set(q.bar))
+            after[i]=q
     old=a.line[0]
     if old not in ranked or _can_probe(s,old):
         return a,None
     best=max(ranked,key=ranked.get)
+    # A tie in pair count used to select the first numbered face, even
+    # when another pair had substantially more remaining copies under
+    # both population models. Keep any protected probe, route or tie on
+    # which the two assumptions disagree. No hidden refill is assumed.
+    if MOVE not in available and not s.mixed:
+        tied = [i for i in ranked if ranked[i]==ranked[best]]
+        if old in tied:
+            best=old
+        if len(tied)>1 and not _can_probe(s,best):
+            estimates={i:shuffle_estimates(after[i]) for i in tied}
+            for i in tied:
+                if all(all(x>=y for x,y in zip(estimates[i],estimates[j])) for j in tied):
+                    if all(x>y for x,y in zip(estimates[i],estimates[best])):
+                        best=i
+                    break
+        if best!=old and ranked[best]>=ranked[old]:
+            return _prefer(a,best,"setup_shuffle")
     if ranked[best]>ranked[old]:
         return _prefer(a,best,"setup_move" if MOVE in available else "setup_shuffle")
     return a,None
@@ -263,7 +282,7 @@ def arrange(s, a, used, available):
     return prepare(s,a,available)
 
 
-def recommend(s, a, available):
+def recommend(s, a, available, *, used=()):
     """Choose among confirmed items only. Preserve original scores on uncertainty."""
     if len(s.bar)!=6 or a.options:
         return a,None
@@ -298,13 +317,19 @@ def recommend(s, a, available):
             return select(UNDO,'undo_route')
     if moved is not None and continuations(moved)[0]:
         return select(MOVE,'move_route')
-    if moved is None and undo is not None and mix and not any(_can_probe(undo,i) for i in range(len(undo.tiles))):
+    if (moved is None and undo is not None and mix and not s.mixed
+            and all(t.kind>=0 for t in s.tiles if t.lit)):
         before,after=shuffle_estimates(s),shuffle_estimates(undo)
-        if min(x-y for x,y in zip(before,after))>0:
-            return select(SHUFFLE,'keep_pair')
-        if min(y-x for x,y in zip(before,after))>0:
+        # Only credit a roomier shuffle if the next five-slot policy
+        # will actually take it. A pile of an unrelated kind is not
+        # evidence that spending the undo will rescue this pair.
+        if (MOVE in used and min(y-x for x,y in zip(before,after))>0
+                and early(undo,[*used,UNDO],{SHUFFLE})):
             return select(UNDO,'keep_room')
-        # 两套估计有分歧，且回退没有已知消除或探牌机会。保留槽里的对子。
-        if len(set(s.bar)) < len(s.bar) and s.bar.count(s.last_kind) == 2:
-            return select(SHUFFLE, "preserve_pair")
+        if min(before)>0 and s.bar.count(s.last_kind)==2:
+            return select(SHUFFLE, "keep_pair" if min(x-y for x,y in zip(before,after))>0
+                          else "preserve_pair")
+        if min(x-y for x,y in zip(before,after))>0 and not any(
+                _can_probe(undo,i) for i in range(len(undo.tiles))):
+            return select(SHUFFLE,'keep_pair')
     return a,None

@@ -35,6 +35,13 @@ def fixture():
 KEY = ("2026-12-28", "01ab2345cd67")
 
 
+@pytest.mark.parametrize("name,expected",[("inventory-v1",True),("inventory-v2",True),("other",False)])
+def test_inventory_policy_versions_keep_legacy_packets_readable(name,expected):
+    rows=fixture()
+    next(e for e in rows if e["event"]=="item_policy")["name"]=name
+    assert capture.packet(rows,*KEY,1)["inventory"] is expected
+
+
 def test_export_excludes_raw_content_and_never_overwrites(tmp_path):
     (tmp_path / "对局.jsonl").write_text("\n".join(map(json.dumps, fixture())), encoding="utf8")
     dest, end = capture.save(tmp_path, tmp_path / "out", KEY, 1)
