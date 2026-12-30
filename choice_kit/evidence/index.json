@@ -1,0 +1,320 @@
+{
+  "algorithm": {
+    "combined": "KeepFull",
+    "control": "new information rule + Resume 1.0.0 same_face",
+    "panel": "selectB",
+    "position": "WideSwap",
+    "version": "0.1.0"
+  },
+  "budget": {
+    "execution": "one",
+    "jobs": 16,
+    "max_line": 12,
+    "millis": 0,
+    "observer": "Clean",
+    "python": "3.12.14",
+    "rollouts": 240,
+    "threads": 1
+  },
+  "experiment_lock": "be333ad02ea04000ef45d5e87d813e7f026ab9d6c0221d702ac4d11faef94cd1",
+  "host": {
+    "binary": "79d58650334ba88584083f848aba8afdf578d3118a3fabf7f72b49e4737aa444",
+    "compiler": "Zig 0.15.2",
+    "flags": [
+      "c++",
+      "-target",
+      "x86_64-windows-gnu",
+      "-mcpu=x86_64_v3",
+      "-std=c++20",
+      "-O3",
+      "-fno-sanitize=all",
+      "-s",
+      "-ffast-math"
+    ],
+    "lock": "6d7a0c8052d4855be33c502fbfa6b0370be0052a3f70e4766a6097c30f1b9323"
+  },
+  "not_reported": {
+    "confused": "stopped early for delivery; excluded in full",
+    "narrowConfused": "not started",
+    "narrowMissing": "not started"
+  },
+  "platform": "Windows x86_64 / Ryzen 7 9800X3D",
+  "release_base": "f68ae9c04c8e85f001afd69885e9bc9c19a6dd55",
+  "runs": {
+    "missing": {
+      "condition": "missing",
+      "deals": 1152,
+      "manifest": "4aded943efba7eb308dcb121af5c88ab56c69505f2cd2748a22ccfcb624fa867",
+      "observations": 1152,
+      "paired": {
+        "A2_G2": {
+          "delta_pp": 1.21528,
+          "high_pp": 3.69303,
+          "lost": 85,
+          "low_pp": -1.26247,
+          "net": 14,
+          "saved": 99
+        },
+        "C2_L2": {
+          "delta_pp": 11.63194,
+          "high_pp": 14.71418,
+          "lost": 97,
+          "low_pp": 8.54971,
+          "net": 134,
+          "saved": 231
+        },
+        "H2_G2": {
+          "delta_pp": 26.30208,
+          "high_pp": 29.87551,
+          "lost": 60,
+          "low_pp": 22.72866,
+          "net": 303,
+          "saved": 363
+        },
+        "R2_A2": {
+          "delta_pp": -1.73611,
+          "high_pp": 1.04559,
+          "lost": 115,
+          "low_pp": -4.51781,
+          "net": -20,
+          "saved": 95
+        },
+        "R2_G2": {
+          "delta_pp": -0.52083,
+          "high_pp": 2.01973,
+          "lost": 109,
+          "low_pp": -3.0614,
+          "net": -6,
+          "saved": 103
+        }
+      },
+      "version": "364e21d1442923528870d4d77819ec27c3378e29",
+      "wins": {
+        "A2": 643,
+        "C2": 468,
+        "G2": 657,
+        "H2": 354,
+        "L2": 602,
+        "R2": 663
+      }
+    },
+    "narrow": {
+      "condition": "clean",
+      "deals": 4608,
+      "manifest": "41f75a417434b8c19fe2b40f1737bf2bd8685de33bcebfc01264eddee3adbd54",
+      "observations": 9216,
+      "paired": {
+        "A2_G2": {
+          "delta_pp": 0.87891,
+          "high_pp": 1.63265,
+          "lost": 565,
+          "low_pp": 0.12516,
+          "net": 81,
+          "saved": 646
+        },
+        "C2_L2": {
+          "delta_pp": 2.98394,
+          "high_pp": 3.87281,
+          "lost": 698,
+          "low_pp": 2.09508,
+          "net": 275,
+          "saved": 973
+        },
+        "H2_G2": {
+          "delta_pp": 9.60286,
+          "high_pp": 10.75582,
+          "lost": 591,
+          "low_pp": 8.44991,
+          "net": 885,
+          "saved": 1476
+        },
+        "R2_A2": {
+          "delta_pp": 3.72179,
+          "high_pp": 4.65812,
+          "lost": 652,
+          "low_pp": 2.78546,
+          "net": 343,
+          "saved": 995
+        },
+        "R2_G2": {
+          "delta_pp": 4.60069,
+          "high_pp": 5.49802,
+          "lost": 595,
+          "low_pp": 3.70336,
+          "net": 424,
+          "saved": 1019
+        }
+      },
+      "sensors": {
+        "broad": {
+          "paired": {
+            "delta_pp": 3.75434,
+            "high_pp": 4.985,
+            "lost": 293,
+            "low_pp": 2.52368,
+            "net": 173,
+            "saved": 466
+          },
+          "wins": {
+            "A2": 2174,
+            "C2": 1917,
+            "G2": 2244,
+            "H2": 1715,
+            "L2": 2070,
+            "R2": 2071
+          }
+        },
+        "tight": {
+          "paired": {
+            "delta_pp": 5.44705,
+            "high_pp": 6.69302,
+            "lost": 302,
+            "low_pp": 4.20108,
+            "net": 251,
+            "saved": 553
+          },
+          "wins": {
+            "A2": 1986,
+            "C2": 1821,
+            "G2": 1997,
+            "H2": 1641,
+            "L2": 1943,
+            "R2": 1746
+          }
+        }
+      },
+      "version": "364e21d1442923528870d4d77819ec27c3378e29",
+      "wins": {
+        "A2": 4160,
+        "C2": 3738,
+        "G2": 4241,
+        "H2": 3356,
+        "L2": 4013,
+        "R2": 3817
+      }
+    },
+    "open": {
+      "condition": "clean",
+      "deals": 2304,
+      "manifest": "fed0c9133964d41f37039ba3a62e4c2e1c6fa062310faa14e7a5206e8bf58441",
+      "observations": 2304,
+      "paired": {
+        "A2_G2": {
+          "delta_pp": 0.43403,
+          "high_pp": 1.4191,
+          "lost": 73,
+          "low_pp": -0.55105,
+          "net": 10,
+          "saved": 83
+        },
+        "C2_L2": {
+          "delta_pp": 11.37153,
+          "high_pp": 13.45321,
+          "lost": 160,
+          "low_pp": 9.28985,
+          "net": 262,
+          "saved": 422
+        },
+        "H2_G2": {
+          "delta_pp": 23.3941,
+          "high_pp": 25.93875,
+          "lost": 100,
+          "low_pp": 20.84945,
+          "net": 539,
+          "saved": 639
+        },
+        "R2_A2": {
+          "delta_pp": 0.82465,
+          "high_pp": 2.1983,
+          "lost": 102,
+          "low_pp": -0.549,
+          "net": 19,
+          "saved": 121
+        },
+        "R2_G2": {
+          "delta_pp": 1.25868,
+          "high_pp": 2.59145,
+          "lost": 92,
+          "low_pp": -0.07409,
+          "net": 29,
+          "saved": 121
+        }
+      },
+      "version": "364e21d1442923528870d4d77819ec27c3378e29",
+      "wins": {
+        "A2": 1489,
+        "C2": 1118,
+        "G2": 1499,
+        "H2": 960,
+        "L2": 1380,
+        "R2": 1470
+      }
+    },
+    "shift": {
+      "condition": "clean",
+      "deals": 1152,
+      "manifest": "4aded943efba7eb308dcb121af5c88ab56c69505f2cd2748a22ccfcb624fa867",
+      "observations": 1152,
+      "paired": {
+        "A2_G2": {
+          "delta_pp": 1.47569,
+          "high_pp": 3.56139,
+          "lost": 69,
+          "low_pp": -0.61,
+          "net": 17,
+          "saved": 86
+        },
+        "C2_L2": {
+          "delta_pp": 11.37153,
+          "high_pp": 14.3828,
+          "lost": 101,
+          "low_pp": 8.36026,
+          "net": 131,
+          "saved": 232
+        },
+        "H2_G2": {
+          "delta_pp": 25.60764,
+          "high_pp": 29.60725,
+          "lost": 61,
+          "low_pp": 21.60802,
+          "net": 295,
+          "saved": 356
+        },
+        "R2_A2": {
+          "delta_pp": -1.64931,
+          "high_pp": 0.92148,
+          "lost": 115,
+          "low_pp": -4.22009,
+          "net": -19,
+          "saved": 96
+        },
+        "R2_G2": {
+          "delta_pp": -0.17361,
+          "high_pp": 2.14017,
+          "lost": 88,
+          "low_pp": -2.48739,
+          "net": -2,
+          "saved": 86
+        }
+      },
+      "version": "364e21d1442923528870d4d77819ec27c3378e29",
+      "wins": {
+        "A2": 681,
+        "C2": 480,
+        "G2": 698,
+        "H2": 403,
+        "L2": 611,
+        "R2": 700
+      }
+    }
+  },
+  "scores": "279577c2673c67a0a105eff11a618500ff02db893c6d64d344ac6b140e674219",
+  "source_version": "eb78c53611160a8385f834394f30ceea098367d3",
+  "sources": {
+    "choice_kit/__init__.py": "50afa8f62141beffa834431372b067cd9f79815bad49e0ac6ac2a1020ae4538b",
+    "choice_kit/evidence/check.py": "8f080548e6001b89d6cd1ef0173dfb7270486e7396f04e60f6d24c766172a28f",
+    "choice_kit/policy.py": "633969e3f53b1d1a577ea039ba3ec5e589f4dedb6a96ea25c263b1d1ad0ecb1c",
+    "resume_kit/sources.json": "f844913851b77ac68759e3c328c78f4bdce724a042f871854750f2e0db7a72a6",
+    "tests/test_choice_kit.py": "85dc73b6648931ad6eeb48c72b91eba4d85a7cfa8f7bbcc619bb5456804d6bc4"
+  }
+}
